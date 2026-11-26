@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fran Somoza — Portfolio</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #e9e6df;
+      color: #25241f;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    header {
+      height: 76px;
+      padding: 0 4%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #c9c5bc;
+      font-size: 11px;
+      letter-spacing: .1em;
+    }
+
+    main { padding: 32px 4%; }
+
+    .intro {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      letter-spacing: .12em;
+      color: #77736c;
+      margin-bottom: 24px;
+    }
+
+    .gallery {
+      display: flex;
+      gap: 24px;
+      height: min(68vh, 650px);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .gallery::-webkit-scrollbar { display: none; }
+
+    .card {
+      flex: 0 0 38vw;
+      min-width: 350px;
+      border: 0;
+      padding: 0;
+      background: none;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .art {
+      height: calc(100% - 34px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      transition: transform .4s ease;
+    }
+
+    .card:hover .art { transform: scale(.985); }
+
+    .art span {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 11px;
+      letter-spacing: .1em;
+    }
+
+    .native { background: #b7a995; }
+    .nws { background: #d1c6b8; }
+    .moss { background: #898e7c; }
+
+    .shape {
+      width: 52%;
+      height: 55%;
+      border-radius: 50%;
+      background: #e4ddce;
+      box-shadow: 15px 20px 45px #0002;
+    }
+
+    .nws .shape {
+      border-radius: 0;
+      transform: rotate(12deg);
+      background: repeating-linear-gradient(
+        0deg, #343a33 0 18px, #b9ad9c 19px 21px
+      );
+    }
+
+    .moss .shape {
+      background: radial-gradient(ellipse, #d5cbb2, #343b30);
+    }
+
+    .card-info {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 12px;
+      font-size: 9px;
+      letter-spacing: .08em;
+    }
+
+    .card-info span:last-child { color: #77736c; }
+
+    .project {
+      display: none;
+      min-height: 75vh;
+      padding: 40px 12%;
+    }
+
+    .project.active { display: block; }
+
+    .project button {
+      border: 0;
+      background: none;
+      cursor: pointer;
+      padding: 10px 0;
+      font-size: 11px;
+    }
+
+    .project h1 {
+      font-size: clamp(48px, 8vw, 110px);
+      font-weight: 400;
+      letter-spacing: -.06em;
+    }
+
+    .project-image {
+      height: 55vh;
+      display: grid;
+      place-items: center;
+      font-size: 10vw;
+      background: #b7a995;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <strong>FRAN SOMOZA</strong>
+    <span>SELECTED WORK — 2024 / 2026</span>
+  </header>
+
+  <main>
+    <section id="gallery">
+      <div class="intro">
+        <span>INDEPENDENT PRACTICE</span>
+        <span>GRAPHIC DESIGN · ART DIRECTION · ART</span>
+      </div>
+
+      <div class="gallery">
+        <button class="card" onclick="openProject('NATIVE')">
+          <div class="art native">
+            <span>NATIVE®</span>
+            <div class="shape"></div>
+          </div>
+          <div class="card-info">
+            <span>NATIVE</span><span>BRAND IDENTITY — 2026</span>
+          </div>
+        </button>
+
+        <button class="card" onclick="openProject('NWS')">
+          <div class="art nws">
+            <span>NWS</span>
+            <div class="shape"></div>
+          </div>
+          <div class="card-info">
+            <span>NWS</span><span>ART DIRECTION — 2025</span>
+          </div>
+        </button>
+
+        <button class="card" onclick="openProject('MOSSROOM')">
+          <div class="art moss">
+            <span>MOSSROOM</span>
+            <div class="shape"></div>
+          </div>
+          <div class="card-info">
+            <span>MOSSROOM</span><span>VISUAL IDENTITY — 2025</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <section class="project" id="project">
+      <button onclick="closeProject()">← BACK TO PROJECTS</button>
+      <h1 id="project-title"></h1>
+      <p>SELECTED PROJECT — FRAN SOMOZA</p>
+      <div class="project-image" id="project-image"></div>
+    </section>
+  </main>
+
+  <script>
+    function openProject(name) {
+      document.getElementById('gallery').style.display = 'none';
+      document.getElementById('project').classList.add('active');
+      document.getElementById('project-title').textContent = name;
+      document.getElementById('project-image').textContent = name;
+      history.pushState({ project: name }, '', '#project-' + name.toLowerCase());
+    }
+
+    function closeProject() {
+      if (location.hash.startsWith('#project-')) {
+        history.back();
+      } else {
+        showGallery();
+      }
+    }
+
+    function showGallery() {
+      document.getElementById('gallery').style.display = 'block';
+      document.getElementById('project').classList.remove('active');
+    }
+
+    window.addEventListener('popstate', showGallery);
+  </script>
+
+</body>
+</html>
