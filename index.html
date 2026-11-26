@@ -27,14 +27,16 @@
 
     .site-header {
       position: absolute; z-index: 3; inset: 0 0 auto;
-      height: 68px; padding: 12px var(--pad-x);
-      display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: start;
-      font-size: 11px; line-height: 1.35; letter-spacing: -.015em;
+      height: 54px; padding: 15px 1.8vw;
+      display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; align-items: start;
+      font-size: 13px; line-height: 1.15; letter-spacing: -.035em;
       pointer-events: none;
     }
-    .header-left, .header-center, .header-right { pointer-events: auto; }
+    .header-left, .header-center, .header-right, .header-social { pointer-events: auto; }
     .header-left { justify-self: start; }
     .header-center { justify-self: center; text-align: center; }
+    .header-social { justify-self: center; text-align: center; }
+    .header-social { justify-self: center; text-align: center; }
     .header-right { justify-self: end; text-align: right; }
     .subtle { color: var(--muted); }
     .header-links { display: flex; gap: 18px; justify-content: end; }
@@ -43,19 +45,19 @@
 
     .portfolio {
       height: 100svh; min-height: 620px; display: flex; flex-direction: column;
-      padding: 104px var(--pad-x) 22px;
+      padding: 82px 1.8vw 0;
     }
     .intro-line {
       display: flex; justify-content: space-between; align-items: center;
       gap: 20px; margin-bottom: 18px; color: var(--muted);
-      font-size: 10px; letter-spacing: .075em; text-transform: uppercase;
+      font-size: 15px; letter-spacing: -.035em; text-transform: none;
     }
     .rail-wrap { position: relative; flex: 1; min-height: 0; }
     .rail {
-      height: 100%; display: flex; align-items: stretch; gap: 10px;
+      height: 100%; display: flex; align-items: flex-start; gap: 15px;
       overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
       overscroll-behavior-x: contain; scroll-behavior: smooth;
-      cursor: grab; user-select: none; padding-bottom: 1px;
+      cursor: grab; user-select: none; padding: 0 0 30px;
     }
     .rail::-webkit-scrollbar { display: none; }
     .rail.dragging { cursor: grabbing; scroll-behavior: auto; }
@@ -72,14 +74,14 @@
       display: flex; flex-direction: column; appearance: none; -webkit-appearance: none;
       transition: transform 1.35s cubic-bezier(.65,0,.35,1), opacity .95s cubic-bezier(.65,0,.35,1), filter .95s cubic-bezier(.65,0,.35,1);
     }
-    .project-card { width: min(36vw, 540px); }
+    .project-card { width: 23.1vw; max-width: 560px; min-width: 280px; }
     .project-art {
-      position: relative; display: block; width: 100%; aspect-ratio: 3 / 4;
+      position: relative; display: block; width: 100%; aspect-ratio: .79;
       overflow: hidden; background: #292725;
       transition: filter .45s ease, transform .65s cubic-bezier(.2,.7,.2,1);
       transform: scale(1);
     }
-    .project-card:hover .project-art { transform: scale(.975); filter: brightness(1.12); }
+    .project-card:hover .project-art { transform: scale(1); filter: brightness(1.04); }
     .project-card .project-art { z-index: 0; }
     .project-card .card-top { z-index: 1; }
     .project-card:focus-visible { outline: 1px solid rgba(255,255,255,.9); outline-offset: 4px; }
@@ -131,17 +133,20 @@
     .card-top {
       position: relative; z-index: 1; width: 100%; margin: 0 0 9px;
       display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
-      font-size: 10px; letter-spacing: .055em; text-transform: uppercase;
+      font-size: 12px; letter-spacing: -.025em;
       text-shadow: none; pointer-events: none;
     }
-    .card-index { color: rgba(255,255,255,.7); }
-    .card-bottom { display: none; }
+    .card-top > span:first-child { text-transform: uppercase; font-weight: 500; }
+    .card-index { color: rgba(255,255,255,.72); font-weight: 300; margin-left: 7px; }
+    .card-category { text-transform: none; font-size: 10px; color: rgba(255,255,255,.68); font-weight: 300; letter-spacing: -.02em; }
+    .card-bottom { display: block; min-height: 0; margin-top: 10px; font-size: 12px; line-height: 1.28; font-weight: 300; letter-spacing: -.018em; color: rgba(255,255,255,.72); opacity: 0; transition: opacity .28s ease; pointer-events: none; }
     .card-top span:first-child { color: rgba(255,255,255,.96); }
     .rail-footer {
       display: flex; justify-content: space-between; align-items: center;
       padding-top: 13px; font-size: 9px; letter-spacing: .09em;
       color: var(--muted); text-transform: uppercase;
     }
+    .rail-footer { display: none; }
     .scroll-hint { display: flex; align-items: center; gap: 10px; }
     .scroll-track { width: 72px; height: 1px; background: var(--faint); position: relative; }
     .scroll-track::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 25%; background: var(--fg); }
@@ -198,7 +203,7 @@
     .project-gallery .project-art { position: relative; height: 55vh; min-height: 260px; }
     .project-end { padding-top: 9vh; display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; }
     .project-header {
-      height: 68px; padding: 12px var(--pad-x); display: flex;
+      height: 54px; padding: 15px 1.8vw; display: flex;
       justify-content: space-between; align-items: flex-start;
       border-bottom: 1px solid var(--line); font-size: 10px; letter-spacing: .06em;
       position: sticky; top: 0; z-index: 2; background: rgba(20,19,19,.94);
@@ -224,10 +229,22 @@
     .project-end { padding-top: 9vh; display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; }
     body.project-active { overflow: hidden; }
 
+    /* Portfolio composition matched to the supplied 2047 × 982 reference */
+    .portfolio { padding-bottom: 0; }
+    .rail-wrap { flex: 0 0 auto; height: 70vh; min-height: 520px; }
+    .rail { align-items: flex-start; }
+    .project-card { align-self: flex-start; }
+    .project-art { aspect-ratio: .79; }
+    .intro-line { margin-bottom: 26px; }
+    .project-card .card-top { flex: 0 0 auto; margin: 0 0 10px; }
+    .project-card .project-art { flex: 0 0 auto; }
+    .project-card .card-bottom { min-height: 0; }
+    .project-card:hover .card-bottom, .project-card:focus-visible .card-bottom { opacity: 1; }
     @media (max-width: 800px) {
-      .site-header { grid-template-columns: 1fr 1fr; height: 62px; }
+      .site-header { grid-template-columns: 1fr 1fr; height: 62px; padding: 12px 18px; }
+      .header-social { display:none; }
       .header-center { display: none; }
-      .portfolio { padding-top: 92px; min-height: 560px; }
+      .portfolio { padding: 82px 18px 0; min-height: 560px; }
       .project-card { width: 78vw; }
       .project-layout { grid-template-columns: 1fr; gap: 34px; }
       .project-copy { padding-top: 0; }
@@ -247,13 +264,8 @@
   <header class="site-header">
     <div class="header-left">Fran Somoza<br><span class="subtle">2026</span></div>
     <div class="header-center">Visual Design&nbsp;&nbsp; / &nbsp;&nbsp;Art production</div>
-    <div class="header-right">
-      <div class="header-links">
-        <a href="https://www.instagram.com/fransomo_/" target="_blank" rel="noreferrer">Instagram ↗</a>
-        <a href="mailto:Fran.somo.rod@gmail.com">Contact/Info</a>
-      </div>
-      <span class="subtle">Fran.somo.rod@gmail.com</span>
-    </div>
+    <div class="header-social"><a href="https://www.instagram.com/fransomo_/" target="_blank" rel="noreferrer">Instagram ↗</a></div>
+    <div class="header-right"><a href="mailto:Fran.somo.rod@gmail.com">Contact/Info</a><br><span class="subtle">Fran.somo.rod@gmail.com</span></div>
   </header>
 
   <main class="portfolio" id="portfolio">
@@ -264,34 +276,34 @@
     <div class="rail-wrap">
       <div class="rail" id="rail" aria-label="Project gallery">
         <button class="project-card" data-project="native" aria-label="Open Native project">
+          <div class="card-top"><span>NATIVE<span class="card-index">01</span></span><span class="card-category">Branding/motion graphics</span></div>
           <div class="project-art art-native"></div>
-          <div class="card-top"><span>NATIVE</span><span class="card-index">01</span></div>
-          <div class="card-bottom"><span>Brand identity</span><span>2026</span></div>
-        </button>
-        <button class="project-card" data-project="nws" aria-label="Open NWS project">
-          <div class="project-art art-nws"></div>
-          <div class="card-top"><span>NWS</span><span class="card-index">02</span></div>
-          <div class="card-bottom"><span>Art direction</span><span>2025</span></div>
-        </button>
-        <button class="project-card" data-project="mossroom" aria-label="Open Mossroom project">
-          <div class="project-art art-mossroom"></div>
-          <div class="card-top"><span>MOSSROOM</span><span class="card-index">03</span></div>
-          <div class="card-bottom"><span>Visual identity</span><span>2025</span></div>
-        </button>
-        <button class="project-card" data-project="album" aria-label="Open Album project">
-          <div class="project-art art-album"></div>
-          <div class="card-top"><span>ALBUM</span><span class="card-index">04</span></div>
-          <div class="card-bottom"><span>Art direction</span><span>2025</span></div>
-        </button>
-        <button class="project-card" data-project="sunflower" aria-label="Open Sunflower project">
-          <div class="project-art art-sunflower"></div>
-          <div class="card-top"><span>SUNFLOWER</span><span class="card-index">05</span></div>
-          <div class="card-bottom"><span>Campaign</span><span>2025</span></div>
+          <div class="card-bottom">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, sit amet sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem</div>
         </button>
         <button class="project-card" data-project="suarez" aria-label="Open Suarez project">
+          <div class="card-top"><span>SUAREZ<span class="card-index">02</span></span><span class="card-category">Branding/motion graphics</span></div>
           <div class="project-art art-suarez"></div>
-          <div class="card-top"><span>SUAREZ</span><span class="card-index">06</span></div>
-          <div class="card-bottom"><span>Art direction</span><span>2024</span></div>
+          <div class="card-bottom">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, sit amet sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem</div>
+        </button>
+        <button class="project-card" data-project="sunflower" aria-label="Open Album project">
+          <div class="card-top"><span>SUNFLOWER<span class="card-index">03</span></span><span class="card-category">Branding/motion graphics</span></div>
+          <div class="project-art art-sunflower"></div>
+          <div class="card-bottom">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, sit amet sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem</div>
+        </button>
+        <button class="project-card" data-project="mossroom" aria-label="Open Mossroom project">
+          <div class="card-top"><span>MOSSROOM<span class="card-index">04</span></span><span class="card-category">Branding/motion graphics</span></div>
+          <div class="project-art art-mossroom"></div>
+          <div class="card-bottom">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, sit amet sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem</div>
+        </button>
+        <button class="project-card" data-project="album" aria-label="Open Sunflower project">
+          <div class="card-top"><span>ALBUM<span class="card-index">05</span></span><span class="card-category">Branding/motion graphics</span></div>
+          <div class="project-art art-album"></div>
+          <div class="card-bottom">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, sit amet sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem</div>
+        </button>
+        <button class="project-card" data-project="nws" aria-label="Open Suarez project">
+          <div class="card-top"><span>NWS<span class="card-index">06</span></span><span class="card-category">Branding/motion graphics</span></div>
+          <div class="project-art art-nws"></div>
+          <div class="card-bottom">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, sit amet sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem</div>
         </button>
       </div>
     </div>
