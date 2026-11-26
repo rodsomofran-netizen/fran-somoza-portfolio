@@ -59,11 +59,18 @@
     }
     .rail::-webkit-scrollbar { display: none; }
     .rail.dragging { cursor: grabbing; scroll-behavior: auto; }
+    .rail.is-transitioning { pointer-events: none; overflow: visible; }
+    .rail.is-transitioning .project-card:not(.is-selected) {
+      transform: scale(.7); opacity: 0; filter: blur(2px);
+      transition: transform 1.35s cubic-bezier(.65,0,.35,1), opacity .95s cubic-bezier(.65,0,.35,1), filter .95s cubic-bezier(.65,0,.35,1);
+    }
+    .rail.is-transitioning .project-card.is-selected { opacity: 0; }
     .project-card {
       position: relative; flex: 0 0 auto; height: auto; align-self: center; min-width: 250px;
       border: 0; padding: 0; background: var(--bg); text-align: left;
       cursor: pointer; overflow: visible; isolation: isolate;
       display: flex; flex-direction: column; appearance: none; -webkit-appearance: none;
+      transition: transform 1.35s cubic-bezier(.65,0,.35,1), opacity .95s cubic-bezier(.65,0,.35,1), filter .95s cubic-bezier(.65,0,.35,1);
     }
     .project-card { width: min(36vw, 540px); }
     .project-art {
@@ -139,14 +146,57 @@
     .scroll-track { width: 72px; height: 1px; background: var(--faint); position: relative; }
     .scroll-track::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 25%; background: var(--fg); }
 
+    /* Project overlay and shared-card expansion */
     .project-overlay {
       position: fixed; z-index: 10; inset: 0; background: var(--bg);
       opacity: 0; visibility: hidden; overflow-y: auto; overscroll-behavior: contain;
       clip-path: inset(0 0 100% 0);
-      transition: clip-path .75s cubic-bezier(.76,0,.24,1), opacity .35s ease, visibility .75s;
+      transition: clip-path 1.35s cubic-bezier(.65,0,.35,1), opacity .55s cubic-bezier(.65,0,.35,1), visibility 1.35s;
     }
     .project-overlay.is-open { opacity: 1; visibility: visible; clip-path: inset(0 0 0 0); }
     .project-overlay.is-closing { clip-path: inset(0 0 100% 0); }
+    .project-transition-image {
+      position: fixed; z-index: 30; margin: 0; pointer-events: none;
+      object-fit: cover; transform-origin: top left; will-change: left, top, width, height;
+    }
+    .project-hero .project-art.is-arriving { opacity: 0; }
+    .project-body { padding: 7vh var(--pad-x) 12vh; }
+    .project-layout {
+      display: grid; grid-template-columns: minmax(260px, .62fr) minmax(0, 1.38fr);
+      gap: clamp(28px, 5vw, 90px); align-items: start;
+    }
+    .project-copy { padding-top: 1.5vh; }
+    .project-heading { display: block; margin: 0 0 32px; }
+    .project-title {
+      margin: 0 0 28px; font-size: clamp(48px, 7vw, 112px);
+      line-height: .9; font-weight: 300; letter-spacing: -.075em;
+    }
+    .project-details { font-size: 10px; line-height: 1.7; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
+    .project-description {
+      max-width: 420px; margin: 7vh 0 0; font-size: clamp(14px,1.15vw,17px);
+      line-height: 1.55; color: rgba(255,255,255,.76);
+    }
+    .text-curtain { display: block; overflow: hidden; }
+    .text-curtain > span {
+      display: block; transform: translateY(108%);
+      clip-path: inset(0 0 100% 0);
+      will-change: transform, clip-path;
+    }
+    .project-overlay.is-open .text-curtain > span {
+      transform: translateY(0); clip-path: inset(0 0 0 0);
+      transition: transform 1.35s cubic-bezier(.65,0,.35,1), clip-path 1.35s cubic-bezier(.65,0,.35,1);
+    }
+    .project-overlay.is-open .curtain-1 > span { transition-delay: .62s; }
+    .project-overlay.is-open .curtain-2 > span { transition-delay: .78s; }
+    .project-overlay.is-open .curtain-3 > span { transition-delay: .94s; }
+    .project-hero {
+      width: 100%; height: min(65vw, 76vh); min-height: 420px;
+      position: relative; overflow: hidden; background: #292725;
+    }
+    .project-hero .project-art { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+    .project-gallery { display: grid; grid-template-columns: 1.15fr .85fr; gap: 10px; margin-top: 10px; }
+    .project-gallery .project-art { position: relative; height: 55vh; min-height: 260px; }
+    .project-end { padding-top: 9vh; display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; }
     .project-header {
       height: 68px; padding: 12px var(--pad-x); display: flex;
       justify-content: space-between; align-items: flex-start;
@@ -179,8 +229,11 @@
       .header-center { display: none; }
       .portfolio { padding-top: 92px; min-height: 560px; }
       .project-card { width: 78vw; }
-      .project-heading { grid-template-columns: 1fr; }
-      .project-description { margin: 30px 0 50px; }
+      .project-layout { grid-template-columns: 1fr; gap: 34px; }
+      .project-copy { padding-top: 0; }
+      .project-heading { margin-bottom: 20px; }
+      .project-description { margin: 30px 0 0; }
+      .project-hero { height: 68vh; min-height: 340px; }
       .project-gallery { grid-template-columns: 1fr; }
       .project-gallery .project-art { height: 48vh; }
       .project-header { height: 62px; }
@@ -281,12 +334,16 @@
 
       function makeProjectContent(p) {
         body.innerHTML = `
-          <div class="project-heading">
-            <h1 class="project-title">${p.title}</h1>
-            <div class="project-details">${p.category}<br>${p.year}<br>Fran Somoza</div>
+          <div class="project-layout">
+            <div class="project-copy">
+              <div class="project-heading">
+                <h1 class="project-title text-curtain curtain-1"><span>${p.title}</span></h1>
+                <div class="project-details text-curtain curtain-2"><span>${p.category}<br>${p.year}<br>Fran Somoza</span></div>
+              </div>
+              <p class="project-description text-curtain curtain-3"><span>${p.description}</span></p>
+            </div>
+            <div class="project-hero"><div class="project-art ${p.art}"></div></div>
           </div>
-          <p class="project-description">${p.description}</p>
-          <div class="project-hero"><div class="project-art ${p.art}"></div></div>
           <div class="project-gallery">
             <div class="project-art ${p.art}"></div>
             <div class="project-art ${p.art}"></div>
@@ -296,7 +353,7 @@
         body.querySelector('[data-close]').addEventListener('click', closeProject);
       }
 
-      function showOverlay(id) {
+      function showOverlay(id, animateFromCard = false, sourceCard = null) {
         const p = projects[id];
         if (!p) return;
         activeId = id;
@@ -305,14 +362,47 @@
         overlay.scrollTop = 0;
         document.body.classList.add('project-active');
         overlay.setAttribute('aria-hidden', 'false');
-        requestAnimationFrame(() => overlay.classList.add('is-open'));
+
+        const sourceArt = sourceCard ? sourceCard.querySelector('.project-art') : null;
+        const startRect = sourceArt ? sourceArt.getBoundingClientRect() : null;
+
+        requestAnimationFrame(() => {
+          overlay.classList.add('is-open');
+
+          if (!animateFromCard || !sourceArt || !startRect) return;
+          const targetArt = body.querySelector('.project-hero .project-art');
+          const targetRect = targetArt.getBoundingClientRect();
+
+          const movingImage = document.createElement('div');
+          movingImage.className = 'project-transition-image project-art ' + p.art;
+          movingImage.style.left = startRect.left + 'px';
+          movingImage.style.top = startRect.top + 'px';
+          movingImage.style.width = startRect.width + 'px';
+          movingImage.style.height = startRect.height + 'px';
+          document.body.appendChild(movingImage);
+          targetArt.classList.add('is-arriving');
+
+          const animation = movingImage.animate([
+            { left: startRect.left + 'px', top: startRect.top + 'px', width: startRect.width + 'px', height: startRect.height + 'px' },
+            { left: targetRect.left + 'px', top: targetRect.top + 'px', width: targetRect.width + 'px', height: targetRect.height + 'px' }
+          ], { duration: 1450, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
+
+          animation.onfinish = () => {
+            movingImage.remove();
+            targetArt.classList.remove('is-arriving');
+          };
+        });
       }
 
-      function openProject(id) {
+      function openProject(id, card) {
         if (!projects[id] || isAnimating) return;
+        isAnimating = true;
         lastScroll = rail.scrollLeft;
+        rail.classList.add('is-transitioning');
+        card.classList.add('is-selected');
         history.pushState({ project: id }, '', '#project/' + id);
-        showOverlay(id);
+        showOverlay(id, true, card);
+        setTimeout(() => { isAnimating = false; }, 1650);
       }
 
       function closeVisual() {
@@ -333,7 +423,7 @@
       backButton.addEventListener('click', closeProject);
 
       document.querySelectorAll('.project-card').forEach(card => {
-        card.addEventListener('click', () => openProject(card.dataset.project));
+        card.addEventListener('click', () => openProject(card.dataset.project, card));
       });
 
       window.addEventListener('popstate', () => {
@@ -342,10 +432,13 @@
           showOverlay(match[1]);
         } else {
           closeVisual();
+          rail.classList.remove('is-transitioning');
+          document.querySelectorAll('.project-card').forEach(card => card.classList.remove('is-selected'));
           rail.scrollLeft = lastScroll;
         }
       });
 
+      // Vertical mouse wheel moves the project strip horizontally.
       rail.addEventListener('wheel', event => {
         if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
           event.preventDefault();
@@ -353,6 +446,7 @@
         }
       }, { passive: false });
 
+      // Click-and-drag support for a desktop mouse.
       let dragging = false, moved = false, startX = 0, startScroll = 0;
       rail.addEventListener('pointerdown', event => {
         if (event.pointerType === 'mouse' && event.button !== 0) return;
@@ -385,8 +479,9 @@
         counter.textContent = String(current).padStart(2,'0') + ' — 06';
       }, { passive: true });
 
+      // Direct project links also work when loaded or refreshed.
       const initial = location.hash.match(/^#project\/([^/]+)$/);
-      if (initial && projects[initial[1]]) showOverlay(initial[1]);
+      if (initial && projects[initial[1]]) showOverlay(initial[1], false, null);
     })();
   </script>
 </body>
