@@ -242,6 +242,29 @@
     .scroll-track { width: 72px; height: 1px; background: var(--faint); position: relative; }
     .scroll-track::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 25%; background: var(--fg); }
 
+    /* Return-to-menu curtain: a soft black wipe travels from top to bottom. */
+    .return-curtain {
+      position: fixed; inset: 0; z-index: 1000; pointer-events: none;
+      transform: translateY(-102%);
+      background: linear-gradient(to bottom, #000 0%, #000 82%, rgba(0,0,0,0) 100%);
+      opacity: 1;
+    }
+    .return-curtain.is-wiping { animation: returnCurtainDown 850ms cubic-bezier(.76,0,.24,1) forwards; }
+    .return-curtain.is-revealing { animation: returnCurtainReveal 900ms cubic-bezier(.65,0,.35,1) forwards; }
+    @keyframes returnCurtainDown {
+      from { transform: translateY(-102%); }
+      to { transform: translateY(0); }
+    }
+    @keyframes returnCurtainReveal {
+      from { transform: translateY(0); }
+      to { transform: translateY(102%); }
+    }
+    #rail.menu-returning { animation: menuReturnUp 850ms cubic-bezier(.22,.7,.25,1) both; }
+    @keyframes menuReturnUp {
+      from { opacity: 0; transform: translateY(34px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     /* Project overlay and shared-card expansion */
     .project-overlay {
       position: fixed; z-index: 10; inset: 0; background: var(--bg);
@@ -826,6 +849,11 @@
       const backButton = document.getElementById('backButton');
       const overlayIndex = document.getElementById('overlayIndex');
       const counter = document.getElementById('counter');
+      const returnCurtain = document.createElement('div');
+      returnCurtain.className = 'return-curtain';
+      returnCurtain.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(returnCurtain);
+      let closingSequence = false;
 
       // Infinite project rail: duplicate the existing cards on both sides.
       // Only the rail is extended; project-page markup and styles stay untouched.
@@ -962,7 +990,23 @@
           const revealItems = Array.from(body.querySelectorAll('.project-gallery > .project-art'));
           revealItems.forEach(item => item.classList.remove('is-revealed'));
 
+          // Stagger items within each visual row from right to left. Measuring after
+          // layout keeps this scoped to the actual responsive grid (no DOM reordering).
           requestAnimationFrame(() => requestAnimationFrame(() => {
+            const rows = [];
+            revealItems.forEach(item => {
+              const top = item.getBoundingClientRect().top;
+              let row = rows.find(group => Math.abs(group.top - top) < 3);
+              if (!row) { row = { top, items: [] }; rows.push(row); }
+              row.items.push(item);
+            });
+            rows.forEach(row => {
+              row.items.sort((a, b) => b.getBoundingClientRect().right - a.getBoundingClientRect().right);
+              row.items.forEach((item, index) => {
+                item.style.transitionDelay = `${index * 110}ms`;
+              });
+            });
+
             const revealObserver = new IntersectionObserver((entries, observer) => {
               entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -1215,34 +1259,58 @@
       }
 
       function closeVisual() {
-        // The Native player may still be inside the temporary transition frame
-        // if the project is closed before the opening animation has completed.
-        // Recover that exact live node rather than creating/reloading another one.
-        const nativeHeroVideo = body.querySelector('.project-hero video.art-video')
-          || document.querySelector('.project-transition-frame video.art-video');
-        // Return the same live video element to the exact card it came from.
-        // The original card is canonical: clone clicks are recentered before opening.
-        const nativeCard = nativeVideoReturnCard || originalCards.find(card => card.dataset.project === 'native');
-        const nativeCardArt = nativeCard && nativeCard.querySelector('.project-art');
-        if (nativeHeroVideo && nativeCardArt) {
-          nativeCardArt.appendChild(nativeHeroVideo);
-          nativeHeroVideo.muted = true;
-          nativeHeroVideo.loop = true;
-          nativeHeroVideo.playsInline = true;
-          // Moving a video node normally preserves playback. If the browser has
-          // suspended it during the overlay transition, resume without resetting time.
-          if (nativeHeroVideo.paused) nativeHeroVideo.play().catch(() => {});
-        }
-        document.querySelectorAll('.project-transition-frame').forEach(frame => frame.remove());
-        nativeVideoReturnCard = null;
-        overlay.classList.remove('is-open');
-        overlay.classList.remove('native-project-active');
-        overlay.setAttribute('aria-hidden', 'true');
-        document.body.classList.remove('project-active');
-        activeId = null;
-        setTimeout(() => {
-          if (!overlay.classList.contains('is-open')) overlay.scrollTop = 0;
-        }, 760);
+        if (closingSequence) return;
+        closingSequence = true;
+        returnCurtain.classList.remove('is-revealing');
+        returnCurtain.classList.remove('is-wiping');
+        // Force a clean animation restart for repeated project visits.
+        void returnCurtain.offsetWidth;
+        returnCurtain.classList.add('is-wiping');
+
+        // Keep the project visible beneath the curtain. Once the screen is black,
+        // restore the live Native video node and reveal the menu underneath.
+        window.setTimeout(() => {
+          const nativeHeroVideo = body.querySelector('.project-hero video.art-video')
+            || document.querySelector('.project-transition-frame video.art-video');
+          const nativeCard = nativeVideoReturnCard || originalCards.find(card => card.dataset.project === 'native');
+          const nativeCardArt = nativeCard && nativeCard.querySelector('.project-art');
+          if (nativeHeroVideo && nativeCardArt) {
+            nativeCardArt.appendChild(nativeHeroVideo);
+            nativeHeroVideo.muted = true;
+            nativeHeroVideo.loop = true;
+            nativeHeroVideo.playsInline = true;
+            if (nativeHeroVideo.paused) nativeHeroVideo.play().catch(() => {});
+          }
+          document.querySelectorAll('.project-transition-frame').forEach(frame => frame.remove());
+          nativeVideoReturnCard = null;
+          overlay.classList.remove('is-open');
+          overlay.classList.remove('native-project-active');
+          overlay.setAttribute('aria-hidden', 'true');
+          document.body.classList.remove('project-active');
+          activeId = null;
+          overlay.scrollTop = 0;
+
+          rail.classList.remove('is-transitioning', 'is-clicking');
+          document.querySelectorAll('.project-card').forEach(card => card.classList.remove('is-selected'));
+          rail.style.paddingRight = rail.dataset.previousPaddingRight || '';
+          delete rail.dataset.previousPaddingRight;
+          rail.style.overflowAnchor = rail.dataset.previousOverflowAnchor || '';
+          delete rail.dataset.previousOverflowAnchor;
+          rail.scrollLeft = lastScroll;
+          wheelTarget = lastScroll;
+
+          // The menu rises in with a restrained fade while the black curtain lifts away.
+          rail.classList.remove('menu-returning');
+          void rail.offsetWidth;
+          rail.classList.add('menu-returning');
+          returnCurtain.classList.remove('is-wiping');
+          returnCurtain.classList.add('is-revealing');
+          window.setTimeout(() => {
+            returnCurtain.classList.remove('is-revealing');
+            rail.classList.remove('menu-returning');
+            closingSequence = false;
+          }, 950);
+        }, 850);
       }
 
       function closeProject() {
@@ -1277,15 +1345,6 @@
           showOverlay(match[1]);
         } else {
           closeVisual();
-          rail.classList.remove('is-transitioning');
-          rail.classList.remove('is-clicking');
-          document.querySelectorAll('.project-card').forEach(card => card.classList.remove('is-selected'));
-          rail.style.paddingRight = rail.dataset.previousPaddingRight || '';
-          delete rail.dataset.previousPaddingRight;
-          rail.style.overflowAnchor = rail.dataset.previousOverflowAnchor || '';
-          delete rail.dataset.previousOverflowAnchor;
-          rail.scrollLeft = lastScroll;
-          wheelTarget = lastScroll;
         }
       });
 
