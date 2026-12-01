@@ -17,7 +17,37 @@
       --faint: rgba(255,255,255,.22);
       --line: rgba(255,255,255,.17);
       --pad-x: clamp(18px, 2.15vw, 42px);
-      --font: "Inter", "Helvetica Neue", Arial, sans-serif;
+
+    @font-face {
+      font-family: "Scto Grotesk A";
+      src: url("./assets/fonts/scto-grotesk-a-thin.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 300;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Scto Grotesk A";
+      src: url("./assets/fonts/scto-grotesk-a-regular.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Scto Grotesk A";
+      src: url("./assets/fonts/scto-grotesk-a-bold.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Scto Grotesk A";
+      src: url("./assets/fonts/scto-grotesk-a-thin-italic.woff2") format("woff2");
+      font-style: italic;
+      font-weight: 300;
+      font-display: swap;
+    }
+
+      --font: "Scto Grotesk A", "Helvetica Neue", Arial, sans-serif;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; width: 100%; min-height: 100%; background: var(--bg); color: var(--fg); }
@@ -710,6 +740,8 @@
 }
 
 </style>
+  <link rel="preload" href="./assets/fonts/scto-grotesk-a-thin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/scto-grotesk-a-regular.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
   <header class="site-header">
