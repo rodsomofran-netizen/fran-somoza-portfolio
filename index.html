@@ -748,6 +748,10 @@
   object-fit: contain !important;
   object-position: center center !important;
 }
+
+    /* Fix: reserve vertical room inside the horizontal project rail for hover descriptions. */
+    .rail { height: calc(100% + 110px); }
+    .rail-wrap { overflow: visible; }
 </style>
   <link rel="preload" href="./assets/fonts/scto-grotesk-a-thin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/scto-grotesk-a-regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -1211,12 +1215,25 @@
       }
 
       function closeVisual() {
-        const nativeHeroVideo = body.querySelector('.project-hero video.art-video');
+        // The Native player may still be inside the temporary transition frame
+        // if the project is closed before the opening animation has completed.
+        // Recover that exact live node rather than creating/reloading another one.
+        const nativeHeroVideo = body.querySelector('.project-hero video.art-video')
+          || document.querySelector('.project-transition-frame video.art-video');
         // Return the same live video element to the exact card it came from.
-        // querySelector() is unsafe here because the infinite rail prepends clones.
+        // The original card is canonical: clone clicks are recentered before opening.
         const nativeCard = nativeVideoReturnCard || originalCards.find(card => card.dataset.project === 'native');
         const nativeCardArt = nativeCard && nativeCard.querySelector('.project-art');
-        if (nativeHeroVideo && nativeCardArt) nativeCardArt.appendChild(nativeHeroVideo);
+        if (nativeHeroVideo && nativeCardArt) {
+          nativeCardArt.appendChild(nativeHeroVideo);
+          nativeHeroVideo.muted = true;
+          nativeHeroVideo.loop = true;
+          nativeHeroVideo.playsInline = true;
+          // Moving a video node normally preserves playback. If the browser has
+          // suspended it during the overlay transition, resume without resetting time.
+          if (nativeHeroVideo.paused) nativeHeroVideo.play().catch(() => {});
+        }
+        document.querySelectorAll('.project-transition-frame').forEach(frame => frame.remove());
         nativeVideoReturnCard = null;
         overlay.classList.remove('is-open');
         overlay.classList.remove('native-project-active');
