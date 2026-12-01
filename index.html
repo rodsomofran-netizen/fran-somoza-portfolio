@@ -562,6 +562,19 @@
   margin: 0; font-size: clamp(36px, 3.14vw, 80px); line-height: 1;
   font-weight: 700; letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap;
 }
+/* Keep the project index visible beside the title, as in the original layout. */
+.project-title .curtain-line > span {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+.project-title-name { display: inline; }
+.project-title .project-number {
+  display: inline-block;
+  flex: 0 0 auto;
+  visibility: visible;
+  opacity: 1;
+}
 /* the lowered number must not be cut by the curtain clip-path */
 .project-overlay.is-open .project-title .curtain-line > span { clip-path: inset(-10% 0 -45% 0); }
 .project-title .curtain-line { padding-bottom: .32em; margin-bottom: -.32em; }
@@ -617,47 +630,7 @@
 
   
 
-/* NATIVE — composition calibrated to the supplied long-page reference */
-#projectOverlay.native-project-active .project-body { padding: 18px 10px 9vh !important; }
-#projectOverlay.native-project-active .project-layout {
-  grid-template-columns: minmax(0, .78fr) minmax(0, 1.02fr) !important;
-  column-gap: 8px !important;
-  align-items: start !important;
-}
-#projectOverlay.native-project-active .project-copy {
-  padding: 0 !important;
-  justify-content: flex-start !important;
-  padding-top: 0 !important;
-}
-#projectOverlay.native-project-active .project-heading {
-  display: block !important;
-  margin: 0 0 12px !important;
-}
-#projectOverlay.native-project-active .project-title {
-  font-size: clamp(18px, 3.2vw, 34px) !important;
-  line-height: 1 !important;
-  white-space: normal !important;
-  text-transform: none !important;
-}
-#projectOverlay.native-project-active .project-number { display: none; }
-#projectOverlay.native-project-active .project-details {
-  margin-top: 7px;
-  justify-self: start !important;
-  white-space: normal !important;
-  font-size: 8px !important;
-}
-#projectOverlay.native-project-active .project-description {
-  max-width: 100% !important;
-  font-size: clamp(6px, .82vw, 9px) !important;
-  line-height: 1.28 !important;
-  letter-spacing: -.01em !important;
-}
-#projectOverlay.native-project-active .project-hero {
-  width: 100% !important;
-  aspect-ratio: 1 / 1 !important;
-  margin-top: 76px;
-}
-#projectOverlay.native-project-active .project-hero .project-art { aspect-ratio: 1 / 1 !important; }
+/* NATIVE — media layout only. Project heading/copy/hero retain the original project template. */
 #projectOverlay.native-project-active .project-gallery {
   display: grid !important;
   grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
@@ -669,7 +642,7 @@
   transform: none !important;
   pointer-events: auto !important;
 }
-#projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery > .project-art {
+#projectOverlay.native-project-active .project-gallery > .project-art {
   position: relative !important;
   width: 100% !important;
   height: auto !important;
@@ -680,37 +653,38 @@
   transform: translateY(24px);
   transition: opacity .75s ease, transform .85s cubic-bezier(.2,.7,.2,1);
 }
-#projectOverlay.native-project-active #projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery > .project-art.is-revealed {
+#projectOverlay.native-project-active .project-gallery > .project-art.is-revealed {
   opacity: 1;
   transform: translateY(0);
 }
-#projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery > .project-art:nth-child(1) {
+/* Preserve the intentionally empty cells in the reference composition. */
+#projectOverlay.native-project-active .project-gallery > .project-art:nth-child(1) {
   grid-column: 1 / span 3; grid-row: 1; aspect-ratio: .81 / 1 !important;
 }
-#projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery > .project-art:nth-child(2) {
+#projectOverlay.native-project-active .project-gallery > .project-art:nth-child(2) {
   grid-column: 4 / span 3; grid-row: 1; aspect-ratio: .81 / 1 !important;
 }
-#projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery > .project-art:nth-child(3) {
+#projectOverlay.native-project-active .project-gallery > .project-art:nth-child(3) {
   grid-column: 4 / span 3; grid-row: 2; aspect-ratio: .80 / 1 !important;
 }
-#projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery > .project-art:nth-child(4),
-#projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery > .project-art:nth-child(5),
-#projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery > .project-art:nth-child(6) {
+#projectOverlay.native-project-active .project-gallery > .project-art:nth-child(4),
+#projectOverlay.native-project-active .project-gallery > .project-art:nth-child(5),
+#projectOverlay.native-project-active .project-gallery > .project-art:nth-child(6) {
   grid-column: span 2; grid-row: 3; aspect-ratio: .63 / 1 !important;
 }
-#projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery > .project-art:nth-child(7) {
+#projectOverlay.native-project-active .project-gallery > .project-art:nth-child(7) {
   grid-column: 4 / span 3; grid-row: 4; aspect-ratio: .80 / 1 !important;
 }
-#projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery > .project-art:nth-child(8) {
+#projectOverlay.native-project-active .project-gallery > .project-art:nth-child(8) {
   grid-column: 1 / -1; grid-row: 5; aspect-ratio: 1.76 / 1 !important;
 }
-#projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery > .project-art:nth-child(9),
-#projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery > .project-art:nth-child(10) {
+#projectOverlay.native-project-active .project-gallery > .project-art:nth-child(9),
+#projectOverlay.native-project-active .project-gallery > .project-art:nth-child(10) {
   grid-column: span 3; grid-row: 6; aspect-ratio: .75 / 1 !important;
 }
-#projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery .media-art > img,
-#projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery .media-art > video,
-#projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery .media-art > iframe {
+#projectOverlay.native-project-active .project-gallery .media-art > img,
+#projectOverlay.native-project-active .project-gallery .media-art > video,
+#projectOverlay.native-project-active .project-gallery .media-art > iframe {
   position: absolute !important;
   inset: 0 !important;
   width: 100% !important;
@@ -719,24 +693,20 @@
   border: 0 !important;
   object-fit: cover !important;
 }
-#projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery .media-vimeo > iframe { object-fit: contain !important; }
-#projectOverlay.native-project-active .project-end { margin-top: 30px; }
+#projectOverlay.native-project-active .project-gallery .media-vimeo > iframe { object-fit: contain !important; }
 @media (max-width: 760px) {
-  #projectOverlay.native-project-active .project-body { padding: 18px 10px 9vh !important; }
-  #projectOverlay.native-project-active .project-layout {
-    grid-template-columns: minmax(0, .78fr) minmax(0, 1.02fr) !important;
-    gap: 8px !important;
+  #projectOverlay.native-project-active .project-gallery {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    margin-top: 16px !important;
   }
-  #projectOverlay.native-project-active .project-copy { padding: 0 !important; }
-  #projectOverlay.native-project-active .project-heading { margin-bottom: 12px !important; }
-  #projectOverlay.native-project-active .project-title { font-size: clamp(18px, 5vw, 26px) !important; }
-  #projectOverlay.native-project-active .project-details { font-size: 7px !important; }
-  #projectOverlay.native-project-active .project-description { font-size: 6px !important; }
-  #projectOverlay.native-project-active .project-hero { margin-top: 76px !important; aspect-ratio: 1 / 1 !important; }
-  #projectOverlay.native-project-active .project-gallery { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 6px !important; margin-top: 16px !important; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery > .project-art { transition: none; transform: none; opacity: 1; }
+  #projectOverlay.native-project-active .project-gallery > .project-art {
+    transition: none;
+    transform: none;
+    opacity: 1;
+  }
 }
 
 </style>
@@ -846,7 +816,7 @@
           <div class="project-layout">
             <div class="project-copy">
               <div class="project-heading">
-                <h1 class="project-title"><span class="curtain-line"><span>${p.title}<span class="project-number">${p.index.split(' / ')[0]}</span></span></span></h1>
+                <h1 class="project-title"><span class="curtain-line"><span><span class="project-title-name">${p.title}</span><span class="project-number">${p.index.split(' / ')[0]}</span></span></span></h1>
                 <div class="project-details"><span class="curtain-line"><span>${p.category}</span></span></div>
               </div>
               <p class="project-description text-curtain"><span>${p.description}</span></p>
@@ -908,20 +878,31 @@
         };
         body.querySelectorAll('.project-description').forEach(el => wrapRenderedLines(el));
 
-        // Reveal each Native media block as it enters the viewport.
-        const revealItems = body.querySelectorAll('.project-gallery > .project-art');
-        if ('IntersectionObserver' in window) {
-          const revealObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-revealed');
-                observer.unobserve(entry.target);
-              }
+        // Native gallery: reveal each image/video as it enters the scroll viewport.
+        // Initialize after the overlay is opened so hidden layout measurements cannot
+        // cause every item to be revealed at once.
+        if (p.gallery && 'IntersectionObserver' in window) {
+          const revealItems = Array.from(body.querySelectorAll('.project-gallery > .project-art'));
+          revealItems.forEach(item => item.classList.remove('is-revealed'));
+
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+              entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-revealed');
+                  observer.unobserve(entry.target);
+                }
+              });
+            }, {
+              root: overlay,
+              threshold: 0.12,
+              rootMargin: '0px 0px -8% 0px'
             });
-          }, { root: overlay, threshold: 0.08, rootMargin: '0px 0px -5% 0px' });
-          revealItems.forEach(item => revealObserver.observe(item));
-        } else {
-          revealItems.forEach(item => item.classList.add('is-revealed'));
+            revealItems.forEach(item => revealObserver.observe(item));
+          }));
+        } else if (p.gallery) {
+          body.querySelectorAll('.project-gallery > .project-art')
+            .forEach(item => item.classList.add('is-revealed'));
         }
       }
 
