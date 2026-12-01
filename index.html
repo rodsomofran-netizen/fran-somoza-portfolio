@@ -588,6 +588,14 @@
   margin-top: 4.66vw;
 }
 .project-gallery .project-art { height: auto; min-height: 0; aspect-ratio: var(--f2-ratio) / 1; }
+.project-gallery .media-art { overflow: hidden; background: #292725; }
+.project-gallery .media-art > img,
+.project-gallery .media-art > video,
+.project-gallery .media-art > iframe { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.project-gallery .media-vimeo > iframe { position: absolute; inset: 0; }
+.project-transition-frame > video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.project-hero .project-art.art-with-video { background: transparent; }
+
 /* Frame 2 shows the gallery peeking in under the hero: reveal it once the
    hero + text have landed instead of waiting for the first scroll */
 .project-overlay.is-open .project-gallery {
@@ -625,9 +633,9 @@
     <div class="rail-wrap">
       <div class="rail" id="rail" aria-label="Project gallery">
         <button class="project-card" data-project="native" aria-label="Open Native project">
-          <div class="card-top"><span>NATIVE<span class="card-index">01</span></span><span class="card-category">Branding/motion graphics</span></div>
+          <div class="card-top"><span>NATIVE<span class="card-index">01</span></span><span class="card-category">Brand identity / Graphic design / Motion graphics</span></div>
           <div class="project-art art-native art-with-video"><video class="art-video" src="https://freight.cargo.site/t/original/i/C3256801438762314336949830784586/native_fs_v1-1080p.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Native project video"></video></div>
-          <div class="card-bottom"><span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span><span>Etiam vel libero risus. Sed laoreet arcu ut magna luctus</span><span>condimentum. Phasellus accumsan, sit amet sit amet semper</span><span>tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem</span></div>
+          <div class="card-bottom"><span>Native is a physical boutique launched by NWStore to showcase their most exclusive products.</span><span>During this project, I had the opportunity to manage their entire communication strategy,</span><span>design the logo, lead textile production, and contribute to the store's design.</span></div>
         </button>
         <button class="project-card" data-project="suarez" aria-label="Open Suarez project">
           <div class="card-top"><span>SUAREZ<span class="card-index">02</span></span><span class="card-category">Branding/motion graphics</span></div>
@@ -681,7 +689,23 @@
       const counter = document.getElementById('counter');
 
       const projects = {
-        native: { title:'NATIVE', category:'Brand identity', year:'2026', index:'01 / 06', art:'art-native', heroSrc:'https://freight.cargo.site/t/original/i/X3256863976471351169302690109002/Captura-de-pantalla-2026-12-01-120219.png', heroVideo:'https://freight.cargo.site/t/original/i/C3256801438762314336949830784586/native_fs_v1-1080p.mp4', description:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem.' },
+        native: {
+          title:'NATIVE', category:'Brand identity / Graphic design / Motion graphics', year:'2023', index:'01 / 06', art:'art-native',
+          heroVideo:'https://freight.cargo.site/t/original/i/C3256801438762314336949830784586/native_fs_v1-1080p.mp4', keepVideoFromCard:true,
+          description:"Native is a physical boutique launched by NWStore to showcase their most exclusive products. During this project, I had the opportunity to manage their entire communication strategy, design the logo, lead textile production, and contribute to the store's design.",
+          gallery:[
+            {type:'image', src:'https://freight.cargo.site/t/original/i/d0ddee83918a41f5f8a88216bd5b30ffb674b140b4bc3b2483e92abc977f4069/native_4.jpg', alt:'Native store floor detail'},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/7d8608d4d81841aefe3eb2267a45c33876193cb4e490e876ca9a9e4e4c1d2ac2/native_22.jpg', alt:'Native storefront'},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/920b28eccd7f9eaa0cf8f9a2c621d244c60582624b7bfc9be6ebd53045648d11/native_1.jpg', alt:'Native identity graphic'},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/2da0d5739e7aeacd81f3de3407609e2164fb4490f1c90e3af84d961dac9b2e47/3.jpg', alt:'Native Skateboarding Day poster, bolt'},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/371c2620e7c87aa6bc2a557ddda04d50e1ac7c9c6bbc7ef86c2b91e3962a1b51/2.jpg', alt:'Native Skateboarding Day poster, cone'},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/3c70f8c7eab7c5cdc6a1869f6dbe805e0b5fd27b0a6a462512b1ea11fdd25802/Sin-ttulo-1-copia.jpg', alt:'Native Skateboarding Day poster, bearing'},
+            {type:'vimeo', src:'https://player.vimeo.com/video/1010273826?autoplay=1&loop=1&autopause=0&muted=1', title:'Native Skateboarding Day motion graphics'},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/35c01f0b9035a1fc0c2e9951836d8b8d5d63add5823d843cbcb8c000611a40bf/NATIVE_DECKS.jpg', alt:'Native skateboard deck graphics'},
+            {type:'video', src:'https://freight.cargo.site/t/original/i/H3256870371293438737750691518026/media5.mov-0.0000-10.8510_v1-1080p.mp4', title:'Native animation'},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/12d7e055982bbe63773181e5f314cc5b155359e5a61b801a99f16004078623e8/NATIVE_NAPKIN.jpg', alt:'Native napkin identity application'}
+          ]
+        },
         nws: { title:'NWS', category:'Art direction', year:'2025', index:'02 / 06', art:'art-nws', heroSrc:'https://freight.cargo.site/t/original/i/X3256863976471351169302690109002/Captura-de-pantalla-2026-12-01-120219.png', description:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem.' },
         mossroom: { title:'MOSSROOM', category:'Visual identity', year:'2025', index:'03 / 06', art:'art-mossroom', heroSrc:'https://freight.cargo.site/t/original/i/X3256863976471351169302690109002/Captura-de-pantalla-2026-12-01-120219.png', description:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem.' },
         album: { title:'ALBUM', category:'Art direction', year:'2025', index:'04 / 06', art:'art-album', heroSrc:'https://freight.cargo.site/t/original/i/X3256863976471351169302690109002/Captura-de-pantalla-2026-12-01-120219.png', description:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem.' },
@@ -703,11 +727,17 @@
               </div>
               <p class="project-description text-curtain"><span>${p.description}</span></p>
             </div>
-            <div class="project-hero"><div class="project-art ${p.art} ${p.heroVideo ? 'art-with-video' : 'art-with-photo'}">${p.heroVideo ? `<video class="art-video" src="${p.heroVideo}" autoplay muted loop playsinline preload="metadata" aria-label="${p.title} project video"></video>` : `<img class="art-photo landscape-photo" src="https://freight.cargo.site/t/original/i/X3256863976471351169302690109002/Captura-de-pantalla-2026-12-01-120219.png" alt="${p.title} project image" loading="lazy">`}</div></div>
+            <div class="project-hero"><div class="project-art ${p.art} ${p.heroVideo ? 'art-with-video' : 'art-with-photo'}">${p.heroVideo && !p.keepVideoFromCard ? `<video class="art-video" src="${p.heroVideo}" autoplay muted loop playsinline preload="metadata" aria-label="${p.title} project video"></video>` : (!p.heroVideo ? `<img class="art-photo landscape-photo" src="${p.heroSrc || ''}" alt="${p.title} project image" loading="lazy">` : '')}</div></div>
           </div>
           <div class="project-gallery">
-            <div class="project-art ${p.art} ${p.heroSrc ? 'art-with-photo' : ''}">${p.heroSrc ? `<img class="art-photo landscape-photo" src="https://freight.cargo.site/t/original/i/X3256863976471351169302690109002/Captura-de-pantalla-2026-12-01-120219.png" alt="${p.title} project detail">` : ''}</div>
-            <div class="project-art ${p.art} ${p.heroSrc ? 'art-with-photo' : ''}">${p.heroSrc ? `<img class="art-photo landscape-photo" src="https://freight.cargo.site/t/original/i/X3256863976471351169302690109002/Captura-de-pantalla-2026-12-01-120219.png" alt="${p.title} project detail">` : ''}</div>
+            ${p.gallery ? p.gallery.map((item, i) => {
+              if (item.type === 'vimeo') return `<div class="project-art media-art media-vimeo"><iframe src="${item.src}" title="${item.title}" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
+              if (item.type === 'video') return `<div class="project-art media-art media-video"><video src="${item.src}" autoplay muted loop playsinline preload="metadata" aria-label="${item.title}"></video></div>`;
+              return `<div class="project-art media-art media-image"><img src="${item.src}" alt="${item.alt}" loading="lazy"></div>`;
+            }).join('') : `
+              <div class="project-art ${p.art} ${p.heroSrc ? 'art-with-photo' : ''}">${p.heroSrc ? `<img class="art-photo landscape-photo" src="${p.heroSrc}" alt="${p.title} project detail">` : ''}</div>
+              <div class="project-art ${p.art} ${p.heroSrc ? 'art-with-photo' : ''}">${p.heroSrc ? `<img class="art-photo landscape-photo" src="${p.heroSrc}" alt="${p.title} project detail">` : ''}</div>
+            `}
           </div>
           <div class="project-end"><span>${p.title}</span><span>End of project — <button class="back-button" data-close>Back to projects ↑</button></span></div>
         `;
@@ -768,6 +798,22 @@
 
         const sourceArt = sourceCard ? sourceCard.querySelector('.project-art') : null;
         const startRect = sourceArt ? sourceArt.getBoundingClientRect() : null;
+        // If Native is opened directly (for example through a restored URL),
+        // there is no card video to transfer, so create the hero player once.
+        if (p.keepVideoFromCard && (!animateFromCard || !sourceArt || !sourceArt.querySelector('video.art-video'))) {
+          const targetArt = body.querySelector('.project-hero .project-art');
+          const fallbackVideo = document.createElement('video');
+          fallbackVideo.className = 'art-video';
+          fallbackVideo.src = p.heroVideo;
+          fallbackVideo.autoplay = true;
+          fallbackVideo.muted = true;
+          fallbackVideo.loop = true;
+          fallbackVideo.playsInline = true;
+          fallbackVideo.preload = 'metadata';
+          fallbackVideo.setAttribute('aria-label', p.title + ' project video');
+          targetArt.appendChild(fallbackVideo);
+          fallbackVideo.play().catch(() => {});
+        }
 
         requestAnimationFrame(() => {
           overlay.classList.add('is-open');
@@ -787,10 +833,31 @@
           frame.style.width = startRect.width + 'px';
           frame.style.height = startRect.height + 'px';
 
-          // Swap to a second, landscape version of the same artwork at the
-          // beginning of the transition. The landscape artwork is already at
-          // its final scale; the portrait-sized frame initially hides its sides.
-          // As the frame widens, it reveals more of that same landscape image.
+          // Native keeps the exact same video element alive from card to hero.
+          // Moving this node (rather than cloning/recreating it) preserves its playback position.
+          const sourceVideo = id === 'native' ? sourceArt.querySelector('video.art-video') : null;
+          if (sourceVideo) {
+            frame.appendChild(sourceVideo);
+            document.body.appendChild(frame);
+            targetArt.classList.add('is-arriving');
+            const transitionTiming = { duration: 1450, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' };
+            const frameAnimation = frame.animate([
+              { left: startRect.left + 'px', top: startRect.top + 'px', width: startRect.width + 'px', height: startRect.height + 'px' },
+              { left: targetRect.left + 'px', top: targetRect.top + 'px', width: targetRect.width + 'px', height: targetRect.height + 'px' }
+            ], transitionTiming);
+            frameAnimation.finished.then(() => {
+              targetArt.appendChild(sourceVideo);
+              frame.remove();
+              targetArt.classList.remove('is-arriving');
+            }).catch(() => {
+              targetArt.appendChild(sourceVideo);
+              frame.remove();
+              targetArt.classList.remove('is-arriving');
+            });
+            return;
+          }
+
+          // Other projects keep their existing image/background transition.
           const sourceImg = sourceArt.querySelector('img');
           const visual = document.createElement('div');
           visual.className = 'project-transition-visual art-with-photo';
@@ -948,6 +1015,9 @@
       }
 
       function closeVisual() {
+        const nativeHeroVideo = body.querySelector('.project-hero video.art-video');
+        const nativeCardArt = document.querySelector('.project-card[data-project="native"] .project-art');
+        if (nativeHeroVideo && nativeCardArt) nativeCardArt.appendChild(nativeHeroVideo);
         overlay.classList.remove('is-open');
         overlay.setAttribute('aria-hidden', 'true');
         document.body.classList.remove('project-active');
