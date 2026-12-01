@@ -680,12 +680,12 @@
   overflow: hidden !important;
   background: transparent !important;
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 1.15s ease, transform 1.25s cubic-bezier(.2,.7,.2,1);
+  transform: translate3d(0, 32px, 0) !important;
+  transition: opacity 1.3s ease, transform 1.4s cubic-bezier(.22,.7,.2,1);
 }
 #projectOverlay.native-project-active .project-gallery > .project-art.is-revealed {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0) !important;
 }
 /* Preserve the intentionally empty cells in the reference composition. */
 #projectOverlay.native-project-active .project-gallery > .project-art:nth-child(1) {
