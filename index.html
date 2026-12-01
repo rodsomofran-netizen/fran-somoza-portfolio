@@ -84,7 +84,7 @@
     }
     .rail-wrap { position: relative; flex: 1; min-height: 0; }
     .rail {
-      height: 100%; display: flex; align-items: flex-start; gap: 15px;
+      height: 100%; display: flex; align-items: flex-start; gap: 22px;
       overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
       overscroll-behavior-x: contain; scroll-behavior: auto;
       cursor: grab; user-select: none; padding: 0 0 30px;
@@ -881,6 +881,7 @@
 
       let lastScroll = 0;
       let activeId = null;
+      let nativeVideoReturnCard = null;
       let isAnimating = false;
 
       function makeProjectContent(p) {
@@ -982,6 +983,7 @@
         const p = projects[id];
         if (!p) return;
         activeId = id;
+        if (id === 'native') nativeVideoReturnCard = sourceCard || originalCards.find(card => card.dataset.project === 'native') || null;
         overlay.classList.toggle('native-project-active', id === 'native');
         makeProjectContent(p);
         overlayIndex.textContent = p.index;
@@ -1210,8 +1212,12 @@
 
       function closeVisual() {
         const nativeHeroVideo = body.querySelector('.project-hero video.art-video');
-        const nativeCardArt = document.querySelector('.project-card[data-project="native"] .project-art');
+        // Return the same live video element to the exact card it came from.
+        // querySelector() is unsafe here because the infinite rail prepends clones.
+        const nativeCard = nativeVideoReturnCard || originalCards.find(card => card.dataset.project === 'native');
+        const nativeCardArt = nativeCard && nativeCard.querySelector('.project-art');
         if (nativeHeroVideo && nativeCardArt) nativeCardArt.appendChild(nativeHeroVideo);
+        nativeVideoReturnCard = null;
         overlay.classList.remove('is-open');
         overlay.classList.remove('native-project-active');
         overlay.setAttribute('aria-hidden', 'true');
