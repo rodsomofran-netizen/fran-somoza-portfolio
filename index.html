@@ -242,27 +242,22 @@
     .scroll-track { width: 72px; height: 1px; background: var(--faint); position: relative; }
     .scroll-track::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 25%; background: var(--fg); }
 
-    /* Return-to-menu curtain: a soft black wipe travels from top to bottom. */
-    .return-curtain {
-      position: fixed; inset: 0; z-index: 1000; pointer-events: none;
-      transform: translateY(-102%);
-      background: linear-gradient(to bottom, #000 0%, #000 82%, rgba(0,0,0,0) 100%);
-      opacity: 1;
+    /* Return-to-menu: project content exits downward while the menu descends from above. */
+    .project-overlay.is-returning {
+      animation: projectExitDown 900ms cubic-bezier(.65,0,.35,1) both;
+      will-change: transform, opacity;
     }
-    .return-curtain.is-wiping { animation: returnCurtainDown 850ms cubic-bezier(.76,0,.24,1) forwards; }
-    .return-curtain.is-revealing { animation: returnCurtainReveal 900ms cubic-bezier(.65,0,.35,1) forwards; }
-    @keyframes returnCurtainDown {
-      from { transform: translateY(-102%); }
-      to { transform: translateY(0); }
+    .portfolio.menu-returning {
+      animation: menuEnterDown 900ms cubic-bezier(.65,0,.35,1) both;
+      will-change: transform, opacity;
     }
-    @keyframes returnCurtainReveal {
-      from { transform: translateY(0); }
-      to { transform: translateY(102%); }
+    @keyframes projectExitDown {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(100%); opacity: 1; }
     }
-    #rail.menu-returning { animation: menuReturnUp 850ms cubic-bezier(.22,.7,.25,1) both; }
-    @keyframes menuReturnUp {
-      from { opacity: 0; transform: translateY(34px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes menuEnterDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
     }
 
     /* Project overlay and shared-card expansion */
@@ -849,10 +844,6 @@
       const backButton = document.getElementById('backButton');
       const overlayIndex = document.getElementById('overlayIndex');
       const counter = document.getElementById('counter');
-      const returnCurtain = document.createElement('div');
-      returnCurtain.className = 'return-curtain';
-      returnCurtain.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(returnCurtain);
       let closingSequence = false;
 
       // Infinite project rail: duplicate the existing cards on both sides.
@@ -1261,15 +1252,17 @@
       function closeVisual() {
         if (closingSequence) return;
         closingSequence = true;
-        returnCurtain.classList.remove('is-revealing');
-        returnCurtain.classList.remove('is-wiping');
-        // Force a clean animation restart for repeated project visits.
-        void returnCurtain.offsetWidth;
-        returnCurtain.classList.add('is-wiping');
 
-        // Keep the project visible beneath the curtain. Once the screen is black,
-        // restore the live Native video node and reveal the menu underneath.
+        // The project page travels down and out; the complete menu enters from above.
+        overlay.classList.remove('is-returning');
+        const portfolio = document.getElementById('portfolio');
+        portfolio.classList.remove('menu-returning');
+        void overlay.offsetWidth;
+        overlay.classList.add('is-returning');
+        portfolio.classList.add('menu-returning');
+
         window.setTimeout(() => {
+          // Return the live Native video node to its original card without recreating it.
           const nativeHeroVideo = body.querySelector('.project-hero video.art-video')
             || document.querySelector('.project-transition-frame video.art-video');
           const nativeCard = nativeVideoReturnCard || originalCards.find(card => card.dataset.project === 'native');
@@ -1283,8 +1276,7 @@
           }
           document.querySelectorAll('.project-transition-frame').forEach(frame => frame.remove());
           nativeVideoReturnCard = null;
-          overlay.classList.remove('is-open');
-          overlay.classList.remove('native-project-active');
+          overlay.classList.remove('is-returning', 'is-open', 'native-project-active');
           overlay.setAttribute('aria-hidden', 'true');
           document.body.classList.remove('project-active');
           activeId = null;
@@ -1299,18 +1291,10 @@
           rail.scrollLeft = lastScroll;
           wheelTarget = lastScroll;
 
-          // The menu rises in with a restrained fade while the black curtain lifts away.
-          rail.classList.remove('menu-returning');
-          void rail.offsetWidth;
-          rail.classList.add('menu-returning');
-          returnCurtain.classList.remove('is-wiping');
-          returnCurtain.classList.add('is-revealing');
-          window.setTimeout(() => {
-            returnCurtain.classList.remove('is-revealing');
-            rail.classList.remove('menu-returning');
-            closingSequence = false;
-          }, 950);
-        }, 850);
+          // Clear animation transforms only after the two surfaces have crossed.
+          portfolio.classList.remove('menu-returning');
+          closingSequence = false;
+        }, 900);
       }
 
       function closeProject() {
