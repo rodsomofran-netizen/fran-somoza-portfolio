@@ -615,7 +615,131 @@
   .project-gallery { grid-template-columns: 1fr; gap: 10px; margin-top: 48px; }
 }
 
-  </style>
+  
+
+/* NATIVE — composition calibrated to the supplied long-page reference */
+#projectOverlay.native-project-active .project-body { padding: 18px 10px 9vh !important; }
+#projectOverlay.native-project-active .project-layout {
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.02fr) !important;
+  column-gap: 8px !important;
+  align-items: start !important;
+}
+#projectOverlay.native-project-active .project-copy {
+  padding: 0 !important;
+  justify-content: flex-start !important;
+  padding-top: 0 !important;
+}
+#projectOverlay.native-project-active .project-heading {
+  display: block !important;
+  margin: 0 0 12px !important;
+}
+#projectOverlay.native-project-active .project-title {
+  font-size: clamp(18px, 3.2vw, 34px) !important;
+  line-height: 1 !important;
+  white-space: normal !important;
+  text-transform: none !important;
+}
+#projectOverlay.native-project-active .project-number { display: none; }
+#projectOverlay.native-project-active .project-details {
+  margin-top: 7px;
+  justify-self: start !important;
+  white-space: normal !important;
+  font-size: 8px !important;
+}
+#projectOverlay.native-project-active .project-description {
+  max-width: 100% !important;
+  font-size: clamp(6px, .82vw, 9px) !important;
+  line-height: 1.28 !important;
+  letter-spacing: -.01em !important;
+}
+#projectOverlay.native-project-active .project-hero {
+  width: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  margin-top: 76px;
+}
+#projectOverlay.native-project-active .project-hero .project-art { aspect-ratio: 1 / 1 !important; }
+#projectOverlay.native-project-active .project-gallery {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  grid-auto-flow: row !important;
+  align-items: start !important;
+  gap: 8px !important;
+  margin-top: 16px !important;
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: auto !important;
+}
+#projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery > .project-art {
+  position: relative !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  background: transparent !important;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .75s ease, transform .85s cubic-bezier(.2,.7,.2,1);
+}
+#projectOverlay.native-project-active #projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery > .project-art.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+#projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery > .project-art:nth-child(1) {
+  grid-column: 1 / span 3; grid-row: 1; aspect-ratio: .81 / 1 !important;
+}
+#projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery > .project-art:nth-child(2) {
+  grid-column: 4 / span 3; grid-row: 1; aspect-ratio: .81 / 1 !important;
+}
+#projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery > .project-art:nth-child(3) {
+  grid-column: 4 / span 3; grid-row: 2; aspect-ratio: .80 / 1 !important;
+}
+#projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery > .project-art:nth-child(4),
+#projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery > .project-art:nth-child(5),
+#projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery > .project-art:nth-child(6) {
+  grid-column: span 2; grid-row: 3; aspect-ratio: .63 / 1 !important;
+}
+#projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery > .project-art:nth-child(7) {
+  grid-column: 4 / span 3; grid-row: 4; aspect-ratio: .80 / 1 !important;
+}
+#projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery > .project-art:nth-child(8) {
+  grid-column: 1 / -1; grid-row: 5; aspect-ratio: 1.76 / 1 !important;
+}
+#projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery > .project-art:nth-child(9),
+#projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery > .project-art:nth-child(10) {
+  grid-column: span 3; grid-row: 6; aspect-ratio: .75 / 1 !important;
+}
+#projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery .media-art > img,
+#projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery .media-art > video,
+#projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery .media-art > iframe {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  border: 0 !important;
+  object-fit: cover !important;
+}
+#projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery .media-vimeo > iframe { object-fit: contain !important; }
+#projectOverlay.native-project-active .project-end { margin-top: 30px; }
+@media (max-width: 760px) {
+  #projectOverlay.native-project-active .project-body { padding: 18px 10px 9vh !important; }
+  #projectOverlay.native-project-active .project-layout {
+    grid-template-columns: minmax(0, .78fr) minmax(0, 1.02fr) !important;
+    gap: 8px !important;
+  }
+  #projectOverlay.native-project-active .project-copy { padding: 0 !important; }
+  #projectOverlay.native-project-active .project-heading { margin-bottom: 12px !important; }
+  #projectOverlay.native-project-active .project-title { font-size: clamp(18px, 5vw, 26px) !important; }
+  #projectOverlay.native-project-active .project-details { font-size: 7px !important; }
+  #projectOverlay.native-project-active .project-description { font-size: 6px !important; }
+  #projectOverlay.native-project-active .project-hero { margin-top: 76px !important; aspect-ratio: 1 / 1 !important; }
+  #projectOverlay.native-project-active .project-gallery { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 6px !important; margin-top: 16px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #projectOverlay.native-project-active #projectOverlay.native-project-active .project-gallery > .project-art { transition: none; transform: none; opacity: 1; }
+}
+
+</style>
 </head>
 <body>
   <header class="site-header">
@@ -783,12 +907,29 @@
           }));
         };
         body.querySelectorAll('.project-description').forEach(el => wrapRenderedLines(el));
+
+        // Reveal each Native media block as it enters the viewport.
+        const revealItems = body.querySelectorAll('.project-gallery > .project-art');
+        if ('IntersectionObserver' in window) {
+          const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { root: overlay, threshold: 0.08, rootMargin: '0px 0px -5% 0px' });
+          revealItems.forEach(item => revealObserver.observe(item));
+        } else {
+          revealItems.forEach(item => item.classList.add('is-revealed'));
+        }
       }
 
       function showOverlay(id, animateFromCard = false, sourceCard = null) {
         const p = projects[id];
         if (!p) return;
         activeId = id;
+        overlay.classList.toggle('native-project-active', id === 'native');
         makeProjectContent(p);
         overlayIndex.textContent = p.index;
         overlay.scrollTop = 0;
@@ -1019,6 +1160,7 @@
         const nativeCardArt = document.querySelector('.project-card[data-project="native"] .project-art');
         if (nativeHeroVideo && nativeCardArt) nativeCardArt.appendChild(nativeHeroVideo);
         overlay.classList.remove('is-open');
+        overlay.classList.remove('native-project-active');
         overlay.setAttribute('aria-hidden', 'true');
         document.body.classList.remove('project-active');
         activeId = null;
