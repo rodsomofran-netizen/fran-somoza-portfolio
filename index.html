@@ -1265,6 +1265,11 @@
         wheelTarget = rail.scrollLeft;
         rail.classList.remove('dragging');
 
+        // Always start from a clean slate: a card must never carry the
+        // "moving" (hidden) state from a previous visit into the shrink phase.
+        rail.querySelectorAll('.project-card.is-selected, .project-card.is-moving')
+          .forEach(c => c.classList.remove('is-selected', 'is-moving'));
+
         await new Promise(resolve => setTimeout(resolve, 850));
         rail.classList.add('is-transitioning');
         card.classList.add('is-selected');
@@ -1313,7 +1318,7 @@
           overlay.scrollTop = 0;
 
           rail.classList.remove('is-transitioning', 'is-clicking');
-          document.querySelectorAll('.project-card').forEach(card => card.classList.remove('is-selected'));
+          document.querySelectorAll('.project-card').forEach(card => card.classList.remove('is-selected', 'is-moving'));
           rail.style.paddingRight = rail.dataset.previousPaddingRight || '';
           delete rail.dataset.previousPaddingRight;
           rail.style.overflowAnchor = rail.dataset.previousOverflowAnchor || '';
