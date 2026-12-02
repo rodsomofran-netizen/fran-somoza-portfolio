@@ -851,30 +851,71 @@ html, body { background: #2f2f2f; }
   .home-hero h1 { font-size: 18vw; }
 }
 
+/* V36 — no home: fixed full-bleed window; new cards (tags above, name/rule/text below); isolated hover */
+html, body { height: 100%; overflow: hidden; background: #2f2f2f; }
+.desk-bar { position: fixed; z-index: 1; top: 0; right: 3.2vw; height: 6.5vh; min-height: 40px; display: flex; align-items: center;
+  font-size: clamp(13px, .78vw, 18px); letter-spacing: -.02em; color: #fff; }
+.desk-bar .subtle { color: rgba(255,255,255,.5); margin-left: .35em; }
+.projects-window { z-index: 5; left: 1.2vw; right: 1.2vw; top: 6.5vh; bottom: 0; border-radius: 1.25vw 1.25vw 0 0;
+  transform: none !important; visibility: visible !important; will-change: auto; --cardw: min(26.3cqw, calc((93.5vh - 245px) * .79)); }
+.window-bar { padding: 1.37cqw 2.25cqw 0 1.9cqw; font-size: clamp(15px, 1.13cqw, 34px); }
+.window-rule { margin: 0 3.2cqw 0 2cqw; }
+.window-back, .window-back:hover { cursor: default; opacity: 1; }
+.projects-window .portfolio { justify-content: flex-start; padding: 4.85cqw 0 0; }
+.projects-window .rail { padding: 0 0 0 1.8cqw; gap: 1.13cqw; }
+.projects-window .project-card { width: var(--cardw); min-width: 190px; container-type: normal; }
+
+/* card: tags / image / name+rule+text */
+.card-tags { display: block; height: 1.05cqw; margin: 0 0 .5cqw; font-size: clamp(11px, .64cqw, 17px); line-height: 1; letter-spacing: -.03em; font-weight: 300;
+  color: rgba(255,255,255,.82); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-info { display: block; margin-top: 1cqw; width: 100%; }
+.card-name { display: flex; align-items: baseline; gap: .55em; font-size: clamp(13px, .8cqw, 21px); line-height: 1.2; font-weight: 500; letter-spacing: -.02em; text-transform: uppercase; color: rgba(255,255,255,.96); }
+.card-name .card-index { margin: 0; font-weight: 300; color: rgba(255,255,255,.72); }
+.card-rule { height: 1px; margin-top: .4cqw; background: rgba(255,255,255,.6); transform: scaleX(0); transform-origin: left center;
+  transition: transform .3s cubic-bezier(.22,.75,.25,1); }
+.card-text { position: relative; margin: .6cqw 0 0; font-size: clamp(10.5px, .64cqw, 16px); line-height: 1.16; font-weight: 300; letter-spacing: -.012em;
+  color: rgba(255,255,255,.7); text-align: justify; hyphens: none; pointer-events: none; }
+.card-text > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.card-text .veil { position: absolute; left: 0; right: 0; height: 1.16em; background: var(--bg); transform-origin: center bottom; transform: scaleY(1);
+  transition: transform .25s cubic-bezier(.22,.75,.25,1); z-index: 1; }
+.card-text .veil:nth-child(1) { top: 0; } .card-text .veil:nth-child(2) { top: 1.16em; } .card-text .veil:nth-child(3) { top: 2.32em; }
+.project-card:hover .card-rule, .project-card:focus-visible .card-rule { transform: scaleX(1); }
+.project-card:hover .card-text .veil, .project-card:focus-visible .card-text .veil { transform: scaleY(0); transition: transform .5s cubic-bezier(.65,0,.35,1); }
+.project-card:hover .card-text .veil:nth-child(1), .project-card:focus-visible .card-text .veil:nth-child(1) { transition-delay: .18s; }
+.project-card:hover .card-text .veil:nth-child(2), .project-card:focus-visible .card-text .veil:nth-child(2) { transition-delay: .30s; }
+.project-card:hover .card-text .veil:nth-child(3), .project-card:focus-visible .card-text .veil:nth-child(3) { transition-delay: .42s; }
+.rail.is-clicking .project-card:hover .card-rule { transform: scaleX(0); }
+.rail.is-clicking .project-card:hover .card-text .veil { transform: scaleY(1); transition-delay: 0s; }
+.rail.is-transitioning .project-card.is-selected .card-tags,
+.rail.is-transitioning .project-card.is-selected .card-info { opacity: 0; transition: opacity .55s ease; }
+/* hover only moves the image of the hovered card; nothing changes size, so the rest of the rail stays put */
+.project-card .project-art { transform-origin: center; }
+.project-card:hover .project-art { transform: scale(1.02); }
+.card-tags, .card-info { position: relative; z-index: 2; }
+
+@media (max-width: 800px) {
+  .projects-window { left: 3vw; right: 3vw; top: 8vh; border-radius: 4vw 4vw 0 0; --cardw: 72cqw; }
+  .desk-bar { top: 0; right: 5vw; height: 8vh; }
+  .window-bar { padding: 5cqw 5cqw 0; font-size: 15px; }
+  .projects-window .portfolio { padding-top: 16cqw; }
+  .card-tags { height: auto; margin-bottom: 2cqw; }
+  .card-name { font-size: 15px; } .card-text { font-size: 12px; margin-top: 2cqw; }
+  .card-info { margin-top: 3cqw; } .card-rule { margin-top: 1.5cqw; }
+}
+
 </style>
   <link rel="preload" href="./assets/fonts/scto-grotesk-a-thin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/scto-grotesk-a-regular.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
   <div class="scene" id="scene">
-  <section class="home" id="home" aria-label="Home">
-  <header class="site-header">
-    <div class="header-left">Fran Somoza<br><span class="subtle">2026</span></div>
-    <div class="header-center">Visual Design&nbsp;&nbsp; / &nbsp;&nbsp;Art production</div>
-    <div class="header-social"><a href="https://www.instagram.com/fransomo_/" target="_blank" rel="noreferrer">Instagram ↗</a></div>
-    <div class="header-right"><a href="mailto:Fran.somo.rod@gmail.com">Contact/Info</a><br><span class="subtle">Fran.somo.rod@gmail.com</span></div>
-  </header>
-    <div class="home-hero">
-      <h1>Fran Somoza</h1>
-    </div>
-    <button class="home-hint" id="homeHint" type="button">Scroll to explore&nbsp; ↓</button>
-  </section>
+  <div class="desk-bar">Fran Somoza <span class="subtle">2026</span></div>
 
-  <div class="projects-window" id="projectsWindow" aria-hidden="true">
+  <div class="projects-window" id="projectsWindow">
   <header class="window-bar">
     <span class="window-title">Selected projects</span>
     <span class="window-rule" aria-hidden="true"></span>
-    <button class="window-back" id="backHome" type="button"><span aria-hidden="true">←</span> Back home</button>
+    <button class="window-back" id="backHome" type="button" disabled aria-disabled="true" tabindex="-1"><span aria-hidden="true">←</span> Back home</button>
   </header>
 
   <main class="portfolio" id="portfolio">
@@ -885,34 +926,34 @@ html, body { background: #2f2f2f; }
     <div class="rail-wrap">
       <div class="rail" id="rail" aria-label="Project gallery">
         <button class="project-card" data-project="native" aria-label="Open Native project">
-          <div class="card-top"><span>NATIVE<span class="card-index">01</span></span><span class="card-category">Brand identity / Graphic design / Motion graphics</span></div>
+          <span class="card-tags">Brand identity / Graphic design / Motion graphics</span>
           <div class="project-art art-native art-with-video"><video class="art-video" src="https://freight.cargo.site/t/original/i/C3256801438762314336949830784586/native_fs_v1-1080p.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Native project video"></video></div>
-          <div class="card-bottom"><span>Native is a physical boutique launched by NWStore to showcase their most exclusive products.</span><span>During this project, I had the opportunity to manage their entire communication strategy,</span><span>design the logo, lead textile production, and contribute to the store's design.</span></div>
+          <div class="card-info"><div class="card-name">NATIVE<span class="card-index">01</span></div><div class="card-rule"></div><p class="card-text"><i class="veil"></i><i class="veil"></i><i class="veil"></i><span>Native is a physical boutique launched by NWStore to showcase their most exclusive products. During this project, I had the opportunity to manage their entire communication strategy, design the logo, lead textile production, and contribute to the store's design.</span></p></div>
         </button>
         <button class="project-card" data-project="suarez" aria-label="Open Suarez project">
-          <div class="card-top"><span>SUAREZ<span class="card-index">02</span></span><span class="card-category">Branding/motion graphics</span></div>
+          <span class="card-tags">Branding/motion graphics</span>
           <div class="project-art art-suarez"></div>
-          <div class="card-bottom"><span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span><span>Etiam vel libero risus. Sed laoreet arcu ut magna luctus</span><span>condimentum. Phasellus accumsan, sit amet sit amet semper</span><span>tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem</span></div>
+          <div class="card-info"><div class="card-name">SUAREZ<span class="card-index">02</span></div><div class="card-rule"></div><p class="card-text"><i class="veil"></i><i class="veil"></i><i class="veil"></i><span>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, sit amet sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem</span></p></div>
         </button>
         <button class="project-card" data-project="sunflower" aria-label="Open Album project">
-          <div class="card-top"><span>SUNFLOWER<span class="card-index">03</span></span><span class="card-category">Branding/motion graphics</span></div>
+          <span class="card-tags">Branding/motion graphics</span>
           <div class="project-art art-sunflower art-with-photo"><img class="art-photo portrait-photo" src="https://freight.cargo.site/t/original/i/X3256863976471351169302690109002/Captura-de-pantalla-2026-12-01-120219.png" alt="Sunflower project image" loading="lazy"></div>
-          <div class="card-bottom"><span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span><span>Etiam vel libero risus. Sed laoreet arcu ut magna luctus</span><span>condimentum. Phasellus accumsan, sit amet sit amet semper</span><span>tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem</span></div>
+          <div class="card-info"><div class="card-name">SUNFLOWER<span class="card-index">03</span></div><div class="card-rule"></div><p class="card-text"><i class="veil"></i><i class="veil"></i><i class="veil"></i><span>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, sit amet sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem</span></p></div>
         </button>
         <button class="project-card" data-project="mossroom" aria-label="Open Mossroom project">
-          <div class="card-top"><span>MOSSROOM<span class="card-index">04</span></span><span class="card-category">Branding/motion graphics</span></div>
+          <span class="card-tags">Branding/motion graphics</span>
           <div class="project-art art-mossroom"></div>
-          <div class="card-bottom"><span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span><span>Etiam vel libero risus. Sed laoreet arcu ut magna luctus</span><span>condimentum. Phasellus accumsan, sit amet sit amet semper</span><span>tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem</span></div>
+          <div class="card-info"><div class="card-name">MOSSROOM<span class="card-index">04</span></div><div class="card-rule"></div><p class="card-text"><i class="veil"></i><i class="veil"></i><i class="veil"></i><span>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, sit amet sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem</span></p></div>
         </button>
         <button class="project-card" data-project="album" aria-label="Open Sunflower project">
-          <div class="card-top"><span>ALBUM<span class="card-index">05</span></span><span class="card-category">Branding/motion graphics</span></div>
+          <span class="card-tags">Branding/motion graphics</span>
           <div class="project-art art-album"></div>
-          <div class="card-bottom"><span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span><span>Etiam vel libero risus. Sed laoreet arcu ut magna luctus</span><span>condimentum. Phasellus accumsan, sit amet sit amet semper</span><span>tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem</span></div>
+          <div class="card-info"><div class="card-name">ALBUM<span class="card-index">05</span></div><div class="card-rule"></div><p class="card-text"><i class="veil"></i><i class="veil"></i><i class="veil"></i><span>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, sit amet sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem</span></p></div>
         </button>
         <button class="project-card" data-project="nws" aria-label="Open Suarez project">
-          <div class="card-top"><span>NWS<span class="card-index">06</span></span><span class="card-category">Branding/motion graphics</span></div>
+          <span class="card-tags">Branding/motion graphics</span>
           <div class="project-art art-nws"></div>
-          <div class="card-bottom"><span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span><span>Etiam vel libero risus. Sed laoreet arcu ut magna luctus</span><span>condimentum. Phasellus accumsan, sit amet sit amet semper</span><span>tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem</span></div>
+          <div class="card-info"><div class="card-name">NWS<span class="card-index">06</span></div><div class="card-rule"></div><p class="card-text"><i class="veil"></i><i class="veil"></i><i class="veil"></i><span>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, sit amet sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem</span></p></div>
         </button>
       </div>
     </div>
@@ -942,10 +983,7 @@ html, body { background: #2f2f2f; }
       const overlayIndex = document.getElementById('overlayIndex');
       const counter = document.getElementById('counter');
       const scene = document.getElementById('scene');
-      const homeEl = document.getElementById('home');
       const windowEl = document.getElementById('projectsWindow');
-      const backHome = document.getElementById('backHome');
-      const homeHint = document.getElementById('homeHint');
       let closingSequence = false;
       let revealObserver = null;
       let pushedProject = false;
@@ -981,75 +1019,13 @@ html, body { background: #2f2f2f; }
       positionInfiniteRail();
       window.addEventListener('resize', positionInfiniteRail);
 
-      // ------------------------------------------------------------------
-      // Home -> projects window. Scrolling on the home slides the window up
-      // over it (scroll-linked, then snaps open/closed). Inside the open
-      // window the wheel belongs to the rail / to the project page.
-      // ------------------------------------------------------------------
-      let winP = 0, winTarget = 0, winRaf = null, winLast = 0, winIdleTimer = null, winDir = 1;
-      let railLockUntil = 0;
-      const windowOpen = () => winP > 0.999;
-      let wasOpen = false;
-      function applyWindow() {
-        const open = winP > 0.999, closed = winP < 0.001;
-        if (open && !wasOpen) railLockUntil = performance.now() + 700; // swallow the wheel inertia of the gesture that opened it
-        wasOpen = open;
-        windowEl.style.transform = `translate3d(0, calc(${(1 - winP).toFixed(4)} * (100% + 90px)), 0)`;
-        windowEl.style.visibility = closed ? 'hidden' : 'visible';
-        windowEl.setAttribute('aria-hidden', String(!open));
-        windowEl.toggleAttribute('inert', !open);
-        homeEl.toggleAttribute('inert', open);
-        homeEl.style.setProperty('--p', winP.toFixed(4));
-      }
-      function tickWindow(now) {
-        const dt = Math.min(48, now - winLast || 16);
-        winLast = now;
-        winP += (winTarget - winP) * (1 - Math.pow(1 - 0.08, dt / 16.67));
-        if (Math.abs(winTarget - winP) < 0.0008) winP = winTarget;
-        applyWindow();
-        if (winP !== winTarget) winRaf = requestAnimationFrame(tickWindow);
-        else winRaf = null;
-      }
-      function setWindowTarget(t) {
-        winTarget = t;
-        if (winRaf === null) { winLast = performance.now(); winRaf = requestAnimationFrame(tickWindow); }
-      }
-      function pushWindowDelta(dy) {
-        winDir = dy >= 0 ? 1 : -1;
-        winTarget = Math.max(0, Math.min(1, winTarget + dy / (window.innerHeight * 0.85)));
-        setWindowTarget(winTarget);
-        clearTimeout(winIdleTimer);
-        winIdleTimer = setTimeout(() => {
-          setWindowTarget(winDir > 0 ? (winTarget > 0.04 ? 1 : 0) : (winTarget < 0.96 ? 0 : 1));
-        }, 140);
-      }
+      // The projects window is fixed and always open: there is no home to go back to.
+      let winP = 1, winTarget = 1, railLockUntil = 0;
+      const windowOpen = () => true;
       const windowBusy = () => activeId || closingSequence || isAnimating;
-      window.addEventListener('wheel', event => {
-        if (windowBusy()) return;                       // project pages / transitions own the wheel
-        const inside = windowEl.contains(event.target);
-        if (windowOpen() && winTarget === 1) {          // fully open: only a scroll-up on the desk behind it closes it
-          if (!inside && event.deltaY < -1) { event.preventDefault(); setWindowTarget(0); }
-          return;
-        }
-        event.preventDefault();
-        const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
-        pushWindowDelta(event.deltaY * unit);
-      }, { passive: false });
-      let touchY = null;
-      window.addEventListener('touchstart', e => { touchY = e.touches[0].clientY; }, { passive: true });
-      window.addEventListener('touchend', () => { touchY = null; }, { passive: true });
-      window.addEventListener('touchmove', e => {
-        if (touchY === null || windowBusy()) return;
-        const y = e.touches[0].clientY, dy = touchY - y;
-        touchY = y;
-        const inside = windowEl.contains(e.target);
-        if (windowOpen() && winTarget === 1) { if (!inside && dy < -2) setWindowTarget(0); return; }
-        pushWindowDelta(dy * 1.6);
-      }, { passive: true });
-      backHome.addEventListener('click', () => { if (!windowBusy()) setWindowTarget(0); });
-      homeHint.addEventListener('click', () => setWindowTarget(1));
-      applyWindow();
-
+      const setWindowTarget = () => {};
+      const applyWindow = () => {};
+      window.addEventListener('wheel', event => { if (!event.target.closest || !event.target.closest('#rail, .project-overlay')) event.preventDefault(); }, { passive: false });
       const projects = {
         native: {
           title:'NATIVE', category:'Brand identity / Graphic design / Motion graphics', year:'2023', index:'01 / 06', art:'art-native',
