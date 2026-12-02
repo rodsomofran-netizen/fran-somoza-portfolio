@@ -1623,6 +1623,46 @@ html.is-intro.intro-out .scene { pointer-events: none; }
         counter.textContent = String(current).padStart(2,'0') + ' — 06';
       }, { passive: true });
 
+      // ------------------------------------------------------------------
+      // Scroll "breathing": while the rail scrolls fast the cards drift away from
+      // each other (more the further they are from the centre), peaking with the
+      // scroll speed and settling back smoothly. Uses the independent `translate`
+      // property, so it never touches the cards' own transforms / transitions.
+      // ------------------------------------------------------------------
+      (() => {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const SPREAD = 0.04;          // max extra spacing, as a fraction of each card's distance from the centre
+        const VREF = 3600;             // px/s at which the effect reaches its maximum
+        let lastLeft = rail.scrollLeft, lastT = performance.now(), speed = 0, amount = 0, raf = null;
+        const reset = () => { amount = 0; speed = 0; rail.querySelectorAll('.project-card').forEach(c => { c.style.translate = ''; }); };
+        const frame = now => {
+          raf = null;
+          const busy = rail.classList.contains('is-clicking') || rail.classList.contains('is-transitioning') || activeId || closingSequence;
+          if (busy) { reset(); return; }
+          // speed decays between scroll events
+          const idle = now - lastT;
+          const live = idle > 60 ? speed * Math.pow(0.5, (idle - 60) / 90) : speed;
+          const x = Math.min(1, live / VREF);
+          const target = x * x * (3 - 2 * x);                      // smoothstep
+          amount += (target - amount) * (target > amount ? 0.16 : 0.085);   // quick in, slow out
+          if (amount < 0.002 && target < 0.0005) { reset(); return; }
+          const cards = rail.querySelectorAll('.project-card');
+          const mid = rail.scrollLeft + rail.clientWidth / 2;
+          const xs = [];
+          cards.forEach(c => xs.push((c.offsetLeft + c.offsetWidth / 2 - mid) * SPREAD * amount));
+          cards.forEach((c, i) => { c.style.translate = xs[i].toFixed(2) + 'px 0'; });
+          raf = requestAnimationFrame(frame);
+        };
+        rail.addEventListener('scroll', () => {
+          const now = performance.now(), dt = Math.max(1, now - lastT), d = Math.abs(rail.scrollLeft - lastLeft);
+          lastLeft = rail.scrollLeft;
+          if (d > rail.clientWidth) { lastT = now; return; }       // the infinite-loop jump is not real speed
+          const inst = d / dt * 1000;
+          speed = speed * 0.5 + inst * 0.5; lastT = now;
+          if (raf === null) raf = requestAnimationFrame(frame);
+        }, { passive: true });
+      })();
+
       // Direct project links also work when loaded or refreshed.
       const initial = location.hash.match(/^#project\/([^/]+)$/);
       if (initial && projects[initial[1]]) {
