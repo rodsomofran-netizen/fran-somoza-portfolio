@@ -906,11 +906,28 @@ html, body { height: 100%; overflow: hidden; background: #2f2f2f; }
   .card-info { margin-top: 3cqw; } .card-rule { margin-top: 1.5cqw; }
 }
 
+/* V37 — intro: logo video plays once per load/refresh, then the site falls in from the top */
+.intro { position: fixed; inset: 0; z-index: 100; background: #131313; display: none; align-items: center; justify-content: center;
+  opacity: 1; transition: opacity .7s ease .15s; }
+html.is-intro .intro { display: flex; }
+html.is-intro.intro-out .intro { opacity: 0; pointer-events: none; }
+.intro video { width: 100%; height: 100%; object-fit: contain; display: block; background: #131313; }
+.projects-window { transition: transform 1.5s cubic-bezier(.16,.84,.24,1); }
+html.is-intro:not(.intro-out) .projects-window { transform: translate3d(0, -108%, 0) !important; transition: none; }
+.desk-bar { transition: opacity .8s ease .9s, transform 1.2s cubic-bezier(.16,.84,.24,1) .5s; }
+html.is-intro:not(.intro-out) .desk-bar { opacity: 0; transform: translateY(-120%); }
+
 </style>
   <link rel="preload" href="./assets/fonts/scto-grotesk-a-thin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/scto-grotesk-a-regular.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  try { if (!/nointro/.test(location.search) && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-intro'); } catch (e) {}
+</script>
 </head>
 <body>
+  <div class="intro" id="intro" aria-hidden="true">
+    <video id="introVideo" src="./assets/logo-animado.mp4" muted playsinline preload="auto"></video>
+  </div>
   <div class="scene" id="scene">
   <div class="desk-bar">Fran Somoza <span class="subtle">2026</span></div>
 
@@ -1029,6 +1046,29 @@ html, body { height: 100%; overflow: hidden; background: #2f2f2f; }
       const setWindowTarget = () => {};
       const applyWindow = () => {};
       window.addEventListener('wheel', event => { if (!event.target.closest || !event.target.closest('#rail, .project-overlay')) event.preventDefault(); }, { passive: false });
+      // ------------------------------------------------------------------
+      // Intro: the logo video plays ONCE on every load / refresh, then the
+      // window falls in from the top. Skipped with ?nointro or reduced motion.
+      // ------------------------------------------------------------------
+      const introEl = document.getElementById('intro');
+      const introVideo = document.getElementById('introVideo');
+      const introDone = new Promise(resolve => {
+        const root = document.documentElement;
+        if (!root.classList.contains('is-intro')) { introEl.remove(); resolve(); return; }
+        let finished = false;
+        const finish = () => {
+          if (finished) return; finished = true;
+          root.classList.add('intro-out');           // overlay fades, window + header fall in
+          setTimeout(() => { root.classList.remove('is-intro', 'intro-out'); introEl.remove(); }, 1900);
+          resolve();
+        };
+        introVideo.addEventListener('ended', finish, { once: true });
+        introVideo.addEventListener('error', finish, { once: true });
+        setTimeout(finish, 6000);                    // safety net: never leave the visitor on the intro
+        const go = () => { const pr = introVideo.play(); if (pr && pr.catch) pr.catch(finish); };
+        if (introVideo.readyState >= 3) go(); else introVideo.addEventListener('canplay', go, { once: true });
+      });
+
       const projects = {
         native: {
           title:'NATIVE', category:'Brand identity / Graphic design / Motion graphics', year:'2023', index:'01 / 06', art:'art-native',
@@ -1590,7 +1630,7 @@ html, body { height: 100%; overflow: hidden; background: #2f2f2f; }
       const initial = location.hash.match(/^#project\/([^/]+)$/);
       if (initial && projects[initial[1]]) {
         winP = winTarget = 1; applyWindow();
-        showOverlay(initial[1], false, null);
+        introDone.then(() => showOverlay(initial[1], false, null));
       }
     })();
   </script>
