@@ -666,6 +666,9 @@
 .project-gallery .media-vimeo > iframe { position: absolute; inset: 0; }
 .project-transition-frame > video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 .project-hero .project-art.art-with-video { background: transparent; }
+/* While the artwork is still travelling to the hero, the hero slot must be empty:
+   no grey placeholder box waiting for it (the moving frame brings its own background). */
+.project-hero:has(> .project-art.is-arriving) { background: transparent; }
 
 /* Frame 2 shows the gallery peeking in under the hero: reveal it once the
    hero + text have landed instead of waiting for the first scroll */
