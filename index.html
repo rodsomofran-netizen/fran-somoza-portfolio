@@ -914,6 +914,9 @@ html.is-intro .intro { display: block; }
 html.is-intro:not(.intro-out) .scene { transform: translate3d(0, -101%, 0); transition: none; pointer-events: none; }
 html.is-intro.intro-out .scene { pointer-events: none; }
 
+/* V38 — looping video as the desk behind the floating window */
+.desk-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: 0; pointer-events: none; background: #2f2f2f; }
+.desk-bar { z-index: 1; }
 </style>
   <link rel="preload" href="./assets/fonts/scto-grotesk-a-thin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/scto-grotesk-a-regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -926,6 +929,7 @@ html.is-intro.intro-out .scene { pointer-events: none; }
     <video id="introVideo" src="./assets/logo-animado.mp4" muted playsinline preload="auto"></video>
   </div>
   <div class="scene" id="scene">
+  <video class="desk-video" id="deskVideo" src="https://freight.cargo.site/t/original/i/W3258817228930848820503817835370/fs_v1-1080p.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
   <div class="desk-bar">Fran Somoza <span class="subtle">2026</span></div>
 
   <div class="projects-window" id="projectsWindow">
@@ -949,7 +953,7 @@ html.is-intro.intro-out .scene { pointer-events: none; }
         </button>
         <button class="project-card" data-project="suarez" aria-label="Open Suarez project">
           <span class="card-tags">Branding/motion graphics</span>
-          <div class="project-art art-suarez"></div>
+          <div class="project-art art-suarez art-with-video"><video class="art-video" src="https://freight.cargo.site/t/original/i/G3258817229023082540872365593450/suarez_video_4_v1-2160p.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Suarez project video"></video></div>
           <div class="card-info"><div class="card-name">SUAREZ<span class="card-index">02</span></div><div class="card-rule"></div><p class="card-text"><i class="veil"></i><i class="veil"></i><i class="veil"></i><span>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, sit amet sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem</span></p></div>
         </button>
         <button class="project-card" data-project="sunflower" aria-label="Open Album project">
@@ -1088,7 +1092,7 @@ html.is-intro.intro-out .scene { pointer-events: none; }
         mossroom: { title:'MOSSROOM', category:'Visual identity', year:'2025', index:'03 / 06', art:'art-mossroom', heroSrc:'https://freight.cargo.site/t/original/i/X3256863976471351169302690109002/Captura-de-pantalla-2026-12-01-120219.png', description:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem.' },
         album: { title:'ALBUM', category:'Art direction', year:'2025', index:'04 / 06', art:'art-album', heroSrc:'https://freight.cargo.site/t/original/i/X3256863976471351169302690109002/Captura-de-pantalla-2026-12-01-120219.png', description:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem.' },
         sunflower: { title:'SUNFLOWER', category:'Campaign', year:'2025', index:'05 / 06', art:'art-sunflower', heroSrc:'https://freight.cargo.site/t/original/i/X3256863976471351169302690109002/Captura-de-pantalla-2026-12-01-120219.png', description:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem.' },
-        suarez: { title:'SUAREZ', category:'Art direction', year:'2024', index:'06 / 06', art:'art-suarez', heroSrc:'https://freight.cargo.site/t/original/i/X3256863976471351169302690109002/Captura-de-pantalla-2026-12-01-120219.png', description:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem.' }
+        suarez: { heroVideo:'https://freight.cargo.site/t/original/i/G3258817229023082540872365593450/suarez_video_4_v1-2160p.mp4', keepVideoFromCard:true, title:'SUAREZ', category:'Art direction', year:'2024', index:'06 / 06', art:'art-suarez', heroSrc:'https://freight.cargo.site/t/original/i/X3256863976471351169302690109002/Captura-de-pantalla-2026-12-01-120219.png', description:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem.' }
       };
 
       let lastScroll = 0;
@@ -1212,9 +1216,9 @@ html.is-intro.intro-out .scene { pointer-events: none; }
         const p = projects[id];
         if (!p) return;
         activeId = id;
-        if (id === 'native') {
-          const currentNativePlayer = rail.querySelector('.project-card video.art-video');
-          nativeVideoReturnCard = currentNativePlayer?.closest('.project-card') || sourceCard || originalCards.find(card => card.dataset.project === 'native') || null;
+        if (p.keepVideoFromCard) {
+          const currentNativePlayer = rail.querySelector(`.project-card[data-project="${id}"] video.art-video`);
+          nativeVideoReturnCard = currentNativePlayer?.closest('.project-card') || sourceCard || originalCards.find(card => card.dataset.project === id) || null;
         }
         overlay.classList.toggle('native-project-active', id === 'native');
         makeProjectContent(p);
@@ -1230,7 +1234,7 @@ html.is-intro.intro-out .scene { pointer-events: none; }
         // Keep the live Native video available even when the user clicks a
         // different infinite-rail clone from the one currently holding it.
         const liveNativeVideo = p.keepVideoFromCard
-          ? rail.querySelector('.project-card video.art-video')
+          ? rail.querySelector(`.project-card[data-project="${id}"] video.art-video`)
           : null;
         // If Native is opened directly and no rail card owns the live player,
         // create a fallback player in the project hero.
@@ -1272,8 +1276,8 @@ html.is-intro.intro-out .scene { pointer-events: none; }
           // and after a return that can leave the proxy visually blank. The original
           // card is remembered in nativeVideoReturnCard and receives this same node
           // when the project closes.
-          const sourceVideo = id === 'native'
-            ? (rail.querySelector('.project-card video.art-video')
+          const sourceVideo = p.keepVideoFromCard
+            ? (rail.querySelector(`.project-card[data-project="${id}"] video.art-video`)
                 || body.querySelector('.project-hero video.art-video'))
             : null;
           if (sourceVideo) {
@@ -1483,7 +1487,7 @@ html.is-intro.intro-out .scene { pointer-events: none; }
           // Return the live Native video node to its original card without recreating it.
           const nativeHeroVideo = body.querySelector('.project-hero video.art-video')
             || document.querySelector('.project-transition-frame video.art-video');
-          const nativeCard = nativeVideoReturnCard || originalCards.find(card => card.dataset.project === 'native');
+          const nativeCard = nativeVideoReturnCard || originalCards.find(card => card.dataset.project === activeId);
           const nativeCardArt = nativeCard && nativeCard.querySelector('.project-art');
           if (nativeHeroVideo && nativeCardArt) {
             nativeCardArt.appendChild(nativeHeroVideo);
@@ -1662,6 +1666,8 @@ html.is-intro.intro-out .scene { pointer-events: none; }
           if (raf === null) raf = requestAnimationFrame(frame);
         }, { passive: true });
       })();
+
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const dv = document.getElementById('deskVideo'); if (dv) { dv.removeAttribute('autoplay'); dv.pause(); } }
 
       // Direct project links also work when loaded or refreshed.
       const initial = location.hash.match(/^#project\/([^/]+)$/);
