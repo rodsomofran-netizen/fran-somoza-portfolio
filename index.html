@@ -11,14 +11,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;450;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg: #141313;
-      --fg: rgba(255,255,255,.94);
-      --muted: rgba(255,255,255,.48);
-      --faint: rgba(255,255,255,.22);
-      --line: rgba(255,255,255,.17);
-      --pad-x: clamp(18px, 2.15vw, 42px);
-
     @font-face {
       font-family: "Scto Grotesk A";
       src: url("./assets/fonts/scto-grotesk-a-thin.woff2") format("woff2");
@@ -48,7 +40,15 @@
       font-display: swap;
     }
 
-      --font: "Scto Grotesk A";
+    :root {
+      --bg: #141313;
+      --fg: rgba(255,255,255,.94);
+      --muted: rgba(255,255,255,.48);
+      --faint: rgba(255,255,255,.22);
+      --line: rgba(255,255,255,.17);
+      --pad-x: clamp(18px, 2.15cqw, 42px);
+
+      --font: "Scto Grotesk A", "Helvetica Neue", Helvetica, Arial, sans-serif;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; width: 100%; min-height: 100%; background: var(--bg); color: var(--fg); }
@@ -58,7 +58,7 @@
 
     .site-header {
       position: absolute; z-index: 3; inset: 0 0 auto;
-      height: 54px; padding: 15px 1.8vw;
+      height: 54px; padding: 15px 1.8cqw;
       display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; align-items: start;
       font-size: 13px; line-height: 1.15; letter-spacing: -.035em;
       pointer-events: none;
@@ -76,7 +76,7 @@
 
     .portfolio {
       height: 100svh; min-height: 620px; display: flex; flex-direction: column;
-      padding: 82px 1.8vw 0;
+      padding: 82px 1.8cqw 0;
     }
     .intro-line {
       display: flex; justify-content: space-between; align-items: center;
@@ -114,7 +114,7 @@
       display: flex; flex-direction: column; appearance: none; -webkit-appearance: none;
       transition: transform 1.35s cubic-bezier(.65,0,.35,1), opacity .95s cubic-bezier(.65,0,.35,1), filter .95s cubic-bezier(.65,0,.35,1);
     }
-    .project-card { width: 24.25vw; max-width: 588px; min-width: 294px; container-type: inline-size; }
+    .project-card { width: 24.25cqw; max-width: 588px; min-width: 294px; container-type: inline-size; }
     .project-art {
       position: relative; display: block; width: 100%; aspect-ratio: .79;
       overflow: hidden; background: #292725;
@@ -298,17 +298,17 @@
     .project-body { padding: 7vh var(--pad-x) 12vh; }
     .project-layout {
       display: grid; grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr);
-      gap: clamp(8px, 1vw, 18px); align-items: start;
+      gap: clamp(8px, 1cqw, 18px); align-items: start;
     }
     .project-copy { padding-top: 1.5vh; }
     .project-heading { display: block; margin: 0 0 32px; }
     .project-title {
-      margin: 0 0 28px; font-size: clamp(48px, 7vw, 112px);
+      margin: 0 0 28px; font-size: clamp(48px, 7cqw, 112px);
       line-height: .9; font-weight: 300; letter-spacing: -.075em;
     }
     .project-details { font-size: 10px; line-height: 1.7; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
     .project-description {
-      max-width: 420px; margin: 7vh 0 0; font-size: clamp(14px,1.15vw,17px);
+      max-width: 420px; margin: 7vh 0 0; font-size: clamp(14px,1.15cqw,17px);
       line-height: 1.55; color: rgba(255,255,255,.76);
     }
     .text-curtain { display: block; overflow: hidden; }
@@ -333,7 +333,7 @@
     .project-gallery .project-art { position: relative; height: 55vh; min-height: 260px; }
     .project-end { padding-top: 9vh; display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; }
     .project-header {
-      height: 54px; padding: 15px 1.8vw; display: flex;
+      height: 54px; padding: 15px 1.8cqw; display: flex;
       justify-content: space-between; align-items: flex-start;
       border-bottom: 1px solid var(--line); font-size: 10px; letter-spacing: .06em;
       position: sticky; top: 0; z-index: 2; background: rgba(20,19,19,.94);
@@ -341,14 +341,14 @@
     }
     .back-button { border: 0; background: none; padding: 0; cursor: pointer; text-transform: uppercase; }
     .back-button:hover { opacity: .55; }
-    .project-body { padding: 3vh 1.8vw 12vh; }
+    .project-body { padding: 3vh 1.8cqw 12vh; }
     .project-heading {
       display: grid; grid-template-columns: minmax(0,1fr) minmax(180px, .35fr);
       gap: 30px; align-items: end; margin-bottom: 34px;
     }
-    .project-title { margin: 0; font-size: clamp(48px, 6.1vw, 100px); line-height: .9; font-weight: 300; letter-spacing: -.075em; }
+    .project-title { margin: 0; font-size: clamp(48px, 6.1cqw, 100px); line-height: .9; font-weight: 300; letter-spacing: -.075em; }
     .project-details { font-size: 10px; line-height: 1.6; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
-    .project-description { max-width: 560px; margin: 7vh 0 0; font-size: clamp(14px,1.15vw,17px); line-height: 1.55; color: rgba(255,255,255,.76); }
+    .project-description { max-width: 560px; margin: 7vh 0 0; font-size: clamp(14px,1.15cqw,17px); line-height: 1.55; color: rgba(255,255,255,.76); }
     .project-hero {
       width: 100%; aspect-ratio: 1.345 / 1; height: auto; min-height: 0;
       position: relative; overflow: hidden; background: #292725;
@@ -371,17 +371,17 @@
     .project-card .card-bottom { min-height: 0; }
     
     /* V30 — project page composition matched to the supplied layout */
-    .project-header { height: 48px; padding: 14px 2.2vw; font-size: 12px; }
-    .project-body { padding: 2.1vh 1.35vw 12vh; }
+    .project-header { height: 48px; padding: 14px 2.2cqw; font-size: 12px; }
+    .project-body { padding: 2.1vh 1.35cqw 12vh; }
     .project-layout {
       display: grid;
       grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
-      column-gap: 5vw;
+      column-gap: 5cqw;
       align-items: stretch;
     }
     .project-copy {
       min-width: 0;
-      padding: 0 0 0 2.75vw;
+      padding: 0 0 0 2.75cqw;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -391,11 +391,11 @@
       grid-template-columns: minmax(0,1fr) auto;
       align-items: baseline;
       gap: 24px;
-      margin: 0 0 clamp(38px, 3.1vw, 58px);
+      margin: 0 0 clamp(38px, 3.1cqw, 58px);
     }
     .project-title {
       margin: 0;
-      font-size: clamp(48px, 3.55vw, 72px);
+      font-size: clamp(48px, 3.55cqw, 72px);
       line-height: .96;
       font-weight: 600;
       letter-spacing: -.055em;
@@ -414,7 +414,7 @@
       width: 100%;
       max-width: 560px;
       margin: 0;
-      font-size: clamp(13px, .78vw, 15px);
+      font-size: clamp(13px, .78cqw, 15px);
       line-height: 1.23;
       letter-spacing: -.018em;
       color: rgba(255,255,255,.72);
@@ -476,11 +476,11 @@
       .header-social { display:none; }
       .header-center { display: none; }
       .portfolio { padding: 82px 18px 0; min-height: 560px; }
-      .project-card { width: 82vw; }
+      .project-card { width: 82cqw; }
       .project-layout { grid-template-columns: 1fr; gap: 30px; }
       .project-copy { padding: 0; }
       .project-heading { margin: 0 0 28px; gap: 14px; }
-      .project-title { font-size: clamp(42px, 12vw, 64px); }
+      .project-title { font-size: clamp(42px, 12cqw, 64px); }
       .project-description { margin: 0; max-width: none; }
       .project-hero { aspect-ratio: 1.2 / 1; height: auto; min-height: 0; }
       .project-gallery { grid-template-columns: 1fr; margin-top: 48px; }
@@ -492,17 +492,17 @@
     }
   
 /* V33 — restore valid image assets and match Frame 2 geometry */
-.project-header { height: 48px; padding: 14px 2.2vw; font-size: 12px; }
-.project-body { padding: 69px 2.2vw 12vh 1.35vw; }
+.project-header { height: 48px; padding: 14px 2.2cqw; font-size: 12px; }
+.project-body { padding: 69px 2.2cqw 12vh 1.35cqw; }
 .project-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.98fr) minmax(0, 1fr);
-  column-gap: 3.9vw;
+  column-gap: 3.9cqw;
   align-items: stretch;
 }
 .project-copy {
   min-width: 0;
-  padding: 0 0 0 2.75vw;
+  padding: 0 0 0 2.75cqw;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -512,11 +512,11 @@
   grid-template-columns: minmax(0,1fr) auto;
   align-items: baseline;
   gap: 24px;
-  margin: 0 0 clamp(38px, 3.1vw, 58px);
+  margin: 0 0 clamp(38px, 3.1cqw, 58px);
 }
 .project-title {
   margin: 0;
-  font-size: clamp(48px, 3.55vw, 72px);
+  font-size: clamp(48px, 3.55cqw, 72px);
   line-height: .96;
   font-weight: 600;
   letter-spacing: -.055em;
@@ -536,7 +536,7 @@
   width: 100%;
   max-width: 620px;
   margin: 0;
-  font-size: clamp(13px, .78vw, 15px);
+  font-size: clamp(13px, .78cqw, 15px);
   line-height: 1.23;
   letter-spacing: -.018em;
   color: rgba(255,255,255,.72);
@@ -591,9 +591,9 @@
 }
 
 /* V34 — project page matched to Frame 2 (2510 × 1192 reference, measured in vw) */
-:root { --f2-pad: 1.33vw; --f2-gap: .68vw; --f2-ratio: 1.3433; }
+:root { --f2-pad: 1.33cqw; --f2-gap: .68cqw; --f2-ratio: 1.3433; }
 .project-header {
-  height: 53px; padding: 0 2.2vw;
+  height: 53px; padding: 0 2.2cqw;
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
   font-size: 13px; font-weight: 400; letter-spacing: -.01em; line-height: 1;
   border-bottom: 1px solid var(--line);
@@ -603,21 +603,21 @@
 .project-header .back-button { font-size: 13.5px; letter-spacing: -.01em; text-transform: uppercase; }
 .project-header #overlayIndex { font-size: 15px; }
 .project-header-name { font-size: 14.6px; }
-.project-body { padding: 1.23vw var(--f2-pad) 12vh; }
+.project-body { padding: 1.23cqw var(--f2-pad) 12vh; }
 .project-layout {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   column-gap: var(--f2-gap); align-items: stretch;
 }
 .project-copy {
-  min-width: 0; padding: 0 4.34vw 0 2.79vw;
+  min-width: 0; padding: 0 4.34cqw 0 2.79cqw;
   display: flex; flex-direction: column; justify-content: flex-end;
 }
 .project-heading {
   display: grid; grid-template-columns: minmax(0, 1fr) auto;
-  align-items: baseline; gap: 24px; margin: 0 0 3.7vw;
+  align-items: baseline; gap: 24px; margin: 0 0 3.7cqw;
 }
 .project-title {
-  margin: 0; font-size: clamp(36px, 3.14vw, 80px); line-height: 1;
+  margin: 0; font-size: clamp(36px, 3.14cqw, 80px); line-height: 1;
   font-weight: 700; letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap;
 }
 /* Keep the project index visible beside the title, as in the original layout. */
@@ -646,8 +646,8 @@
   color: rgba(255,255,255,.85);
 }
 .project-description {
-  width: 100%; max-width: 29.7vw; margin: 0;
-  font-size: clamp(13px, .78vw, 15px); font-weight: 300; line-height: 1.23;
+  width: 100%; max-width: 29.7cqw; margin: 0;
+  font-size: clamp(13px, .78cqw, 15px); font-weight: 300; line-height: 1.23;
   letter-spacing: -.024em; color: rgba(255,255,255,.82);
 }
 /* every rendered line is justified except the last one */
@@ -656,7 +656,7 @@
 .project-hero { width: 100%; aspect-ratio: var(--f2-ratio) / 1; height: auto; min-height: 0; }
 .project-gallery {
   display: grid; grid-template-columns: 1fr 1fr; gap: var(--f2-gap);
-  margin-top: 4.66vw;
+  margin-top: 4.66cqw;
 }
 .project-gallery .project-art { height: auto; min-height: 0; aspect-ratio: var(--f2-ratio) / 1; }
 .project-gallery .media-art { overflow: hidden; background: #292725; }
@@ -682,7 +682,7 @@
   .project-layout { grid-template-columns: 1fr; row-gap: 28px; }
   .project-copy { padding: 0; }
   .project-heading { margin: 0 0 28px; gap: 14px; grid-template-columns: 1fr; }
-  .project-title { font-size: clamp(40px, 12vw, 64px); }
+  .project-title { font-size: clamp(40px, 12cqw, 64px); }
   .project-details { justify-self: start; }
   .project-description { max-width: none; }
   .project-description .curtain-line > span { text-align: left; text-align-last: left; }
@@ -783,16 +783,98 @@
     /* Fix: reserve vertical room inside the horizontal project rail for hover descriptions. */
     .rail { height: calc(100% + 110px); }
     .rail-wrap { overflow: visible; }
+/* V35 — home + floating "projects window" (matched to the supplied mockup, 2557 × 1220 screen) */
+html, body { background: #2f2f2f; }
+.scene { position: fixed; inset: 0; overflow: hidden; background: #2f2f2f; }
+.home { position: absolute; inset: 0; background: #2f2f2f; --p: 0; }
+.home .site-header, .home-hero, .home-hint { opacity: calc(1 - var(--p) * 1.6); }
+.home-hero { position: absolute; left: 1.8vw; bottom: 7vh; }
+.home-hero h1 {
+  margin: 0; font-size: clamp(56px, 11vw, 240px); font-weight: 300;
+  line-height: .85; letter-spacing: -.06em;
+}
+.home-hero p { margin: 2.2vh 0 0; font-size: 15px; letter-spacing: -.02em; color: var(--muted); }
+.home-hint {
+  position: absolute; left: 50%; bottom: 3.4vh; transform: translateX(-50%);
+  background: none; border: 0; padding: 6px 10px; cursor: pointer;
+  font-size: 13px; letter-spacing: -.02em; color: var(--muted);
+}
+.home-hint:hover { color: var(--fg); }
+
+.projects-window {
+  position: absolute; z-index: 5;
+  left: 5.36vw; right: 5.36vw; top: 6.5vh; bottom: 0;
+  background: var(--bg);
+  border-radius: 1.76vw 1.76vw 0 0;
+  overflow: hidden; isolation: isolate;
+  container-type: inline-size;
+  box-shadow: 0 -1px 0 rgba(255,255,255,.05), 0 30px 120px rgba(0,0,0,.55);
+  will-change: transform;
+  transform: translate3d(0, calc(100% + 90px), 0);
+  visibility: hidden;
+}
+.window-bar {
+  position: absolute; z-index: 2; left: 0; right: 0; top: 0;
+  display: flex; align-items: center;
+  padding: 2.1cqw 3.1cqw 0 2cqw;
+  font-size: clamp(15px, 1.17cqw, 32px); font-weight: 400; line-height: 1; letter-spacing: -.02em;
+  pointer-events: none;
+}
+.window-bar > * { pointer-events: auto; }
+.window-rule { flex: 1; height: 1px; background: rgba(255,255,255,.9); margin: 0 3.7cqw 0 2.3cqw; }
+.window-back { background: none; border: 0; padding: 0; cursor: pointer; display: inline-flex; gap: .45em; transition: opacity .2s ease; }
+.window-back:hover { opacity: .55; }
+
+/* menu inside the window */
+.projects-window .portfolio {
+  position: absolute; inset: 0; height: auto; min-height: 0;
+  padding: 0 0 1.2cqw 0;
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.projects-window .intro-line { display: none; }
+.projects-window .rail-wrap { flex: 0 0 auto; height: auto; min-height: 0; overflow: visible; }
+.projects-window .rail { height: auto; padding: 0 0 0 1.93cqw; gap: 1.18cqw; align-items: flex-start;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent .85cqw, #000 .85cqw); mask-image: linear-gradient(90deg, transparent 0, transparent .85cqw, #000 .85cqw); }
+.projects-window .project-card { width: 27.4cqw; max-width: none; min-width: 200px; }
+
+/* project pages live inside the window: same overlay, clipped and scrolled by it */
+.projects-window .project-overlay { position: absolute; inset: 0; }
+.projects-window .project-transition-frame { position: fixed; }
+
+@media (max-width: 800px) {
+  .projects-window { left: 3vw; right: 3vw; top: 8vh; border-radius: 4vw 4vw 0 0; }
+  .window-bar { padding: 5cqw 5cqw 0; font-size: 15px; }
+  .window-rule { margin: 0 4cqw; }
+  .projects-window .rail { padding-left: 5cqw; gap: 3cqw;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 2.1cqw, #000 2.1cqw); mask-image: linear-gradient(90deg, transparent 0, transparent 2.1cqw, #000 2.1cqw); }
+  .projects-window .project-card { width: 72cqw; }
+  .home-hero h1 { font-size: 18vw; }
+}
+
 </style>
   <link rel="preload" href="./assets/fonts/scto-grotesk-a-thin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/scto-grotesk-a-regular.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
+  <div class="scene" id="scene">
+  <section class="home" id="home" aria-label="Home">
   <header class="site-header">
     <div class="header-left">Fran Somoza<br><span class="subtle">2026</span></div>
     <div class="header-center">Visual Design&nbsp;&nbsp; / &nbsp;&nbsp;Art production</div>
     <div class="header-social"><a href="https://www.instagram.com/fransomo_/" target="_blank" rel="noreferrer">Instagram ↗</a></div>
     <div class="header-right"><a href="mailto:Fran.somo.rod@gmail.com">Contact/Info</a><br><span class="subtle">Fran.somo.rod@gmail.com</span></div>
+  </header>
+    <div class="home-hero">
+      <h1>Fran Somoza</h1>
+    </div>
+    <button class="home-hint" id="homeHint" type="button">Scroll to explore&nbsp; ↓</button>
+  </section>
+
+  <div class="projects-window" id="projectsWindow" aria-hidden="true">
+  <header class="window-bar">
+    <span class="window-title">Selected projects</span>
+    <span class="window-rule" aria-hidden="true"></span>
+    <button class="window-back" id="backHome" type="button"><span aria-hidden="true">←</span> Back home</button>
   </header>
 
   <main class="portfolio" id="portfolio">
@@ -848,6 +930,8 @@
     </header>
     <div class="project-body" id="projectBody"></div>
   </section>
+  </div>
+  </div>
 
   <script>
     (() => {
@@ -857,7 +941,14 @@
       const backButton = document.getElementById('backButton');
       const overlayIndex = document.getElementById('overlayIndex');
       const counter = document.getElementById('counter');
+      const scene = document.getElementById('scene');
+      const homeEl = document.getElementById('home');
+      const windowEl = document.getElementById('projectsWindow');
+      const backHome = document.getElementById('backHome');
+      const homeHint = document.getElementById('homeHint');
       let closingSequence = false;
+      let revealObserver = null;
+      let pushedProject = false;
 
       // Infinite project rail: duplicate the existing cards on both sides.
       // Only the rail is extended; project-page markup and styles stay untouched.
@@ -883,12 +974,81 @@
       const positionInfiniteRail = () => {
         const firstOriginal = originalCards[0];
         const firstLeadingClone = leadingClones[0];
-        centralRailStart = firstOriginal.offsetLeft;
+        centralRailStart = firstOriginal.offsetLeft - (parseFloat(getComputedStyle(rail).paddingLeft) || 0);
         railCycleWidth = centralRailStart - firstLeadingClone.offsetLeft;
         rail.scrollLeft = centralRailStart;
       };
       positionInfiniteRail();
       window.addEventListener('resize', positionInfiniteRail);
+
+      // ------------------------------------------------------------------
+      // Home -> projects window. Scrolling on the home slides the window up
+      // over it (scroll-linked, then snaps open/closed). Inside the open
+      // window the wheel belongs to the rail / to the project page.
+      // ------------------------------------------------------------------
+      let winP = 0, winTarget = 0, winRaf = null, winLast = 0, winIdleTimer = null, winDir = 1;
+      let railLockUntil = 0;
+      const windowOpen = () => winP > 0.999;
+      let wasOpen = false;
+      function applyWindow() {
+        const open = winP > 0.999, closed = winP < 0.001;
+        if (open && !wasOpen) railLockUntil = performance.now() + 700; // swallow the wheel inertia of the gesture that opened it
+        wasOpen = open;
+        windowEl.style.transform = `translate3d(0, calc(${(1 - winP).toFixed(4)} * (100% + 90px)), 0)`;
+        windowEl.style.visibility = closed ? 'hidden' : 'visible';
+        windowEl.setAttribute('aria-hidden', String(!open));
+        windowEl.toggleAttribute('inert', !open);
+        homeEl.toggleAttribute('inert', open);
+        homeEl.style.setProperty('--p', winP.toFixed(4));
+      }
+      function tickWindow(now) {
+        const dt = Math.min(48, now - winLast || 16);
+        winLast = now;
+        winP += (winTarget - winP) * (1 - Math.pow(1 - 0.08, dt / 16.67));
+        if (Math.abs(winTarget - winP) < 0.0008) winP = winTarget;
+        applyWindow();
+        if (winP !== winTarget) winRaf = requestAnimationFrame(tickWindow);
+        else winRaf = null;
+      }
+      function setWindowTarget(t) {
+        winTarget = t;
+        if (winRaf === null) { winLast = performance.now(); winRaf = requestAnimationFrame(tickWindow); }
+      }
+      function pushWindowDelta(dy) {
+        winDir = dy >= 0 ? 1 : -1;
+        winTarget = Math.max(0, Math.min(1, winTarget + dy / (window.innerHeight * 0.85)));
+        setWindowTarget(winTarget);
+        clearTimeout(winIdleTimer);
+        winIdleTimer = setTimeout(() => {
+          setWindowTarget(winDir > 0 ? (winTarget > 0.04 ? 1 : 0) : (winTarget < 0.96 ? 0 : 1));
+        }, 140);
+      }
+      const windowBusy = () => activeId || closingSequence || isAnimating;
+      window.addEventListener('wheel', event => {
+        if (windowBusy()) return;                       // project pages / transitions own the wheel
+        const inside = windowEl.contains(event.target);
+        if (windowOpen() && winTarget === 1) {          // fully open: only a scroll-up on the desk behind it closes it
+          if (!inside && event.deltaY < -1) { event.preventDefault(); setWindowTarget(0); }
+          return;
+        }
+        event.preventDefault();
+        const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
+        pushWindowDelta(event.deltaY * unit);
+      }, { passive: false });
+      let touchY = null;
+      window.addEventListener('touchstart', e => { touchY = e.touches[0].clientY; }, { passive: true });
+      window.addEventListener('touchend', () => { touchY = null; }, { passive: true });
+      window.addEventListener('touchmove', e => {
+        if (touchY === null || windowBusy()) return;
+        const y = e.touches[0].clientY, dy = touchY - y;
+        touchY = y;
+        const inside = windowEl.contains(e.target);
+        if (windowOpen() && winTarget === 1) { if (!inside && dy < -2) setWindowTarget(0); return; }
+        pushWindowDelta(dy * 1.6);
+      }, { passive: true });
+      backHome.addEventListener('click', () => { if (!windowBusy()) setWindowTarget(0); });
+      homeHint.addEventListener('click', () => setWindowTarget(1));
+      applyWindow();
 
       const projects = {
         native: {
@@ -921,6 +1081,7 @@
       let isAnimating = false;
 
       function makeProjectContent(p) {
+        if (revealObserver) { revealObserver.disconnect(); revealObserver = null; }
         body.innerHTML = `
           <div class="project-layout">
             <div class="project-copy">
@@ -1011,7 +1172,7 @@
               });
             });
 
-            const revealObserver = new IntersectionObserver((entries, observer) => {
+            revealObserver = new IntersectionObserver((entries, observer) => {
               entries.forEach(entry => {
                 if (entry.isIntersecting) {
                   entry.target.classList.add('is-revealed');
@@ -1049,6 +1210,7 @@
 
         const sourceArt = sourceCard ? sourceCard.querySelector('.project-art') : null;
         const startRect = sourceArt ? sourceArt.getBoundingClientRect() : null;
+        const winRect = windowEl.getBoundingClientRect();
         // Keep the live Native video available even when the user clicks a
         // different infinite-rail clone from the one currently holding it.
         const liveNativeVideo = p.keepVideoFromCard
@@ -1084,8 +1246,8 @@
 
           const frame = document.createElement('div');
           frame.className = 'project-transition-frame';
-          frame.style.left = startRect.left + 'px';
-          frame.style.top = startRect.top + 'px';
+          frame.style.left = (startRect.left - winRect.left) + 'px';
+          frame.style.top = (startRect.top - winRect.top) + 'px';
           frame.style.width = startRect.width + 'px';
           frame.style.height = startRect.height + 'px';
 
@@ -1108,19 +1270,20 @@
             sourceVideo.style.display = 'block';
             sourceVideo.style.width = '100%';
             sourceVideo.style.height = '100%';
-            sourceVideo.style.objectFit = getComputedStyle(sourceArt).objectFit || 'cover';
+            sourceVideo.style.objectFit = 'cover';           // (a <div>'s computed object-fit is "fill", which squashed the video)
+            sourceVideo.style.objectPosition = 'center';
 
             // The frame starts at the clicked card's geometry, even if the live
             // video node was returned to another copy of Native in the infinite rail.
             frame.appendChild(sourceVideo);
-            document.body.appendChild(frame);
+            windowEl.appendChild(frame);
             targetArt.classList.add('is-arriving');
 
             if (sourceVideo.paused) sourceVideo.play().catch(() => {});
             const transitionTiming = { duration: 1450, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' };
             const frameAnimation = frame.animate([
-              { left: startRect.left + 'px', top: startRect.top + 'px', width: startRect.width + 'px', height: startRect.height + 'px' },
-              { left: targetRect.left + 'px', top: targetRect.top + 'px', width: targetRect.width + 'px', height: targetRect.height + 'px' }
+              { left: (startRect.left - winRect.left) + 'px', top: (startRect.top - winRect.top) + 'px', width: startRect.width + 'px', height: startRect.height + 'px' },
+              { left: (targetRect.left - winRect.left) + 'px', top: (targetRect.top - winRect.top) + 'px', width: targetRect.width + 'px', height: targetRect.height + 'px' }
             ], transitionTiming);
             const finishNativeTransition = () => {
               targetArt.appendChild(sourceVideo);
@@ -1161,7 +1324,7 @@
           // Sunflower swaps from the portrait menu crop to the supplied
           // landscape crop. The landscape stays at final size behind the
           // moving clip; widening the frame reveals the additional sides.
-          const alternateLandscape = id === 'sunflower' ? sunflowerLandscape : null;
+          const alternateLandscape = (id === 'sunflower' && typeof sunflowerLandscape !== 'undefined') ? sunflowerLandscape : null;
           if (alternateLandscape) {
             const landscapeImg = document.createElement('img');
             landscapeImg.className = 'art-photo landscape-photo';
@@ -1194,13 +1357,13 @@
           // Pseudo-elements are part of the artwork and scale with its plane.
           // The frame alone changes geometry throughout the transition.
           frame.appendChild(visual);
-          document.body.appendChild(frame);
+          windowEl.appendChild(frame);
           targetArt.classList.add('is-arriving');
 
           const transitionTiming = { duration: 1450, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' };
           const frameAnimation = frame.animate([
-            { left: startRect.left + 'px', top: startRect.top + 'px', width: startRect.width + 'px', height: startRect.height + 'px' },
-            { left: targetRect.left + 'px', top: targetRect.top + 'px', width: targetRect.width + 'px', height: targetRect.height + 'px' }
+            { left: (startRect.left - winRect.left) + 'px', top: (startRect.top - winRect.top) + 'px', width: startRect.width + 'px', height: startRect.height + 'px' },
+            { left: (targetRect.left - winRect.left) + 'px', top: (targetRect.top - winRect.top) + 'px', width: targetRect.width + 'px', height: targetRect.height + 'px' }
           ], transitionTiming);
 
           // The landscape image begins centered behind the narrow portrait mask.
@@ -1282,6 +1445,7 @@
         await new Promise(resolve => setTimeout(resolve, 900));
         card.classList.add('is-moving');
         history.pushState({ project: id }, '', '#project/' + id);
+        pushedProject = true;
         showOverlay(id, true, card);
 
         setTimeout(() => { isAnimating = false; }, 2450);
@@ -1313,6 +1477,10 @@
             if (nativeHeroVideo.paused) nativeHeroVideo.play().catch(() => {});
           }
           document.querySelectorAll('.project-transition-frame').forEach(frame => frame.remove());
+          // Free everything the closed project was holding (gallery videos, Vimeo iframe...).
+          // The live Native video was already handed back to its card above.
+          if (revealObserver) { revealObserver.disconnect(); revealObserver = null; }
+          body.replaceChildren();
           nativeVideoReturnCard = null;
           overlay.classList.remove('is-returning', 'is-open', 'native-project-active');
           overlay.setAttribute('aria-hidden', 'true');
@@ -1336,8 +1504,14 @@
       }
 
       function closeProject() {
-        if (location.hash.startsWith('#project/')) history.back();
-        else closeVisual();
+        if (location.hash.startsWith('#project/')) {
+          if (pushedProject) { pushedProject = false; history.back(); }
+          else {
+            // Opened from a direct link: there is no previous entry to go back to.
+            history.replaceState(null, '', location.pathname + location.search);
+            closeVisual();
+          }
+        } else closeVisual();
       }
 
       backButton.addEventListener('click', closeProject);
@@ -1357,6 +1531,7 @@
         if (match && projects[match[1]]) {
           showOverlay(match[1]);
         } else {
+          pushedProject = false;
           closeVisual();
         }
       });
@@ -1365,6 +1540,7 @@
       let wheelTarget = rail.scrollLeft;
       let wheelFrame = null;
       rail.addEventListener('wheel', event => {
+        if (performance.now() < railLockUntil) { event.preventDefault(); return; }
         if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
           event.preventDefault();
           const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? rail.clientWidth : 1;
@@ -1405,8 +1581,10 @@
 
       window.addEventListener('keydown', event => {
         if (event.key === 'Escape' && activeId) closeProject();
-        if (!activeId && event.key === 'ArrowRight') rail.scrollBy({ left: 420, behavior: 'smooth' });
-        if (!activeId && event.key === 'ArrowLeft') rail.scrollBy({ left: -420, behavior: 'smooth' });
+        else if (event.key === 'Escape' && windowOpen() && !windowBusy()) setWindowTarget(0);
+        if (!activeId && windowOpen() && event.key === 'ArrowRight') rail.scrollBy({ left: 420, behavior: 'smooth' });
+        if (!activeId && windowOpen() && event.key === 'ArrowLeft') rail.scrollBy({ left: -420, behavior: 'smooth' });
+        if (!activeId && !windowOpen() && !windowBusy() && (event.key === 'ArrowDown' || event.key === 'PageDown')) setWindowTarget(1);
       });
 
       rail.addEventListener('scroll', () => {
@@ -1431,7 +1609,10 @@
 
       // Direct project links also work when loaded or refreshed.
       const initial = location.hash.match(/^#project\/([^/]+)$/);
-      if (initial && projects[initial[1]]) showOverlay(initial[1], false, null);
+      if (initial && projects[initial[1]]) {
+        winP = winTarget = 1; applyWindow();
+        showOverlay(initial[1], false, null);
+      }
     })();
   </script>
 </body>
