@@ -1032,7 +1032,10 @@
         const p = projects[id];
         if (!p) return;
         activeId = id;
-        if (id === 'native') nativeVideoReturnCard = sourceCard || originalCards.find(card => card.dataset.project === 'native') || null;
+        if (id === 'native') {
+          const currentNativePlayer = rail.querySelector('.project-card video.art-video');
+          nativeVideoReturnCard = currentNativePlayer?.closest('.project-card') || sourceCard || originalCards.find(card => card.dataset.project === 'native') || null;
+        }
         overlay.classList.toggle('native-project-active', id === 'native');
         makeProjectContent(p);
         overlayIndex.textContent = p.index;
@@ -1083,29 +1086,57 @@
           frame.style.width = startRect.width + 'px';
           frame.style.height = startRect.height + 'px';
 
-          // Native keeps the exact same video element alive from card to hero.
-          // Moving this node (rather than cloning/recreating it) preserves its playback position.
+          // Native: animate a visual proxy from the card the user actually clicked.
+          // Keep the real player in its current rail card until the proxy reaches the
+          // hero, then move the original node. This prevents a blank selected clone
+          // when the live video belongs to a different copy of the infinite rail.
           const sourceVideo = id === 'native'
-            ? (sourceArt.querySelector('video.art-video') || rail.querySelector('.project-card video.art-video'))
+            ? (rail.querySelector('.project-card video.art-video'))
             : null;
           if (sourceVideo) {
-            frame.appendChild(sourceVideo);
+            const proxyVideo = sourceVideo.cloneNode(true);
+            proxyVideo.removeAttribute('id');
+            proxyVideo.autoplay = true;
+            proxyVideo.muted = true;
+            proxyVideo.loop = true;
+            proxyVideo.playsInline = true;
+            proxyVideo.preload = 'auto';
+            proxyVideo.style.position = 'absolute';
+            proxyVideo.style.inset = '0';
+            proxyVideo.style.display = 'block';
+            proxyVideo.style.width = '100%';
+            proxyVideo.style.height = '100%';
+            proxyVideo.style.objectFit = getComputedStyle(sourceArt).objectFit || 'cover';
+            frame.appendChild(proxyVideo);
             document.body.appendChild(frame);
             targetArt.classList.add('is-arriving');
+
+            const syncProxyAndPlay = () => {
+              try { proxyVideo.currentTime = sourceVideo.currentTime; } catch (_) {}
+              proxyVideo.play().catch(() => {});
+            };
+            if (proxyVideo.readyState >= 1) syncProxyAndPlay();
+            else proxyVideo.addEventListener('loadedmetadata', syncProxyAndPlay, { once: true });
+            proxyVideo.play().catch(() => {});
+
             const transitionTiming = { duration: 1450, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' };
             const frameAnimation = frame.animate([
               { left: startRect.left + 'px', top: startRect.top + 'px', width: startRect.width + 'px', height: startRect.height + 'px' },
               { left: targetRect.left + 'px', top: targetRect.top + 'px', width: targetRect.width + 'px', height: targetRect.height + 'px' }
             ], transitionTiming);
-            frameAnimation.finished.then(() => {
+            const finishNativeTransition = () => {
               targetArt.appendChild(sourceVideo);
+              sourceVideo.muted = true;
+              sourceVideo.loop = true;
+              sourceVideo.playsInline = true;
+              if (sourceVideo.paused) sourceVideo.play().catch(() => {});
+              proxyVideo.pause();
+              proxyVideo.removeAttribute('src');
+              proxyVideo.load();
               frame.remove();
               targetArt.classList.remove('is-arriving');
-            }).catch(() => {
-              targetArt.appendChild(sourceVideo);
-              frame.remove();
-              targetArt.classList.remove('is-arriving');
-            });
+            };
+            frameAnimation.finished.then(finishNativeTransition).catch(finishNativeTransition);
             return;
           }
 
