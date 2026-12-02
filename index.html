@@ -94,10 +94,12 @@
     .rail.dragging { cursor: grabbing; scroll-behavior: auto; }
     .rail.is-transitioning { pointer-events: none; overflow-x: auto; overflow-y: hidden; }
     .rail.is-transitioning .project-card:not(.is-selected) {
-      transform: scale(.12); opacity: .48; filter: blur(.5px);
+      transform: scale(.12); opacity: 0; filter: blur(.5px);
       transition: transform .85s cubic-bezier(.65,0,.35,1), opacity .85s cubic-bezier(.65,0,.35,1), filter .85s cubic-bezier(.65,0,.35,1);
     }
-    .rail.is-transitioning .project-card.is-selected { opacity: 0; }
+    /* Keep the selected artwork visible and fixed while the surrounding cards disappear. */
+    .rail.is-transitioning .project-card.is-selected { opacity: 1; }
+    .rail.is-transitioning .project-card.is-selected.is-moving { opacity: 0; transition: opacity .12s ease; }
     .project-card {
       position: relative; flex: 0 0 auto; height: auto; align-self: center; min-width: 250px;
       border: 0; padding: 0; background: var(--bg); text-align: left;
@@ -1223,6 +1225,11 @@
         await new Promise(resolve => setTimeout(resolve, 850));
         rail.classList.add('is-transitioning');
         card.classList.add('is-selected');
+
+        // Let every surrounding card finish shrinking and fading before the
+        // selected artwork begins its move toward the project-page hero.
+        await new Promise(resolve => setTimeout(resolve, 900));
+        card.classList.add('is-moving');
         history.pushState({ project: id }, '', '#project/' + id);
         showOverlay(id, true, card);
 
