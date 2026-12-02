@@ -865,6 +865,9 @@ html, body { height: 100%; overflow: hidden; background: #2f2f2f; }
 .projects-window .rail { padding: 0 0 0 1.8cqw; gap: 1.13cqw; }
 .projects-window .project-card { width: var(--cardw); min-width: 190px; container-type: normal; }
 
+/* the window no longer has a transform, so it is not the containing block of fixed children any more */
+.projects-window .project-transition-frame { position: absolute; }
+
 /* card: tags / image / name+rule+text */
 .card-tags { display: block; height: 1.05cqw; margin: 0 0 .5cqw; font-size: clamp(11px, .64cqw, 17px); line-height: 1; letter-spacing: -.03em; font-weight: 300;
   color: rgba(255,255,255,.82); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
