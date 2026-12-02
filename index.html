@@ -1086,39 +1086,34 @@
           frame.style.width = startRect.width + 'px';
           frame.style.height = startRect.height + 'px';
 
-          // Native: animate a visual proxy from the card the user actually clicked.
-          // Keep the real player in its current rail card until the proxy reaches the
-          // hero, then move the original node. This prevents a blank selected clone
-          // when the live video belongs to a different copy of the infinite rail.
+          // Native: move the actual playing video node into the transition frame.
+          // Never clone a <video>: cloneNode() does not preserve its decoded frame,
+          // and after a return that can leave the proxy visually blank. The original
+          // card is remembered in nativeVideoReturnCard and receives this same node
+          // when the project closes.
           const sourceVideo = id === 'native'
-            ? (rail.querySelector('.project-card video.art-video'))
+            ? (rail.querySelector('.project-card video.art-video')
+                || body.querySelector('.project-hero video.art-video'))
             : null;
           if (sourceVideo) {
-            const proxyVideo = sourceVideo.cloneNode(true);
-            proxyVideo.removeAttribute('id');
-            proxyVideo.autoplay = true;
-            proxyVideo.muted = true;
-            proxyVideo.loop = true;
-            proxyVideo.playsInline = true;
-            proxyVideo.preload = 'auto';
-            proxyVideo.style.position = 'absolute';
-            proxyVideo.style.inset = '0';
-            proxyVideo.style.display = 'block';
-            proxyVideo.style.width = '100%';
-            proxyVideo.style.height = '100%';
-            proxyVideo.style.objectFit = getComputedStyle(sourceArt).objectFit || 'cover';
-            frame.appendChild(proxyVideo);
+            sourceVideo.pause();
+            sourceVideo.muted = true;
+            sourceVideo.loop = true;
+            sourceVideo.playsInline = true;
+            sourceVideo.style.position = 'absolute';
+            sourceVideo.style.inset = '0';
+            sourceVideo.style.display = 'block';
+            sourceVideo.style.width = '100%';
+            sourceVideo.style.height = '100%';
+            sourceVideo.style.objectFit = getComputedStyle(sourceArt).objectFit || 'cover';
+
+            // The frame starts at the clicked card's geometry, even if the live
+            // video node was returned to another copy of Native in the infinite rail.
+            frame.appendChild(sourceVideo);
             document.body.appendChild(frame);
             targetArt.classList.add('is-arriving');
 
-            const syncProxyAndPlay = () => {
-              try { proxyVideo.currentTime = sourceVideo.currentTime; } catch (_) {}
-              proxyVideo.play().catch(() => {});
-            };
-            if (proxyVideo.readyState >= 1) syncProxyAndPlay();
-            else proxyVideo.addEventListener('loadedmetadata', syncProxyAndPlay, { once: true });
-            proxyVideo.play().catch(() => {});
-
+            if (sourceVideo.paused) sourceVideo.play().catch(() => {});
             const transitionTiming = { duration: 1450, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' };
             const frameAnimation = frame.animate([
               { left: startRect.left + 'px', top: startRect.top + 'px', width: startRect.width + 'px', height: startRect.height + 'px' },
@@ -1126,13 +1121,16 @@
             ], transitionTiming);
             const finishNativeTransition = () => {
               targetArt.appendChild(sourceVideo);
+              sourceVideo.style.position = '';
+              sourceVideo.style.inset = '';
+              sourceVideo.style.display = '';
+              sourceVideo.style.width = '';
+              sourceVideo.style.height = '';
+              sourceVideo.style.objectFit = '';
               sourceVideo.muted = true;
               sourceVideo.loop = true;
               sourceVideo.playsInline = true;
               if (sourceVideo.paused) sourceVideo.play().catch(() => {});
-              proxyVideo.pause();
-              proxyVideo.removeAttribute('src');
-              proxyVideo.load();
               frame.remove();
               targetArt.classList.remove('is-arriving');
             };
