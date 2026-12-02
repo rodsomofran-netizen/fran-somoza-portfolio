@@ -653,7 +653,6 @@
       .portfolio-window .intro-line { padding:0 16px; }
       .home-hero { padding:28px 22px; }
       .home-hero-name { font-size:clamp(58px,16vw,110px); }
-      .home-back { right:16px; font-size:13px; }
     }
 
 
@@ -668,13 +667,8 @@
 </head>
 <body>
   <div class="home-stage">
-    <section class="home-hero" aria-label="Introduction">
-      <div class="home-hero-top"><span>FRAN SOMOZA</span><span>PORTFOLIO — 2026</span></div>
-      <div class="home-hero-main"><h1 class="home-hero-name">Fran<br>Somoza</h1><div class="home-hero-role">Visual Design&nbsp;&nbsp; / &nbsp;&nbsp;Art production</div></div>
-      <div class="home-hero-bottom"><span>Selected work · 2024—2026</span><span class="home-scroll-cue">Scroll to explore</span></div>
-    </section>
+    <section class="home-hero" aria-label="Home"></section>
     <div class="portfolio-window" id="portfolioWindow">
-      <button class="home-back" id="homeBack" type="button">← Back home</button>
       <header class="site-header">
     <div class="header-left">Fran Somoza<br><span class="subtle">2026</span></div>
     <div class="header-center">Visual Design&nbsp;&nbsp; / &nbsp;&nbsp;Art production</div>
@@ -1041,9 +1035,6 @@
       }
 
       backButton.addEventListener('click', closeProject);
-      document.getElementById('homeBack').addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
       overlay.addEventListener('scroll', () => {
         if (overlay.scrollTop > 24) overlay.classList.add('has-scrolled');
         else overlay.classList.remove('has-scrolled');
