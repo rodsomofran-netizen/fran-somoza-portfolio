@@ -94,8 +94,8 @@
     .rail.dragging { cursor: grabbing; scroll-behavior: auto; }
     .rail.is-transitioning { pointer-events: none; overflow-x: auto; overflow-y: hidden; }
     .rail.is-transitioning .project-card:not(.is-selected) {
-      transform: scale(.7); opacity: 0; filter: blur(2px);
-      transition: transform 1.35s cubic-bezier(.65,0,.35,1), opacity .95s cubic-bezier(.65,0,.35,1), filter .95s cubic-bezier(.65,0,.35,1);
+      transform: scale(.12); opacity: .48; filter: blur(.5px);
+      transition: transform .85s cubic-bezier(.65,0,.35,1), opacity .85s cubic-bezier(.65,0,.35,1), filter .85s cubic-bezier(.65,0,.35,1);
     }
     .rail.is-transitioning .project-card.is-selected { opacity: 0; }
     .project-card {
@@ -1209,45 +1209,24 @@
       async function openProject(id, card) {
         if (!projects[id] || isAnimating) return;
         isAnimating = true;
-        // Disable hover enlargement/overlap for the entire click-to-open sequence.
         rail.classList.add('is-clicking');
         lastScroll = rail.scrollLeft;
 
-        // Stop any wheel inertia so it cannot fight the programmatic alignment.
+        // Freeze the rail exactly where it is. The surrounding cards contract
+        // in place; the selected artwork remains still until the project canvas
+        // is ready, then travels directly to the hero on the right-hand side.
         if (wheelFrame !== null) cancelAnimationFrame(wheelFrame);
         wheelFrame = null;
         wheelTarget = rail.scrollLeft;
         rail.classList.remove('dragging');
 
-        // Add only enough temporary trailing space to let every selected image
-        // reach the exact same left edge as the first (Native) image.
-        const oldPaddingRight = rail.style.paddingRight;
-        const oldOverflowAnchor = rail.style.overflowAnchor;
-        rail.style.overflowAnchor = 'none';
-        rail.style.paddingRight = Math.max(0, rail.clientWidth - card.querySelector('.project-art').getBoundingClientRect().width) + 'px';
-        // Force the layout once, then calculate both ends from this stable layout.
-        void rail.offsetWidth;
-
-        const railRect = rail.getBoundingClientRect();
-        const imageRectBefore = card.querySelector('.project-art').getBoundingClientRect();
-        const targetScroll = rail.scrollLeft + imageRectBefore.left - railRect.left;
-
-        // The gallery moves once, continuously, to the selected card's final position.
-        await animateRailTo(targetScroll, 675);
-        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-
-        // Phase 2: use the same opening function and same image-to-hero
-        // transition as clicking Native in the first position.
+        await new Promise(resolve => setTimeout(resolve, 850));
         rail.classList.add('is-transitioning');
         card.classList.add('is-selected');
         history.pushState({ project: id }, '', '#project/' + id);
         showOverlay(id, true, card);
 
-        // Keep the temporary trailing space until the project is closed so
-        // the rail geometry cannot shift underneath the transition.
-        rail.dataset.previousPaddingRight = oldPaddingRight;
-        rail.dataset.previousOverflowAnchor = oldOverflowAnchor;
-        setTimeout(() => { isAnimating = false; }, 1700);
+        setTimeout(() => { isAnimating = false; }, 2450);
       }
 
       function closeVisual() {
@@ -1311,16 +1290,7 @@
 
       rail.querySelectorAll('.project-card').forEach(card => {
         card.addEventListener('click', () => {
-          if (card.dataset.loopClone === 'true') {
-            const original = originalCards.find(item => item.dataset.project === card.dataset.project);
-            if (!original) return;
-            // Recenter on the canonical card before its existing open transition.
-            rail.scrollLeft = original.offsetLeft;
-            wheelTarget = rail.scrollLeft;
-            openProject(original.dataset.project, original);
-          } else {
-            openProject(card.dataset.project, card);
-          }
+          openProject(card.dataset.project, card);
         });
       });
 
