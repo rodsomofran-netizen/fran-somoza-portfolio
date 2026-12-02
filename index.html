@@ -1043,9 +1043,14 @@
 
         const sourceArt = sourceCard ? sourceCard.querySelector('.project-art') : null;
         const startRect = sourceArt ? sourceArt.getBoundingClientRect() : null;
-        // If Native is opened directly (for example through a restored URL),
-        // there is no card video to transfer, so create the hero player once.
-        if (p.keepVideoFromCard && (!animateFromCard || !sourceArt || !sourceArt.querySelector('video.art-video'))) {
+        // Keep the live Native video available even when the user clicks a
+        // different infinite-rail clone from the one currently holding it.
+        const liveNativeVideo = p.keepVideoFromCard
+          ? rail.querySelector('.project-card video.art-video')
+          : null;
+        // If Native is opened directly and no rail card owns the live player,
+        // create a fallback player in the project hero.
+        if (p.keepVideoFromCard && (!animateFromCard || !sourceArt || !liveNativeVideo)) {
           const targetArt = body.querySelector('.project-hero .project-art');
           const fallbackVideo = document.createElement('video');
           fallbackVideo.className = 'art-video';
@@ -1080,7 +1085,9 @@
 
           // Native keeps the exact same video element alive from card to hero.
           // Moving this node (rather than cloning/recreating it) preserves its playback position.
-          const sourceVideo = id === 'native' ? sourceArt.querySelector('video.art-video') : null;
+          const sourceVideo = id === 'native'
+            ? (sourceArt.querySelector('video.art-video') || rail.querySelector('.project-card video.art-video'))
+            : null;
           if (sourceVideo) {
             frame.appendChild(sourceVideo);
             document.body.appendChild(frame);
