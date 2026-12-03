@@ -857,10 +857,9 @@ html, body { height: 100%; overflow: hidden; background: #2f2f2f; }
   font-size: clamp(13px, .78vw, 18px); letter-spacing: -.02em; color: #fff; }
 .desk-bar .subtle { color: rgba(255,255,255,.5); margin-left: .35em; }
 .projects-window { z-index: 5; left: 1.2vw; right: 1.2vw; top: 6.5vh; bottom: 0; border-radius: 1.25vw 1.25vw 0 0;
-  transform: none !important; visibility: visible !important; will-change: auto; --cardw: min(26.3cqw, calc((93.5vh - 245px) * .79)); }
+  --cardw: min(26.3cqw, calc((93.5vh - 245px) * .79)); }
 .window-bar { padding: 1.37cqw 2.25cqw 0 1.9cqw; font-size: clamp(15px, 1.13cqw, 34px); }
 .window-rule { margin: 0 3.2cqw 0 2cqw; }
-.window-back, .window-back:hover { cursor: default; opacity: 1; }
 .projects-window .portfolio { justify-content: flex-start; padding: 4.85cqw 0 0; }
 .projects-window .rail { padding: 0 0 0 1.8cqw; gap: 1.13cqw; }
 .projects-window .project-card { width: var(--cardw); min-width: 190px; container-type: normal; }
@@ -917,6 +916,114 @@ html.is-intro.intro-out .scene { pointer-events: none; }
 /* V38 — looping video as the desk behind the floating window */
 .desk-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: 0; pointer-events: none; background: #2f2f2f; }
 .desk-bar { z-index: 1; }
+/* V39 — desktop (video + icons), three windows that slide up from the bottom, About + CV pages */
+:root { --win-side: 1.2vw; }
+.projects-window { transition: transform 1.1s cubic-bezier(.16,.84,.24,1), visibility 0s linear 1.1s; left: var(--win-side); right: var(--win-side); }
+.projects-window.is-open { transform: none; visibility: visible; transition: transform 1.1s cubic-bezier(.16,.84,.24,1), visibility 0s; }
+.desk-window:not(.is-settled) { pointer-events: none; }
+.window-back { cursor: pointer; }
+.window-back:hover { opacity: .55; }
+
+/* desktop layer */
+.desk-top { position: absolute; z-index: 2; left: 0; right: 0; top: 5vh; height: 0; color: #2f2f2f; font-size: clamp(13px, .78vw, 20px); letter-spacing: -.01em; line-height: 1;
+  transition: opacity .5s ease; }
+.desk-name { position: absolute; left: 4.38vw; top: 0; transform: translateY(-50%); white-space: nowrap; }
+.desk-name .subtle { color: rgba(255,255,255,.62); margin-left: .25em; }
+.desk-contact { position: absolute; right: 3.36vw; top: 0; transform: translateY(-50%); display: inline-flex; align-items: center; gap: .4em; color: inherit; text-decoration: none; white-space: nowrap; }
+.desk-contact svg { width: .62em; height: .62em; }
+.desk-contact:hover { opacity: .6; }
+html.window-open .desk-top { opacity: 0; pointer-events: none; }
+.desk-icons { position: absolute; inset: 0; z-index: 1; }
+.desk-icon { position: absolute; left: calc(var(--x) - 7vw); top: calc(51.5% - 5.6vw); width: 14vw; height: 11.6vw; padding: 0; border: 0; background: none; cursor: pointer; color: #fff; font-family: inherit; border-radius: 1vw; -webkit-tap-highlight-color: transparent; }
+.desk-icon:focus-visible { outline: 2px solid rgba(255,255,255,.8); outline-offset: 2px; }
+.desk-icon img { position: absolute; left: 50%; top: calc(var(--iy) + 5.6vw); width: var(--iw); height: auto; transform: translateX(-50%); transition: transform .35s cubic-bezier(.2,.7,.2,1); user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.desk-icon span { position: absolute; left: 50%; top: calc(3.88vw + 5.6vw); transform: translateX(-50%); white-space: nowrap; font-size: .94vw; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; text-shadow: 0 1px 8px rgba(0,0,0,.28); pointer-events: none; }
+.desk-icon:hover img { transform: translateX(-50%) translateY(-.25vw) scale(1.045); }
+html.window-open .desk-icons { pointer-events: none; }
+
+/* shared window body (About / CV are absolutely laid out in window-width units: 1cqw = 1% of the window) */
+.win-body { position: absolute; inset: 0; overflow: auto; scrollbar-width: none; }
+.win-body::-webkit-scrollbar { display: none; }
+.win-canvas { position: relative; min-width: 0; }
+.win-canvas p, .win-canvas h2, .win-canvas h3, .win-canvas article { margin: 0; }
+.win-canvas > * , .cv-canvas .cv-head > *, .cv-canvas .cv-exp > *, .cv-canvas .cv-side > * { position: absolute; }
+.cv-head, .cv-exp, .cv-side { display: contents; }
+.win-canvas a { color: inherit; text-decoration: none; }
+
+.about-window { background: #e0e0e0; color: #141313; --bg: #e0e0e0; }
+.about-window .window-title, .about-window .window-back { color: rgba(20,19,19,.82); }
+.about-window .window-rule { background: rgba(20,19,19,.82); }
+.about-canvas { height: max(100%, 49cqw); }
+.about-text { font-weight: 400; letter-spacing: -.012em; z-index: 1; }
+.about-text p { margin: 0 0 31px; margin-bottom: 1.36cqw; }
+.about-text .ln { display: block; white-space: nowrap; }
+.about-photo { z-index: 0; position: absolute; right: 0; bottom: 0; top: 0; width: 48.6cqw; height: 100%; object-fit: cover; object-position: 50% 100%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%); mask-image: linear-gradient(90deg, transparent 0, #000 9%); }
+
+.cv-window { color: #fff; }
+.cv-canvas { height: max(100%, 47cqw); }
+.cv-name { font-weight: 700; letter-spacing: -.01em; white-space: nowrap; }
+.cv-name > * { display: block; }
+.cv-para { font-weight: 400; letter-spacing: -.005em; white-space: nowrap; color: #fff; }
+.cv-links { font-weight: 700; letter-spacing: -.01em; white-space: nowrap; color: #ffdd00; }
+.cv-links a { display: block; }
+.cv-links a:hover { opacity: .65; }
+.cv-links .ar { height: .92cqw; width: auto; margin-left: .05em; vertical-align: -.02em; }
+.cv-h { font-weight: 300; text-transform: uppercase; letter-spacing: -.01em; white-space: nowrap; }
+.cv-entry { white-space: nowrap; }
+.cv-entry > * { position: absolute; left: 0; }
+.cv-entry .d { font-weight: 300; letter-spacing: .005em; color: #919191; }
+.cv-entry .t { font-weight: 700; letter-spacing: -.01em; }
+.cv-entry .s { font-weight: 300; letter-spacing: -.005em; color: #858585; }
+.cv-entry .b { font-weight: 400; letter-spacing: -.005em; }
+.cv-name { left: 3.548cqw; top: 6.161cqw; font-size: 1.178cqw; line-height: 1.708cqw; }
+.cv-para { left: 21.901cqw; top: 6.43cqw; font-size: 0.823cqw; line-height: 1.051cqw; }
+.cv-links { left: 76.303cqw; top: 5.077cqw; font-size: 1.178cqw; line-height: 2.212cqw; }
+.cv-h { font-size: 2.116cqw; line-height: 1; }
+.cv-h-exp { left: 3.132cqw; top: 16.553cqw; }
+.cv-h-comp { left: 51.183cqw; top: 16.553cqw; }
+.cv-h-form { left: 51.27cqw; top: 26.89cqw; }
+.cv-h-lang { left: 51.27cqw; top: 33.548cqw; }
+.cv-entry.e0 { left: 3.241cqw; top: 21.463cqw; }
+.cv-entry.e1 { left: 25.011cqw; top: 21.463cqw; }
+.cv-entry.e2 { left: 3.241cqw; top: 29.785cqw; }
+.cv-entry.e3 { left: 25.011cqw; top: 29.785cqw; }
+.cv-entry.e4 { left: 3.241cqw; top: 38.108cqw; }
+.cv-entry.e5 { left: 25.011cqw; top: 38.108cqw; }
+.cv-entry .d { top: -0.144cqw; font-size: 0.762cqw; line-height: 0.92cqw; }
+.cv-entry .t { top: 1.208cqw; font-size: 1.117cqw; line-height: 1.314cqw; }
+.cv-entry .s { top: 2.67cqw; font-size: 0.999cqw; line-height: 1.183cqw; }
+.cv-entry .b { top: 4.213cqw; font-size: 0.705cqw; line-height: 0.832cqw; }
+.about-text { left: 8.454cqw; top: 13.051cqw; font-size: 0.999cqw; line-height: 1.358cqw; }
+
+@media (max-width: 800px) {
+  :root { --win-side: 3vw; }
+  .desk-top { top: 4vh; font-size: 14px; }
+  .desk-name { left: 5vw; } .desk-contact { right: 5vw; }
+  .desk-icon { left: calc(var(--x) - 15vw); top: calc(50% - 20vw); width: 30vw; height: 36vw; }
+  .desk-icon:nth-child(1) { --x: 20vw; --iw: 12vw !important; --iy: -14vw !important; }
+  .desk-icon:nth-child(2) { --x: 50vw; --iw: 14vw !important; --iy: -15.5vw !important; }
+  .desk-icon:nth-child(3) { --x: 80vw; --iw: 18vw !important; --iy: -12.5vw !important; }
+  .desk-icon img { top: calc(var(--iy) + 20vw); }
+  .desk-icon span { top: calc(6vw + 20vw); font-size: 3.2vw; }
+  .window-bar { font-size: 15px; }
+  .win-body { padding: 18vw 0 8vw; }
+  .win-canvas { height: auto !important; padding: 0 6vw; }
+  .win-canvas > *, .cv-canvas .cv-head > *, .cv-canvas .cv-exp > *, .cv-canvas .cv-side > * { position: static; }
+  .cv-head, .cv-exp, .cv-side { display: block; }
+  .win-canvas .cv-name { font-size: 20px; line-height: 1.5; } .cv-para { font-size: 15px; line-height: 1.45; margin: 18px 0 0; white-space: normal; }
+  .cv-para br { display: none; }
+  .cv-links { font-size: 20px; line-height: 2; margin: 18px 0 0; }
+  .cv-h { font-size: 30px; margin: 34px 0 8px; }
+  .cv-entry { margin: 18px 0; white-space: normal; }
+  .cv-entry > * { position: static; }
+  .cv-entry .d { font-size: 12px; display: block; } .cv-entry .t { font-size: 18px; margin: 2px 0; } .cv-entry .s { font-size: 15px; } .cv-entry .b { font-size: 13px; line-height: 1.4; margin-top: 6px; }
+  .about-text { font-size: 15px; line-height: 1.45; } .about-text p { margin-bottom: 1em; } .about-text .ln { display: inline; white-space: normal; }
+  .about-text .ln::after { content: " "; }
+  .about-photo { position: static; width: 100%; height: 70vw; margin-top: 8vw; mask-image: none; -webkit-mask-image: none; }
+  .about-canvas { padding: 0 6vw 0; }
+}
+
 </style>
   <link rel="preload" href="./assets/fonts/scto-grotesk-a-thin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/scto-grotesk-a-regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -930,13 +1037,42 @@ html.is-intro.intro-out .scene { pointer-events: none; }
   </div>
   <div class="scene" id="scene">
   <video class="desk-video" id="deskVideo" src="https://freight.cargo.site/t/original/i/W3258817228930848820503817835370/fs_v1-1080p.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
-  <div class="desk-bar">Fran Somoza <span class="subtle">2026</span></div>
+  <header class="desk-top">
+    <span class="desk-name">Fran Somoza <span class="subtle">2027</span></span>
+    <a class="desk-contact" href="mailto:fran.somo.rod@gmail.com">Get in touch <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 8.5 8.5 1.5M3 1.5h5.5V7" fill="none" stroke="currentColor" stroke-width=".9"/></svg></a>
+  </header>
+  <nav class="desk-icons" aria-label="Desktop">
+    <button class="desk-icon" type="button" data-window="aboutWindow" style="--x:36.02vw; --iw:4.97vw; --iy:-4.11vw"><img src="https://freight.cargo.site/t/original/i/U3260044349585800088652503143274/FSFSFS-copia-1.png" alt=""><span>About me.pdf</span></button>
+    <button class="desk-icon" type="button" data-window="cvWindow" style="--x:49.67vw; --iw:5.83vw; --iy:-4.93vw"><img src="https://freight.cargo.site/t/original/i/F3260044349604246832726212694890/Group-4.png" alt=""><span>CV.pdf</span></button>
+    <button class="desk-icon" type="button" data-window="projectsWindow" style="--x:63.83vw; --iw:7.43vw; --iy:-3.72vw"><img src="https://freight.cargo.site/t/original/i/N3260044349622693576799922246506/Group-8.png" alt=""><span>Selection Projects</span></button>
+  </nav>
 
-  <div class="projects-window" id="projectsWindow">
+  <div class="projects-window desk-window about-window" id="aboutWindow" inert aria-label="About me">
+    <header class="window-bar"><span class="window-title">About me</span><span class="window-rule" aria-hidden="true"></span><button class="window-back" type="button"><span aria-hidden="true">←</span> Back home</button></header>
+    <div class="win-body"><div class="win-canvas about-canvas">
+      <div class="about-text"><p><span class="ln">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas in gravida libero. Nulla in</span><span class="ln">suscipit mauris, non convallis massa. Vestibulum et commodo nisi. Aenean quis ligula eget urna</span><span class="ln">cursus tincidunt. Praesent euismod luctus pulvinar. Praesent posuere iaculis facilisis. Sed at</span><span class="ln">volutpat erat. Mauris urna tellus, dictum nec posuere sed, consectetur ut massa. Pellentesque</span><span class="ln">vitae tortor aliquet, fringilla sem vitae, convallis enim. Quisque ut lorem felis. Aenean faucibus,</span><span class="ln">erat quis efficitur feugiat, erat nisl interdum augue, interdum pellentesque lectus risus fringilla</span><span class="ln">orci. Nam bibendum laoreet elit, ac maximus est consequat sed.</span></p><p><span class="ln">Integer dictum magna ac scelerisque commodo. Pellentesque vitae neque vel turpis aliquet</span><span class="ln">fermentum. Vivamus eget ligula metus. Integer non tincidunt lorem. Lorem ipsum dolor sit amet,</span><span class="ln">consectetur adipiscing elit. Nam id ex suscipit, mollis tellus ut, luctus velit. Quisque hendrerit</span><span class="ln">sagittis orci id laoreet. Praesent et sodales leo. Integer commodo sed ante pellentesque</span><span class="ln">aliquam. Nulla facilisi. Proin ultricies orci eget purus faucibus hendrerit.</span></p><p><span class="ln">Suspendisse viverra odio arcu, ut sollicitudin lorem mollis vitae. Praesent egestas gravida dui a</span><span class="ln">venenatis. Mauris consequat bibendum massa, vel vestibulum tortor convallis in. Aliquam</span><span class="ln">suscipit justo id tellus laoreet egestas. Ut commodo lacinia magna, sed viverra erat consequat</span><span class="ln">et. Aenean vehicula mi dolor, eget iaculis dui tristique a. Etiam sit amet mollis turpis. Fusce</span><span class="ln">auctor vitae arcu eu sollicitudin. In ac velit non quam semper hendrerit eget sit amet velit.</span></p></div>
+      <img class="about-photo" src="https://freight.cargo.site/t/original/i/S3260044349641140320873631798122/xSin-ttulo-1-1.png" alt="Fran Somoza">
+    </div></div>
+  </div>
+
+  <div class="projects-window desk-window cv-window" id="cvWindow" inert aria-label="CV">
+    <header class="window-bar"><span class="window-title">CV</span><span class="window-rule" aria-hidden="true"></span><button class="window-back" type="button"><span aria-hidden="true">←</span> Back home</button></header>
+    <div class="win-body"><div class="win-canvas cv-canvas">
+      <div class="cv-head">
+        <div class="cv-name"><span>Fran Somoza</span><a href="mailto:fran.somo.rod@gmail.com">fran.somo.rod@gmail.com</a><span>@fs_sttudio</span><span>+34 665 979 625</span></div>
+        <p class="cv-para">Diseñador visual con experiencia en<br>identidad de marca, comunicación<br>gráfica y desarrollo de piezas para<br>entornos digitales e impresos.<br>Combino pensamiento visual, dirección<br>creativa y producción multidisciplinar.</p>
+        <div class="cv-links"><a href="#" data-cv-download>Download CV <svg class="ar" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 .5v12.5M1 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.15"/></svg></a><a href="mailto:fran.somo.rod@gmail.com">Get in touch</a><a href="https://www.instagram.com/fs_sttudio" target="_blank" rel="noopener">Social Media</a></div>
+      </div>
+      <div class="cv-exp"><h2 class="cv-h cv-h-exp">Experiencia</h2><article class="cv-entry e0"><span class="d">MARZO 2026 – ACTUALIDAD</span><h3 class="t">Fashion Graphic Designer</h3><p class="s">Hangzhou Baijia Fashion (Zara Circular)</p><p class="b">· Diseño gráfico para proyectos de Zara Circular womenswear<br>· Investigación visual y desarrollo de moodboards<br>· Desarrollo de recursos gráficos y comunicación visual.</p></article><article class="cv-entry e1"><span class="d">MARZO 2026 – ACTUALIDAD</span><h3 class="t">Fashion Graphic Designer</h3><p class="s">Hangzhou Baijia Fashion (Zara Circular)</p><p class="b">· Diseño gráfico para proyectos de Zara Circular womenswear<br>· Investigación visual y desarrollo de moodboards<br>· Desarrollo de recursos gráficos y comunicación visual.</p></article><article class="cv-entry e2"><span class="d">MARZO 2026 – ACTUALIDAD</span><h3 class="t">Fashion Graphic Designer</h3><p class="s">Hangzhou Baijia Fashion (Zara Circular)</p><p class="b">· Diseño gráfico para proyectos de Zara Circular womenswear<br>· Investigación visual y desarrollo de moodboards<br>· Desarrollo de recursos gráficos y comunicación visual.</p></article><article class="cv-entry e3"><span class="d">MARZO 2026 – ACTUALIDAD</span><h3 class="t">Fashion Graphic Designer</h3><p class="s">Hangzhou Baijia Fashion (Zara Circular)</p><p class="b">· Diseño gráfico para proyectos de Zara Circular womenswear<br>· Investigación visual y desarrollo de moodboards<br>· Desarrollo de recursos gráficos y comunicación visual.</p></article><article class="cv-entry e4"><span class="d">MARZO 2026 – ACTUALIDAD</span><h3 class="t">Fashion Graphic Designer</h3><p class="s">Hangzhou Baijia Fashion (Zara Circular)</p><p class="b">· Diseño gráfico para proyectos de Zara Circular womenswear<br>· Investigación visual y desarrollo de moodboards<br>· Desarrollo de recursos gráficos y comunicación visual.</p></article><article class="cv-entry e5"><span class="d">MARZO 2026 – ACTUALIDAD</span><h3 class="t">Fashion Graphic Designer</h3><p class="s">Hangzhou Baijia Fashion (Zara Circular)</p><p class="b">· Diseño gráfico para proyectos de Zara Circular womenswear<br>· Investigación visual y desarrollo de moodboards<br>· Desarrollo de recursos gráficos y comunicación visual.</p></article></div>
+      <div class="cv-side"><h2 class="cv-h cv-h-comp">Competencias</h2><h2 class="cv-h cv-h-form">Formación</h2><h2 class="cv-h cv-h-lang">Idiomas</h2></div>
+    </div></div>
+  </div>
+
+  <div class="projects-window desk-window" id="projectsWindow" inert>
   <header class="window-bar">
     <span class="window-title">Selected projects</span>
     <span class="window-rule" aria-hidden="true"></span>
-    <button class="window-back" id="backHome" type="button" disabled aria-disabled="true" tabindex="-1"><span aria-hidden="true">←</span> Back home</button>
+    <button class="window-back" id="backHome" type="button"><span aria-hidden="true">←</span> Back home</button>
   </header>
 
   <main class="portfolio" id="portfolio">
@@ -1040,13 +1176,38 @@ html.is-intro.intro-out .scene { pointer-events: none; }
       positionInfiniteRail();
       window.addEventListener('resize', positionInfiniteRail);
 
-      // The projects window is fixed and always open: there is no home to go back to.
-      let winP = 1, winTarget = 1, railLockUntil = 0;
-      const windowOpen = () => true;
+      // ------------------------------------------------------------------
+      // Desktop windows (About / CV / Projects): each slides up from the bottom
+      // when its icon is clicked, and slides back down with "Back home".
+      // ------------------------------------------------------------------
+      let railLockUntil = 0;
+      let openWin = null, settleTimer = null;
+      const rootEl = document.documentElement;
+      const windowOpen = () => openWin === windowEl;
       const windowBusy = () => activeId || closingSequence || isAnimating;
-      const setWindowTarget = () => {};
-      const applyWindow = () => {};
-      window.addEventListener('wheel', event => { if (!event.target.closest || !event.target.closest('#rail, .project-overlay')) event.preventDefault(); }, { passive: false });
+      const setWindowTarget = v => { if (!v) closeDeskWindow(); };
+      function openDeskWindow(w, instant = false) {
+        if (!w || openWin) return;
+        openWin = w; clearTimeout(settleTimer);
+        w.removeAttribute('inert');
+        if (instant) { w.style.transition = 'none'; }
+        w.classList.add('is-open');
+        rootEl.classList.add('window-open');
+        if (instant) { void w.offsetWidth; w.style.transition = ''; w.classList.add('is-settled'); }
+        else settleTimer = setTimeout(() => w.classList.add('is-settled'), 1100);
+        if (w === windowEl) positionInfiniteRail();
+      }
+      function closeDeskWindow() {
+        const w = openWin;
+        if (!w || windowBusy()) return;
+        openWin = null; clearTimeout(settleTimer);
+        w.classList.remove('is-open', 'is-settled');
+        rootEl.classList.remove('window-open');
+        settleTimer = setTimeout(() => { if (!openWin) w.setAttribute('inert', ''); }, 1150);
+      }
+      document.querySelectorAll('.desk-icon').forEach(btn => btn.addEventListener('click', () => openDeskWindow(document.getElementById(btn.dataset.window))));
+      document.querySelectorAll('.window-back').forEach(btn => btn.addEventListener('click', closeDeskWindow));
+      window.addEventListener('wheel', event => { if (!event.target.closest || !event.target.closest('#rail, .project-overlay, .win-body')) event.preventDefault(); }, { passive: false });
       // ------------------------------------------------------------------
       // Intro: the logo video plays ONCE on every load / refresh, then the
       // window falls in from the top. Skipped with ?nointro or reduced motion.
@@ -1601,7 +1762,7 @@ html.is-intro.intro-out .scene { pointer-events: none; }
 
       window.addEventListener('keydown', event => {
         if (event.key === 'Escape' && activeId) closeProject();
-        else if (event.key === 'Escape' && windowOpen() && !windowBusy()) setWindowTarget(0);
+        else if (event.key === 'Escape' && openWin && !windowBusy()) closeDeskWindow();
         if (!activeId && windowOpen() && event.key === 'ArrowRight') rail.scrollBy({ left: 420, behavior: 'smooth' });
         if (!activeId && windowOpen() && event.key === 'ArrowLeft') rail.scrollBy({ left: -420, behavior: 'smooth' });
         if (!activeId && !windowOpen() && !windowBusy() && (event.key === 'ArrowDown' || event.key === 'PageDown')) setWindowTarget(1);
@@ -1672,7 +1833,7 @@ html.is-intro.intro-out .scene { pointer-events: none; }
       // Direct project links also work when loaded or refreshed.
       const initial = location.hash.match(/^#project\/([^/]+)$/);
       if (initial && projects[initial[1]]) {
-        winP = winTarget = 1; applyWindow();
+        openDeskWindow(windowEl, true);
         introDone.then(() => showOverlay(initial[1], false, null));
       }
     })();
