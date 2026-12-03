@@ -1050,6 +1050,13 @@ html.is-intro.intro-out .desk-top { transition: opacity .9s ease 1.45s; }
 
 .desk-warp { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .35s ease; will-change: transform, opacity; transform: scale(1.1); }
 .desk-video { transform: scale(1.1); }
+
+/* V42: About / CV text appears line by line, top to bottom, once the window is ~1/3 in */
+.desk-window .rv { opacity: 0; transform: translate3d(0, .7em, 0); transition: opacity .3s ease, transform .3s ease; }
+.desk-window.is-open .rv { opacity: 1; transform: none; transition: opacity .6s ease var(--rd, 0s), transform .85s cubic-bezier(.2,.8,.25,1) var(--rd, 0s); }
+.cv-window .ln2 { display: block; white-space: nowrap; }
+/* project gallery: slower, softer reveal */
+#projectOverlay.native-project-active .project-gallery > .project-art { transition: opacity 2s ease, transform 2.2s cubic-bezier(.22,.7,.2,1); }
 </style>
   <link rel="preload" href="./assets/fonts/scto-grotesk-a-thin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/scto-grotesk-a-regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -1212,8 +1219,32 @@ html.is-intro.intro-out .desk-top { transition: opacity .9s ease 1.45s; }
       const windowOpen = () => openWin === windowEl;
       const windowBusy = () => activeId || closingSequence || isAnimating;
       const setWindowTarget = v => { if (!v) closeDeskWindow(); };
+      // About / CV: every line is tagged once, then given a delay by its position (top to bottom, left to right).
+      const rvPrepared = new Set();
+      function prepareReveal(w) {
+        if (w.id !== 'aboutWindow' && w.id !== 'cvWindow') return;
+        if (!rvPrepared.has(w.id)) {
+          rvPrepared.add(w.id);
+          const desktop = matchMedia('(min-width: 801px)').matches;
+          if (w.id === 'cvWindow' && desktop) w.querySelectorAll('.cv-para, .cv-entry .b').forEach(p => {
+            p.innerHTML = p.innerHTML.split('<br>').map(l => '<span class="ln2">' + l + '</span>').join('');
+          });
+          const sel = w.id === 'aboutWindow' ? '.about-text .ln'
+            : '.cv-name > *, .cv-links a, .cv-h, .cv-entry .d, .cv-entry .t, .cv-entry .s' + (desktop ? ', .ln2' : ', .cv-para, .cv-entry .b');
+          w.querySelectorAll(sel).forEach(el => el.classList.add('rv'));
+        }
+        const items = [...w.querySelectorAll('.rv')].map(el => { const r = el.getBoundingClientRect(); return { el, y: r.top, x: r.left }; });
+        items.sort((a, b) => a.y - b.y || a.x - b.x);
+        let row = -1, lastY = -1e9;
+        items.forEach(it => { if (it.y - lastY > 5) { row++; lastY = it.y; } it.row = row; });
+        const step = Math.min(.04, .95 / Math.max(1, row));
+        items.forEach(it => it.el.style.setProperty('--rd', (.08 + it.row * step + (it.x > innerWidth * .5 ? .03 : 0)).toFixed(3) + 's'));
+      }
+      ['aboutWindow', 'cvWindow'].forEach(id => { const w = document.getElementById(id); if (w) prepareReveal(w); });   // tag the lines now so they start hidden
       function openDeskWindow(w, instant = false) {
         if (!w || openWin) return;
+        prepareReveal(w); void w.offsetWidth;   // flush the hidden starting state so the lines really fade in
+
         openWin = w; clearTimeout(settleTimer);
         w.removeAttribute('inert');
         if (instant) { w.style.transition = 'none'; }
@@ -1375,15 +1406,19 @@ html.is-intro.intro-out .desk-top { transition: opacity .9s ease 1.45s; }
             rows.forEach(row => {
               row.items.sort((a, b) => b.getBoundingClientRect().right - a.getBoundingClientRect().right);
               row.items.forEach((item, index) => {
-                item.style.transitionDelay = `${index * 110}ms`;
+                item._row = row.items; item._idx = index;
               });
             });
 
             revealObserver = new IntersectionObserver((entries, observer) => {
               entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                  entry.target.classList.add('is-revealed');
-                  observer.unobserve(entry.target);
+                  const group = entry.target._row || [entry.target];
+                  group.forEach((it, k) => {
+                    it.style.transitionDelay = (320 + k * 420) + 'ms';
+                    it.classList.add('is-revealed');
+                    observer.unobserve(it);
+                  });
                 }
               });
             }, {
