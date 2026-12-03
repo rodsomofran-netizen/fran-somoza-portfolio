@@ -1057,6 +1057,8 @@ html.is-intro.intro-out .desk-top { transition: opacity .9s ease 1.45s; }
 .cv-window .ln2 { display: block; white-space: nowrap; }
 /* project gallery: slower, softer reveal */
 #projectOverlay.native-project-active .project-gallery > .project-art { transition: opacity 2s ease, transform 2.2s cubic-bezier(.22,.7,.2,1); }
+
+::highlight(untyped) { color: transparent; text-shadow: none; text-decoration-color: transparent; }
 </style>
   <link rel="preload" href="./assets/fonts/scto-grotesk-a-thin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/scto-grotesk-a-regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -1221,7 +1223,7 @@ html.is-intro.intro-out .desk-top { transition: opacity .9s ease 1.45s; }
       const setWindowTarget = v => { if (!v) closeDeskWindow(); };
       // About / CV: every line is tagged once, then given a delay by its position (top to bottom, left to right).
       const rvPrepared = new Set();
-      function prepareReveal(w) {
+      function prepareReveal(w) {   // (fallback only)
         if (w.id !== 'aboutWindow' && w.id !== 'cvWindow') return;
         if (!rvPrepared.has(w.id)) {
           rvPrepared.add(w.id);
@@ -1240,10 +1242,61 @@ html.is-intro.intro-out .desk-top { transition: opacity .9s ease 1.45s; }
         const step = Math.min(.04, .95 / Math.max(1, row));
         items.forEach(it => it.el.style.setProperty('--rd', (.08 + it.row * step + (it.x > innerWidth * .5 ? .03 : 0)).toFixed(3) + 's'));
       }
-      ['aboutWindow', 'cvWindow'].forEach(id => { const w = document.getElementById(id); if (w) prepareReveal(w); });   // tag the lines now so they start hidden
+      // ------------------------------------------------------------------
+      // About / CV text is "typed" paragraph by paragraph. Text that has not been typed yet is
+      // painted transparent through the CSS Custom Highlight API, so the layout never moves.
+      // (Browsers without that API fall back to the line-by-line fade above.)
+      // ------------------------------------------------------------------
+      const TYPE_OK = !!(window.CSS && CSS.highlights && window.Highlight);
+      const untyped = TYPE_OK ? new Highlight() : null;
+      if (TYPE_OK) CSS.highlights.set('untyped', untyped);
+      const typeGroups = {};
+      function getTypeGroups(w) {
+        if (typeGroups[w.id]) return typeGroups[w.id];
+        const sel = w.id === 'aboutWindow' ? '.about-text p' : '.cv-name, .cv-para, .cv-links, .cv-h, .cv-entry';
+        const groups = [...w.querySelectorAll(sel)].map(el => {
+          const nodes = [], tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+          for (let n = tw.nextNode(); n; n = tw.nextNode()) if (n.nodeValue.length) nodes.push(n);
+          const lens = nodes.map(n => n.nodeValue.length);
+          return { el, nodes, lens, total: lens.reduce((a, b) => a + b, 0), range: new Range() };
+        }).filter(g => g.total);
+        return (typeGroups[w.id] = groups);
+      }
+      const hideGroup = g => { g.range.setStart(g.nodes[0], 0); g.range.setEnd(g.nodes[g.nodes.length - 1], g.lens[g.lens.length - 1]); untyped.add(g.range); };
+      if (TYPE_OK) ['aboutWindow', 'cvWindow'].forEach(id => { const w = document.getElementById(id); if (w) getTypeGroups(w).forEach(hideGroup); });
+      else ['aboutWindow', 'cvWindow'].forEach(id => { const w = document.getElementById(id); if (w) prepareReveal(w); });
+      const CPS = 650;                                               // characters per second
+      function startTyping(w) {
+        if (!TYPE_OK) { prepareReveal(w); void w.offsetWidth; return; }
+        if (w.id !== 'aboutWindow' && w.id !== 'cvWindow') return;
+        cancelAnimationFrame(w._typeRaf);
+        const G = getTypeGroups(w); G.forEach(hideGroup);
+        // schedule: top to bottom; items on the same row (columns) type together; each paragraph overlaps the next a little
+        const info = G.map(g => { const r = g.el.getBoundingClientRect(); return { g, y: r.top, x: r.left }; }).sort((a, b) => a.y - b.y || a.x - b.x);
+        let cursor = .1, prev = null;
+        info.forEach(it => {
+          it.dur = Math.max(.22, Math.min(.9, it.g.total / CPS));
+          if (prev && Math.abs(it.y - prev.y) < 40) it.start = prev.start; else { it.start = cursor; }
+          cursor = Math.max(cursor, it.start + it.dur * (w.id === 'aboutWindow' ? 1 : .6)); prev = it;
+        });
+        const t0 = performance.now();
+        const at = (g, n) => { let i = 0; while (i < g.lens.length - 1 && n > g.lens[i]) { n -= g.lens[i]; i++; } return [g.nodes[i], Math.min(n, g.lens[i])]; };
+        const step = now => {
+          const t = (now - t0) / 1000; let pending = 0;
+          info.forEach(it => {
+            if (it.done) return;
+            const p = (t - it.start) / it.dur;
+            if (p >= 1) { untyped.delete(it.g.range); it.done = true; return; }
+            pending++;
+            if (p > 0) { const [nd, off] = at(it.g, Math.floor(p * it.g.total)); it.g.range.setStart(nd, off); }
+          });
+          if (pending) w._typeRaf = requestAnimationFrame(step);
+        };
+        w._typeRaf = requestAnimationFrame(step);
+      }
       function openDeskWindow(w, instant = false) {
         if (!w || openWin) return;
-        prepareReveal(w); void w.offsetWidth;   // flush the hidden starting state so the lines really fade in
+        startTyping(w);
 
         openWin = w; clearTimeout(settleTimer);
         w.removeAttribute('inert');
