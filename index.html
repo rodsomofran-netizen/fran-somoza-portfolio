@@ -1872,14 +1872,14 @@ html.is-intro.intro-out .desk-top { transition: opacity .9s ease 1.45s; }
         if (!v || !matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         const cv = document.createElement('canvas'), tmp = document.createElement('canvas');
         cv.className = 'desk-warp'; cv.setAttribute('aria-hidden', 'true'); v.after(cv);
-        const W = 320, H = 154, GX = 40, GY = 20; cv.width = W; cv.height = H;
-        const g = cv.getContext('2d');
+        const W = 480, H = 230, GX = 64, GY = 32; tmp.width = W; tmp.height = H; cv.width = 128; cv.height = 62;
+        const g = tmp.getContext('2d'), gd = cv.getContext('2d'); gd.imageSmoothingQuality = 'high';
         let e = 0, lx = null, ly = null, px = 0, py = 0, tx = 0, ty = 0, ph = 0, last = 0, raf = 0;
         // Soft, abstract flow-field: a coarse mesh of the video is nudged by slow swirling fields in both axes.
         const draw = () => {
           const vw = v.videoWidth, vh = v.videoHeight; if (!vw || v.readyState < 2) return false;
           const k = Math.max(W / vw, H / vh), sw = W / k, sh = H / k, sx = (vw - sw) / 2, sy = (vh - sh) / 2;
-          const A = e * 4.2, cw = W / GX, ch = H / GY;
+          const A = e * 6.3, cw = W / GX, ch = H / GY;
           g.clearRect(0, 0, W, H);
           for (let j = 0; j < GY; j++) for (let i = 0; i < GX; i++) {
             const x = i * cw, y = j * ch;
@@ -1887,6 +1887,7 @@ html.is-intro.intro-out .desk-top { transition: opacity .9s ease 1.45s; }
             const dy = A * (Math.cos(y * .026 - ph * .8 + Math.sin(x * .03 - ph * .5) * 1.8) + .6 * Math.sin(x * .019 + ph * .65 + y * .014));
             g.drawImage(v, sx + sw * i / GX, sy + sh * j / GY, sw / GX, sh / GY, x + dx - 1, y + dy - 1, cw + 2, ch + 2);
           }
+          gd.drawImage(tmp, 0, 0, W, H, 0, 0, cv.width, cv.height);   // down-scaling = free extra blur; the browser's smooth upscale does the rest
           return true;
         };
         const tick = now => {
