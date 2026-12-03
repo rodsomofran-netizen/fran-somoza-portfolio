@@ -1031,6 +1031,10 @@ html.window-open .desk-icons { pointer-events: none; }
   .about-canvas { padding: 0 6vw 0; }
 }
 
+
+/* V40: no visible scrollbars inside the windows / project pages */
+.project-overlay, .projects-window, .projects-window * { scrollbar-width: none; -ms-overflow-style: none; }
+.project-overlay::-webkit-scrollbar, .projects-window *::-webkit-scrollbar, .projects-window::-webkit-scrollbar { display: none; width: 0; height: 0; }
 </style>
   <link rel="preload" href="./assets/fonts/scto-grotesk-a-thin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/scto-grotesk-a-regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -1839,21 +1843,44 @@ html.window-open .desk-icons { pointer-events: none; }
 
 
       // ------------------------------------------------------------------
-      // The four artwork files are told apart by what they look like (not by
-      // the order of their links): the biggest picture is the portrait for the
-      // About page, the landscape one is the folder, the other is the PDF icon.
+      // The four artwork files are told apart by their CONTENT (pixels), not by
+      // the order of their links: blue = folder; darkest opaque picture = the
+      // portrait (goes inside About me); of the two light icons, the portrait-
+      // shaped one is the PDF and the squarer one is the FS logo.
+      // Falls back to a shape guess if the browser cannot read the pixels.
       // ------------------------------------------------------------------
       (() => {
-        const FS = 'https://freight.cargo.site/t/original/i/U3260044349585800088652503143274/FSFSFS-copia-1.png', CANDIDATES = ['https://freight.cargo.site/t/original/i/F3260044349604246832726212694890/Group-4.png', 'https://freight.cargo.site/t/original/i/N3260044349622693576799922246506/Group-8.png', 'https://freight.cargo.site/t/original/i/S3260044349641140320873631798122/xSin-ttulo-1-1.png'];
-        const load = url => new Promise(res => { const im = new Image(); im.onload = () => res({ url, w: im.naturalWidth, h: im.naturalHeight }); im.onerror = () => res({ url, w: 0, h: 0 }); im.src = url; });
-        Promise.all(CANDIDATES.map(load)).then(list => {
-          if (list.some(i => !i.w)) return;                                   // something failed to load: keep the default links
-          const face = list.reduce((a, b) => (b.w * b.h > a.w * a.h ? b : a));
-          const rest = list.filter(i => i !== face);
-          const folder = rest.find(i => i.w / i.h > 1.05) || rest[1];
-          const pdf = rest.find(i => i !== folder);
-          const set = (slot, url) => document.querySelectorAll('[data-slot="' + slot + '"]').forEach(el => { if (el.getAttribute('src') !== url) el.src = url; });
-          set('about', FS); set('cv', pdf.url); set('projects', folder.url); set('face', face.url);
+        const URLS = ['https://freight.cargo.site/t/original/i/U3260044349585800088652503143274/FSFSFS-copia-1.png', 'https://freight.cargo.site/t/original/i/F3260044349604246832726212694890/Group-4.png', 'https://freight.cargo.site/t/original/i/N3260044349622693576799922246506/Group-8.png', 'https://freight.cargo.site/t/original/i/S3260044349641140320873631798122/xSin-ttulo-1-1.png'];
+        const set = (slot, url) => document.querySelectorAll('[data-slot="' + slot + '"]').forEach(el => { if (el.getAttribute('src') !== url) el.src = url; });
+        const load = (url, cors) => new Promise(res => { const im = new Image(); if (cors) im.crossOrigin = 'anonymous'; im.onload = () => res(im); im.onerror = () => res(null); im.src = url; });
+        const stats = (im, url) => {
+          const c = document.createElement('canvas'), N = 48; c.width = c.height = N;
+          const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, N, N);
+          const d = x.getImageData(0, 0, N, N).data; let op = 0, blue = 0, lum = 0, n = 0;
+          for (let i = 0; i < d.length; i += 4) { n++; if (d[i+3] < 40) continue; op++; lum += .3*d[i] + .59*d[i+1] + .11*d[i+2]; if (d[i+2] > d[i] + 40 && d[i+2] > 120) blue++; }
+          return { url, w: im.naturalWidth, h: im.naturalHeight, opaque: op / n, blue: op ? blue / op : 0, lum: op ? lum / op : 0 };
+        };
+        const assign = (folder, face, pdf, fs) => { set('projects', folder.url); set('face', face.url); set('cv', pdf.url); set('about', fs.url); };
+        Promise.all(URLS.map(u => load(u, true))).then(ims => {
+          if (ims.every(Boolean)) {
+            try {
+              const L = ims.map((im, i) => stats(im, URLS[i]));
+              const folder = L.reduce((a, b) => b.blue > a.blue ? b : a);
+              const rest = L.filter(i => i !== folder);
+              const face = rest.reduce((a, b) => (b.lum - 60 * b.opaque) < (a.lum - 60 * a.opaque) ? b : a);
+              const two = rest.filter(i => i !== face);
+              const pdf = two[0].opaque > two[1].opaque ? two[0] : two[1];   // the document sheet is a solid shape, the logo is sparse letters
+              assign(folder, face, pdf, two.find(i => i !== pdf));
+              return;
+            } catch (e) { /* pixels unreadable: fall through */ }
+          }
+          return Promise.all(URLS.map(u => load(u, false))).then(pl => {
+            if (!pl.every(Boolean)) return;
+            const L = pl.map((im, i) => ({ url: URLS[i], w: im.naturalWidth, h: im.naturalHeight }));
+            const face = L.reduce((a, b) => (b.w * b.h > a.w * a.h ? b : a));
+            const rest = L.filter(i => i !== face).sort((a, b) => b.w / b.h - a.w / a.h);
+            assign(rest[0], face, rest[2], rest[1]);
+          });
         });
       })();
 
