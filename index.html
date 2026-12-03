@@ -1097,7 +1097,9 @@ html.is-intro.intro-out .desk-top { transition: opacity .9s ease 1.45s; }
 <script>
   try { if (!/nointro/.test(location.search) && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-intro'); } catch (e) {}
 </script>
-  <script>window.va = window.va || function () { (window.va.q = window.va.q || []).push(arguments); };</script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
