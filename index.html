@@ -4,10 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#141313">
-  <link rel="icon" href="/favicon.ico?v=2" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
-  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=2">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+  <link rel="icon" type="image/png" href="/favicon1.png?v=3">
   <title>Fran Somoza — Selected Projects · v31</title>
   <meta name="description" content="Selected projects by Fran Somoza.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1045,18 +1042,20 @@ html.is-intro.intro-out .desk-top { transition: opacity .9s ease 1.45s; }
 .cv-canvas .fsc { font-weight: 300; color: #858585; font-size: calc(1.078 * var(--cu)); line-height: calc(1.402 * var(--cu)); }
 .cv-canvas .ln { font-weight: 700; font-size: calc(1.051 * var(--cu)); line-height: calc(1.314 * var(--cu)); letter-spacing: -.01em; }
 .cv-canvas .ln.val { font-weight: 300; color: #8a8a8a; }
-/* pink pill buttons */
-.cv-canvas .pill { display: flex; align-items: center; justify-content: center; width: calc(11.082 * var(--cu)); height: calc(2.19 * var(--cu)); border: 0; border-radius: 999px; background: #b28baa; color: #fff; font: inherit; font-weight: 700; font-size: calc(1.126 * var(--cu)); line-height: 1; letter-spacing: -.005em; cursor: pointer; padding: 0 0 0 calc(.4 * var(--cu)); transition: background-color .25s ease, color .25s ease; }
+/* pink pill buttons: the shape curtains in after the text, then the label curtains in */
+.cv-canvas .pill { display: flex; align-items: center; justify-content: center; width: calc(11.082 * var(--cu)); height: calc(2.19 * var(--cu)); border: 0; border-radius: 999px; background: #b28baa; color: #fff; font: inherit; font-weight: 700; font-size: calc(1.126 * var(--cu)); line-height: 1; letter-spacing: -.005em; cursor: pointer; padding: 0; transition: background-color .25s ease, color .25s ease; clip-path: inset(0 0 100% 0); }
+.desk-window.is-open .cv-canvas .pill { clip-path: inset(0 0 0 0); transition: clip-path .85s cubic-bezier(.65,0,.35,1) var(--pd, 0s), background-color .25s ease, color .25s ease; }
 .cv-canvas .pill:hover, .cv-canvas .pill:focus-visible { background: #ffc1ec; color: #141313; }
-.cv-canvas .pill > .cm { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
-.cv-canvas .pill .lb, .cv-canvas .pill .em { display: inline-flex; align-items: center; justify-content: center; }
+.cv-canvas .pill > .cm { position: relative; width: 100%; height: 100%; }
+.cv-canvas .pill .lb, .cv-canvas .pill .em { position: absolute; inset: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: center; transition: opacity .4s ease; }
+.cv-canvas .pill .lb { padding-left: calc(.4 * var(--cu)); }
 .cv-canvas .pill .ar { height: .74em; width: auto; flex: none; margin-left: .3em; }
-.cv-canvas .pill .em { display: none; flex-direction: column; gap: .02em; line-height: 1.05; }
-.cv-canvas .pill .em b { font-weight: 700; font-size: .6em; }
-.cv-canvas .pill .em i { font-style: normal; font-weight: 300; font-size: .46em; opacity: .9; letter-spacing: .04em; }
-.cv-canvas .pill.is-copied .lb { display: none; }
-.cv-canvas .pill.is-copied .em { display: flex; }
-.cv-canvas .pill.is-copied .cm { flex-direction: column; }
+.cv-canvas .pill .em { opacity: 0; font-size: .615em; letter-spacing: -.005em; }
+.cv-canvas .pill.is-copied { background: #feb9e9; color: #141313; }
+.cv-canvas .pill.is-copied .lb { opacity: 0; }
+.cv-canvas .pill.is-copied .em { opacity: 1; }
+.cv-canvas .cv-note { width: calc(11.082 * var(--cu)); box-sizing: border-box; padding-right: calc(0.876 * var(--cu)); text-align: right; text-transform: uppercase; font-weight: 300; font-size: calc(0.526 * var(--cu)); line-height: 1; letter-spacing: .02em; color: #feb9e9; opacity: 0; transition: opacity .8s ease; pointer-events: none; }
+.cv-canvas .cv-note.is-on { opacity: 1; transition: opacity .45s ease; }
 .desk-window .rvl { clip-path: inset(0 100% 0 0); }
 .desk-window .rvl.vr { clip-path: inset(0 0 100% 0); }
 .desk-window.is-open .rvl { clip-path: inset(0 0 0 0); transition: clip-path .9s cubic-bezier(.65,0,.35,1) var(--rd, 0s); }
@@ -1065,7 +1064,9 @@ html.is-intro.intro-out .desk-top { transition: opacity .9s ease 1.45s; }
   .desk-window .rv { overflow: visible; }
   .desk-window .rv > .cm { display: inline; transform: none; clip-path: none; opacity: 0; transition: opacity .5s ease var(--rd, 0s); }
   .desk-window.is-open .rv > .cm { opacity: 1; transform: none; clip-path: none; transition: opacity .5s ease var(--rd, 0s); }
-  .cv-canvas .pill > .cm { display: flex; }
+  .cv-canvas .pill { clip-path: none !important; }
+  .cv-canvas .pill > .cm { display: block; }
+  .cv-canvas .cv-note { position: static; width: 100%; max-width: 280px; margin-top: 6px; }
   .cx-s, .cx-e, .cx-f, .cx-col, .cx-row { display: block; }
   .cx-para { display: block; margin: 0; }
   .cv-canvas .cx { position: static; white-space: normal; }
@@ -1136,9 +1137,10 @@ html.is-intro.intro-out .desk-top { transition: opacity .9s ease 1.45s; }
 <span class="cx cx-t para" style="--x:5.711;--y:12.699;--w:24.748">explorar nuevas posibilidades visuales y enriquecer </span>
 <span class="cx cx-t para last" style="--x:5.711;--y:13.988;--w:24.748">los flujos de trabajo creativos.</span>
 </p>
-<a class="cx cx-t pill" style="--x:33.29;--y:5.212" href="./assets/FRAN_SOMOZA_CV_26_ES.pdf" download="FRAN_SOMOZA_CV_26_ES.pdf" data-cv-download>Download CV <svg class="ar" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 1v15M1.6 10.6 7 16l5.4-5.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a>
-<a class="cx cx-t pill" style="--x:33.29;--y:8.41" href="https://www.instagram.com/fs_sttudio" target="_blank" rel="noopener">Social Media <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a>
-<button class="cx cx-t pill" style="--x:33.29;--y:11.608" type="button" data-cv-copy aria-live="polite"><span class="lb">Get in touch <svg class="ar" viewBox="0 0 18 14" aria-hidden="true"><path d="M17 7H2M7.4 1.6 2 7l5.4 5.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span><span class="em"><b>fran.somo.rod@gmail.com</b><i>Copied</i></span></button>
+<a class="cx cx-t pill" style="--x:33.29;--y:5.212" href="./assets/FRAN_SOMOZA_CV_26_ES.pdf" download="FRAN_SOMOZA_CV_26_ES.pdf" data-cv-download><span class="lb">Download CV <svg class="ar" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 1v15M1.6 10.6 7 16l5.4-5.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></a>
+<a class="cx cx-t pill" style="--x:33.29;--y:8.41" href="https://www.instagram.com/fs_sttudio" target="_blank" rel="noopener"><span class="lb">Social Media <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></a>
+<button class="cx cx-t pill" style="--x:33.29;--y:11.608" type="button" data-cv-copy aria-label="Get in touch: copy e-mail"><span class="lb">Get in touch <svg class="ar" viewBox="0 0 18 14" aria-hidden="true"><path d="M17 7H2M7.4 1.6 2 7l5.4 5.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span><span class="em">Fran.somo.rod@gmail.com</span></button>
+<span class="cx cv-note" aria-live="polite" style="--x:33.29;--y:14.077">Email copied</span>
 </section>
 <section class="cx-s cx-exp">
 <span class="cx h cx-t" style="--x:5.769;--y:18.178">Experiencia</span>
@@ -1425,24 +1427,31 @@ html.is-intro.intro-out .desk-top { transition: opacity .9s ease 1.45s; }
           w.querySelectorAll(w.id === 'aboutWindow' ? '.about-text .ln' : '.cx-t').forEach(el => { el.classList.add('rv'); el.innerHTML = '<span class="cm">' + el.innerHTML + '</span>'; });
           w.querySelectorAll('.cx-r').forEach(el => el.classList.add('rvl'));
         }
-        const items = [...w.querySelectorAll('.rv, .rvl')].map(el => { const r = el.getBoundingClientRect(); return { el, y: r.top, x: r.left }; });
+        const all = [...w.querySelectorAll('.rv, .rvl')].map(el => { const r = el.getBoundingClientRect(); return { el, y: r.top, x: r.left, pill: el.classList.contains('pill') }; });
+        const items = all.filter(it => !it.pill), pills = all.filter(it => it.pill);
         items.sort((a, b) => a.y - b.y || a.x - b.x);
         let row = -1, lastY = -1e9;
         items.forEach(it => { if (it.y - lastY > 5) { row++; lastY = it.y; } it.row = row; });
         const step = Math.min(.04, .95 / Math.max(1, row));
-        items.forEach(it => it.el.style.setProperty('--rd', (.08 + it.row * step + (it.x > innerWidth * .5 ? .03 : 0)).toFixed(3) + 's'));
+        let end = 0;
+        items.forEach(it => { const d = .08 + it.row * step + (it.x > innerWidth * .5 ? .03 : 0); it.el.style.setProperty('--rd', d.toFixed(3) + 's'); end = Math.max(end, d); });
+        // buttons: shape after ALL the text is in, label after the shapes
+        pills.sort((a, b) => a.y - b.y).forEach((it, i) => {
+          const pd = end + .9 + .05 + i * .1;
+          it.el.style.setProperty('--pd', pd.toFixed(3) + 's'); it.el.style.setProperty('--rd', (pd + .85 + .02).toFixed(3) + 's');
+        });
       }
       ['aboutWindow', 'cvWindow'].forEach(id => { const w = document.getElementById(id); if (w) prepareReveal(w); });   // tag the lines now so they start hidden
-      // CV: "Get in touch" copies the e-mail and shows it with a "Copied" note for a moment.
+      // CV: "Get in touch" copies the e-mail, shows it in the button and fades an "Email copied" note in and out.
       (() => {
         const btn = document.querySelector('[data-cv-copy]'); if (!btn) return;
-        const mail = btn.querySelector('.em b').textContent.trim(); let timer = 0;
-        const copy = () => {
-          if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(mail).catch(() => legacy());
-          legacy(); return Promise.resolve();
-        };
+        const note = btn.nextElementSibling, mail = 'fran.somo.rod@gmail.com'; let timer = 0;
         const legacy = () => { const t = document.createElement('textarea'); t.value = mail; t.style.cssText = 'position:fixed;opacity:0;top:0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); };
-        btn.addEventListener('click', () => { copy(); btn.classList.add('is-copied'); clearTimeout(timer); timer = setTimeout(() => btn.classList.remove('is-copied'), 2800); });
+        const copy = () => { if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(mail).catch(legacy); else legacy(); };
+        btn.addEventListener('click', () => {
+          copy(); btn.classList.add('is-copied'); if (note) note.classList.add('is-on');
+          clearTimeout(timer); timer = setTimeout(() => { btn.classList.remove('is-copied'); if (note) note.classList.remove('is-on'); }, 3200);
+        });
       })();
       function openDeskWindow(w, instant = false) {
         if (!w || openWin) return;
