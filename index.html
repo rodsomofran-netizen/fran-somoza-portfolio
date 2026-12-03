@@ -909,9 +909,15 @@ html, body { height: 100%; overflow: hidden; background: #2f2f2f; }
 .intro { position: fixed; inset: 0; z-index: 0; background: #131313; display: none; overflow: hidden; }
 html.is-intro .intro { display: block; }
 .intro video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; background: #131313; }
-.scene { z-index: 1; transition: transform 1.6s cubic-bezier(.76,0,.24,1); }
-html.is-intro:not(.intro-out) .scene { transform: translate3d(0, -101%, 0); transition: none; pointer-events: none; }
-html.is-intro.intro-out .scene { pointer-events: none; }
+.scene { z-index: 1; transition: background-color 1.2s ease; }
+html.is-intro:not(.intro-out) .scene { background-color: transparent; }
+html.is-intro .scene { pointer-events: none; }
+.desk-video { transition: opacity 1.2s ease; }
+html.is-intro:not(.intro-out) .desk-video { opacity: 0; }
+/* icons + header drop in together like a curtain, once the video is up */
+html .desk-top { transition: opacity .5s ease, transform 1.5s cubic-bezier(.76,0,.24,1) 1.15s; }
+.desk-icons { transition: transform 1.5s cubic-bezier(.76,0,.24,1) 1.15s; }
+html.is-intro:not(.intro-out) .desk-top, html.is-intro:not(.intro-out) .desk-icons { transform: translate3d(0, -105vh, 0); transition: none; }
 
 /* V38 — looping video as the desk behind the floating window */
 .desk-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: 0; pointer-events: none; background: #2f2f2f; }
@@ -942,7 +948,8 @@ html.window-open .desk-top { opacity: 0; pointer-events: none; }
 html.window-open .desk-icons { pointer-events: none; }
 
 /* shared window body (About / CV are absolutely laid out in window-width units: 1cqw = 1% of the window) */
-.win-body { position: absolute; inset: 0; overflow: auto; scrollbar-width: none; }
+.about-window, .cv-window { --cu: min(1cqw, 1.87vh); }   /* 1 design unit: scales with the window width, but never taller than the window */
+.win-body { position: absolute; inset: 0; overflow: hidden; }
 .win-body::-webkit-scrollbar { display: none; }
 .win-canvas { position: relative; min-width: 0; }
 .win-canvas p, .win-canvas h2, .win-canvas h3, .win-canvas article { margin: 0; }
@@ -953,22 +960,22 @@ html.window-open .desk-icons { pointer-events: none; }
 .about-window { background: #e0e0e0; color: #141313; --bg: #e0e0e0; }
 .about-window .window-title, .about-window .window-back { color: rgba(20,19,19,.82); }
 .about-window .window-rule { background: rgba(20,19,19,.82); }
-.about-canvas { height: max(100%, 49cqw); }
+.about-canvas { height: 100%; }
 .about-text { font-weight: 400; letter-spacing: -.012em; z-index: 1; }
-.about-text p { margin: 0 0 31px; margin-bottom: 1.36cqw; }
+.about-text p { margin: 0 0 calc(1.358 * var(--cu)); }
 .about-text .ln { display: block; white-space: nowrap; }
-.about-photo { z-index: 0; position: absolute; right: 0; bottom: 0; top: 0; width: 48.6cqw; height: 100%; object-fit: cover; object-position: 50% 100%;
+.about-photo { z-index: 0; position: absolute; right: 0; bottom: 0; top: 0; width: calc(48.6 * var(--cu)); height: 100%; object-fit: cover; object-position: 50% 100%;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%); mask-image: linear-gradient(90deg, transparent 0, #000 9%); }
 
 .cv-window { color: #fff; }
-.cv-canvas { height: max(100%, 47cqw); }
+.cv-canvas { height: 100%; }
 .cv-name { font-weight: 700; letter-spacing: -.01em; white-space: nowrap; }
 .cv-name > * { display: block; }
 .cv-para { font-weight: 400; letter-spacing: -.005em; white-space: nowrap; color: #fff; }
 .cv-links { font-weight: 700; letter-spacing: -.01em; white-space: nowrap; color: #ffdd00; }
 .cv-links a { display: block; }
 .cv-links a:hover { opacity: .65; }
-.cv-links .ar { height: .92cqw; width: auto; margin-left: .05em; vertical-align: -.02em; }
+.cv-links .ar { height: calc(.92 * var(--cu)); width: auto; margin-left: .05em; vertical-align: -.02em; }
 .cv-h { font-weight: 300; text-transform: uppercase; letter-spacing: -.01em; white-space: nowrap; }
 .cv-entry { white-space: nowrap; }
 .cv-entry > * { position: absolute; left: 0; }
@@ -976,25 +983,25 @@ html.window-open .desk-icons { pointer-events: none; }
 .cv-entry .t { font-weight: 700; letter-spacing: -.01em; }
 .cv-entry .s { font-weight: 300; letter-spacing: -.005em; color: #858585; }
 .cv-entry .b { font-weight: 400; letter-spacing: -.005em; }
-.cv-name { left: 3.548cqw; top: 6.161cqw; font-size: 1.178cqw; line-height: 1.708cqw; }
-.cv-para { left: 21.901cqw; top: 6.43cqw; font-size: 0.823cqw; line-height: 1.051cqw; }
-.cv-links { left: 76.303cqw; top: 5.077cqw; font-size: 1.178cqw; line-height: 2.212cqw; }
-.cv-h { font-size: 2.116cqw; line-height: 1; }
-.cv-h-exp { left: 3.132cqw; top: 16.553cqw; }
-.cv-h-comp { left: 51.183cqw; top: 16.553cqw; }
-.cv-h-form { left: 51.27cqw; top: 26.89cqw; }
-.cv-h-lang { left: 51.27cqw; top: 33.548cqw; }
-.cv-entry.e0 { left: 3.241cqw; top: 21.463cqw; }
-.cv-entry.e1 { left: 25.011cqw; top: 21.463cqw; }
-.cv-entry.e2 { left: 3.241cqw; top: 29.785cqw; }
-.cv-entry.e3 { left: 25.011cqw; top: 29.785cqw; }
-.cv-entry.e4 { left: 3.241cqw; top: 38.108cqw; }
-.cv-entry.e5 { left: 25.011cqw; top: 38.108cqw; }
-.cv-entry .d { top: -0.144cqw; font-size: 0.762cqw; line-height: 0.92cqw; }
-.cv-entry .t { top: 1.208cqw; font-size: 1.117cqw; line-height: 1.314cqw; }
-.cv-entry .s { top: 2.67cqw; font-size: 0.999cqw; line-height: 1.183cqw; }
-.cv-entry .b { top: 4.213cqw; font-size: 0.705cqw; line-height: 0.832cqw; }
-.about-text { left: 8.454cqw; top: 13.051cqw; font-size: 0.999cqw; line-height: 1.358cqw; }
+.cv-name { left: calc(3.548 * var(--cu)); top: calc(6.161 * var(--cu)); font-size: calc(1.178 * var(--cu)); line-height: calc(1.708 * var(--cu)); }
+.cv-para { left: calc(21.901 * var(--cu)); top: calc(6.43 * var(--cu)); font-size: calc(0.823 * var(--cu)); line-height: calc(1.051 * var(--cu)); }
+.cv-links { left: calc(100% - 23.697 * var(--cu)); top: calc(5.077 * var(--cu)); font-size: calc(1.178 * var(--cu)); line-height: calc(2.212 * var(--cu)); }
+.cv-h { font-size: calc(2.116 * var(--cu)); line-height: 1; }
+.cv-h-exp { left: calc(3.132 * var(--cu)); top: calc(16.553 * var(--cu)); }
+.cv-h-comp { left: calc(100% - 48.817 * var(--cu)); top: calc(16.553 * var(--cu)); }
+.cv-h-form { left: calc(100% - 48.73 * var(--cu)); top: calc(26.89 * var(--cu)); }
+.cv-h-lang { left: calc(100% - 48.73 * var(--cu)); top: calc(33.548 * var(--cu)); }
+.cv-entry.e0 { left: calc(3.241 * var(--cu)); top: calc(21.463 * var(--cu)); }
+.cv-entry.e1 { left: calc(25.011 * var(--cu)); top: calc(21.463 * var(--cu)); }
+.cv-entry.e2 { left: calc(3.241 * var(--cu)); top: calc(29.785 * var(--cu)); }
+.cv-entry.e3 { left: calc(25.011 * var(--cu)); top: calc(29.785 * var(--cu)); }
+.cv-entry.e4 { left: calc(3.241 * var(--cu)); top: calc(38.108 * var(--cu)); }
+.cv-entry.e5 { left: calc(25.011 * var(--cu)); top: calc(38.108 * var(--cu)); }
+.cv-entry .d { top: calc(-0.144 * var(--cu)); font-size: calc(0.762 * var(--cu)); line-height: calc(0.92 * var(--cu)); }
+.cv-entry .t { top: calc(1.208 * var(--cu)); font-size: calc(1.117 * var(--cu)); line-height: calc(1.314 * var(--cu)); }
+.cv-entry .s { top: calc(2.67 * var(--cu)); font-size: calc(0.999 * var(--cu)); line-height: calc(1.183 * var(--cu)); }
+.cv-entry .b { top: calc(4.213 * var(--cu)); font-size: calc(0.705 * var(--cu)); line-height: calc(0.832 * var(--cu)); }
+.about-text { left: calc(8.454 * var(--cu)); top: calc(13.051 * var(--cu)); font-size: calc(0.999 * var(--cu)); line-height: calc(1.358 * var(--cu)); }
 
 @media (max-width: 800px) {
   :root { --win-side: 3vw; }
@@ -1007,7 +1014,7 @@ html.window-open .desk-icons { pointer-events: none; }
   .desk-icon img { top: calc(var(--iy) + 20vw); }
   .desk-icon span { top: calc(6vw + 20vw); font-size: 3.2vw; }
   .window-bar { font-size: 15px; }
-  .win-body { padding: 18vw 0 8vw; }
+  .win-body { padding: 18vw 0 8vw; overflow-y: auto; }
   .win-canvas { height: auto !important; padding: 0 6vw; }
   .win-canvas > *, .cv-canvas .cv-head > *, .cv-canvas .cv-exp > *, .cv-canvas .cv-side > * { position: static; }
   .cv-head, .cv-exp, .cv-side { display: block; }
@@ -1042,16 +1049,16 @@ html.window-open .desk-icons { pointer-events: none; }
     <a class="desk-contact" href="mailto:fran.somo.rod@gmail.com">Get in touch <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 8.5 8.5 1.5M3 1.5h5.5V7" fill="none" stroke="currentColor" stroke-width=".9"/></svg></a>
   </header>
   <nav class="desk-icons" aria-label="Desktop">
-    <button class="desk-icon" type="button" data-window="aboutWindow" style="--x:36.02vw; --iw:4.97vw; --iy:-4.11vw"><img src="https://freight.cargo.site/t/original/i/U3260044349585800088652503143274/FSFSFS-copia-1.png" alt=""><span>About me.pdf</span></button>
-    <button class="desk-icon" type="button" data-window="cvWindow" style="--x:49.67vw; --iw:5.83vw; --iy:-4.93vw"><img src="https://freight.cargo.site/t/original/i/F3260044349604246832726212694890/Group-4.png" alt=""><span>CV.pdf</span></button>
-    <button class="desk-icon" type="button" data-window="projectsWindow" style="--x:63.83vw; --iw:7.43vw; --iy:-3.72vw"><img src="https://freight.cargo.site/t/original/i/N3260044349622693576799922246506/Group-8.png" alt=""><span>Selection Projects</span></button>
+    <button class="desk-icon" type="button" data-window="aboutWindow" style="--x:36.02vw; --iw:4.97vw; --iy:-4.11vw"><img data-slot="about" src="https://freight.cargo.site/t/original/i/U3260044349585800088652503143274/FSFSFS-copia-1.png" alt=""><span>About me.pdf</span></button>
+    <button class="desk-icon" type="button" data-window="cvWindow" style="--x:49.67vw; --iw:5.83vw; --iy:-4.93vw"><img data-slot="cv" src="https://freight.cargo.site/t/original/i/F3260044349604246832726212694890/Group-4.png" alt=""><span>CV.pdf</span></button>
+    <button class="desk-icon" type="button" data-window="projectsWindow" style="--x:63.83vw; --iw:7.43vw; --iy:-3.72vw"><img data-slot="projects" src="https://freight.cargo.site/t/original/i/N3260044349622693576799922246506/Group-8.png" alt=""><span>Selection Projects</span></button>
   </nav>
 
   <div class="projects-window desk-window about-window" id="aboutWindow" inert aria-label="About me">
     <header class="window-bar"><span class="window-title">About me</span><span class="window-rule" aria-hidden="true"></span><button class="window-back" type="button"><span aria-hidden="true">←</span> Back home</button></header>
     <div class="win-body"><div class="win-canvas about-canvas">
       <div class="about-text"><p><span class="ln">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas in gravida libero. Nulla in</span><span class="ln">suscipit mauris, non convallis massa. Vestibulum et commodo nisi. Aenean quis ligula eget urna</span><span class="ln">cursus tincidunt. Praesent euismod luctus pulvinar. Praesent posuere iaculis facilisis. Sed at</span><span class="ln">volutpat erat. Mauris urna tellus, dictum nec posuere sed, consectetur ut massa. Pellentesque</span><span class="ln">vitae tortor aliquet, fringilla sem vitae, convallis enim. Quisque ut lorem felis. Aenean faucibus,</span><span class="ln">erat quis efficitur feugiat, erat nisl interdum augue, interdum pellentesque lectus risus fringilla</span><span class="ln">orci. Nam bibendum laoreet elit, ac maximus est consequat sed.</span></p><p><span class="ln">Integer dictum magna ac scelerisque commodo. Pellentesque vitae neque vel turpis aliquet</span><span class="ln">fermentum. Vivamus eget ligula metus. Integer non tincidunt lorem. Lorem ipsum dolor sit amet,</span><span class="ln">consectetur adipiscing elit. Nam id ex suscipit, mollis tellus ut, luctus velit. Quisque hendrerit</span><span class="ln">sagittis orci id laoreet. Praesent et sodales leo. Integer commodo sed ante pellentesque</span><span class="ln">aliquam. Nulla facilisi. Proin ultricies orci eget purus faucibus hendrerit.</span></p><p><span class="ln">Suspendisse viverra odio arcu, ut sollicitudin lorem mollis vitae. Praesent egestas gravida dui a</span><span class="ln">venenatis. Mauris consequat bibendum massa, vel vestibulum tortor convallis in. Aliquam</span><span class="ln">suscipit justo id tellus laoreet egestas. Ut commodo lacinia magna, sed viverra erat consequat</span><span class="ln">et. Aenean vehicula mi dolor, eget iaculis dui tristique a. Etiam sit amet mollis turpis. Fusce</span><span class="ln">auctor vitae arcu eu sollicitudin. In ac velit non quam semper hendrerit eget sit amet velit.</span></p></div>
-      <img class="about-photo" src="https://freight.cargo.site/t/original/i/S3260044349641140320873631798122/xSin-ttulo-1-1.png" alt="Fran Somoza">
+      <img class="about-photo" data-slot="face" src="https://freight.cargo.site/t/original/i/S3260044349641140320873631798122/xSin-ttulo-1-1.png" alt="Fran Somoza">
     </div></div>
   </div>
 
@@ -1221,7 +1228,7 @@ html.window-open .desk-icons { pointer-events: none; }
         const finish = () => {
           if (finished) return; finished = true;
           root.classList.add('intro-out');           // overlay fades, window + header fall in
-          setTimeout(() => { root.classList.remove('is-intro', 'intro-out'); introEl.remove(); }, 1700);
+          setTimeout(() => { root.classList.remove('is-intro', 'intro-out'); introEl.remove(); }, 3000);
           resolve();
         };
         introVideo.addEventListener('ended', finish, { once: true });
@@ -1830,11 +1837,30 @@ html.window-open .desk-icons { pointer-events: none; }
 
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const dv = document.getElementById('deskVideo'); if (dv) { dv.removeAttribute('autoplay'); dv.pause(); } }
 
+
+      // ------------------------------------------------------------------
+      // The four artwork files are told apart by what they look like (not by
+      // the order of their links): the biggest picture is the portrait for the
+      // About page, the landscape one is the folder, the other is the PDF icon.
+      // ------------------------------------------------------------------
+      (() => {
+        const FS = 'https://freight.cargo.site/t/original/i/U3260044349585800088652503143274/FSFSFS-copia-1.png', CANDIDATES = ['https://freight.cargo.site/t/original/i/F3260044349604246832726212694890/Group-4.png', 'https://freight.cargo.site/t/original/i/N3260044349622693576799922246506/Group-8.png', 'https://freight.cargo.site/t/original/i/S3260044349641140320873631798122/xSin-ttulo-1-1.png'];
+        const load = url => new Promise(res => { const im = new Image(); im.onload = () => res({ url, w: im.naturalWidth, h: im.naturalHeight }); im.onerror = () => res({ url, w: 0, h: 0 }); im.src = url; });
+        Promise.all(CANDIDATES.map(load)).then(list => {
+          if (list.some(i => !i.w)) return;                                   // something failed to load: keep the default links
+          const face = list.reduce((a, b) => (b.w * b.h > a.w * a.h ? b : a));
+          const rest = list.filter(i => i !== face);
+          const folder = rest.find(i => i.w / i.h > 1.05) || rest[1];
+          const pdf = rest.find(i => i !== folder);
+          const set = (slot, url) => document.querySelectorAll('[data-slot="' + slot + '"]').forEach(el => { if (el.getAttribute('src') !== url) el.src = url; });
+          set('about', FS); set('cv', pdf.url); set('projects', folder.url); set('face', face.url);
+        });
+      })();
+
       // Direct project links also work when loaded or refreshed.
       const initial = location.hash.match(/^#project\/([^/]+)$/);
       if (initial && projects[initial[1]]) {
-        openDeskWindow(windowEl, true);
-        introDone.then(() => showOverlay(initial[1], false, null));
+        introDone.then(() => { setTimeout(() => { openDeskWindow(windowEl); setTimeout(() => showOverlay(initial[1], false, null), 1250); }, rootEl.classList.contains('is-intro') ? 2700 : 0); });
       }
     })();
   </script>
