@@ -4,7 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#141313">
-  <link rel="icon" type="image/png" href="/favicon1.png?v=1">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=2">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
   <title>Fran Somoza — Selected Projects · v31</title>
   <meta name="description" content="Selected projects by Fran Somoza.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -954,8 +957,7 @@ html.window-open .desk-icons { pointer-events: none; }
 .win-body::-webkit-scrollbar { display: none; }
 .win-canvas { position: relative; min-width: 0; }
 .win-canvas p, .win-canvas h2, .win-canvas h3, .win-canvas article { margin: 0; }
-.win-canvas > * , .cv-canvas .cv-head > *, .cv-canvas .cv-exp > *, .cv-canvas .cv-side > * { position: absolute; }
-.cv-head, .cv-exp, .cv-side { display: contents; }
+.win-canvas > * { position: absolute; }
 .win-canvas a { color: inherit; text-decoration: none; }
 
 .about-window { background: #e0e0e0; color: #141313; --bg: #e0e0e0; }
@@ -970,38 +972,6 @@ html.window-open .desk-icons { pointer-events: none; }
 
 .cv-window { color: #fff; }
 .cv-canvas { height: 100%; }
-.cv-name { font-weight: 700; letter-spacing: -.01em; white-space: nowrap; }
-.cv-name > * { display: block; }
-.cv-para { font-weight: 400; letter-spacing: -.005em; white-space: nowrap; color: #fff; }
-.cv-links { font-weight: 700; letter-spacing: -.01em; white-space: nowrap; color: #ffdd00; }
-.cv-links a { display: block; }
-.cv-links a:hover { opacity: .65; }
-.cv-links .ar { height: calc(.92 * var(--cu)); width: auto; margin-left: .05em; vertical-align: -.02em; }
-.cv-h { font-weight: 300; text-transform: uppercase; letter-spacing: -.01em; white-space: nowrap; }
-.cv-entry { white-space: nowrap; }
-.cv-entry > * { position: absolute; left: 0; }
-.cv-entry .d { font-weight: 300; letter-spacing: .005em; color: #919191; }
-.cv-entry .t { font-weight: 700; letter-spacing: -.01em; }
-.cv-entry .s { font-weight: 300; letter-spacing: -.005em; color: #858585; }
-.cv-entry .b { font-weight: 400; letter-spacing: -.005em; }
-.cv-name { left: calc(3.548 * var(--cu)); top: calc(6.161 * var(--cu)); font-size: calc(1.178 * var(--cu)); line-height: calc(1.708 * var(--cu)); }
-.cv-para { left: calc(21.901 * var(--cu)); top: calc(6.43 * var(--cu)); font-size: calc(0.823 * var(--cu)); line-height: calc(1.051 * var(--cu)); }
-.cv-links { left: calc(100% - 23.697 * var(--cu)); top: calc(5.077 * var(--cu)); font-size: calc(1.178 * var(--cu)); line-height: calc(2.212 * var(--cu)); }
-.cv-h { font-size: calc(2.116 * var(--cu)); line-height: 1; }
-.cv-h-exp { left: calc(3.132 * var(--cu)); top: calc(16.553 * var(--cu)); }
-.cv-h-comp { left: calc(100% - 48.817 * var(--cu)); top: calc(16.553 * var(--cu)); }
-.cv-h-form { left: calc(100% - 48.73 * var(--cu)); top: calc(26.89 * var(--cu)); }
-.cv-h-lang { left: calc(100% - 48.73 * var(--cu)); top: calc(33.548 * var(--cu)); }
-.cv-entry.e0 { left: calc(3.241 * var(--cu)); top: calc(21.463 * var(--cu)); }
-.cv-entry.e1 { left: calc(25.011 * var(--cu)); top: calc(21.463 * var(--cu)); }
-.cv-entry.e2 { left: calc(3.241 * var(--cu)); top: calc(29.785 * var(--cu)); }
-.cv-entry.e3 { left: calc(25.011 * var(--cu)); top: calc(29.785 * var(--cu)); }
-.cv-entry.e4 { left: calc(3.241 * var(--cu)); top: calc(38.108 * var(--cu)); }
-.cv-entry.e5 { left: calc(25.011 * var(--cu)); top: calc(38.108 * var(--cu)); }
-.cv-entry .d { top: calc(-0.144 * var(--cu)); font-size: calc(0.762 * var(--cu)); line-height: calc(0.92 * var(--cu)); }
-.cv-entry .t { top: calc(1.208 * var(--cu)); font-size: calc(1.117 * var(--cu)); line-height: calc(1.314 * var(--cu)); }
-.cv-entry .s { top: calc(2.67 * var(--cu)); font-size: calc(0.999 * var(--cu)); line-height: calc(1.183 * var(--cu)); }
-.cv-entry .b { top: calc(4.213 * var(--cu)); font-size: calc(0.705 * var(--cu)); line-height: calc(0.832 * var(--cu)); }
 .about-text { left: calc(8.454 * var(--cu)); top: calc(13.051 * var(--cu)); font-size: calc(0.999 * var(--cu)); line-height: calc(1.358 * var(--cu)); }
 
 @media (max-width: 800px) {
@@ -1017,15 +987,6 @@ html.window-open .desk-icons { pointer-events: none; }
   .window-bar { font-size: 15px; }
   .win-body { padding: 18vw 0 8vw; overflow-y: auto; }
   .win-canvas { height: auto !important; padding: 0 6vw; }
-  .win-canvas > *, .cv-canvas .cv-head > *, .cv-canvas .cv-exp > *, .cv-canvas .cv-side > * { position: static; }
-  .cv-head, .cv-exp, .cv-side { display: block; }
-  .win-canvas .cv-name { font-size: 20px; line-height: 1.5; } .cv-para { font-size: 15px; line-height: 1.45; margin: 18px 0 0; white-space: normal; }
-  .cv-para br { display: none; }
-  .cv-links { font-size: 20px; line-height: 2; margin: 18px 0 0; }
-  .cv-h { font-size: 30px; margin: 34px 0 8px; }
-  .cv-entry { margin: 18px 0; white-space: normal; }
-  .cv-entry > * { position: static; }
-  .cv-entry .d { font-size: 12px; display: block; } .cv-entry .t { font-size: 18px; margin: 2px 0; } .cv-entry .s { font-size: 15px; } .cv-entry .b { font-size: 13px; line-height: 1.4; margin-top: 6px; }
   .about-text { font-size: 15px; line-height: 1.45; } .about-text p { margin-bottom: 1em; } .about-text .ln { display: inline; white-space: normal; }
   .about-text .ln::after { content: " "; }
   .about-photo { position: static; width: 100%; height: 70vw; margin-top: 8vw; mask-image: none; -webkit-mask-image: none; }
@@ -1052,13 +1013,84 @@ html.is-intro.intro-out .desk-top { transition: opacity .9s ease 1.45s; }
 .desk-video { transform: scale(1.1); }
 
 /* V42: About / CV text appears line by line, top to bottom, once the window is ~1/3 in */
-.desk-window .rv { opacity: 0; transform: translate3d(0, .7em, 0); transition: opacity .3s ease, transform .3s ease; }
-.desk-window.is-open .rv { opacity: 1; transform: none; transition: opacity .6s ease var(--rd, 0s), transform .85s cubic-bezier(.2,.8,.25,1) var(--rd, 0s); }
-.cv-window .ln2 { display: block; white-space: nowrap; }
+.desk-window .rv { overflow: hidden; }
+@supports (overflow: clip) { .desk-window .rv { overflow: clip; overflow-clip-margin: .2em; } }
+.desk-window .rv > .cm { display: block; transform: translateY(108%); clip-path: inset(0 0 100% 0); transition: transform .3s ease, clip-path .3s ease; will-change: transform, clip-path; }
+.desk-window.is-open .rv > .cm { transform: none; clip-path: inset(0 0 0 0); transition: transform .85s cubic-bezier(.65,0,.35,1) var(--rd, 0s), clip-path .85s cubic-bezier(.65,0,.35,1) var(--rd, 0s); }
 /* project gallery: slower, softer reveal */
 #projectOverlay.native-project-active .project-gallery > .project-art { transition: opacity 2s ease, transform 2.2s cubic-bezier(.22,.7,.2,1); }
 
 ::highlight(untyped) { color: transparent; text-shadow: none; text-decoration-color: transparent; }
+
+/* V43 — CV page (mockup Frame_22): every line is placed in window-width units (--cu) */
+.cx-s, .cx-e, .cx-f, .cx-col, .cx-row, .cx-para { display: contents; }
+.cv-canvas .cx { position: absolute; left: calc(var(--x) * var(--cu)); top: calc(var(--y) * var(--cu)); white-space: nowrap; margin: 0; }
+.cv-canvas .cx.r { left: calc(100% - var(--x) * var(--cu)); }
+.cv-canvas .para { width: calc(var(--w) * var(--cu)); text-align: justify; text-align-last: justify; font-weight: 300; font-size: calc(1.007 * var(--cu)); line-height: calc(1.289 * var(--cu)); }
+.cv-canvas .para.last { text-align-last: left; }
+.cv-canvas .h { font-weight: 300; text-transform: uppercase; color: #8a8a8a; font-size: calc(2.059 * var(--cu)); line-height: calc(2.059 * var(--cu)); letter-spacing: -.005em; }
+.cv-canvas .hr { width: calc(var(--w) * var(--cu)); height: calc(0.068 * var(--cu)); background: #fff; }
+.cv-canvas .vr { width: 1px; height: calc(var(--h) * var(--cu)); background: #818181; }
+.cv-canvas .d { font-weight: 400; color: #8a8a8a; font-size: calc(0.469 * var(--cu)); line-height: calc(0.526 * var(--cu)); letter-spacing: .01em; }
+.cv-canvas .t { font-weight: 700; font-size: calc(1.126 * var(--cu)); line-height: calc(1.314 * var(--cu)); letter-spacing: -.01em; }
+.cv-canvas .sub { font-weight: 300; font-size: calc(0.964 * var(--cu)); line-height: calc(1.183 * var(--cu)); }
+.cv-canvas .b { font-weight: 300; color: #8c8c8c; font-size: calc(0.543 * var(--cu)); line-height: calc(0.416 * var(--cu)); }
+.cv-canvas .b span { display: block; }
+.cv-canvas .b .bl2 { padding-left: .45em; }
+.cv-canvas .ch { font-weight: 700; font-size: calc(1.073 * var(--cu)); line-height: calc(1.27 * var(--cu)); letter-spacing: -.01em; }
+.cv-canvas .li { font-weight: 300; font-size: calc(0.71 * var(--cu)); line-height: calc(0.92 * var(--cu)); }
+.cv-canvas .sw { font-weight: 700; font-size: calc(0.898 * var(--cu)); line-height: calc(1.139 * var(--cu)); letter-spacing: -.005em; }
+.cv-canvas .fd { font-weight: 300; color: #919191; font-size: calc(0.648 * var(--cu)); line-height: calc(0.745 * var(--cu)); }
+.cv-canvas .ft { font-weight: 700; font-size: calc(1.078 * var(--cu)); line-height: calc(1.402 * var(--cu)); letter-spacing: -.01em; }
+.cv-canvas .fsc { font-weight: 300; color: #858585; font-size: calc(1.078 * var(--cu)); line-height: calc(1.402 * var(--cu)); }
+.cv-canvas .ln { font-weight: 700; font-size: calc(1.051 * var(--cu)); line-height: calc(1.314 * var(--cu)); letter-spacing: -.01em; }
+.cv-canvas .ln.val { font-weight: 300; color: #8a8a8a; }
+/* pink pill buttons */
+.cv-canvas .pill { display: flex; align-items: center; justify-content: center; width: calc(11.082 * var(--cu)); height: calc(2.19 * var(--cu)); border: 0; border-radius: 999px; background: #b28baa; color: #fff; font: inherit; font-weight: 700; font-size: calc(1.126 * var(--cu)); line-height: 1; letter-spacing: -.005em; cursor: pointer; padding: 0 0 0 calc(.4 * var(--cu)); transition: background-color .25s ease, color .25s ease; }
+.cv-canvas .pill:hover, .cv-canvas .pill:focus-visible { background: #ffc1ec; color: #141313; }
+.cv-canvas .pill > .cm { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+.cv-canvas .pill .lb, .cv-canvas .pill .em { display: inline-flex; align-items: center; justify-content: center; }
+.cv-canvas .pill .ar { height: .74em; width: auto; flex: none; margin-left: .3em; }
+.cv-canvas .pill .em { display: none; flex-direction: column; gap: .02em; line-height: 1.05; }
+.cv-canvas .pill .em b { font-weight: 700; font-size: .6em; }
+.cv-canvas .pill .em i { font-style: normal; font-weight: 300; font-size: .46em; opacity: .9; letter-spacing: .04em; }
+.cv-canvas .pill.is-copied .lb { display: none; }
+.cv-canvas .pill.is-copied .em { display: flex; }
+.cv-canvas .pill.is-copied .cm { flex-direction: column; }
+.desk-window .rvl { clip-path: inset(0 100% 0 0); }
+.desk-window .rvl.vr { clip-path: inset(0 0 100% 0); }
+.desk-window.is-open .rvl { clip-path: inset(0 0 0 0); transition: clip-path .9s cubic-bezier(.65,0,.35,1) var(--rd, 0s); }
+@media (max-width: 800px) {
+  .win-canvas > * { position: static; }
+  .desk-window .rv { overflow: visible; }
+  .desk-window .rv > .cm { display: inline; transform: none; clip-path: none; opacity: 0; transition: opacity .5s ease var(--rd, 0s); }
+  .desk-window.is-open .rv > .cm { opacity: 1; transform: none; clip-path: none; transition: opacity .5s ease var(--rd, 0s); }
+  .cv-canvas .pill > .cm { display: flex; }
+  .cx-s, .cx-e, .cx-f, .cx-col, .cx-row { display: block; }
+  .cx-para { display: block; margin: 0; }
+  .cv-canvas .cx { position: static; white-space: normal; }
+  .cv-canvas .cx-r { display: none; }
+  .cv-canvas .para { width: auto; display: inline; text-align: left; text-align-last: left; font-size: 15px; line-height: 1.5; }
+  .cv-canvas .pill { display: flex; width: 100%; max-width: 280px; height: 46px; margin: 12px 0 0; font-size: 18px; padding: 0; }
+  .cv-canvas .cx-intro .cx-para { margin-bottom: 12px; display: block; }
+  .cv-canvas .h { font-size: 30px; line-height: 1.1; margin: 34px 0 10px; display: block; }
+  .cv-canvas .cx-e { margin: 0 0 22px; padding-left: 12px; border-left: 1px solid #818181; }
+  .cv-canvas .d { font-size: 11px; line-height: 1.3; display: block; }
+  .cv-canvas .t { font-size: 18px; line-height: 1.25; display: block; }
+  .cv-canvas .sub { font-size: 15px; line-height: 1.3; display: block; }
+  .cv-canvas .b { font-size: 12.5px; line-height: 1.4; display: block; margin-top: 5px; }
+  .cv-canvas .b span { display: inline; } .cv-canvas .b .bl2 { padding: 0; } .cv-canvas .b .bl2::before { content: " "; }
+  .cv-canvas .ch { font-size: 18px; line-height: 1.3; display: block; margin-top: 12px; }
+  .cv-canvas .li { font-size: 14px; line-height: 1.5; display: block; }
+  .cv-canvas .sw { font-size: 16px; line-height: 1.6; display: inline-block; margin-right: 14px; }
+  .cv-canvas .cx-col { display: inline; }
+  .cv-canvas .fd { font-size: 12px; line-height: 1.4; display: block; margin-top: 14px; }
+  .cv-canvas .ft { font-size: 18px; line-height: 1.25; display: block; }
+  .cv-canvas .fsc { font-size: 15px; line-height: 1.3; display: block; }
+  .cv-canvas .ln { font-size: 18px; line-height: 1.5; display: inline-block; margin-right: 12px; }
+  .cv-canvas .cx-row { display: block; }
+  .desk-window .rvl { clip-path: none; }
+}
 </style>
   <link rel="preload" href="./assets/fonts/scto-grotesk-a-thin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/scto-grotesk-a-regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -1093,13 +1125,176 @@ html.is-intro.intro-out .desk-top { transition: opacity .9s ease 1.45s; }
   <div class="projects-window desk-window cv-window" id="cvWindow" inert aria-label="CV">
     <header class="window-bar"><span class="window-title">CV</span><span class="window-rule" aria-hidden="true"></span><button class="window-back" type="button"><span aria-hidden="true">←</span> Back home</button></header>
     <div class="win-body"><div class="win-canvas cv-canvas">
-      <div class="cv-head">
-        <div class="cv-name"><span>Fran Somoza</span><a href="mailto:fran.somo.rod@gmail.com">fran.somo.rod@gmail.com</a><span>@fs_sttudio</span><span>+34 665 979 625</span></div>
-        <p class="cv-para">Diseñador visual con experiencia en<br>identidad de marca, comunicación<br>gráfica y desarrollo de piezas para<br>entornos digitales e impresos.<br>Combino pensamiento visual, dirección<br>creativa y producción multidisciplinar.</p>
-        <div class="cv-links"><a href="#" data-cv-download>Download CV <svg class="ar" viewBox="0 0 10 14" aria-hidden="true"><path d="M5 .5v12.5M1 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.15"/></svg></a><a href="mailto:fran.somo.rod@gmail.com">Get in touch</a><a href="https://www.instagram.com/fs_sttudio" target="_blank" rel="noopener">Social Media</a></div>
-      </div>
-      <div class="cv-exp"><h2 class="cv-h cv-h-exp">Experiencia</h2><article class="cv-entry e0"><span class="d">MARZO 2026 – ACTUALIDAD</span><h3 class="t">Fashion Graphic Designer</h3><p class="s">Hangzhou Baijia Fashion (Zara Circular)</p><p class="b">· Diseño gráfico para proyectos de Zara Circular womenswear<br>· Investigación visual y desarrollo de moodboards<br>· Desarrollo de recursos gráficos y comunicación visual.</p></article><article class="cv-entry e1"><span class="d">MARZO 2026 – ACTUALIDAD</span><h3 class="t">Fashion Graphic Designer</h3><p class="s">Hangzhou Baijia Fashion (Zara Circular)</p><p class="b">· Diseño gráfico para proyectos de Zara Circular womenswear<br>· Investigación visual y desarrollo de moodboards<br>· Desarrollo de recursos gráficos y comunicación visual.</p></article><article class="cv-entry e2"><span class="d">MARZO 2026 – ACTUALIDAD</span><h3 class="t">Fashion Graphic Designer</h3><p class="s">Hangzhou Baijia Fashion (Zara Circular)</p><p class="b">· Diseño gráfico para proyectos de Zara Circular womenswear<br>· Investigación visual y desarrollo de moodboards<br>· Desarrollo de recursos gráficos y comunicación visual.</p></article><article class="cv-entry e3"><span class="d">MARZO 2026 – ACTUALIDAD</span><h3 class="t">Fashion Graphic Designer</h3><p class="s">Hangzhou Baijia Fashion (Zara Circular)</p><p class="b">· Diseño gráfico para proyectos de Zara Circular womenswear<br>· Investigación visual y desarrollo de moodboards<br>· Desarrollo de recursos gráficos y comunicación visual.</p></article><article class="cv-entry e4"><span class="d">MARZO 2026 – ACTUALIDAD</span><h3 class="t">Fashion Graphic Designer</h3><p class="s">Hangzhou Baijia Fashion (Zara Circular)</p><p class="b">· Diseño gráfico para proyectos de Zara Circular womenswear<br>· Investigación visual y desarrollo de moodboards<br>· Desarrollo de recursos gráficos y comunicación visual.</p></article><article class="cv-entry e5"><span class="d">MARZO 2026 – ACTUALIDAD</span><h3 class="t">Fashion Graphic Designer</h3><p class="s">Hangzhou Baijia Fashion (Zara Circular)</p><p class="b">· Diseño gráfico para proyectos de Zara Circular womenswear<br>· Investigación visual y desarrollo de moodboards<br>· Desarrollo de recursos gráficos y comunicación visual.</p></article></div>
-      <div class="cv-side"><h2 class="cv-h cv-h-comp">Competencias</h2><h2 class="cv-h cv-h-form">Formación</h2><h2 class="cv-h cv-h-lang">Idiomas</h2></div>
+<section class="cx-s cx-intro">
+<p class="cx-para">
+<span class="cx cx-t para" style="--x:5.711;--y:4.964;--w:24.748">Diseñador visual con experiencia en identidad de </span>
+<span class="cx cx-t para" style="--x:5.711;--y:6.253;--w:24.748">marca, comunicación gráfica y desarrollo de piezas </span>
+<span class="cx cx-t para" style="--x:5.711;--y:7.542;--w:24.748">para entornos digitales e impresos. Combino </span>
+<span class="cx cx-t para" style="--x:5.711;--y:8.831;--w:24.748">pensamiento visual, dirección creativa y producción </span>
+<span class="cx cx-t para" style="--x:5.711;--y:10.12;--w:24.748">multidisciplinar, incorporando herramientas de </span>
+<span class="cx cx-t para" style="--x:5.711;--y:11.41;--w:24.748">inteligencia artificial para optimizar procesos, </span>
+<span class="cx cx-t para" style="--x:5.711;--y:12.699;--w:24.748">explorar nuevas posibilidades visuales y enriquecer </span>
+<span class="cx cx-t para last" style="--x:5.711;--y:13.988;--w:24.748">los flujos de trabajo creativos.</span>
+</p>
+<a class="cx cx-t pill" style="--x:33.29;--y:5.212" href="./assets/FRAN_SOMOZA_CV_26_ES.pdf" download="FRAN_SOMOZA_CV_26_ES.pdf" data-cv-download>Download CV <svg class="ar" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 1v15M1.6 10.6 7 16l5.4-5.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a>
+<a class="cx cx-t pill" style="--x:33.29;--y:8.41" href="https://www.instagram.com/fs_sttudio" target="_blank" rel="noopener">Social Media <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a>
+<button class="cx cx-t pill" style="--x:33.29;--y:11.608" type="button" data-cv-copy aria-live="polite"><span class="lb">Get in touch <svg class="ar" viewBox="0 0 18 14" aria-hidden="true"><path d="M17 7H2M7.4 1.6 2 7l5.4 5.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span><span class="em"><b>fran.somo.rod@gmail.com</b><i>Copied</i></span></button>
+</section>
+<section class="cx-s cx-exp">
+<span class="cx h cx-t" style="--x:5.769;--y:18.178">Experiencia</span>
+<i class="cx cx-r hr" style="--x:5.694;--y:20.543;--w:38.721"></i>
+<article class="cx-e">
+<i class="cx cx-r vr" style="--x:5.256;--y:21.594;--h:7.359"></i>
+<span class="cx d cx-t" style="--x:5.88;--y:21.614">MARZO 2026 – ACTUALIDAD</span>
+<span class="cx t cx-t" style="--x:5.878;--y:22.338">Fashion Graphic Designer</span>
+<span class="cx sub cx-t" style="--x:5.89;--y:23.484">Hangzhou Baijia Fashion (Zara Circular)</span>
+<span class="cx cx-t b" style="--x:5.629;--y:25.085"><span class="bl1">· Desarrollo de conceptos creativos y moodboards para</span><span class="bl2">colecciones de moda femenina</span></span>
+<span class="cx cx-t b" style="--x:5.629;--y:26.399"><span class="bl1">· Diseño gráfico, estampados y propuestas de diseño de prendas</span></span>
+<span class="cx cx-t b" style="--x:5.629;--y:27.262"><span class="bl1">· Participación en el desarrollo de muestras y prototipos</span></span>
+<span class="cx cx-t b" style="--x:5.629;--y:28.125"><span class="bl1">· Coordinación con los equipos de merchandising y producción</span><span class="bl2">para trasladar las propuestas creativas al producto final</span></span>
+</article>
+<article class="cx-e">
+<i class="cx cx-r vr" style="--x:24.179;--y:21.594;--h:7.271"></i>
+<span class="cx d cx-t" style="--x:24.759;--y:21.614">SEPTIEMBRE 2022 – SEPTIEMBRE 2023</span>
+<span class="cx t cx-t" style="--x:24.801;--y:22.338">Diseñador Gráfico</span>
+<span class="cx sub cx-t" style="--x:24.768;--y:23.484">Joyería Suarez</span>
+<span class="cx cx-t b" style="--x:24.552;--y:25.085"><span class="bl1">· Diseño y comunicación online/offline</span></span>
+<span class="cx cx-t b" style="--x:24.552;--y:25.948"><span class="bl1">· RRSS, web, campañas y newsletters</span></span>
+<span class="cx cx-t b" style="--x:24.552;--y:26.811"><span class="bl1">· Ilustración creativa</span></span>
+<span class="cx cx-t b" style="--x:24.552;--y:27.674"><span class="bl1">· Colaboración con equipo de UX/UI para diseño web</span></span>
+<span class="cx cx-t b" style="--x:24.552;--y:28.537"><span class="bl1">· Animación 3D</span></span>
+</article>
+<article class="cx-e">
+<i class="cx cx-r vr" style="--x:5.256;--y:30.705;--h:8.279"></i>
+<span class="cx d cx-t" style="--x:5.88;--y:30.725">OCTUBRE 2020 – ACTUALIDAD</span>
+<span class="cx t cx-t" style="--x:5.878;--y:31.448">Diseñador Visual Freelance</span>
+<span class="cx sub cx-t" style="--x:5.89;--y:32.594">Fran Somoza Studio</span>
+<span class="cx cx-t b" style="--x:5.629;--y:34.196"><span class="bl1">· Desarrollo integral de proyectos de identidad de marca, diseño gráfico</span><span class="bl2"> y comunicación visual</span></span>
+<span class="cx cx-t b" style="--x:5.629;--y:35.51"><span class="bl1">· Branding, packaging, sistemas gráficos y campañas visuales</span></span>
+<span class="cx cx-t b" style="--x:5.629;--y:36.373"><span class="bl1">· Diseño editorial y contenido digital</span></span>
+<span class="cx cx-t b" style="--x:5.629;--y:37.236"><span class="bl1">· Conceptualización, dirección de arte, ejecución y preparación de</span><span class="bl2">materiales para producción</span></span>
+<span class="cx cx-t b" style="--x:5.629;--y:38.55"><span class="bl1">· Diseño 3D y visualización de producto</span></span>
+</article>
+<article class="cx-e">
+<i class="cx cx-r vr" style="--x:24.179;--y:30.705;--h:7.315"></i>
+<span class="cx d cx-t" style="--x:24.759;--y:30.725">OCTUBRE 2019 – SEPTIEMBRE 2022</span>
+<span class="cx t cx-t" style="--x:24.801;--y:31.448">Director Creativo + Diseñador Gráfico</span>
+<span class="cx sub cx-t" style="--x:24.768;--y:32.594">Nwstore / Native</span>
+<span class="cx cx-t b" style="--x:24.552;--y:34.196"><span class="bl1">· Dirección de estrategia visual y comunicación online/offline</span></span>
+<span class="cx cx-t b" style="--x:24.552;--y:35.059"><span class="bl1">· Identidad y aplicaciones gráficas</span></span>
+<span class="cx cx-t b" style="--x:24.552;--y:35.922"><span class="bl1">· RRSS, web, campañas y newsletters</span></span>
+<span class="cx cx-t b" style="--x:24.552;--y:36.785"><span class="bl1">· Diseño, artes finales y fichas técnicas producción textil</span></span>
+<span class="cx cx-t b" style="--x:24.552;--y:37.648"><span class="bl1">· Fotografía de producto</span></span>
+</article>
+<article class="cx-e">
+<i class="cx cx-r vr" style="--x:5.256;--y:40.823;--h:6.439"></i>
+<span class="cx d cx-t" style="--x:5.88;--y:40.843">DICIEMBRE 2024 – MAYO 2026</span>
+<span class="cx t cx-t" style="--x:5.878;--y:41.567">Senior Graphic Designer</span>
+<span class="cx sub cx-t" style="--x:5.89;--y:42.713">Cove Brands (NY, remoto)</span>
+<span class="cx cx-t b" style="--x:5.629;--y:44.314"><span class="bl1">· Comunicación y diseño online/offline</span></span>
+<span class="cx cx-t b" style="--x:5.629;--y:45.177"><span class="bl1">· Diseño web y redes sociales</span></span>
+<span class="cx cx-t b" style="--x:5.629;--y:46.04"><span class="bl1">· Packaging</span></span>
+<span class="cx cx-t b" style="--x:5.629;--y:46.903"><span class="bl1">· Asistencia en dirección creativa</span></span>
+</article>
+<article class="cx-e">
+<i class="cx cx-r vr" style="--x:24.179;--y:40.823;--h:5.563"></i>
+<span class="cx d cx-t" style="--x:24.759;--y:40.843">ENERO 2018 – ENERO 2020</span>
+<span class="cx t cx-t" style="--x:24.801;--y:41.567">Co-fundador -&nbsp; Director visual</span>
+<span class="cx sub cx-t" style="--x:24.768;--y:42.713">Album 1819–1823</span>
+<span class="cx cx-t b" style="--x:24.552;--y:44.314"><span class="bl1">· Dirección creativa y visual</span></span>
+<span class="cx cx-t b" style="--x:24.552;--y:45.177"><span class="bl1">· Diseño gráfico online/offline</span></span>
+<span class="cx cx-t b" style="--x:24.552;--y:46.04"><span class="bl1">· Asistencia de fotografía en shootings</span></span>
+</article>
+</section>
+<section class="cx-s cx-comp">
+<span class="cx h r cx-t" style="--x:50.56;--y:5.738">Competencias</span>
+<i class="cx cx-r hr r" style="--x:50.548;--y:8.06;--w:39.641"></i>
+<div class="cx-col">
+<span class="cx ch r cx-t" style="--x:50.535;--y:9.907">Identidad y Branding</span>
+<span class="cx li r cx-t" style="--x:50.589;--y:11.354">· Sistemas visuales</span>
+<span class="cx li r cx-t" style="--x:50.589;--y:12.274">· Packaging</span>
+<span class="cx li r cx-t" style="--x:50.589;--y:13.194">· Dirección de arte</span>
+<span class="cx li r cx-t" style="--x:50.589;--y:14.114">· Diseño editorial</span>
+</div>
+<div class="cx-col">
+<span class="cx ch r cx-t" style="--x:37.044;--y:9.907">Diseño y Producción</span>
+<span class="cx li r cx-t" style="--x:37.098;--y:11.354">· Diseño web (+ programación con ia)</span>
+<span class="cx li r cx-t" style="--x:37.098;--y:12.274">· ADS - Newsletters</span>
+<span class="cx li r cx-t" style="--x:37.098;--y:13.194">· Comunicación online/offline</span>
+<span class="cx li r cx-t" style="--x:37.098;--y:14.114">· Artes finales</span>
+</div>
+<div class="cx-col">
+<span class="cx ch r cx-t" style="--x:21.801;--y:9.907">3D Y MOTION</span>
+<span class="cx li r cx-t" style="--x:21.811;--y:11.354">· Renderizado imagen /video</span>
+<span class="cx li r cx-t" style="--x:21.811;--y:12.274">· Motion graphics</span>
+<span class="cx li r cx-t" style="--x:21.811;--y:13.194">· Generación de imagen con ia</span>
+<span class="cx li r cx-t" style="--x:21.811;--y:14.114">· Edición de imagen con ia</span>
+</div>
+</section>
+<section class="cx-s cx-soft">
+<span class="cx h r cx-t" style="--x:50.56;--y:18.266">Software</span>
+<i class="cx cx-r hr r" style="--x:50.548;--y:20.543;--w:39.641"></i>
+<div class="cx-col">
+<span class="cx sw r cx-t" style="--x:50.611;--y:22.361">· Photoshop</span>
+<span class="cx sw r cx-t" style="--x:50.611;--y:23.5">· Illustrator</span>
+<span class="cx sw r cx-t" style="--x:50.611;--y:24.639">· InDesign</span>
+</div>
+<div class="cx-col">
+<span class="cx sw r cx-t" style="--x:41.895;--y:22.361">· Premiere Pro</span>
+<span class="cx sw r cx-t" style="--x:41.895;--y:23.5">· After Effects</span>
+<span class="cx sw r cx-t" style="--x:41.895;--y:24.639">· Lightroom</span>
+</div>
+<div class="cx-col">
+<span class="cx sw r cx-t" style="--x:32.171;--y:22.361">· Figma</span>
+<span class="cx sw r cx-t" style="--x:32.171;--y:23.5">· Keynote</span>
+<span class="cx sw r cx-t" style="--x:32.171;--y:24.639">· Office</span>
+</div>
+<div class="cx-col">
+<span class="cx sw r cx-t" style="--x:24.593;--y:22.361">·   3Ds Max</span>
+<span class="cx sw r cx-t" style="--x:24.593;--y:23.5">· Blender</span>
+<span class="cx sw r cx-t" style="--x:24.593;--y:24.639">· Comfy UI</span>
+</div>
+<div class="cx-col">
+<span class="cx sw r cx-t" style="--x:16.577;--y:22.361">· Prestashop</span>
+<span class="cx sw r cx-t" style="--x:16.577;--y:23.5">· Wordpress</span>
+</div>
+</section>
+<section class="cx-s cx-form">
+<span class="cx h r cx-t" style="--x:50.473;--y:28.296">Formación</span>
+<i class="cx cx-r hr r" style="--x:50.548;--y:30.618;--w:17.74"></i>
+<article class="cx-f">
+<span class="cx fd r cx-t" style="--x:50.549;--y:32.485">2023–2024</span>
+<span class="cx ft r cx-t" style="--x:50.579;--y:33.321">Máster en Visualización 3D</span>
+<span class="cx ft r cx-t" style="--x:50.579;--y:34.722">y Realidad Virtual</span>
+<span class="cx fsc r cx-t" style="--x:50.579;--y:36.102">Voxel School, Madrid</span>
+</article>
+<article class="cx-f">
+<span class="cx fd r cx-t" style="--x:50.549;--y:38.749">2015–2017</span>
+<span class="cx ft r cx-t" style="--x:50.579;--y:39.584">Máster en Arte y Creación (MIAC)</span>
+<span class="cx fsc r cx-t" style="--x:50.579;--y:41.03">Universidad de Vigo / UCM, Madrid</span>
+</article>
+<article class="cx-f">
+<span class="cx fd r cx-t" style="--x:50.549;--y:43.743">2010–2015</span>
+<span class="cx ft r cx-t" style="--x:50.579;--y:44.578">Grado en Bellas Artes</span>
+<span class="cx fsc r cx-t" style="--x:50.579;--y:46.023">Universidad de Vigo / UCM, Madrid</span>
+</article>
+</section>
+<section class="cx-s cx-lang">
+<span class="cx h r cx-t" style="--x:26.601;--y:27.946">Idiomas</span>
+<i class="cx cx-r hr r" style="--x:26.675;--y:30.267;--w:15.769"></i>
+<div class="cx-row">
+<span class="cx ln r cx-t" style="--x:26.661;--y:32.127">Español</span>
+<span class="cx cx-t ln val r" style="--x:21.318;--y:32.127">Nativo</span>
+</div>
+<div class="cx-row">
+<span class="cx ln r cx-t" style="--x:26.705;--y:33.901">Gallego</span>
+<span class="cx cx-t ln val r" style="--x:21.318;--y:33.901">Nativo</span>
+</div>
+<div class="cx-row">
+<span class="cx ln r cx-t" style="--x:26.661;--y:35.675">Ingles</span>
+<span class="cx cx-t ln val r" style="--x:21.318;--y:35.675">C1-C2</span>
+</div>
+</section>
     </div></div>
   </div>
 
@@ -1223,80 +1418,34 @@ html.is-intro.intro-out .desk-top { transition: opacity .9s ease 1.45s; }
       const setWindowTarget = v => { if (!v) closeDeskWindow(); };
       // About / CV: every line is tagged once, then given a delay by its position (top to bottom, left to right).
       const rvPrepared = new Set();
-      function prepareReveal(w) {   // (fallback only)
+      function prepareReveal(w) {
         if (w.id !== 'aboutWindow' && w.id !== 'cvWindow') return;
         if (!rvPrepared.has(w.id)) {
           rvPrepared.add(w.id);
-          const desktop = matchMedia('(min-width: 801px)').matches;
-          if (w.id === 'cvWindow' && desktop) w.querySelectorAll('.cv-para, .cv-entry .b').forEach(p => {
-            p.innerHTML = p.innerHTML.split('<br>').map(l => '<span class="ln2">' + l + '</span>').join('');
-          });
-          const sel = w.id === 'aboutWindow' ? '.about-text .ln'
-            : '.cv-name > *, .cv-links a, .cv-h, .cv-entry .d, .cv-entry .t, .cv-entry .s' + (desktop ? ', .ln2' : ', .cv-para, .cv-entry .b');
-          w.querySelectorAll(sel).forEach(el => el.classList.add('rv'));
+          w.querySelectorAll(w.id === 'aboutWindow' ? '.about-text .ln' : '.cx-t').forEach(el => { el.classList.add('rv'); el.innerHTML = '<span class="cm">' + el.innerHTML + '</span>'; });
+          w.querySelectorAll('.cx-r').forEach(el => el.classList.add('rvl'));
         }
-        const items = [...w.querySelectorAll('.rv')].map(el => { const r = el.getBoundingClientRect(); return { el, y: r.top, x: r.left }; });
+        const items = [...w.querySelectorAll('.rv, .rvl')].map(el => { const r = el.getBoundingClientRect(); return { el, y: r.top, x: r.left }; });
         items.sort((a, b) => a.y - b.y || a.x - b.x);
         let row = -1, lastY = -1e9;
         items.forEach(it => { if (it.y - lastY > 5) { row++; lastY = it.y; } it.row = row; });
         const step = Math.min(.04, .95 / Math.max(1, row));
         items.forEach(it => it.el.style.setProperty('--rd', (.08 + it.row * step + (it.x > innerWidth * .5 ? .03 : 0)).toFixed(3) + 's'));
       }
-      // ------------------------------------------------------------------
-      // About / CV text is "typed" paragraph by paragraph. Text that has not been typed yet is
-      // painted transparent through the CSS Custom Highlight API, so the layout never moves.
-      // (Browsers without that API fall back to the line-by-line fade above.)
-      // ------------------------------------------------------------------
-      const TYPE_OK = !!(window.CSS && CSS.highlights && window.Highlight);
-      const untyped = TYPE_OK ? new Highlight() : null;
-      if (TYPE_OK) CSS.highlights.set('untyped', untyped);
-      const typeGroups = {};
-      function getTypeGroups(w) {
-        if (typeGroups[w.id]) return typeGroups[w.id];
-        const sel = w.id === 'aboutWindow' ? '.about-text p' : '.cv-name, .cv-para, .cv-links, .cv-h, .cv-entry';
-        const groups = [...w.querySelectorAll(sel)].map(el => {
-          const nodes = [], tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-          for (let n = tw.nextNode(); n; n = tw.nextNode()) if (n.nodeValue.length) nodes.push(n);
-          const lens = nodes.map(n => n.nodeValue.length);
-          return { el, nodes, lens, total: lens.reduce((a, b) => a + b, 0), range: new Range() };
-        }).filter(g => g.total);
-        return (typeGroups[w.id] = groups);
-      }
-      const hideGroup = g => { g.range.setStart(g.nodes[0], 0); g.range.setEnd(g.nodes[g.nodes.length - 1], g.lens[g.lens.length - 1]); untyped.add(g.range); };
-      if (TYPE_OK) ['aboutWindow', 'cvWindow'].forEach(id => { const w = document.getElementById(id); if (w) getTypeGroups(w).forEach(hideGroup); });
-      else ['aboutWindow', 'cvWindow'].forEach(id => { const w = document.getElementById(id); if (w) prepareReveal(w); });
-      const CPS = 650;                                               // characters per second
-      function startTyping(w) {
-        if (!TYPE_OK) { prepareReveal(w); void w.offsetWidth; return; }
-        if (w.id !== 'aboutWindow' && w.id !== 'cvWindow') return;
-        cancelAnimationFrame(w._typeRaf);
-        const G = getTypeGroups(w); G.forEach(hideGroup);
-        // schedule: top to bottom; items on the same row (columns) type together; each paragraph overlaps the next a little
-        const info = G.map(g => { const r = g.el.getBoundingClientRect(); return { g, y: r.top, x: r.left }; }).sort((a, b) => a.y - b.y || a.x - b.x);
-        let cursor = .1, prev = null;
-        info.forEach(it => {
-          it.dur = Math.max(.22, Math.min(.9, it.g.total / CPS));
-          if (prev && Math.abs(it.y - prev.y) < 40) it.start = prev.start; else { it.start = cursor; }
-          cursor = Math.max(cursor, it.start + it.dur * (w.id === 'aboutWindow' ? 1 : .6)); prev = it;
-        });
-        const t0 = performance.now();
-        const at = (g, n) => { let i = 0; while (i < g.lens.length - 1 && n > g.lens[i]) { n -= g.lens[i]; i++; } return [g.nodes[i], Math.min(n, g.lens[i])]; };
-        const step = now => {
-          const t = (now - t0) / 1000; let pending = 0;
-          info.forEach(it => {
-            if (it.done) return;
-            const p = (t - it.start) / it.dur;
-            if (p >= 1) { untyped.delete(it.g.range); it.done = true; return; }
-            pending++;
-            if (p > 0) { const [nd, off] = at(it.g, Math.floor(p * it.g.total)); it.g.range.setStart(nd, off); }
-          });
-          if (pending) w._typeRaf = requestAnimationFrame(step);
+      ['aboutWindow', 'cvWindow'].forEach(id => { const w = document.getElementById(id); if (w) prepareReveal(w); });   // tag the lines now so they start hidden
+      // CV: "Get in touch" copies the e-mail and shows it with a "Copied" note for a moment.
+      (() => {
+        const btn = document.querySelector('[data-cv-copy]'); if (!btn) return;
+        const mail = btn.querySelector('.em b').textContent.trim(); let timer = 0;
+        const copy = () => {
+          if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(mail).catch(() => legacy());
+          legacy(); return Promise.resolve();
         };
-        w._typeRaf = requestAnimationFrame(step);
-      }
+        const legacy = () => { const t = document.createElement('textarea'); t.value = mail; t.style.cssText = 'position:fixed;opacity:0;top:0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); };
+        btn.addEventListener('click', () => { copy(); btn.classList.add('is-copied'); clearTimeout(timer); timer = setTimeout(() => btn.classList.remove('is-copied'), 2800); });
+      })();
       function openDeskWindow(w, instant = false) {
         if (!w || openWin) return;
-        startTyping(w);
 
         openWin = w; clearTimeout(settleTimer);
         w.removeAttribute('inert');
