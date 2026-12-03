@@ -1035,6 +1035,16 @@ html.window-open .desk-icons { pointer-events: none; }
 /* V40: no visible scrollbars inside the windows / project pages */
 .project-overlay, .projects-window, .projects-window * { scrollbar-width: none; -ms-overflow-style: none; }
 .project-overlay::-webkit-scrollbar, .projects-window *::-webkit-scrollbar, .projects-window::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+/* V41: icons 10% smaller, centred on one line, same relative scale; faster curtain with ease-out landing */
+.desk-video { will-change: transform; transform: scale(1.08); }
+html .desk-top { transition: opacity .5s ease, transform 1.2s cubic-bezier(.2,.8,.25,1) .3s; }
+.desk-icons { transition: transform 1.2s cubic-bezier(.2,.8,.25,1) .3s; }
+@media (min-width: 801px) {
+  .desk-icon img { --r: 1; width: calc(5.247vw * var(--r)); height: auto; top: calc(5.6vw - .8vw); transform: translate(-50%, -50%); }
+  .desk-icon:hover img { transform: translate(-50%, -50%) translateY(-.25vw) scale(1.045); }
+  .desk-icon span { top: calc(5.6vw + 3.5vw); font-size: .846vw; }
+}
 </style>
   <link rel="preload" href="./assets/fonts/scto-grotesk-a-thin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/scto-grotesk-a-regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -1053,16 +1063,16 @@ html.window-open .desk-icons { pointer-events: none; }
     <a class="desk-contact" href="mailto:fran.somo.rod@gmail.com">Get in touch <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 8.5 8.5 1.5M3 1.5h5.5V7" fill="none" stroke="currentColor" stroke-width=".9"/></svg></a>
   </header>
   <nav class="desk-icons" aria-label="Desktop">
-    <button class="desk-icon" type="button" data-window="aboutWindow" style="--x:36.02vw; --iw:4.97vw; --iy:-4.11vw"><img data-slot="about" src="https://freight.cargo.site/t/original/i/U3260044349585800088652503143274/FSFSFS-copia-1.png" alt=""><span>About me.pdf</span></button>
+    <button class="desk-icon" type="button" data-window="aboutWindow" style="--x:36.02vw; --iw:4.97vw; --iy:-4.11vw"><img data-slot="about" src="https://freight.cargo.site/t/original/i/N3260044349622693576799922246506/Group-8.png" alt=""><span>About me.pdf</span></button>
     <button class="desk-icon" type="button" data-window="cvWindow" style="--x:49.67vw; --iw:5.83vw; --iy:-4.93vw"><img data-slot="cv" src="https://freight.cargo.site/t/original/i/F3260044349604246832726212694890/Group-4.png" alt=""><span>CV.pdf</span></button>
-    <button class="desk-icon" type="button" data-window="projectsWindow" style="--x:63.83vw; --iw:7.43vw; --iy:-3.72vw"><img data-slot="projects" src="https://freight.cargo.site/t/original/i/N3260044349622693576799922246506/Group-8.png" alt=""><span>Selection Projects</span></button>
+    <button class="desk-icon" type="button" data-window="projectsWindow" style="--x:63.83vw; --iw:7.43vw; --iy:-3.72vw"><img data-slot="projects" src="https://freight.cargo.site/t/original/i/S3260044349641140320873631798122/xSin-ttulo-1-1.png" alt=""><span>Selection Projects</span></button>
   </nav>
 
   <div class="projects-window desk-window about-window" id="aboutWindow" inert aria-label="About me">
     <header class="window-bar"><span class="window-title">About me</span><span class="window-rule" aria-hidden="true"></span><button class="window-back" type="button"><span aria-hidden="true">←</span> Back home</button></header>
     <div class="win-body"><div class="win-canvas about-canvas">
       <div class="about-text"><p><span class="ln">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas in gravida libero. Nulla in</span><span class="ln">suscipit mauris, non convallis massa. Vestibulum et commodo nisi. Aenean quis ligula eget urna</span><span class="ln">cursus tincidunt. Praesent euismod luctus pulvinar. Praesent posuere iaculis facilisis. Sed at</span><span class="ln">volutpat erat. Mauris urna tellus, dictum nec posuere sed, consectetur ut massa. Pellentesque</span><span class="ln">vitae tortor aliquet, fringilla sem vitae, convallis enim. Quisque ut lorem felis. Aenean faucibus,</span><span class="ln">erat quis efficitur feugiat, erat nisl interdum augue, interdum pellentesque lectus risus fringilla</span><span class="ln">orci. Nam bibendum laoreet elit, ac maximus est consequat sed.</span></p><p><span class="ln">Integer dictum magna ac scelerisque commodo. Pellentesque vitae neque vel turpis aliquet</span><span class="ln">fermentum. Vivamus eget ligula metus. Integer non tincidunt lorem. Lorem ipsum dolor sit amet,</span><span class="ln">consectetur adipiscing elit. Nam id ex suscipit, mollis tellus ut, luctus velit. Quisque hendrerit</span><span class="ln">sagittis orci id laoreet. Praesent et sodales leo. Integer commodo sed ante pellentesque</span><span class="ln">aliquam. Nulla facilisi. Proin ultricies orci eget purus faucibus hendrerit.</span></p><p><span class="ln">Suspendisse viverra odio arcu, ut sollicitudin lorem mollis vitae. Praesent egestas gravida dui a</span><span class="ln">venenatis. Mauris consequat bibendum massa, vel vestibulum tortor convallis in. Aliquam</span><span class="ln">suscipit justo id tellus laoreet egestas. Ut commodo lacinia magna, sed viverra erat consequat</span><span class="ln">et. Aenean vehicula mi dolor, eget iaculis dui tristique a. Etiam sit amet mollis turpis. Fusce</span><span class="ln">auctor vitae arcu eu sollicitudin. In ac velit non quam semper hendrerit eget sit amet velit.</span></p></div>
-      <img class="about-photo" data-slot="face" src="https://freight.cargo.site/t/original/i/S3260044349641140320873631798122/xSin-ttulo-1-1.png" alt="Fran Somoza">
+      <img class="about-photo" data-slot="face" src="https://freight.cargo.site/t/original/i/U3260044349585800088652503143274/FSFSFS-copia-1.png" alt="Fran Somoza">
     </div></div>
   </div>
 
@@ -1232,7 +1242,7 @@ html.window-open .desk-icons { pointer-events: none; }
         const finish = () => {
           if (finished) return; finished = true;
           root.classList.add('intro-out');           // overlay fades, window + header fall in
-          setTimeout(() => { root.classList.remove('is-intro', 'intro-out'); introEl.remove(); }, 3000);
+          setTimeout(() => { root.classList.remove('is-intro', 'intro-out'); introEl.remove(); }, 2000);
           resolve();
         };
         introVideo.addEventListener('ended', finish, { once: true });
@@ -1842,52 +1852,41 @@ html.window-open .desk-icons { pointer-events: none; }
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const dv = document.getElementById('deskVideo'); if (dv) { dv.removeAttribute('autoplay'); dv.pause(); } }
 
 
-      // ------------------------------------------------------------------
-      // The four artwork files are told apart by their CONTENT (pixels), not by
-      // the order of their links: blue = folder; darkest opaque picture = the
-      // portrait (goes inside About me); of the two light icons, the portrait-
-      // shaped one is the PDF and the squarer one is the FS logo.
-      // Falls back to a shape guess if the browser cannot read the pixels.
-      // ------------------------------------------------------------------
+      // Icons keep the same size relationship as the original files: every image is
+      // scaled by the same factor (relative to the CV icon).
       (() => {
-        const URLS = ['https://freight.cargo.site/t/original/i/U3260044349585800088652503143274/FSFSFS-copia-1.png', 'https://freight.cargo.site/t/original/i/F3260044349604246832726212694890/Group-4.png', 'https://freight.cargo.site/t/original/i/N3260044349622693576799922246506/Group-8.png', 'https://freight.cargo.site/t/original/i/S3260044349641140320873631798122/xSin-ttulo-1-1.png'];
-        const set = (slot, url) => document.querySelectorAll('[data-slot="' + slot + '"]').forEach(el => { if (el.getAttribute('src') !== url) el.src = url; });
-        const load = (url, cors) => new Promise(res => { const im = new Image(); if (cors) im.crossOrigin = 'anonymous'; im.onload = () => res(im); im.onerror = () => res(null); im.src = url; });
-        const stats = (im, url) => {
-          const c = document.createElement('canvas'), N = 48; c.width = c.height = N;
-          const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, N, N);
-          const d = x.getImageData(0, 0, N, N).data; let op = 0, blue = 0, lum = 0, n = 0;
-          for (let i = 0; i < d.length; i += 4) { n++; if (d[i+3] < 40) continue; op++; lum += .3*d[i] + .59*d[i+1] + .11*d[i+2]; if (d[i+2] > d[i] + 40 && d[i+2] > 120) blue++; }
-          return { url, w: im.naturalWidth, h: im.naturalHeight, opaque: op / n, blue: op ? blue / op : 0, lum: op ? lum / op : 0 };
-        };
-        const assign = (folder, face, pdf, fs) => { set('projects', folder.url); set('face', face.url); set('cv', pdf.url); set('about', fs.url); };
-        Promise.all(URLS.map(u => load(u, true))).then(ims => {
-          if (ims.every(Boolean)) {
-            try {
-              const L = ims.map((im, i) => stats(im, URLS[i]));
-              const folder = L.reduce((a, b) => b.blue > a.blue ? b : a);
-              const rest = L.filter(i => i !== folder);
-              const face = rest.reduce((a, b) => (b.lum - 60 * b.opaque) < (a.lum - 60 * a.opaque) ? b : a);
-              const two = rest.filter(i => i !== face);
-              const pdf = two[0].opaque > two[1].opaque ? two[0] : two[1];   // the document sheet is a solid shape, the logo is sparse letters
-              assign(folder, face, pdf, two.find(i => i !== pdf));
-              return;
-            } catch (e) { /* pixels unreadable: fall through */ }
+        const imgs = [...document.querySelectorAll('.desk-icon img')], ref = document.querySelector('[data-slot="cv"]');
+        const apply = () => { if (!ref.naturalWidth) return; imgs.forEach(im => { if (im.naturalWidth) im.style.setProperty('--r', (im.naturalWidth / ref.naturalWidth).toFixed(4)); }); };
+        imgs.forEach(im => { im.addEventListener('load', apply); }); apply();
+      })();
+
+      // Living background: the blurred video drifts with the mouse and, the more the mouse is shaken, the more it churns (GPU transforms only).
+      (() => {
+        const v = document.getElementById('deskVideo');
+        if (!v || !matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        let e = 0, lx = null, ly = null, px = 0, py = 0, tx = 0, ty = 0, ph = 0, last = 0, raf = 0;
+        const tick = now => {
+          raf = 0; const dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
+          e *= Math.pow(.965, dt * 60); px += (tx - px) * .05; py += (ty - py) * .05; ph += dt * (.7 + 7 * e);
+          if (!rootEl.classList.contains('window-open')) {
+            const x = -px * 36 + e * (Math.sin(ph * 1.3) * 34 + Math.sin(ph * 2.7 + 1) * 16);
+            const y = -py * 24 + e * (Math.cos(ph * 1.1) * 26 + Math.sin(ph * 3.1) * 12);
+            const r = e * Math.sin(ph * .9) * 1.1, sc = 1.08 + e * (.035 + .02 * Math.sin(ph * 1.7));
+            v.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + r.toFixed(3) + 'deg) scale(' + sc.toFixed(4) + ')';
           }
-          return Promise.all(URLS.map(u => load(u, false))).then(pl => {
-            if (!pl.every(Boolean)) return;
-            const L = pl.map((im, i) => ({ url: URLS[i], w: im.naturalWidth, h: im.naturalHeight }));
-            const face = L.reduce((a, b) => (b.w * b.h > a.w * a.h ? b : a));
-            const rest = L.filter(i => i !== face).sort((a, b) => b.w / b.h - a.w / a.h);
-            assign(rest[0], face, rest[2], rest[1]);
-          });
-        });
+          if (e > .003 || Math.abs(tx - px) > .001 || Math.abs(ty - py) > .001) raf = requestAnimationFrame(tick);
+        };
+        addEventListener('pointermove', ev => {
+          if (lx !== null) e = Math.min(1, e + Math.hypot(ev.clientX - lx, ev.clientY - ly) / 800);
+          lx = ev.clientX; ly = ev.clientY; tx = ev.clientX / innerWidth - .5; ty = ev.clientY / innerHeight - .5;
+          if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+        }, { passive: true });
       })();
 
       // Direct project links also work when loaded or refreshed.
       const initial = location.hash.match(/^#project\/([^/]+)$/);
       if (initial && projects[initial[1]]) {
-        introDone.then(() => { setTimeout(() => { openDeskWindow(windowEl); setTimeout(() => showOverlay(initial[1], false, null), 1250); }, rootEl.classList.contains('is-intro') ? 2700 : 0); });
+        introDone.then(() => { setTimeout(() => { openDeskWindow(windowEl); setTimeout(() => showOverlay(initial[1], false, null), 1250); }, rootEl.classList.contains('is-intro') ? 1700 : 0); });
       }
     })();
   </script>
