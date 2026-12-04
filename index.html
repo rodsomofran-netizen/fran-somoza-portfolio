@@ -7,38 +7,13 @@
   <link rel="icon" type="image/png" href="/favicon1.png?v=3">
   <title>Fran Somoza — Selected Projects · v31</title>
   <meta name="description" content="Selected projects by Fran Somoza.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;450;500;600;700&display=swap" rel="stylesheet">
   <style>
-    @font-face {
-      font-family: "Scto Grotesk A";
-      src: url("./assets/fonts/scto-grotesk-a-thin.woff2") format("woff2");
-      font-style: normal;
-      font-weight: 300;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: "Scto Grotesk A";
-      src: url("./assets/fonts/scto-grotesk-a-regular.woff2") format("woff2");
-      font-style: normal;
-      font-weight: 400;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: "Scto Grotesk A";
-      src: url("./assets/fonts/scto-grotesk-a-bold.woff2") format("woff2");
-      font-style: normal;
-      font-weight: 700;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: "Scto Grotesk A";
-      src: url("./assets/fonts/scto-grotesk-a-thin-italic.woff2") format("woff2");
-      font-style: italic;
-      font-weight: 300;
-      font-display: swap;
-    }
+    /* PP Mori: each weight used on the site snaps to the closest file (200 / 400 / 600 / 900) */
+    @font-face { font-family: "PP Mori"; src: url("./fonts/PPMori-Extralight.otf") format("opentype"); font-style: normal; font-weight: 100 300; font-display: swap; }
+    @font-face { font-family: "PP Mori"; src: url("./fonts/PPMori-Regular.otf") format("opentype"); font-style: normal; font-weight: 400 500; font-display: swap; }
+    @font-face { font-family: "PP Mori"; src: url("./fonts/PPMori-Semibold.otf") format("opentype"); font-style: normal; font-weight: 600 800; font-display: swap; }
+    @font-face { font-family: "PP Mori"; src: url("./fonts/PPMori-Black.otf") format("opentype"); font-style: normal; font-weight: 900; font-display: swap; }
+    @font-face { font-family: "PP Mori"; src: url("./fonts/PPMori-ExtralightItalic.otf") format("opentype"); font-style: italic; font-weight: 100 400; font-display: swap; }
 
     :root {
       --bg: #141313;
@@ -48,7 +23,7 @@
       --line: rgba(255,255,255,.17);
       --pad-x: clamp(18px, 2.15cqw, 42px);
 
-      --font: "Scto Grotesk A", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --font: "PP Mori", "Helvetica Neue", Helvetica, Arial, sans-serif;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; width: 100%; min-height: 100%; background: var(--bg); color: var(--fg); }
@@ -1141,9 +1116,16 @@ html.is-intro:not(.intro-out) .desk-icon { transform: translate3d(0,-105vh,0); t
 .desk-window.is-open.rv-done .rv > .cm { transform: none; clip-path: none; transition: none; }
 .desk-window.is-open.rv-done .rvl { clip-path: none; transition: none; }
 .desk-window.is-open.rv-done .cv-canvas .pill { clip-path: none; transition: background-color .25s ease, color .25s ease; }
+
+/* V45 — About bio typeset like the mock-up: PP Mori Regular, 1 line = 27 px of the 2283 px window */
+.about-text { left: calc(9.55 * var(--cu)); top: calc(12.72 * var(--cu)); font-size: calc(1.0293 * var(--cu)); line-height: calc(1.1827 * var(--cu)); letter-spacing: 0; font-weight: 400; color: #141313; }
+.about-text .ab-h { margin: 0 0 calc(1.0 * var(--cu)); font-size: calc(1.84 * var(--cu)); line-height: calc(2.0 * var(--cu)); font-weight: 600; letter-spacing: 0; }
+.about-text p { margin: 0 0 calc(1.1827 * var(--cu)); }
+.about-text .ab-note { margin-top: calc(2.34 * var(--cu)); font-size: calc(.99 * var(--cu)); font-weight: 200; font-style: italic; color: #444; }
+@media (max-width: 800px) { .about-text .ab-h { font-size: 26px; line-height: 1.2; margin-bottom: 14px; } .about-text .ab-note { font-size: 14px; } }
 </style>
-  <link rel="preload" href="./assets/fonts/scto-grotesk-a-thin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./assets/fonts/scto-grotesk-a-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/PPMori-Extralight.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="./fonts/PPMori-Regular.otf" as="font" type="font/otf" crossorigin>
 <script>
   try { if (!/nointro/.test(location.search) && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-intro'); } catch (e) {}
 </script>
@@ -1169,7 +1151,7 @@ html.is-intro:not(.intro-out) .desk-icon { transform: translate3d(0,-105vh,0); t
   <div class="projects-window desk-window about-window" id="aboutWindow" inert aria-label="About me">
     <header class="window-bar"><span class="window-title">About me</span><span class="window-rule" aria-hidden="true"></span><button class="window-back" type="button"><span aria-hidden="true">←</span> Back home</button></header>
     <div class="win-body"><div class="win-canvas about-canvas">
-      <div class="about-text"><p><span class="ln">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas in gravida libero. Nulla in</span><span class="ln">suscipit mauris, non convallis massa. Vestibulum et commodo nisi. Aenean quis ligula eget urna</span><span class="ln">cursus tincidunt. Praesent euismod luctus pulvinar. Praesent posuere iaculis facilisis. Sed at</span><span class="ln">volutpat erat. Mauris urna tellus, dictum nec posuere sed, consectetur ut massa. Pellentesque</span><span class="ln">vitae tortor aliquet, fringilla sem vitae, convallis enim. Quisque ut lorem felis. Aenean faucibus,</span><span class="ln">erat quis efficitur feugiat, erat nisl interdum augue, interdum pellentesque lectus risus fringilla</span><span class="ln">orci. Nam bibendum laoreet elit, ac maximus est consequat sed.</span></p><p><span class="ln">Integer dictum magna ac scelerisque commodo. Pellentesque vitae neque vel turpis aliquet</span><span class="ln">fermentum. Vivamus eget ligula metus. Integer non tincidunt lorem. Lorem ipsum dolor sit amet,</span><span class="ln">consectetur adipiscing elit. Nam id ex suscipit, mollis tellus ut, luctus velit. Quisque hendrerit</span><span class="ln">sagittis orci id laoreet. Praesent et sodales leo. Integer commodo sed ante pellentesque</span><span class="ln">aliquam. Nulla facilisi. Proin ultricies orci eget purus faucibus hendrerit.</span></p><p><span class="ln">Suspendisse viverra odio arcu, ut sollicitudin lorem mollis vitae. Praesent egestas gravida dui a</span><span class="ln">venenatis. Mauris consequat bibendum massa, vel vestibulum tortor convallis in. Aliquam</span><span class="ln">suscipit justo id tellus laoreet egestas. Ut commodo lacinia magna, sed viverra erat consequat</span><span class="ln">et. Aenean vehicula mi dolor, eget iaculis dui tristique a. Etiam sit amet mollis turpis. Fusce</span><span class="ln">auctor vitae arcu eu sollicitudin. In ac velit non quam semper hendrerit eget sit amet velit.</span></p></div>
+      <div class="about-text"><h2 class="ab-h"><span class="ln">Hola!</span></h2><p><span class="ln">Soy Fran, diseñador visual especializado en dirección de arte, diseño gráfico y visualización 3D.</span></p><p><span class="ln">Llevo más de 10 años desarrollando conceptos, identidades y proyectos de comunicación visual</span><span class="ln">para marcas de moda, joyería de lujo y skincare, entre otras. He trabajado tanto in-house como</span><span class="ln">freelance, con equipos y clientes nacionales e internacionales.</span></p><p><span class="ln">Me gusta moverme entre distintas disciplinas y herramientas porque creo que todas</span><span class="ln">contribuyen a desarrollar una sensibilidad visual propia. En esta misma línea, he incorporado la</span><span class="ln">IA a mi flujo de trabajo como una herramienta más de exploración y producción, siempre desde</span><span class="ln">mi propio criterio visual y al servicio de cada proyecto.</span></p><p><span class="ln">Personalmente disfruto tanto de dar forma a una idea como de llevarla a la práctica,</span><span class="ln">implicándome en todo el proceso, desde el primer boceto hasta el último detalle de ejecución.</span><span class="ln">También me gusta trabajar en grupo con otros perfiles creativos, porque creo que el</span><span class="ln">intercambio de ideas y trabajo en equipo siempre ayuda a enriquecer el proceso y conseguir</span><span class="ln">resultados más completos.</span></p><p class="ab-note"><span class="ln">Todo el contenido de este portfolio está&nbsp; ideado y producido por mi, salvo algunas imágenes</span><span class="ln">puntuales, debidamente acreditadas. Las imágenes generadas con IA también están identificadas.</span></p></div>
       <img class="about-photo" data-slot="face" src="https://freight.cargo.site/t/original/i/U3260044349585800088652503143274/FSFSFS-copia-1.png" alt="Fran Somoza">
     </div></div>
   </div>
