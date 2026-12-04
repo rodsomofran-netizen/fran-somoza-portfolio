@@ -1189,6 +1189,9 @@ html.deep-instant .project-overlay .curtain-line > span, html.deep-instant .proj
 .desk-window.rv-done:not(.is-open) .rv > .cm { transform: none; clip-path: none; transition: none; }
 .desk-window.rv-done:not(.is-open) .rvl { clip-path: none; transition: none; }
 .desk-window.rv-done:not(.is-open) .cv-canvas .pill { clip-path: none; transition: background-color .25s ease, color .25s ease; }
+
+#projectOverlay.native-project-active .project-gallery.is-free .media-slides > img { position:absolute !important; inset:0 !important; width:100% !important; height:100% !important; object-fit:cover !important; opacity:0 !important; transition:opacity .9s ease !important; }
+#projectOverlay.native-project-active .project-gallery.is-free .media-slides > img.on { opacity:1 !important; }
 </style>
 <script>
   try { if (!/nointro/.test(location.search) && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-intro'); } catch (e) {}
@@ -1627,7 +1630,7 @@ html.deep-instant .project-overlay .curtain-line > span, html.deep-instant .proj
             {type:'image', src:'https://freight.cargo.site/t/original/i/E3261940420901805023725521294186/native_board_2.png', alt:'Native skateboard deck, blue', pos:[1526, 4265, 170, 644], fit:'c'},
             {type:'image', src:'https://freight.cargo.site/t/original/i/T3261940420920251767799230845802/native_board_1.png', alt:'Native skateboard deck, white', pos:[1058, 4355, 170, 645], fit:'c'},
             {type:'video', src:'https://freight.cargo.site/t/original/i/M3261945921794674780208651391850/native_animation_v1-1080p_1.mp4', title:'Native animation', pos:[224, 4638, 635, 816]},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/3c70f8c7eab7c5cdc6a1869f6dbe805e0b5fd27b0a6a462512b1ea11fdd25802/Sin-ttulo-1-copia.jpg', alt:'Native Skateboarding Day poster', pos:[1142, 5583, 464, 726]},
+            {type:'slides', alt:'Native Skateboarding Day posters', srcs:['https://freight.cargo.site/t/original/i/2da0d5739e7aeacd81f3de3407609e2164fb4490f1c90e3af84d961dac9b2e47/3.jpg','https://freight.cargo.site/t/original/i/371c2620e7c87aa6bc2a557ddda04d50e1ac7c9c6bbc7ef86c2b91e3962a1b51/2.jpg','https://freight.cargo.site/t/original/i/3c70f8c7eab7c5cdc6a1869f6dbe805e0b5fd27b0a6a462512b1ea11fdd25802/Sin-ttulo-1-copia.jpg'], pos:[1142, 5583, 464, 726]},
             {type:'image', src:'https://freight.cargo.site/t/original/i/P3262055953911403078848736744298/N2.png', alt:'Native t-shirt, back print', pos:[233, 5747, 689, 672]},
             {type:'image', src:'https://freight.cargo.site/t/original/i/B3262055953929849822922446295914/N3.png', alt:'Native t-shirt, colour logo', pos:[985, 6674, 683, 667]},
             {type:'video', src:'https://freight.cargo.site/t/original/i/Q3262055953948296566996155847530/X.mp4', title:'Native plant', pos:[278, 7167, 487, 502]}
@@ -1665,6 +1668,7 @@ html.deep-instant .project-overlay .curtain-line > span, html.deep-instant .proj
               if (item.pos && p.free) { const f = p.free, q = item.pos;
                 st = ` style="--l:${((q[0]-f.x0)/f.W*100).toFixed(3)}%;--t:${((q[1]-f.y0)/f.H*100).toFixed(3)}%;--w:${(q[2]/f.W*100).toFixed(3)}%;--ar:${q[2]} / ${q[3]}"`; }
               const cls = item.fit ? ' media-contain media-' + item.fit : '';
+              if (item.type === 'slides') return `<div class="project-art media-art media-image media-slides"${st}>${item.srcs.map((u, n) => `<img src="${u}" alt="${item.alt}"${n ? ' loading="lazy"' : ''} class="${n ? '' : 'on'}">`).join('')}</div>`;
               if (item.type === 'vimeo') return `<div class="project-art media-art media-vimeo"${st}><iframe src="${item.src}" title="${item.title}" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
               if (item.type === 'video') return `<div class="project-art media-art media-video${cls}"${st}><video src="${item.src}" autoplay muted loop playsinline preload="metadata" aria-label="${item.title}"></video></div>`;
               return `<div class="project-art media-art media-image${cls}"${st}><img src="${item.src}" alt="${item.alt}" loading="lazy"></div>`;
@@ -1676,6 +1680,16 @@ html.deep-instant .project-overlay .curtain-line > span, html.deep-instant .proj
           <div class="project-end"><span>${p.title}</span><span>End of project — <button class="back-button" data-close>Back to projects ↑</button></span></div>
         `;
         body.querySelector('[data-close]').addEventListener('click', closeProject);
+        // Slideshow slots: swap the image every ~2.4 s in the same place (cross-fade); stops by itself when the page is closed.
+        body.querySelectorAll('.media-slides').forEach(box => {
+          const imgs = [...box.querySelectorAll('img')]; if (imgs.length < 2) return;
+          let i = 0;
+          const timer = setInterval(() => {
+            if (!box.isConnected) return clearInterval(timer);
+            if (document.hidden || !box.classList.contains('is-revealed')) return;
+            imgs[i].classList.remove('on'); i = (i + 1) % imgs.length; imgs[i].classList.add('on');
+          }, 2400);
+        });
 
         // Split the rendered copy into its actual visual lines so each line
         // receives its own vertical-curtain reveal, including responsive wraps.
