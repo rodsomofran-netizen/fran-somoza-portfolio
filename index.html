@@ -2223,6 +2223,22 @@ html.is-intro:not(.intro-out) .desk-icon { transform: translate3d(0,-105vh,0); t
         }, { passive: true });
       })();
 
+
+      // Project videos only play while they are on screen (the rail keeps 3 copies of every card, so before this
+      // up to 6 cover videos were being decoded at once, even those far outside the window).
+      (() => {
+        if (!('IntersectionObserver' in window)) return;
+        const io = new IntersectionObserver(es => es.forEach(e => {
+          const v = e.target;
+          if (e.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
+        }), { threshold: 0.01 });
+        const seen = new WeakSet();
+        const add = v => { if (!seen.has(v)) { seen.add(v); io.observe(v); } };
+        const scan = root => { if (root.matches && root.matches('.project-art video')) add(root); if (root.querySelectorAll) root.querySelectorAll('.project-art video').forEach(add); };
+        scan(document);
+        new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) scan(n); }))).observe(document.body, { childList: true, subtree: true });
+      })();
+
       // Direct project links also work when loaded or refreshed.
       const initial = location.hash.match(/^#project\/([^/]+)$/);
       if (initial && projects[initial[1]]) {
@@ -2246,7 +2262,7 @@ html.is-intro:not(.intro-out) .desk-icon { transform: translate3d(0,-105vh,0); t
   const root = document.documentElement, pop = document.getElementById('mailPop'), tab = document.getElementById('mailTab'), scene = document.getElementById('scene');
   const form = document.getElementById('mailForm'), from = document.getElementById('mailFrom'), msg = document.getElementById('mailMsg'), send = document.getElementById('mailSend'), fromRow = document.getElementById('mailFromRow');
   // Paste your Formspree form URL here (https://formspree.io/f/xxxxxxxx) to make "Send Email" deliver straight to your inbox.
-  const MAIL_ENDPOINT = '';
+  const MAIL_ENDPOINT = 'https://formspree.io/f/xoewakzd';
   const honey = document.getElementById('mailHoney');
   const EASE = 'cubic-bezier(.65,0,.35,1)', TO = 'fran.somo.rod@gmail.com';
   let state = 'closed', shift = 0, sentTimer = 0;
