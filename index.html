@@ -1042,7 +1042,7 @@ html.is-intro.intro-out .desk-top { transition: opacity .9s ease 1.45s; }
 .cv-canvas .ln { font-weight: 700; font-size: calc(1.051 * var(--cu)); line-height: calc(1.314 * var(--cu)); letter-spacing: -.01em; }
 .cv-canvas .ln.val { font-weight: 300; color: #8a8a8a; }
 /* pink pill buttons: the shape curtains in after the text, then the label curtains in */
-.cv-canvas .pill { display: flex; align-items: center; justify-content: center; width: calc(11.082 * var(--cu)); height: calc(2.19 * var(--cu)); border: 0; border-radius: 999px; background: #b28baa; color: #fff; font: inherit; font-weight: 700; font-size: calc(1.126 * var(--cu)); line-height: 1; letter-spacing: -.005em; cursor: pointer; padding: 0; transition: background-color .25s ease, color .25s ease; clip-path: inset(0 0 100% 0); }
+.cv-canvas .pill { display: flex; align-items: center; justify-content: center; width: calc(11.082 * var(--cu)); height: calc(2.19 * var(--cu)); border: 0; border-radius: 999px; background: #b28baa; color: #fff; font: inherit; font-weight: 700; font-size: calc(1.126 * var(--cu)); line-height: 1; letter-spacing: -.005em; cursor: pointer; padding: 0; transition: background-color .25s ease, color .25s ease; clip-path: inset(0 100% 0 0); }
 .desk-window.is-open .cv-canvas .pill { clip-path: inset(0 0 0 0); transition: clip-path var(--pdur, .85s) cubic-bezier(.65,0,.35,1) var(--pd, 0s), background-color .25s ease, color .25s ease; }
 .cv-canvas .pill:hover, .cv-canvas .pill:focus-visible { background: #ffc1ec; color: #141313; }
 .cv-canvas .pill > .cm { position: relative; width: 100%; height: 100%; }
@@ -1189,7 +1189,7 @@ html.is-intro:not(.intro-out) .desk-icon { transform: translate3d(0,-105vh,0); t
 </p>
 <a class="cx cx-t pill" style="--x:37.276;--y:5.519" href="./assets/FRAN_SOMOZA_CV_26_ES.pdf" download="FRAN_SOMOZA_CV_26_ES.pdf" data-cv-download><span class="lb">Download CV <svg class="ar" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 1v15M1.6 10.6 7 16l5.4-5.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></a>
 <a class="cx cx-t pill" style="--x:37.276;--y:8.717" href="https://www.linkedin.com/in/fransomoza/" target="_blank" rel="noopener"><span class="lb">LinkedIn <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></a>
-<button class="cx cx-t pill" style="--x:37.276;--y:11.914" type="button" data-cv-copy aria-label="Get in touch: copy e-mail"><span class="lb">Get in touch <svg class="ar" viewBox="0 0 18 14" aria-hidden="true"><path d="M17 7H2M7.4 1.6 2 7l5.4 5.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span><span class="em">Fran.somo.rod@gmail.com</span></button>
+<button class="cx cx-t pill" style="--x:37.276;--y:11.914" type="button" data-cv-copy aria-label="Email: copy address"><span class="lb">Email <svg class="ar" viewBox="0 0 18 14" aria-hidden="true"><path d="M17 7H2M7.4 1.6 2 7l5.4 5.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span><span class="em">Fran.somo.rod@gmail.com</span></button>
 <span class="cx cv-note" aria-live="polite" style="--x:37.276;--y:14.366">Email copied</span>
 </section>
 <section class="cx-s cx-exp">
@@ -2298,6 +2298,8 @@ html.is-intro:not(.intro-out) .desk-icon { transform: translate3d(0,-105vh,0); t
     const k = b.dataset.mail; if (k === 'close') close(); else if (k === 'min') minimise(); else pop.classList.toggle('is-max');
   }));
   tab.addEventListener('click', open);
+  // a click anywhere outside the e-mail window tucks it away (the page behind is locked, so the click is only used for this)
+  document.addEventListener('pointerdown', ev => { if (state === 'open' && !pop.classList.contains('is-max') && !pop.contains(ev.target) && !tab.contains(ev.target)) minimise(); }, true);
   document.querySelectorAll('.desk-contact').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); open(); }));
   document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && state === 'open') { ev.stopImmediatePropagation(); if (pop.classList.contains('is-max')) pop.classList.remove('is-max'); else close(); } }, true);
   addEventListener('resize', () => { if (state === 'open') { measure(); movers().forEach(el => { el.style.translate = (-shift) + 'px 0px'; }); } });
