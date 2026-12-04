@@ -1143,13 +1143,20 @@ html { font-synthesis: none; }
 #projectOverlay.free-layout .project-description .curtain-line:last-child > span { text-align:left; text-align-last:left; }
 #projectOverlay.native-project-active .project-gallery.is-free { display:block !important; position:relative; width:100%; margin-top:0 !important; gap:0 !important; }
 #projectOverlay.native-project-active .project-gallery.is-free > .project-art:nth-child(n) {
-  position:absolute !important; left:var(--l) !important; top:var(--t) !important; width:var(--w) !important; aspect-ratio:var(--ar) !important; height:auto !important; min-height:0 !important; grid-column:auto !important; grid-row:auto !important; overflow:visible !important;
+  position:absolute !important; left:var(--l) !important; top:var(--t) !important; width:var(--w) !important; aspect-ratio:var(--ar) !important; height:auto !important; min-height:0 !important; grid-column:auto !important; grid-row:auto !important;
 }
 #projectOverlay.native-project-active .project-gallery.is-free .media-art > img,
 #projectOverlay.native-project-active .project-gallery.is-free .media-art > video { object-fit:cover !important; }
 #projectOverlay.native-project-active .project-gallery.is-free .media-contain > img,
 #projectOverlay.native-project-active .project-gallery.is-free .media-contain > video { object-fit:contain !important; }
 #projectOverlay.native-project-active .project-gallery.is-free .media-video { background:transparent !important; }
+#projectOverlay.native-project-active .project-gallery.is-free .media-art::before,
+#projectOverlay.native-project-active .project-gallery.is-free .media-art::after { display:none !important; content:none !important; }
+#projectOverlay.native-project-active .project-gallery.is-free .media-art { background:transparent !important; background-image:none !important; box-shadow:none !important; filter:none !important; overflow:hidden !important; }
+#projectOverlay.native-project-active .project-gallery.is-free .media-napkin > img { inset:auto !important; width:174% !important; height:175% !important; left:-37.5% !important; top:-43% !important; object-fit:fill !important; }
+#projectOverlay.native-project-active .project-gallery.is-free .media-phone > video { inset:auto !important; width:178.6% !important; height:178.6% !important; left:-39.3% !important; top:-39.3% !important; object-fit:cover !important; }
+#projectOverlay.native-project-active .project-gallery.is-free .media-rot { container-type:size; }
+#projectOverlay.native-project-active .project-gallery.is-free .media-rot > img { inset:auto !important; left:50% !important; top:50% !important; width:100cqh !important; height:100cqw !important; transform:translate(-50%,-50%) rotate(90deg) !important; object-fit:contain !important; }
 @media (max-width: 760px) {
   #projectOverlay.free-layout .project-hero { width:100%; margin:0; }
   #projectOverlay.free-layout .project-copy { position:static; width:auto; padding:24px 0; }
@@ -1589,13 +1596,13 @@ html { font-synthesis: none; }
           gallery:[
             {type:'image', src:'https://freight.cargo.site/t/original/i/7d8608d4d81841aefe3eb2267a45c33876193cb4e490e876ca9a9e4e4c1d2ac2/native_22.jpg', alt:'Native storefront', pos:[1174, 1127, 868, 1085]},
             {type:'image', src:'https://freight.cargo.site/t/original/i/d0ddee83918a41f5f8a88216bd5b30ffb674b140b4bc3b2483e92abc977f4069/native_4.jpg', alt:'Native store floor detail', pos:[149, 1414, 869, 936]},
-            {type:'video', src:'https://freight.cargo.site/t/original/i/M3261945921794674780208651391850/native_animation_v1-1080p_1.mp4', title:'Native animation', pos:[1236, 2438, 994, 1149]},
-            {type:'video', src:'https://freight.cargo.site/t/original/i/V3261937336052793577277204550506/skateboardingday_v1-1080p_1.mp4', title:'Native Skateboarding Day', pos:[383, 2877, 480, 974], fit:'contain'},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/920b28eccd7f9eaa0cf8f9a2c621d244c60582624b7bfc9be6ebd53045648d11/native_1.jpg', alt:'Native identity graphic', pos:[157, 4072, 978, 1259]},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/J3261945921776228036134941840234/NATICVE_NAPKIN-1-copia-2.png', alt:'Native napkin', pos:[1334, 3982, 886, 924], fit:'contain'},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/T3261940420920251767799230845802/native_board_1.png', alt:'Native skateboard deck 1', pos:[139, 5621, 1168, 309], fit:'contain'},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/E3261940420901805023725521294186/native_board_2.png', alt:'Native skateboard deck 2', pos:[439, 6178, 1168, 308], fit:'contain'},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/Y3261940420883358279651811742570/native_board_3.png', alt:'Native skateboard deck 3', pos:[1830, 5475, 309, 1168], fit:'contain'},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/920b28eccd7f9eaa0cf8f9a2c621d244c60582624b7bfc9be6ebd53045648d11/native_1.jpg', alt:'Native identity graphic', pos:[1236, 2438, 994, 1149]},
+            {type:'video', src:'https://freight.cargo.site/t/original/i/V3261937336052793577277204550506/skateboardingday_v1-1080p_1.mp4', title:'Native Skateboarding Day', pos:[383, 2877, 480, 974], fit:'phone'},
+            {type:'video', src:'https://freight.cargo.site/t/original/i/M3261945921794674780208651391850/native_animation_v1-1080p_1.mp4', title:'Native animation', pos:[157, 4072, 978, 1259]},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/J3261945921776228036134941840234/NATICVE_NAPKIN-1-copia-2.png', alt:'Native napkin', pos:[1334, 3982, 886, 924], fit:'napkin'},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/T3261940420920251767799230845802/native_board_1.png', alt:'Native skateboard deck 1', pos:[139, 5621, 1168, 309], fit:'rot'},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/E3261940420901805023725521294186/native_board_2.png', alt:'Native skateboard deck 2', pos:[1830, 5475, 309, 1168], fit:'c'},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/Y3261940420883358279651811742570/native_board_3.png', alt:'Native skateboard deck 3', pos:[439, 6178, 1168, 308], fit:'rot'},
             {type:'image', src:'https://freight.cargo.site/t/original/i/2da0d5739e7aeacd81f3de3407609e2164fb4490f1c90e3af84d961dac9b2e47/3.jpg', alt:'Native Skateboarding Day poster, bolt', pos:[127, 6846, 590, 924]},
             {type:'image', src:'https://freight.cargo.site/t/original/i/371c2620e7c87aa6bc2a557ddda04d50e1ac7c9c6bbc7ef86c2b91e3962a1b51/2.jpg', alt:'Native Skateboarding Day poster, cone', pos:[880, 6846, 590, 924]},
             {type:'image', src:'https://freight.cargo.site/t/original/i/3c70f8c7eab7c5cdc6a1869f6dbe805e0b5fd27b0a6a462512b1ea11fdd25802/Sin-ttulo-1-copia.jpg', alt:'Native Skateboarding Day poster, bearing', pos:[1632, 6847, 590, 924]}
@@ -1632,7 +1639,7 @@ html { font-synthesis: none; }
               let st = '';
               if (item.pos && p.free) { const f = p.free, q = item.pos;
                 st = ` style="--l:${((q[0]-f.x0)/f.W*100).toFixed(3)}%;--t:${((q[1]-f.y0)/f.H*100).toFixed(3)}%;--w:${(q[2]/f.W*100).toFixed(3)}%;--ar:${q[2]} / ${q[3]}"`; }
-              const cls = item.fit ? ' media-contain' : '';
+              const cls = item.fit ? ' media-contain media-' + item.fit : '';
               if (item.type === 'vimeo') return `<div class="project-art media-art media-vimeo"${st}><iframe src="${item.src}" title="${item.title}" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
               if (item.type === 'video') return `<div class="project-art media-art media-video${cls}"${st}><video src="${item.src}" autoplay muted loop playsinline preload="metadata" aria-label="${item.title}"></video></div>`;
               return `<div class="project-art media-art media-image${cls}"${st}><img src="${item.src}" alt="${item.alt}" loading="lazy"></div>`;
