@@ -808,7 +808,7 @@ html, body { background: #2f2f2f; }
   border-radius: 1.76vw 1.76vw 0 0;
   overflow: hidden; isolation: isolate;
   container-type: inline-size;
-  box-shadow: 0 -1px 0 rgba(255,255,255,.05), 0 30px 120px rgba(0,0,0,.55);
+  box-shadow: 0 -1px 0 rgba(255,255,255,.05), 0 20px 60px rgba(0,0,0,.45);
   will-change: transform;
   transform: translate3d(0, calc(100% + 90px), 0);
   visibility: hidden;
@@ -1011,7 +1011,7 @@ html.is-intro.intro-out .desk-top { transition: opacity .9s ease 1.45s; }
 /* V42: About / CV text appears line by line, top to bottom, once the window is ~1/3 in */
 .desk-window .rv { overflow: hidden; }
 @supports (overflow: clip) { .desk-window .rv { overflow: clip; overflow-clip-margin: .2em; } }
-.desk-window .rv > .cm { display: block; transform: translateY(108%); clip-path: inset(0 0 100% 0); transition: transform .3s ease, clip-path .3s ease; will-change: transform, clip-path; }
+.desk-window .rv > .cm { display: block; transform: translateY(108%); clip-path: inset(0 0 100% 0); transition: transform .3s ease, clip-path .3s ease; }
 .desk-window.is-open .rv > .cm { transform: none; clip-path: inset(0 0 0 0); transition: transform .85s cubic-bezier(.65,0,.35,1) var(--rd, 0s), clip-path .85s cubic-bezier(.65,0,.35,1) var(--rd, 0s); }
 /* project gallery: slower, softer reveal */
 #projectOverlay.native-project-active .project-gallery > .project-art { transition: opacity 2s ease, transform 2.2s cubic-bezier(.22,.7,.2,1); }
@@ -1136,6 +1136,11 @@ html.is-intro:not(.intro-out) .desk-icon { transform: translate3d(0,-105vh,0); t
 .desk-name { left: 3.054vw; }
 .desk-contact { right: 3.396vw; }
 @media (max-width: 800px) { .desk-top { font-size: 15px; } .desk-name { left: 5vw; } .desk-contact { right: 5vw; } }
+
+/* once the text/button reveal has played, flatten it: no clip-path/transform layers left on ~200 lines */
+.desk-window.is-open.rv-done .rv > .cm { transform: none; clip-path: none; transition: none; }
+.desk-window.is-open.rv-done .rvl { clip-path: none; transition: none; }
+.desk-window.is-open.rv-done .cv-canvas .pill { clip-path: none; transition: background-color .25s ease, color .25s ease; }
 </style>
   <link rel="preload" href="./assets/fonts/scto-grotesk-a-thin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/scto-grotesk-a-regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -1183,7 +1188,7 @@ html.is-intro:not(.intro-out) .desk-icon { transform: translate3d(0,-105vh,0); t
 <span class="cx cx-t para last" style="--x:5.664;--y:13.246;--w:27.989">visuales y enriquecer los flujos de trabajo creativos.</span>
 </p>
 <a class="cx cx-t pill" style="--x:37.276;--y:5.519" href="./assets/FRAN_SOMOZA_CV_26_ES.pdf" download="FRAN_SOMOZA_CV_26_ES.pdf" data-cv-download><span class="lb">Download CV <svg class="ar" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 1v15M1.6 10.6 7 16l5.4-5.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></a>
-<a class="cx cx-t pill" style="--x:37.276;--y:8.717" href="https://www.instagram.com/fs_sttudio" target="_blank" rel="noopener"><span class="lb">Social Media <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></a>
+<a class="cx cx-t pill" style="--x:37.276;--y:8.717" href="https://www.linkedin.com/in/fransomoza/" target="_blank" rel="noopener"><span class="lb">LinkedIn <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></a>
 <button class="cx cx-t pill" style="--x:37.276;--y:11.914" type="button" data-cv-copy aria-label="Get in touch: copy e-mail"><span class="lb">Get in touch <svg class="ar" viewBox="0 0 18 14" aria-hidden="true"><path d="M17 7H2M7.4 1.6 2 7l5.4 5.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span><span class="em">Fran.somo.rod@gmail.com</span></button>
 <span class="cx cv-note" aria-live="polite" style="--x:37.276;--y:14.366">Email copied</span>
 </section>
@@ -1480,6 +1485,7 @@ html.is-intro:not(.intro-out) .desk-icon { transform: translate3d(0,-105vh,0); t
         const step = Math.min(.04, .95 / Math.max(1, row));
         let end = 0;
         items.forEach(it => { const d = .08 + it.row * step + (it.x > innerWidth * .5 ? .03 : 0); it.el.style.setProperty('--rd', d.toFixed(3) + 's'); end = Math.max(end, d); });
+        w.__rvMs = (end + 2.0) * 1000;
         // buttons: shape after ALL the text is in, label after the shapes
         pills.sort((a, b) => a.y - b.y).forEach((it, i) => {
           const textEnd = end + .85, pd = textEnd * .5 + i * .06, dur = textEnd - pd;   // start once the text is past half; finish together with it
@@ -1508,7 +1514,8 @@ html.is-intro:not(.intro-out) .desk-icon { transform: translate3d(0,-105vh,0); t
         openWin = w; clearTimeout(settleTimer);
         w.removeAttribute('inert');
         if (instant) { w.style.transition = 'none'; }
-        w.classList.add('is-open');
+        w.classList.add('is-open'); clearTimeout(w.__rvT); w.classList.remove('rv-done');
+        if (w.__rvMs) w.__rvT = setTimeout(() => w.classList.add('rv-done'), w.__rvMs + 250);
         rootEl.classList.add('window-open');
         if (instant) { void w.offsetWidth; w.style.transition = ''; w.classList.add('is-settled'); }
         else settleTimer = setTimeout(() => w.classList.add('is-settled'), 1100);
@@ -1518,7 +1525,7 @@ html.is-intro:not(.intro-out) .desk-icon { transform: translate3d(0,-105vh,0); t
         const w = openWin;
         if (!w || windowBusy()) return;
         openWin = null; clearTimeout(settleTimer);
-        w.classList.remove('is-open', 'is-settled');
+        w.classList.remove('is-open', 'is-settled', 'rv-done'); clearTimeout(w.__rvT);
         rootEl.classList.remove('window-open');
         settleTimer = setTimeout(() => { if (!openWin) w.setAttribute('inert', ''); }, 1150);
       }
@@ -2228,6 +2235,7 @@ html.is-intro:not(.intro-out) .desk-icon { transform: translate3d(0,-105vh,0); t
   <form class="mail-form" id="mailForm" novalidate>
     <div class="mail-row"><span class="k">To:</span><span class="v">Fran Somoza</span></div>
     <label class="mail-row" id="mailFromRow"><span class="k">From:</span><input type="email" name="from" id="mailFrom" placeholder="Enter Your Email Address" autocomplete="email"></label>
+    <input type="text" name="_gotcha" id="mailHoney" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <textarea name="msg" id="mailMsg" placeholder="Message:"></textarea>
     <div class="mail-bar"><button type="submit" class="mail-send" id="mailSend">Send Email</button><button type="button" class="mail-cancel" data-mail="close">Cancel</button></div>
   </form>
@@ -2237,6 +2245,9 @@ html.is-intro:not(.intro-out) .desk-icon { transform: translate3d(0,-105vh,0); t
 (() => {
   const root = document.documentElement, pop = document.getElementById('mailPop'), tab = document.getElementById('mailTab'), scene = document.getElementById('scene');
   const form = document.getElementById('mailForm'), from = document.getElementById('mailFrom'), msg = document.getElementById('mailMsg'), send = document.getElementById('mailSend'), fromRow = document.getElementById('mailFromRow');
+  // Paste your Formspree form URL here (https://formspree.io/f/xxxxxxxx) to make "Send Email" deliver straight to your inbox.
+  const MAIL_ENDPOINT = '';
+  const honey = document.getElementById('mailHoney');
   const EASE = 'cubic-bezier(.65,0,.35,1)', TO = 'fran.somo.rod@gmail.com';
   let state = 'closed', shift = 0, sentTimer = 0;
   const track = (n) => { try { window.va && window.va('event', { name: n }); } catch (e) {} };
@@ -2280,9 +2291,20 @@ html.is-intro:not(.intro-out) .desk-icon { transform: translate3d(0,-105vh,0); t
     fromRow.classList.toggle('is-bad', !okMail); msg.classList.toggle('is-bad', !okMsg);
     if (!okMail) { from.focus(); return; } if (!okMsg) { msg.focus(); return; }
     track('send_mail');
-    location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent('Message from ' + from.value.trim()) + '&body=' + encodeURIComponent(msg.value.trim() + '\n\n— ' + from.value.trim());
-    send.classList.add('is-sent'); send.textContent = 'Email ready ✓';
-    clearTimeout(sentTimer); sentTimer = setTimeout(() => { send.classList.remove('is-sent'); send.textContent = 'Send Email'; }, 3500);
+    const label = 'Send Email', reset = () => { send.disabled = false; send.classList.remove('is-sent'); send.textContent = label; };
+    const done = () => {
+      send.classList.add('is-sent'); send.textContent = 'Sent ✓';
+      setTimeout(() => { close(); setTimeout(() => { form.reset(); reset(); }, 1500); }, 900);   // the window leaves by itself
+    };
+    const fail = () => { send.disabled = false; send.textContent = 'Could not send — try again'; clearTimeout(sentTimer); sentTimer = setTimeout(reset, 3500); };
+    if (!MAIL_ENDPOINT) {   // no endpoint configured yet: fall back to the visitor's mail app
+      location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent('Message from ' + from.value.trim()) + '&body=' + encodeURIComponent(msg.value.trim() + '\n\n— ' + from.value.trim());
+      done(); return;
+    }
+    send.disabled = true; send.textContent = 'Sending…';
+    fetch(MAIL_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ email: from.value.trim(), message: msg.value.trim(), _subject: 'Message from ' + from.value.trim() + ' (fransomoza.com)', _gotcha: honey ? honey.value : '' }) })
+      .then(r => { if (r.ok) done(); else fail(); }).catch(fail);
   });
   [from, msg].forEach(el => el.addEventListener('input', () => { fromRow.classList.remove('is-bad'); msg.classList.remove('is-bad'); }));
 })();
