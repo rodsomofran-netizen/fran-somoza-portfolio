@@ -9,11 +9,11 @@
   <meta name="description" content="Selected projects by Fran Somoza.">
   <style>
     /* PP Mori: each weight used on the site snaps to the closest file (200 / 400 / 600 / 900) */
-    @font-face { font-family: "PP Mori"; src: url("./fonts/PPMori-Extralight.otf") format("opentype"); font-style: normal; font-weight: 100 300; font-display: swap; }
-    @font-face { font-family: "PP Mori"; src: url("./fonts/PPMori-Regular.otf") format("opentype"); font-style: normal; font-weight: 400 500; font-display: swap; }
+    @font-face { font-family: "PP Mori"; src: url("./fonts/PPMori-Extralight.otf") format("opentype"); font-style: normal; font-weight: 100 200; font-display: swap; }
+    @font-face { font-family: "PP Mori"; src: url("./fonts/PPMori-Regular.otf") format("opentype"); font-style: normal; font-weight: 300 500; font-display: swap; }
     @font-face { font-family: "PP Mori"; src: url("./fonts/PPMori-Semibold.otf") format("opentype"); font-style: normal; font-weight: 600 800; font-display: swap; }
     @font-face { font-family: "PP Mori"; src: url("./fonts/PPMori-Black.otf") format("opentype"); font-style: normal; font-weight: 900; font-display: swap; }
-    @font-face { font-family: "PP Mori"; src: url("./fonts/PPMori-ExtralightItalic.otf") format("opentype"); font-style: italic; font-weight: 100 400; font-display: swap; }
+    @font-face { font-family: "PP Mori Note"; src: url("./fonts/PPMori-ExtralightItalic.otf") format("opentype"); font-style: normal; font-weight: 100 900; font-display: swap; }
 
     :root {
       --bg: #141313;
@@ -1121,8 +1121,11 @@ html.is-intro:not(.intro-out) .desk-icon { transform: translate3d(0,-105vh,0); t
 .about-text { left: calc(9.55 * var(--cu)); top: calc(12.72 * var(--cu)); font-size: calc(1.0293 * var(--cu)); line-height: calc(1.1827 * var(--cu)); letter-spacing: 0; font-weight: 400; color: #141313; }
 .about-text .ab-h { margin: 0 0 calc(1.0 * var(--cu)); font-size: calc(1.84 * var(--cu)); line-height: calc(2.0 * var(--cu)); font-weight: 600; letter-spacing: 0; }
 .about-text p { margin: 0 0 calc(1.1827 * var(--cu)); }
-.about-text .ab-note { margin-top: calc(2.34 * var(--cu)); font-size: calc(.99 * var(--cu)); font-weight: 200; font-style: italic; color: #444; }
+.about-text .ab-note { margin-top: calc(2.34 * var(--cu)); font-size: calc(.99 * var(--cu)); font-weight: 200; font-style: normal; font-family: "PP Mori Note", "PP Mori", sans-serif; color: #444; }
 @media (max-width: 800px) { .about-text .ab-h { font-size: 26px; line-height: 1.2; margin-bottom: 14px; } .about-text .ab-note { font-size: 14px; } }
+
+.project-title, .project-title *, .card-top, .card-top *, .project-number, h1, h2, h3 { font-style: normal; }
+html { font-synthesis: none; }
 </style>
   <link rel="preload" href="./fonts/PPMori-Extralight.otf" as="font" type="font/otf" crossorigin>
   <link rel="preload" href="./fonts/PPMori-Regular.otf" as="font" type="font/otf" crossorigin>
@@ -1470,9 +1473,9 @@ html.is-intro:not(.intro-out) .desk-icon { transform: translate3d(0,-105vh,0); t
         w.__rvMs = (end + 2.0) * 1000;
         // buttons: shape after ALL the text is in, label after the shapes
         pills.sort((a, b) => a.y - b.y).forEach((it, i) => {
-          const textEnd = end + .85, pd = textEnd * .5 + i * .06, dur = textEnd - pd;   // start once the text is past half; finish together with it
+          const textEnd = end + .85, pd = (textEnd + .08) * .5 + i * .06, dur = textEnd - pd;   // start once the text is past half; finish together with it
           it.el.style.setProperty('--pd', pd.toFixed(3) + 's'); it.el.style.setProperty('--pdur', dur.toFixed(3) + 's');
-          it.el.style.setProperty('--rd', (textEnd + .08).toFixed(3) + 's');   // labels last
+          it.el.style.setProperty('--rd', Math.max(0, textEnd - .85).toFixed(3) + 's');   // label curtain ends together with the text
         });
       }
       ['aboutWindow', 'cvWindow'].forEach(id => { const w = document.getElementById(id); if (w) prepareReveal(w); });   // tag the lines now so they start hidden
