@@ -1199,13 +1199,14 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
 </script>
   <script>window.va = window.va || function () { (window.va.q = window.va.q || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
+  <link rel="preload" as="image" href="https://freight.cargo.site/t/original/i/A3267212881560037496785258238826/fs_v1-1080p.00_00_00_00.Imagen-fija001.png" fetchpriority="high">
 </head>
 <body>
   <div class="intro" id="intro" aria-hidden="true">
     <video id="introVideo" src="./assets/logo-animado.mp4" muted playsinline preload="auto"></video>
   </div>
   <div class="scene" id="scene">
-  <video class="desk-video" id="deskVideo" data-src="./assets/fondo_animado.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+  <img class="desk-video" id="deskVideo" src="https://freight.cargo.site/t/original/i/A3267212881560037496785258238826/fs_v1-1080p.00_00_00_00.Imagen-fija001.png" alt="" decoding="async" fetchpriority="high" aria-hidden="true" draggable="false">
   <header class="desk-top">
     <span class="desk-name">Fran Somoza <span class="subtle">2027</span></span>
     <a class="desk-contact" href="mailto:fran.somo.rod@gmail.com">Get in touch <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 8.5 8.5 1.5M3 1.5h5.5V7" fill="none" stroke="currentColor" stroke-width=".9"/></svg></a>
@@ -1590,7 +1591,8 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
       const introVideo = document.getElementById('introVideo');
       const deskV = document.getElementById('deskVideo');
       let deskStarted = false;
-      const startDesk = () => { if (deskStarted || !deskV || !deskV.dataset.src) return; deskStarted = true; deskV.src = deskV.dataset.src; deskV.load(); const p = deskV.play(); if (p && p.catch) p.catch(() => {}); };
+      const startDesk = () => {};
+      const deskReady = new Promise(res => { const ok = () => { try { (deskV.decode ? deskV.decode() : Promise.resolve()).then(res, res); } catch (e) { res(); } }; if (deskV.complete && deskV.naturalWidth) ok(); else { deskV.addEventListener("load", ok, { once: true }); deskV.addEventListener("error", res, { once: true }); } });
       const introDone = new Promise(resolve => {
         const root = document.documentElement;
         if (!root.classList.contains('is-intro')) { startDesk(); introEl.remove(); resolve(); return; }
@@ -1603,8 +1605,7 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
         };
         // the desktop video downloads while the logo plays; once the logo ends we wait (max 3 s) until it can play, so the reveal never shows an empty background
         const finishWhenReady = () => {
-          if (deskV.readyState >= 3) return finish();
-          deskV.addEventListener('canplay', finish, { once: true }); setTimeout(finish, 3000);
+          deskReady.then(finish); setTimeout(finish, 4000);
         };
         introVideo.addEventListener('ended', finishWhenReady, { once: true });
         introVideo.addEventListener('error', finish, { once: true });
@@ -2281,7 +2282,7 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
         }, { passive: true });
       })();
 
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const dv = document.getElementById('deskVideo'); if (dv) { dv.removeAttribute('autoplay'); dv.pause(); } }
+      
 
 
       // Icons keep the same size relationship as the original files: every image is
@@ -2304,7 +2305,7 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
         let e = 0, lx = null, ly = null, px = 0, py = 0, tx = 0, ty = 0, ph = 0, last = 0, raf = 0;
         // Soft, abstract flow-field: a coarse mesh of the video is nudged by slow swirling fields in both axes.
         const draw = () => {
-          const vw = v.videoWidth, vh = v.videoHeight; if (!vw || v.readyState < 2) return false;
+          const vw = v.naturalWidth, vh = v.naturalHeight; if (!vw || !v.complete) return false;
           const k = Math.max(W / vw, H / vh), sw = W / k, sh = H / k, sx = (vw - sw) / 2, sy = (vh - sh) / 2;
           const A = e * 6.93, cw = W / GX, ch = H / GY;
           g.clearRect(0, 0, W, H);
@@ -2331,6 +2332,7 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
           if (e > .003 || Math.abs(tx - px) > .001 || Math.abs(ty - py) > .001) raf = requestAnimationFrame(tick); else cv.style.opacity = '0';
         };
         addEventListener('pointermove', ev => {
+          if (rootEl.classList.contains('is-intro')) { lx = ev.clientX; ly = ev.clientY; return; }   // no warp work while the intro sequence runs
           if (lx !== null) e = Math.min(1, e + Math.hypot(ev.clientX - lx, ev.clientY - ly) / 650);
           lx = ev.clientX; ly = ev.clientY; tx = ev.clientX / innerWidth - .5; ty = ev.clientY / innerHeight - .5;
           if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
