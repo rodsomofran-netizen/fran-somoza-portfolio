@@ -1152,7 +1152,7 @@ html { font-synthesis: none; }
 #projectOverlay.native-project-active .project-gallery.is-free .media-art::after { display:none !important; content:none !important; }
 #projectOverlay.native-project-active .project-gallery.is-free .media-art { background:transparent !important; background-image:none !important; box-shadow:none !important; filter:none !important; overflow:hidden !important; }
 #projectOverlay.native-project-active .project-gallery.is-free .media-tile > img { inset:auto !important; width:119.6% !important; height:179.2% !important; left:-9.8% !important; top:-38.7% !important; object-fit:fill !important; }
-#projectOverlay.native-project-active .project-gallery.is-free .media-phone > video { position:absolute !important; inset:0 !important; width:100% !important; height:100% !important; left:0 !important; top:0 !important; object-fit:contain !important; transform:scale(1.786) !important; transform-origin:50% 50% !important; }
+#projectOverlay.native-project-active .project-gallery.is-free .media-phone > video { position:absolute !important; inset:0 !important; width:100% !important; height:100% !important; left:0 !important; top:0 !important; object-fit:contain !important; transform:none !important; }
 #projectOverlay.native-project-active .project-gallery.is-free .media-rot { container-type:size; }
 #projectOverlay.native-project-active .project-gallery.is-free .media-rot > img { inset:auto !important; left:50% !important; top:50% !important; width:100cqh !important; height:100cqw !important; transform:translate(-50%,-50%) rotate(90deg) !important; object-fit:contain !important; }
 @media (max-width: 760px) {
@@ -1202,6 +1202,12 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
 @media (max-width: 760px) { #projectOverlay.free-layout .copy-rail { position:static; } .project-desc .dl > span { transform:none !important; clip-path:none !important; } }
 #projectOverlay.free-layout .project-desc .dl { display:block; overflow:hidden; }
 #projectOverlay.free-layout .project-desc .dl > span { display:block; transform:translate3d(0, calc((1 - var(--p, 1)) * 108%), 0); clip-path:inset(0 0 calc((1 - var(--p, 1)) * 100%) 0); }
+
+/* V47 — direct project link: logo stage stays behind the rising window; the picture fades in afterwards */
+html.deep-hold .scene { background-color: transparent !important; }
+html.deep-hold .desk-video, html.deep-hold .desk-warp { opacity: 0 !important; }
+html.deep-link .desk-video { transition: opacity 2.2s ease; }
+html.deep-link .scene { transition: background-color 2.2s ease; }
 </style>
 <script>
   try { if (!/nointro/.test(location.search) && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-intro'); } catch (e) {}
@@ -1609,7 +1615,7 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
         const finish = () => {
           if (finished) return; finished = true;
           root.classList.add('intro-out');           // overlay fades, window + header fall in
-          setTimeout(() => { root.classList.remove('is-intro', 'intro-out'); introEl.remove(); }, 2600);
+          setTimeout(() => { if (root.classList.contains('deep-link')) return; root.classList.remove('is-intro', 'intro-out'); introEl.remove(); }, 2600);
           resolve();
         };
         // the desktop video downloads while the logo plays; once the logo ends we wait (max 3 s) until it can play, so the reveal never shows an empty background
@@ -1636,7 +1642,7 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
             {type:'image', src:'https://freight.cargo.site/t/original/i/P3262055953911403078848736744298/N2.png', alt:'Native t-shirt, back print', pos:[153, 2538, 654, 638], fit:'c', order:0},
             {type:'image', src:'https://freight.cargo.site/t/original/i/B3262055953929849822922446295914/N3.png', alt:'Native t-shirt, colour logo', pos:[343, 2798, 651, 636], fit:'c', order:2, gap:560},
             {type:'image', src:'https://freight.cargo.site/t/original/i/920b28eccd7f9eaa0cf8f9a2c621d244c60582624b7bfc9be6ebd53045648d11/native_1.jpg', alt:'Native identity graphic', pos:[1153, 2758, 714, 825], order:1, gap:520},
-            {type:'video', src:'https://freight.cargo.site/t/original/i/V3261937336052793577277204550506/skateboardingday_v1-1080p_1.mp4', title:'Native Skateboarding Day', pos:[385, 3764, 370, 751], fit:'phone'},
+            {type:'video', src:'https://freight.cargo.site/t/original/i/V3261937336052793577277204550506/skateboardingday_v1-1080p_1.mp4', title:'Native Skateboarding Day', pos:[240, 3552, 661, 1175], fit:'phone', shrink:.639},
             {type:'image', src:'https://freight.cargo.site/t/original/i/E3261940420901805023725521294186/native_board_2.png', alt:'Native skateboard deck, blue', pos:[1665, 3972, 187, 708], fit:'c', gap:680},
             {type:'image', src:'https://freight.cargo.site/t/original/i/Y3261940420883358279651811742570/native_board_3.png', alt:'Native skateboard deck, yellow', pos:[1411, 4022, 187, 708], fit:'c', gap:680},
             {type:'image', src:'https://freight.cargo.site/t/original/i/T3261940420920251767799230845802/native_board_1.png', alt:'Native skateboard deck, white', pos:[1150, 4071, 186, 709], fit:'c', gap:680},
@@ -1682,6 +1688,7 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
                 st = ` style="--l:${((q[0]-f.x0)/f.W*100).toFixed(3)}%;--t:${((q[1]-f.y0)/f.H*100).toFixed(3)}%;--w:${(q[2]/f.W*100).toFixed(3)}%;--ar:${q[2]} / ${q[3]}"`; }
               const cls = item.fit ? ' media-contain media-' + item.fit : '';
               if (item.gap) st = st.replace('style="', 'data-gap="' + item.gap + '" style="');
+              if (item.shrink) st = st.replace('style="', 'data-shrink="' + item.shrink + '" style="');
               if (item.order != null) st = st.replace('style="', 'data-order="' + item.order + '" style="');
               if (item.type === 'slides') return `<div class="project-art media-art media-image media-slides"${st}>${item.srcs.map((u, n) => `<img src="${u}" alt="${item.alt}"${n ? ' loading="lazy"' : ''} class="${n ? '' : 'on'}">`).join('')}</div>`;
               if (item.type === 'vimeo') return `<div class="project-art media-art media-vimeo"${st}><iframe src="${item.src}" title="${item.title}" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
@@ -1696,6 +1703,12 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
         `;
         body.querySelector('[data-close]').addEventListener('click', closeProject);
         if (p.free) { overlay._stick = p.free.stick / p.free.W * 100; overlay._updateDesc && overlay._updateDesc(); [60, 500, 1700].forEach(ms => setTimeout(() => overlay._layoutRail && overlay._layoutRail(), ms)); requestAnimationFrame(() => overlay._layoutRail && overlay._layoutRail()); }
+        body.querySelectorAll('.media-phone').forEach(box => {
+          const vid = box.querySelector('video'); if (!vid || !p.free) return;
+          const fit = () => { if (!vid.videoWidth) return; const f = p.free, q = p.gallery.find(g => g.fit === 'phone').pos, h = q[2] * vid.videoHeight / vid.videoWidth, top = q[1] + q[3] / 2 - h / 2;
+            box.style.setProperty('--ar', q[2] + ' / ' + h.toFixed(1)); box.style.setProperty('--t', ((top - f.y0) / f.H * 100).toFixed(3) + '%'); };
+          if (vid.readyState >= 1) fit(); else vid.addEventListener('loadedmetadata', fit, { once: true });
+        });
         // Slideshow slots: swap the image every ~2.4 s in the same place (cross-fade); stops by itself when the page is closed.
         body.querySelectorAll('.media-slides').forEach(box => {
           const imgs = [...box.querySelectorAll('img')]; if (imgs.length < 2) return;
@@ -1774,7 +1787,7 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
             if (p.free) {
               // Free layout: items that share a horizontal level (their vertical ranges overlap)
               // form one cluster that enters staggered from left to right.
-              const rects = revealItems.map(item => { const r = item.getBoundingClientRect(); return { item, t: r.top, b: r.bottom, l: r.left }; })
+              const rects = revealItems.map(item => { const r = item.getBoundingClientRect(), k = +item.dataset.shrink || 1, c = (r.top + r.bottom) / 2, h = (r.bottom - r.top) / 2 * k; return { item, t: c - h, b: c + h, l: r.left }; })
                 .sort((x, y) => x.t - y.t);
               const clusters = [];
               rects.forEach(r => {
@@ -1843,7 +1856,7 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
         const lines = body.querySelectorAll('.project-desc .dl'); if (!lines.length) return;
         const free = overlay.classList.contains('free-layout') && innerWidth > 760 && overlay._stick;
         const t = free ? overlay.scrollTop / stickPxNow() : 1;
-        lines.forEach((l, i) => l.style.setProperty('--p', free ? easeP(Math.max(0, Math.min(1, (t - i * .085) / .42))).toFixed(4) : 1));
+        lines.forEach((l, i) => l.style.setProperty('--p', free ? easeP(Math.max(0, Math.min(1, (t - (.3 + i * .07)) / .3))).toFixed(4) : 1));
       };
       overlay._updateDesc = updateDesc;
       overlay.addEventListener('scroll', updateDesc, { passive: true });
@@ -1931,34 +1944,37 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
             sourceVideo.style.objectFit = 'cover';           // (a <div>'s computed object-fit is "fill", which squashed the video)
             sourceVideo.style.objectPosition = 'center';
 
-            // The frame starts at the clicked card's geometry, even if the live
-            // video node was returned to another copy of Native in the infinite rail.
+            // The frame sits at the FINAL hero rectangle from the first frame; only a clip-path (card rect -> hero rect)
+            // and a transform on the video (card cover scale -> hero cover scale) animate. No layout work per frame, and the
+            // last frame is pixel-identical to the hero, so the hand-off cannot jump.
+            const vw = sourceVideo.videoWidth || 1920, vh = sourceVideo.videoHeight || 1080;
+            const C = { x: startRect.left - winRect.left, y: startRect.top - winRect.top, w: startRect.width, h: startRect.height };
+            const T = { x: targetRect.left - winRect.left, y: targetRect.top - winRect.top, w: targetRect.width, h: targetRect.height };
+            const sT = Math.max(T.w / vw, T.h / vh), sC = Math.max(C.w / vw, C.h / vh), dw = vw * sT, dh = vh * sT;
+            Object.assign(frame.style, { left: T.x + 'px', top: T.y + 'px', width: T.w + 'px', height: T.h + 'px', overflow: 'visible', background: 'transparent' });
+            Object.assign(sourceVideo.style, { position: 'absolute', inset: 'auto', left: ((T.w - dw) / 2) + 'px', top: ((T.h - dh) / 2) + 'px', width: dw + 'px', height: dh + 'px', objectFit: 'fill', display: 'block', transformOrigin: '50% 50%' });
             frame.appendChild(sourceVideo);
             windowEl.appendChild(frame);
             targetArt.classList.add('is-arriving');
-
             if (sourceVideo.paused) sourceVideo.play().catch(() => {});
-            const transitionTiming = { duration: 1450, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' };
-            const frameAnimation = frame.animate([
-              { left: (startRect.left - winRect.left) + 'px', top: (startRect.top - winRect.top) + 'px', width: startRect.width + 'px', height: startRect.height + 'px' },
-              { left: (targetRect.left - winRect.left) + 'px', top: (targetRect.top - winRect.top) + 'px', width: targetRect.width + 'px', height: targetRect.height + 'px' }
-            ], transitionTiming);
+            const timing = { duration: 1450, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' };
+            const clipFrom = 'inset(' + (C.y - T.y) + 'px ' + ((T.x + T.w) - (C.x + C.w)) + 'px ' + ((T.y + T.h) - (C.y + C.h)) + 'px ' + (C.x - T.x) + 'px)';
+            frame.style.clipPath = clipFrom;
+            const clipAnim = frame.animate([{ clipPath: clipFrom }, { clipPath: 'inset(0px 0px 0px 0px)' }], timing);
+            const moveAnim = sourceVideo.animate([
+              { transform: 'translate(' + ((C.x + C.w / 2) - (T.x + T.w / 2)) + 'px,' + ((C.y + C.h / 2) - (T.y + T.h / 2)) + 'px) scale(' + (sC / sT) + ')' },
+              { transform: 'translate(0px,0px) scale(1)' }
+            ], timing);
             const finishNativeTransition = () => {
               targetArt.appendChild(sourceVideo);
-              sourceVideo.style.position = '';
-              sourceVideo.style.inset = '';
-              sourceVideo.style.display = '';
-              sourceVideo.style.width = '';
-              sourceVideo.style.height = '';
-              sourceVideo.style.objectFit = '';
-              sourceVideo.muted = true;
-              sourceVideo.loop = true;
-              sourceVideo.playsInline = true;
+              moveAnim.cancel();
+              ['position', 'inset', 'left', 'top', 'width', 'height', 'objectFit', 'display', 'transformOrigin', 'transform'].forEach(k => { sourceVideo.style[k] = ''; });
+              sourceVideo.muted = true; sourceVideo.loop = true; sourceVideo.playsInline = true;
               if (sourceVideo.paused) sourceVideo.play().catch(() => {});
-              frame.remove();
               targetArt.classList.remove('is-arriving');
+              requestAnimationFrame(() => requestAnimationFrame(() => { clipAnim.cancel(); frame.remove(); }));
             };
-            frameAnimation.finished.then(finishNativeTransition).catch(finishNativeTransition);
+            Promise.all([clipAnim.finished, moveAnim.finished]).then(finishNativeTransition).catch(finishNativeTransition);
             return;
           }
 
@@ -2431,10 +2447,16 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
       if (initial && projects[initial[1]]) {
         // Deep link: logo plays, then the window rises from the bottom over the fading intro with the project already open.
         rootEl.classList.add('deep-instant');
+        const hasIntro = rootEl.classList.contains('is-intro');
+        if (hasIntro) rootEl.classList.add('deep-link', 'deep-hold');   // keep the logo stage; the desk picture stays hidden for now
         introDone.then(() => {
           openDeskWindow(windowEl);
           showOverlay(initial[1], false, null);
           setTimeout(() => rootEl.classList.remove('deep-instant'), 5200);
+          if (hasIntro) setTimeout(() => {            // window is up and still: the picture fades in slowly
+            rootEl.classList.remove('deep-hold');
+            setTimeout(() => { rootEl.classList.remove('is-intro', 'intro-out', 'deep-link'); introEl.remove(); }, 2600);
+          }, 2300);
         });
       }
     })();
