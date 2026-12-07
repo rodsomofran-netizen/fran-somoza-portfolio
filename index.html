@@ -2144,6 +2144,8 @@ html.deep-link .scene { transition: background-color 2.2s ease; }
           const nativeCard = nativeVideoReturnCard || originalCards.find(card => card.dataset.project === activeId);
           const nativeCardArt = nativeCard && nativeCard.querySelector('.project-art');
           if (nativeHeroVideo && nativeCardArt) {
+            if (nativeHeroVideo.getAnimations) nativeHeroVideo.getAnimations().forEach(a => a.cancel());   // closed mid-transition
+            ['position', 'inset', 'left', 'top', 'width', 'height', 'objectFit', 'display', 'transformOrigin', 'transform'].forEach(k => { nativeHeroVideo.style[k] = ''; });
             nativeCardArt.appendChild(nativeHeroVideo);
             nativeHeroVideo.muted = true;
             nativeHeroVideo.loop = true;
@@ -2241,14 +2243,18 @@ html.deep-link .scene { transition: background-color 2.2s ease; }
       });
       window.addEventListener('pointermove', event => {
         if (!dragging) return;
+        if (event.pointerType === 'mouse' && event.buttons === 0) { dragging = false; rail.classList.remove('dragging'); return; }   // the button was released somewhere we did not see
         const delta = event.clientX - startX;
-        if (Math.abs(delta) > 5) moved = true;
+        if (Math.abs(delta) > 8) moved = true;
         if (moved) rail.scrollLeft = startScroll - delta;
       });
-      window.addEventListener('pointerup', () => {
+      const endDrag = () => {
         dragging = false; rail.classList.remove('dragging');
         wheelTarget = rail.scrollLeft;
-      });
+      };
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
+      window.addEventListener('blur', endDrag);
       rail.addEventListener('click', event => {
         if (moved) { event.stopPropagation(); event.preventDefault(); }
       }, true);
