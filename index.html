@@ -1168,7 +1168,7 @@ html { font-synthesis: none; }
 /* V35 — images are uncovered from the bottom up like a curtain (no fade) */
 #projectOverlay.native-project-active .project-gallery.is-free > .project-art:nth-child(n) {
   opacity:1; transform:none !important;
-  -webkit-mask: linear-gradient(#000 0 0) no-repeat 0 100% / 100% 0%; mask: linear-gradient(#000 0 0) no-repeat 0 100% / 100% 0%;
+  -webkit-mask: linear-gradient(#000 0 0) no-repeat 0 0 / 100% 0%; mask: linear-gradient(#000 0 0) no-repeat 0 0 / 100% 0%;
   transition: -webkit-mask-size 1.45s cubic-bezier(.65,0,.35,1), mask-size 1.45s cubic-bezier(.65,0,.35,1);
 }
 #projectOverlay.native-project-active .project-gallery.is-free > .project-art.is-revealed:nth-child(n) { -webkit-mask-size:100% 101%; mask-size:100% 101%; }
@@ -1188,11 +1188,20 @@ html.deep-instant .project-overlay .curtain-line > span, html.deep-instant .proj
 .desk-window.rv-done:not(.is-open) .rvl { clip-path: none; transition: none; }
 .desk-window.rv-done:not(.is-open) .cv-canvas .pill { clip-path: none; transition: background-color .25s ease, color .25s ease; }
 
-#projectOverlay.native-project-active .project-gallery.is-free .media-slides > img { position:absolute !important; inset:0 !important; width:100% !important; height:100% !important; object-fit:cover !important; opacity:0 !important; transition:opacity .28s ease !important; }
+#projectOverlay.native-project-active .project-gallery.is-free .media-slides > img { position:absolute !important; inset:0 !important; width:100% !important; height:100% !important; object-fit:cover !important; opacity:0 !important; transition:opacity .2s ease !important; }
 #projectOverlay.native-project-active .project-gallery.is-free .media-slides > img.on { opacity:1 !important; }
 
 /* V34 — direct link: no desktop icon fall visible behind the rising window */
 html.deep-instant .desk-icons { visibility: hidden !important; }
+
+/* V46 — Native: sticky title block (no JS jitter), scroll-linked description lines, curtain top -> bottom */
+@media (min-width: 761px) {
+  #projectOverlay.free-layout .copy-rail { position:absolute; left:5.056cqw; top:29.980cqw; width:44cqw; height:var(--rail-h, auto); }
+  #projectOverlay.free-layout .copy-rail > .project-copy { position:sticky; left:auto; top:var(--stick-top, 0px); width:auto; will-change:auto; }
+}
+@media (max-width: 760px) { #projectOverlay.free-layout .copy-rail { position:static; } .project-desc .dl > span { transform:none !important; clip-path:none !important; } }
+#projectOverlay.free-layout .project-desc .dl { display:block; overflow:hidden; }
+#projectOverlay.free-layout .project-desc .dl > span { display:block; transform:translate3d(0, calc((1 - var(--p, 1)) * 108%), 0); clip-path:inset(0 0 calc((1 - var(--p, 1)) * 100%) 0); }
 </style>
 <script>
   try { if (!/nointro/.test(location.search) && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-intro'); } catch (e) {}
@@ -1422,7 +1431,7 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
         </button>
         <button class="project-card" data-project="suarez" aria-label="Open Suarez project">
           <span class="card-tags">Branding/motion graphics</span>
-          <div class="project-art art-suarez art-with-video"><video class="art-video" src="https://freight.cargo.site/t/original/i/G3258817229023082540872365593450/suarez_video_4_v1-2160p.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Suarez project video"></video></div>
+          <div class="project-art art-suarez art-with-photo"><img class="art-photo portrait-photo" src="https://freight.cargo.site/t/original/i/F3267223559254930378748406092650/Tarjetas-superpuestas-con-rosas-acuareladas.png" alt="Suarez project image" loading="lazy"></div>
           <div class="card-info"><div class="card-name">SUAREZ<span class="card-index">02</span></div><div class="card-rule"></div><p class="card-text"><i class="veil"></i><i class="veil"></i><i class="veil"></i><span>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, sit amet sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem</span></p></div>
         </button>
         <button class="project-card" data-project="sunflower" aria-label="Open Album project">
@@ -1623,14 +1632,14 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
           description:"Native is a physical boutique launched by NWStore to showcase their most exclusive products. During this project, I had the opportunity to manage their entire communication strategy, design the logo, lead textile production, and contribute to the store's design.",
           gallery:[
             {type:'image', src:'https://freight.cargo.site/t/original/i/7d8608d4d81841aefe3eb2267a45c33876193cb4e490e876ca9a9e4e4c1d2ac2/native_22.jpg', alt:'Native storefront', pos:[168, 1408, 719, 913]},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/d0ddee83918a41f5f8a88216bd5b30ffb674b140b4bc3b2483e92abc977f4069/native_4.jpg', alt:'Native store floor detail', pos:[1048, 1496, 893, 649], fit:'tile'},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/P3262055953911403078848736744298/N2.png', alt:'Native t-shirt, back print', pos:[153, 2538, 654, 638], fit:'c'},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/B3262055953929849822922446295914/N3.png', alt:'Native t-shirt, colour logo', pos:[343, 2798, 651, 636], fit:'c', gap:1000},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/920b28eccd7f9eaa0cf8f9a2c621d244c60582624b7bfc9be6ebd53045648d11/native_1.jpg', alt:'Native identity graphic', pos:[1153, 2758, 714, 825]},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/M3267235471498170393723295847274/native_4-1-copia.jpg', alt:'Native store floor detail', pos:[1048, 1496, 893, 649]},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/P3262055953911403078848736744298/N2.png', alt:'Native t-shirt, back print', pos:[153, 2538, 654, 638], fit:'c', order:0},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/B3262055953929849822922446295914/N3.png', alt:'Native t-shirt, colour logo', pos:[343, 2798, 651, 636], fit:'c', order:2, gap:560},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/920b28eccd7f9eaa0cf8f9a2c621d244c60582624b7bfc9be6ebd53045648d11/native_1.jpg', alt:'Native identity graphic', pos:[1153, 2758, 714, 825], order:1, gap:520},
             {type:'video', src:'https://freight.cargo.site/t/original/i/V3261937336052793577277204550506/skateboardingday_v1-1080p_1.mp4', title:'Native Skateboarding Day', pos:[385, 3764, 370, 751], fit:'phone'},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/E3261940420901805023725521294186/native_board_2.png', alt:'Native skateboard deck, blue', pos:[1665, 3972, 187, 708], fit:'c'},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/Y3261940420883358279651811742570/native_board_3.png', alt:'Native skateboard deck, yellow', pos:[1411, 4022, 187, 708], fit:'c'},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/T3261940420920251767799230845802/native_board_1.png', alt:'Native skateboard deck, white', pos:[1150, 4071, 186, 709], fit:'c'},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/E3261940420901805023725521294186/native_board_2.png', alt:'Native skateboard deck, blue', pos:[1665, 3972, 187, 708], fit:'c', gap:680},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/Y3261940420883358279651811742570/native_board_3.png', alt:'Native skateboard deck, yellow', pos:[1411, 4022, 187, 708], fit:'c', gap:680},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/T3261940420920251767799230845802/native_board_1.png', alt:'Native skateboard deck, white', pos:[1150, 4071, 186, 709], fit:'c', gap:680},
             {type:'image', src:'https://freight.cargo.site/t/original/i/O3262055953892956334775027192682/N1-scopia.png', alt:'Native wordmark', pos:[253, 4993, 695, 155], fit:'c'},
             {type:'image', src:'https://freight.cargo.site/t/original/i/O3262055953892956334775027192682/N1-scopia.png', alt:'Native wordmark', pos:[253, 5187, 695, 155], fit:'c'},
             {type:'image', src:'https://freight.cargo.site/t/original/i/O3262055953892956334775027192682/N1-scopia.png', alt:'Native wordmark', pos:[253, 5380, 695, 155], fit:'c'},
@@ -1643,7 +1652,7 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
         mossroom: { title:'MOSSROOM', category:'Visual identity', year:'2025', index:'03 / 06', art:'art-mossroom', heroSrc:'https://freight.cargo.site/t/original/i/X3256863976471351169302690109002/Captura-de-pantalla-2026-12-01-120219.png', description:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem.' },
         album: { title:'ALBUM', category:'Art direction', year:'2025', index:'04 / 06', art:'art-album', heroSrc:'https://freight.cargo.site/t/original/i/X3256863976471351169302690109002/Captura-de-pantalla-2026-12-01-120219.png', description:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem.' },
         sunflower: { title:'SUNFLOWER', category:'Campaign', year:'2025', index:'05 / 06', art:'art-sunflower', heroSrc:'https://freight.cargo.site/t/original/i/X3256863976471351169302690109002/Captura-de-pantalla-2026-12-01-120219.png', description:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem.' },
-        suarez: { heroVideo:'https://freight.cargo.site/t/original/i/G3258817229023082540872365593450/suarez_video_4_v1-2160p.mp4', keepVideoFromCard:true, title:'SUAREZ', category:'Art direction', year:'2024', index:'06 / 06', art:'art-suarez', heroSrc:'https://freight.cargo.site/t/original/i/X3256863976471351169302690109002/Captura-de-pantalla-2026-12-01-120219.png', description:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem.' }
+        suarez: { title:'SUAREZ', category:'Art direction', year:'2024', index:'06 / 06', art:'art-suarez', heroSrc:'https://freight.cargo.site/t/original/i/F3267223559254930378748406092650/Tarjetas-superpuestas-con-rosas-acuareladas.png', description:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem.' }
       };
 
       let lastScroll = 0;
@@ -1655,16 +1664,16 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
         if (revealObserver) { revealObserver.disconnect(); revealObserver = null; }
         body.innerHTML = `
           <div class="project-layout">
-            <div class="project-copy">
+            ${p.free ? '<div class="copy-rail">' : ''}<div class="project-copy">
               <div class="project-heading">
                 ${p.free ? `<div class="project-year"><span class="curtain-line"><span>${p.year}</span></span></div>` : ''}
                 <h1 class="project-title"><span class="curtain-line"><span><span class="project-title-name">${p.title}</span><span class="project-number">${p.index.split(' / ')[0]}</span></span></span></h1>
                 <div class="project-details"><span class="curtain-line"><span>${p.category}</span></span></div>
               </div>
               ${p.free ? '' : `<p class="project-description text-curtain"><span>${p.description}</span></p>`}
-            </div>
+            </div>${p.free ? '</div>' : ''}
             <div class="project-hero"><div class="project-art ${p.art} ${p.heroVideo ? 'art-with-video' : 'art-with-photo'}">${p.heroVideo && !p.keepVideoFromCard ? `<video class="art-video" src="${p.heroVideo}" autoplay muted loop playsinline preload="metadata" aria-label="${p.title} project video"></video>` : (!p.heroVideo ? `<img class="art-photo landscape-photo" src="${p.heroSrc || ''}" alt="${p.title} project image" loading="lazy">` : '')}</div></div>
-            ${p.free ? `<p class="project-desc">${p.description.replace(/(Native is a physical boutique launched by) (NWStore to showcase their most exclusive) (products\. During this project, I had the) (opportunity to manage their entire) (communication strategy, design the logo,) (lead textile production, and contribute to) (the store's design\.)/, '$1<br>$2<br>$3<br>$4<br>$5<br>$6<br>$7')}</p>` : ''}
+            ${p.free ? `<p class="project-desc">${p.description.replace(/(Native is a physical boutique launched by) (NWStore to showcase their most exclusive) (products\. During this project, I had the) (opportunity to manage their entire) (communication strategy, design the logo,) (lead textile production, and contribute to) (the store's design\.)/, '<span class="dl"><span>$1</span></span><span class="dl"><span>$2</span></span><span class="dl"><span>$3</span></span><span class="dl"><span>$4</span></span><span class="dl"><span>$5</span></span><span class="dl"><span>$6</span></span><span class="dl"><span>$7</span></span>')}</p>` : ''}
           </div>
           <div class="project-gallery${p.free ? ' is-free' : ''}"${p.free ? ` style="aspect-ratio:${p.free.W} / ${p.free.H - 0}"` : ''}>
             ${p.gallery ? p.gallery.map((item, i) => {
@@ -1673,6 +1682,7 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
                 st = ` style="--l:${((q[0]-f.x0)/f.W*100).toFixed(3)}%;--t:${((q[1]-f.y0)/f.H*100).toFixed(3)}%;--w:${(q[2]/f.W*100).toFixed(3)}%;--ar:${q[2]} / ${q[3]}"`; }
               const cls = item.fit ? ' media-contain media-' + item.fit : '';
               if (item.gap) st = st.replace('style="', 'data-gap="' + item.gap + '" style="');
+              if (item.order != null) st = st.replace('style="', 'data-order="' + item.order + '" style="');
               if (item.type === 'slides') return `<div class="project-art media-art media-image media-slides"${st}>${item.srcs.map((u, n) => `<img src="${u}" alt="${item.alt}"${n ? ' loading="lazy"' : ''} class="${n ? '' : 'on'}">`).join('')}</div>`;
               if (item.type === 'vimeo') return `<div class="project-art media-art media-vimeo"${st}><iframe src="${item.src}" title="${item.title}" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
               if (item.type === 'video') return `<div class="project-art media-art media-video${cls}"${st}><video src="${item.src}" autoplay muted loop playsinline preload="metadata" aria-label="${item.title}"></video></div>`;
@@ -1685,7 +1695,7 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
           <div class="project-end"><span>${p.title}</span><span>End of project — <button class="back-button" data-close>Back to projects ↑</button></span></div>
         `;
         body.querySelector('[data-close]').addEventListener('click', closeProject);
-        if (p.free) { overlay._stick = p.free.stick / p.free.W * 100; overlay.dispatchEvent(new Event('scroll')); }
+        if (p.free) { overlay._stick = p.free.stick / p.free.W * 100; overlay._updateDesc && overlay._updateDesc(); [60, 500, 1700].forEach(ms => setTimeout(() => overlay._layoutRail && overlay._layoutRail(), ms)); requestAnimationFrame(() => overlay._layoutRail && overlay._layoutRail()); }
         // Slideshow slots: swap the image every ~2.4 s in the same place (cross-fade); stops by itself when the page is closed.
         body.querySelectorAll('.media-slides').forEach(box => {
           const imgs = [...box.querySelectorAll('img')]; if (imgs.length < 2) return;
@@ -1694,7 +1704,7 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
             if (!box.isConnected) return clearInterval(timer);
             if (document.hidden || !box.classList.contains('is-revealed')) return;
             imgs[i].classList.remove('on'); i = (i + 1) % imgs.length; imgs[i].classList.add('on');
-          }, 2200);
+          }, 1150);
         });
 
         // Split the rendered copy into its actual visual lines so each line
@@ -1773,20 +1783,22 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
                 else clusters.push({ list: [r], b: r.b });
               });
               clusters.forEach(c => {
-                const members = c.list.sort((x, y) => x.l - y.l).map(r => r.item);
-                members.forEach(m => { m._cluster = members; });
+                const key = r => r.item.dataset.order != null ? +r.item.dataset.order : r.l / 1e4;
+                const members = c.list.sort((x, y) => key(x) - key(y)).map(r => r.item);
+                let off = 0; const cl = { members, t0: null };
+                members.forEach((m, i) => { if (i) off += (+m.dataset.gap || 340); m._off = off; m._cluster = cl; });
               });
             }
 
             revealObserver = new IntersectionObserver((entries, observer) => {
               if (p.free) {
                 const hits = entries.filter(e => e.isIntersecting).map(e => e.target);
-                hits.sort((x, y) => x.getBoundingClientRect().left - y.getBoundingClientRect().left);
-                const seen = new Map();
+                const now = performance.now();
                 hits.forEach(it => {
-                  const key = it._cluster || [it];
-                  const acc = seen.has(key) ? seen.get(key) + (+it.dataset.gap || 340) : 0; seen.set(key, acc);
-                  it.style.transitionDelay = (140 + acc) + 'ms';
+                  const cl = it._cluster;
+                  if (cl && cl.t0 === null) cl.t0 = now;
+                  const wait = cl ? Math.max(0, cl.t0 + it._off - now) : 0;
+                  it.style.transitionDelay = (140 + wait) + 'ms';
                   it.classList.add('is-revealed');
                   observer.unobserve(it);
                 });
@@ -1815,15 +1827,26 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
         }
       }
 
-      // Free layout: the title block stays put while the right column (image + text) scrolls past it;
-      // once the text lines up with it, the whole page scrolls.
-      overlay.addEventListener('scroll', () => {
-        const c = body.querySelector('.project-copy');
-        if (!c) return;
-        if (!overlay.classList.contains('free-layout') || innerWidth <= 760 || !overlay._stick) { c.style.transform = ''; return; }
-        const max = overlay._stick * windowEl.getBoundingClientRect().width / 100;
-        c.style.transform = `translate3d(0, ${Math.min(overlay.scrollTop, max).toFixed(1)}px, 0)`;
-      }, { passive: true });
+      // Free layout: the title block is CSS-sticky (compositor-driven, zero jitter) while the right column scrolls past;
+      // the description lines are revealed by the scroll itself and finish when the text lines up with the title block.
+      const stickPxNow = () => overlay._stick ? overlay._stick * windowEl.getBoundingClientRect().width / 100 : 0;
+      const layoutRail = () => {
+        const r = body.querySelector('.copy-rail'), c = body.querySelector('.project-copy');
+        if (!r || !c || innerWidth <= 760 || !overlay._stick) return;
+        r.style.setProperty('--rail-h', (c.offsetHeight + stickPxNow()) + 'px');
+        r.style.setProperty('--stick-top', (r.getBoundingClientRect().top - overlay.getBoundingClientRect().top + overlay.scrollTop).toFixed(2) + 'px');
+      };
+      overlay._layoutRail = layoutRail;
+      addEventListener('resize', layoutRail);
+      const easeP = p => 1 - Math.pow(1 - p, 3);
+      const updateDesc = () => {
+        const lines = body.querySelectorAll('.project-desc .dl'); if (!lines.length) return;
+        const free = overlay.classList.contains('free-layout') && innerWidth > 760 && overlay._stick;
+        const t = free ? overlay.scrollTop / stickPxNow() : 1;
+        lines.forEach((l, i) => l.style.setProperty('--p', free ? easeP(Math.max(0, Math.min(1, (t - i * .085) / .42))).toFixed(4) : 1));
+      };
+      overlay._updateDesc = updateDesc;
+      overlay.addEventListener('scroll', updateDesc, { passive: true });
 
       function showOverlay(id, animateFromCard = false, sourceCard = null) {
         track('view_project', { project: id });
@@ -2298,26 +2321,74 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
       (() => {
         const v = document.getElementById('deskVideo');
         if (!v || !matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        const cv = document.createElement('canvas'), tmp = document.createElement('canvas');
+        const cv = document.createElement('canvas');
         cv.className = 'desk-warp'; cv.setAttribute('aria-hidden', 'true'); v.after(cv);
-        const W = 480, H = 230, GX = 64, GY = 32; tmp.width = W; tmp.height = H; cv.width = 128; cv.height = 62;
-        const g = tmp.getContext('2d'), gd = cv.getContext('2d'); gd.imageSmoothingQuality = 'high';
         let e = 0, lx = null, ly = null, px = 0, py = 0, tx = 0, ty = 0, ph = 0, last = 0, raf = 0;
-        // Soft, abstract flow-field: a coarse mesh of the video is nudged by slow swirling fields in both axes.
-        const draw = () => {
-          const vw = v.naturalWidth, vh = v.naturalHeight; if (!vw || !v.complete) return false;
-          const k = Math.max(W / vw, H / vh), sw = W / k, sh = H / k, sx = (vw - sw) / 2, sy = (vh - sh) / 2;
-          const A = e * 6.93, cw = W / GX, ch = H / GY;
-          g.clearRect(0, 0, W, H);
-          for (let j = 0; j < GY; j++) for (let i = 0; i < GX; i++) {
-            const x = i * cw, y = j * ch;
-            const dx = A * (Math.sin(x * .021 + ph * .9 + Math.sin(y * .035 + ph * .6) * 1.8) + .6 * Math.cos(y * .028 - ph * .7 + x * .012));
-            const dy = A * (Math.cos(y * .026 - ph * .8 + Math.sin(x * .03 - ph * .5) * 1.8) + .6 * Math.sin(x * .019 + ph * .65 + y * .014));
-            g.drawImage(v, sx + sw * i / GX, sy + sh * j / GY, sw / GX, sh / GY, x + dx - 1, y + dy - 1, cw + 2, ch + 2);
-          }
-          gd.drawImage(tmp, 0, 0, W, H, 0, 0, cv.width, cv.height);   // down-scaling = free extra blur; the browser's smooth upscale does the rest
+        let draw = () => false;   // replaced by the WebGL (or fallback 2D) renderer once the image is ready
+        // Same soft flow-field as before, but evaluated per PIXEL on the GPU over the full-resolution image,
+        // so the warped picture keeps the sharpness of the still one (no mesh, no blocks).
+        const fieldGLSL = `
+          vec2 field(vec2 uv, float A, float ph) {
+            float x = uv.x * 480.0, y = uv.y * 230.0;
+            float dx = A * (sin(x*.021 + ph*.9 + sin(y*.035 + ph*.6)*1.8) + .6*cos(y*.028 - ph*.7 + x*.012));
+            float dy = A * (cos(y*.026 - ph*.8 + sin(x*.03 - ph*.5)*1.8) + .6*sin(x*.019 + ph*.65 + y*.014));
+            return vec2(dx / 480.0, dy / 230.0);
+          }`;
+        const startGL = img => {
+          const gl = cv.getContext('webgl', { alpha: false, antialias: false, premultipliedAlpha: false });
+          if (!gl) return false;
+          const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+          const pr = gl.createProgram();
+          gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p; varying vec2 uv; void main(){ uv = vec2(p.x*.5+.5, .5-p.y*.5); gl_Position = vec4(p,0.,1.); }'));
+          gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, 'precision highp float; varying vec2 uv; uniform sampler2D tex; uniform float A, ph, ca, ia;' + fieldGLSL +
+            'void main(){ vec2 d = uv + field(uv, A, ph); vec2 s = ca > ia ? vec2(1., ia/ca) : vec2(ca/ia, 1.); gl_FragColor = vec4(texture2D(tex, (d - .5) * s + .5).rgb, 1.); }'));
+          gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false;
+          gl.useProgram(pr);
+          const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+          const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+          const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          const U = n => gl.getUniformLocation(pr, n);
+          const uA = U('A'), uPh = U('ph'), uCa = U('ca'), uIa = U('ia');
+          const size = () => { const k = Math.min(devicePixelRatio || 1, 2), w = Math.min(3200, Math.round(innerWidth * k)), h = Math.round(w * innerHeight / innerWidth); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } gl.viewport(0, 0, cv.width, cv.height); };
+          draw = () => {
+            size();
+            gl.uniform1f(uA, e * 6.93); gl.uniform1f(uPh, ph); gl.uniform1f(uCa, cv.width / cv.height); gl.uniform1f(uIa, img.naturalWidth / img.naturalHeight);
+            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+            return true;
+          };
           return true;
         };
+        // Fallback (image host without CORS): finer 2D mesh at half the screen resolution.
+        const start2D = () => {
+          const tmp = document.createElement('canvas'), g = tmp.getContext('2d'), gd = cv.getContext('2d');
+          const GX = 72, GY = 40; gd.imageSmoothingQuality = 'high';
+          draw = () => {
+            const vw = v.naturalWidth, vh = v.naturalHeight; if (!vw || !v.complete) return false;
+            const W = Math.round(innerWidth / 2), H = Math.round(innerHeight / 2);
+            if (cv.width !== W || cv.height !== H) { cv.width = tmp.width = W; cv.height = tmp.height = H; }
+            const k = Math.max(W / vw, H / vh), sw = W / k, sh = H / k, sx = (vw - sw) / 2, sy = (vh - sh) / 2;
+            const A = e * 6.93 * W / 480, cw = W / GX, ch = H / GY, fx = 480 / W, fy = 230 / H;
+            g.clearRect(0, 0, W, H);
+            for (let j = 0; j < GY; j++) for (let i = 0; i < GX; i++) {
+              const x = i * cw, y = j * ch, xn = x * fx, yn = y * fy;
+              const dx = A * (Math.sin(xn * .021 + ph * .9 + Math.sin(yn * .035 + ph * .6) * 1.8) + .6 * Math.cos(yn * .028 - ph * .7 + xn * .012));
+              const dy = A * (Math.cos(yn * .026 - ph * .8 + Math.sin(xn * .03 - ph * .5) * 1.8) + .6 * Math.sin(xn * .019 + ph * .65 + yn * .014));
+              g.drawImage(v, sx + sw * i / GX, sy + sh * j / GY, sw / GX, sh / GY, x + dx - .5, y + dy - .5, cw + 1, ch + 1);
+            }
+            gd.drawImage(tmp, 0, 0);
+            return true;
+          };
+        };
+        (() => {
+          const im = new Image(); im.crossOrigin = 'anonymous';
+          im.onload = () => { try { if (!startGL(im)) start2D(); } catch (err) { start2D(); } };
+          im.onerror = () => start2D();
+          im.src = v.currentSrc || v.src;
+        })();
         const tick = now => {
           raf = 0; const dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
           e *= Math.pow(.972, dt * 60); px += (tx - px) * .05; py += (ty - py) * .05; ph += dt * (.6 + 3.2 * e);
@@ -2447,6 +2518,31 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
       .then(r => { if (r.ok) done(); else fail(); }).catch(fail);
   });
   [from, msg].forEach(el => el.addEventListener('input', () => { fromRow.classList.remove('is-bad'); msg.classList.remove('is-bad'); }));
+})();
+</script>
+<script>
+// Inertial wheel scrolling for every vertical scroller (project pages, About, CV): the movement eases out when the wheel/trackpad stops.
+(() => {
+  const smooth = el => {
+    let cur = 0, tgt = 0, raf = 0, last = 0, set = -1;
+    const max = () => el.scrollHeight - el.clientHeight;
+    function step(now) {
+      const dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
+      if (set >= 0 && Math.abs(el.scrollTop - set) > 2) { raf = 0; set = -1; return; }   // something else scrolled it
+      cur += (tgt - cur) * (1 - Math.pow(1 - .1, dt * 60));
+      if (Math.abs(tgt - cur) < .4) { cur = tgt; el.scrollTop = cur; set = el.scrollTop; raf = 0; return; }
+      el.scrollTop = cur; set = el.scrollTop; raf = requestAnimationFrame(step);
+    }
+    el.addEventListener('wheel', ev => {
+      if (ev.ctrlKey || ev.defaultPrevented || Math.abs(ev.deltaX) > Math.abs(ev.deltaY) || max() <= 0) return;
+      if (!raf || (set >= 0 && Math.abs(el.scrollTop - set) > 2)) { cur = tgt = el.scrollTop; }
+      ev.preventDefault();
+      const unit = ev.deltaMode === 1 ? 16 : ev.deltaMode === 2 ? el.clientHeight : 1;
+      tgt = Math.max(0, Math.min(max(), tgt + ev.deltaY * unit));
+      if (!raf) { last = performance.now(); set = -1; raf = requestAnimationFrame(step); }
+    }, { passive: false });
+  };
+  document.querySelectorAll('.project-overlay, .win-body').forEach(smooth);
 })();
 </script>
 </body>
