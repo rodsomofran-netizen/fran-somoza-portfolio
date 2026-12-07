@@ -1128,19 +1128,17 @@ html.is-intro:not(.intro-out) .desk-icon { transform: translate3d(0,-105vh,0); t
 html { font-synthesis: none; }
 
 /* V31 — NATIVE free layout, replica of Frame_27 (window 2294px = 100cqw; 1px of the mock = .04359cqw) */
-#projectOverlay.free-layout .project-body { padding: 1.4cqw 0 4cqw 0; }
+#projectOverlay.free-layout .project-body { padding: 1.42cqw 0 4cqw 0; }
 #projectOverlay.free-layout .project-end { padding-left:1.33cqw; padding-right:1.33cqw; margin-top:0; }
-#projectOverlay.free-layout .project-layout { display:block; position:relative; height:auto; }
-#projectOverlay.free-layout .project-hero { width:48.63cqw; aspect-ratio:872 / 651; margin:0 1.06cqw 0 auto; }
-#projectOverlay.free-layout .project-copy { position:absolute; left:5.23cqw; bottom:.77cqw; width:44cqw; padding:0; justify-content:flex-end; }
-#projectOverlay.free-layout .project-heading { display:block; margin:0; }
-#projectOverlay.free-layout .project-year { font-size:.96cqw; line-height:1; font-weight:300; color:rgba(255,255,255,.5); margin:0 0 .09cqw 0; }
-#projectOverlay.free-layout .project-title { font-size:3.12cqw; line-height:1; font-weight:400; letter-spacing:.02em; }
+#projectOverlay.free-layout .project-layout { display:block; position:relative; height:62.690cqw; }
+#projectOverlay.free-layout .project-hero { position:absolute; right:1.314cqw; top:0; width:48.534cqw; aspect-ratio:960 / 715; margin:0; }
+#projectOverlay.free-layout .project-copy { position:absolute; left:5.056cqw; top:29.980cqw; width:44cqw; padding:0; display:block; will-change:transform; }
+#projectOverlay.free-layout .project-heading { display:block; position:relative; margin:0; }
+#projectOverlay.free-layout .project-year { position:absolute; left:37.867cqw; top:4.954cqw; font-size:1.02cqw; line-height:1; font-weight:400; color:rgba(255,255,255,.5); margin:0; white-space:nowrap; }
+#projectOverlay.free-layout .project-title { font-size:4.3cqw; line-height:1; font-weight:600; letter-spacing:.05em; }
 #projectOverlay.free-layout .project-title .project-number { display:none; }
-#projectOverlay.free-layout .project-details { display:block; justify-self:auto; margin:.51cqw 0 0 11.16cqw; font-size:1.09cqw; font-weight:400; letter-spacing:0; line-height:1.1; color:rgba(255,255,255,.9); }
-#projectOverlay.free-layout .project-description { margin:1.86cqw 0 0; max-width:none; width:32cqw; font-size:.785cqw; line-height:.83cqw; letter-spacing:-.01em; color:rgba(255,255,255,.88); }
-#projectOverlay.free-layout .project-description .curtain-line > span,
-#projectOverlay.free-layout .project-description .curtain-line:last-child > span { text-align:left; text-align-last:left; }
+#projectOverlay.free-layout .project-details { display:block; justify-self:auto; margin:0.607cqw 0 0 0; font-size:1.1cqw; font-weight:400; letter-spacing:0; line-height:1.1; color:rgba(255,255,255,.92); }
+#projectOverlay.free-layout .project-desc { position:absolute; left:51.567cqw; top:39.687cqw; width:47.017cqw; margin:0; white-space:nowrap; font-size:2.06cqw; line-height:2.48cqw; font-weight:600; letter-spacing:.035em; color:#fff; }
 #projectOverlay.native-project-active .project-gallery.is-free { display:block !important; position:relative; width:100%; margin-top:0 !important; gap:0 !important; }
 #projectOverlay.native-project-active .project-gallery.is-free > .project-art:nth-child(n) {
   position:absolute !important; left:var(--l) !important; top:var(--t) !important; width:var(--w) !important; aspect-ratio:var(--ar) !important; height:auto !important; min-height:0 !important; grid-column:auto !important; grid-row:auto !important;
@@ -1167,13 +1165,13 @@ html { font-synthesis: none; }
   #projectOverlay.native-project-active .project-gallery.is-free > .project-art:nth-child(n) { position:relative !important; left:auto !important; top:auto !important; width:auto !important; }
 }
 
-/* V32 — slower, softer entrance for the free gallery */
+/* V35 — images are uncovered from the bottom up like a curtain (no fade) */
 #projectOverlay.native-project-active .project-gallery.is-free > .project-art:nth-child(n) {
-  opacity:0; transform:translate3d(0, 5.5cqw, 0) !important;
-  transition: opacity 1.7s cubic-bezier(.33,.0,.2,1), transform 2.1s cubic-bezier(.16,1,.3,1);
-  will-change: opacity, transform;
+  opacity:1; transform:none !important;
+  -webkit-mask: linear-gradient(#000 0 0) no-repeat 0 100% / 100% 0%; mask: linear-gradient(#000 0 0) no-repeat 0 100% / 100% 0%;
+  transition: -webkit-mask-size 1.45s cubic-bezier(.65,0,.35,1), mask-size 1.45s cubic-bezier(.65,0,.35,1);
 }
-#projectOverlay.native-project-active .project-gallery.is-free > .project-art.is-revealed:nth-child(n) { opacity:1; transform:translate3d(0,0,0) !important; }
+#projectOverlay.native-project-active .project-gallery.is-free > .project-art.is-revealed:nth-child(n) { -webkit-mask-size:100% 101%; mask-size:100% 101%; }
 
 /* V32 — smoother window close: gentle ease both ways, and the page content stays put until the window has left */
 .projects-window:not(.is-open) { transition: transform 1.3s cubic-bezier(.6,0,.2,1), visibility 0s linear 1.3s; }
@@ -1620,23 +1618,24 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
       const projects = {
         native: {
           title:'NATIVE', category:'Brand identity / Graphic design / Motion graphics', year:'2020', index:'01 / 06', art:'art-native',
-          heroVideo:'https://freight.cargo.site/t/original/i/C3256801438762314336949830784586/native_fs_v1-1080p.mp4', keepVideoFromCard:true, free:{x0:28,y0:778,W:1793,H:6994},
+          heroVideo:'https://freight.cargo.site/t/original/i/C3256801438762314336949830784586/native_fs_v1-1080p.mp4', keepVideoFromCard:true, free:{x0:31,y0:1380,W:1978,H:5890,stick:416},
           description:"Native is a physical boutique launched by NWStore to showcase their most exclusive products. During this project, I had the opportunity to manage their entire communication strategy, design the logo, lead textile production, and contribute to the store's design.",
           gallery:[
-            {type:'image', src:'https://freight.cargo.site/t/original/i/7d8608d4d81841aefe3eb2267a45c33876193cb4e490e876ca9a9e4e4c1d2ac2/native_22.jpg', alt:'Native storefront', pos:[922, 885, 670, 851]},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/d0ddee83918a41f5f8a88216bd5b30ffb674b140b4bc3b2483e92abc977f4069/native_4.jpg', alt:'Native store floor detail', pos:[182, 1515, 563, 410], fit:'tile'},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/K3262055953966743311069865399146/_DSC1287-copia.jpg', alt:'Native store interior', pos:[1043, 2000, 667, 445]},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/O3262055953892956334775027192682/N1-scopia.png', alt:'Native wordmark', pos:[196, 2531, 692, 157], fit:'c'},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/920b28eccd7f9eaa0cf8f9a2c621d244c60582624b7bfc9be6ebd53045648d11/native_1.jpg', alt:'Native identity graphic', pos:[973, 2910, 650, 750]},
-            {type:'video', src:'https://freight.cargo.site/t/original/i/V3261937336052793577277204550506/skateboardingday_v1-1080p_1.mp4', title:'Native Skateboarding Day', pos:[365, 3418, 337, 683], fit:'phone'},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/Y3261940420883358279651811742570/native_board_3.png', alt:'Native skateboard deck, yellow', pos:[1295, 4311, 171, 643], fit:'c'},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/E3261940420901805023725521294186/native_board_2.png', alt:'Native skateboard deck, blue', pos:[1526, 4265, 170, 644], fit:'c'},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/T3261940420920251767799230845802/native_board_1.png', alt:'Native skateboard deck, white', pos:[1058, 4355, 170, 645], fit:'c'},
-            {type:'video', src:'https://freight.cargo.site/t/original/i/M3261945921794674780208651391850/native_animation_v1-1080p_1.mp4', title:'Native animation', pos:[224, 4638, 635, 816]},
-            {type:'slides', alt:'Native Skateboarding Day posters', srcs:['https://freight.cargo.site/t/original/i/2da0d5739e7aeacd81f3de3407609e2164fb4490f1c90e3af84d961dac9b2e47/3.jpg','https://freight.cargo.site/t/original/i/371c2620e7c87aa6bc2a557ddda04d50e1ac7c9c6bbc7ef86c2b91e3962a1b51/2.jpg','https://freight.cargo.site/t/original/i/3c70f8c7eab7c5cdc6a1869f6dbe805e0b5fd27b0a6a462512b1ea11fdd25802/Sin-ttulo-1-copia.jpg'], pos:[1142, 5583, 464, 726]},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/P3262055953911403078848736744298/N2.png', alt:'Native t-shirt, back print', pos:[233, 5747, 689, 672]},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/B3262055953929849822922446295914/N3.png', alt:'Native t-shirt, colour logo', pos:[985, 6674, 683, 667]},
-            {type:'video', src:'https://freight.cargo.site/t/original/i/Q3262055953948296566996155847530/X.mp4', title:'Native plant', pos:[278, 7167, 487, 502]}
+            {type:'image', src:'https://freight.cargo.site/t/original/i/7d8608d4d81841aefe3eb2267a45c33876193cb4e490e876ca9a9e4e4c1d2ac2/native_22.jpg', alt:'Native storefront', pos:[168, 1408, 719, 913]},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/d0ddee83918a41f5f8a88216bd5b30ffb674b140b4bc3b2483e92abc977f4069/native_4.jpg', alt:'Native store floor detail', pos:[1048, 1496, 893, 649], fit:'tile'},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/P3262055953911403078848736744298/N2.png', alt:'Native t-shirt, back print', pos:[153, 2538, 654, 638], fit:'c'},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/B3262055953929849822922446295914/N3.png', alt:'Native t-shirt, colour logo', pos:[343, 2798, 651, 636], fit:'c', gap:1000},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/920b28eccd7f9eaa0cf8f9a2c621d244c60582624b7bfc9be6ebd53045648d11/native_1.jpg', alt:'Native identity graphic', pos:[1153, 2758, 714, 825]},
+            {type:'video', src:'https://freight.cargo.site/t/original/i/V3261937336052793577277204550506/skateboardingday_v1-1080p_1.mp4', title:'Native Skateboarding Day', pos:[385, 3764, 370, 751], fit:'phone'},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/E3261940420901805023725521294186/native_board_2.png', alt:'Native skateboard deck, blue', pos:[1665, 3972, 187, 708], fit:'c'},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/Y3261940420883358279651811742570/native_board_3.png', alt:'Native skateboard deck, yellow', pos:[1411, 4022, 187, 708], fit:'c'},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/T3261940420920251767799230845802/native_board_1.png', alt:'Native skateboard deck, white', pos:[1150, 4071, 186, 709], fit:'c'},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/O3262055953892956334775027192682/N1-scopia.png', alt:'Native wordmark', pos:[253, 4993, 695, 155], fit:'c'},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/O3262055953892956334775027192682/N1-scopia.png', alt:'Native wordmark', pos:[253, 5187, 695, 155], fit:'c'},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/O3262055953892956334775027192682/N1-scopia.png', alt:'Native wordmark', pos:[253, 5380, 695, 155], fit:'c'},
+            {type:'video', src:'https://freight.cargo.site/t/original/i/Q3262055953948296566996155847530/X.mp4', title:'Native plant', pos:[1230, 5157, 531, 549]},
+            {type:'video', src:'https://freight.cargo.site/t/original/i/M3261945921794674780208651391850/native_animation_v1-1080p_1.mp4', title:'Native animation', pos:[182, 5894, 827, 1063]},
+            {type:'slides', alt:'Native Skateboarding Day posters', srcs:['https://freight.cargo.site/t/original/i/2da0d5739e7aeacd81f3de3407609e2164fb4490f1c90e3af84d961dac9b2e47/3.jpg','https://freight.cargo.site/t/original/i/371c2620e7c87aa6bc2a557ddda04d50e1ac7c9c6bbc7ef86c2b91e3962a1b51/2.jpg','https://freight.cargo.site/t/original/i/3c70f8c7eab7c5cdc6a1869f6dbe805e0b5fd27b0a6a462512b1ea11fdd25802/Sin-ttulo-1-copia.jpg'], pos:[1248,6351,509,798]}
           ]
         },
         nws: { title:'NWS', category:'Art direction', year:'2025', index:'02 / 06', art:'art-nws', heroSrc:'https://freight.cargo.site/t/original/i/X3256863976471351169302690109002/Captura-de-pantalla-2026-12-01-120219.png', description:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem.' },
@@ -1661,9 +1660,10 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
                 <h1 class="project-title"><span class="curtain-line"><span><span class="project-title-name">${p.title}</span><span class="project-number">${p.index.split(' / ')[0]}</span></span></span></h1>
                 <div class="project-details"><span class="curtain-line"><span>${p.category}</span></span></div>
               </div>
-              <p class="project-description text-curtain"><span>${p.description}</span></p>
+              ${p.free ? '' : `<p class="project-description text-curtain"><span>${p.description}</span></p>`}
             </div>
             <div class="project-hero"><div class="project-art ${p.art} ${p.heroVideo ? 'art-with-video' : 'art-with-photo'}">${p.heroVideo && !p.keepVideoFromCard ? `<video class="art-video" src="${p.heroVideo}" autoplay muted loop playsinline preload="metadata" aria-label="${p.title} project video"></video>` : (!p.heroVideo ? `<img class="art-photo landscape-photo" src="${p.heroSrc || ''}" alt="${p.title} project image" loading="lazy">` : '')}</div></div>
+            ${p.free ? `<p class="project-desc">${p.description.replace(/(Native is a physical boutique launched by) (NWStore to showcase their most exclusive) (products\. During this project, I had the) (opportunity to manage their entire) (communication strategy, design the logo,) (lead textile production, and contribute to) (the store's design\.)/, '$1<br>$2<br>$3<br>$4<br>$5<br>$6<br>$7')}</p>` : ''}
           </div>
           <div class="project-gallery${p.free ? ' is-free' : ''}"${p.free ? ` style="aspect-ratio:${p.free.W} / ${p.free.H - 0}"` : ''}>
             ${p.gallery ? p.gallery.map((item, i) => {
@@ -1671,6 +1671,7 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
               if (item.pos && p.free) { const f = p.free, q = item.pos;
                 st = ` style="--l:${((q[0]-f.x0)/f.W*100).toFixed(3)}%;--t:${((q[1]-f.y0)/f.H*100).toFixed(3)}%;--w:${(q[2]/f.W*100).toFixed(3)}%;--ar:${q[2]} / ${q[3]}"`; }
               const cls = item.fit ? ' media-contain media-' + item.fit : '';
+              if (item.gap) st = st.replace('style="', 'data-gap="' + item.gap + '" style="');
               if (item.type === 'slides') return `<div class="project-art media-art media-image media-slides"${st}>${item.srcs.map((u, n) => `<img src="${u}" alt="${item.alt}"${n ? ' loading="lazy"' : ''} class="${n ? '' : 'on'}">`).join('')}</div>`;
               if (item.type === 'vimeo') return `<div class="project-art media-art media-vimeo"${st}><iframe src="${item.src}" title="${item.title}" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
               if (item.type === 'video') return `<div class="project-art media-art media-video${cls}"${st}><video src="${item.src}" autoplay muted loop playsinline preload="metadata" aria-label="${item.title}"></video></div>`;
@@ -1683,6 +1684,7 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
           <div class="project-end"><span>${p.title}</span><span>End of project — <button class="back-button" data-close>Back to projects ↑</button></span></div>
         `;
         body.querySelector('[data-close]').addEventListener('click', closeProject);
+        if (p.free) { overlay._stick = p.free.stick / p.free.W * 100; overlay.dispatchEvent(new Event('scroll')); }
         // Slideshow slots: swap the image every ~2.4 s in the same place (cross-fade); stops by itself when the page is closed.
         body.querySelectorAll('.media-slides').forEach(box => {
           const imgs = [...box.querySelectorAll('img')]; if (imgs.length < 2) return;
@@ -1782,8 +1784,8 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
                 const seen = new Map();
                 hits.forEach(it => {
                   const key = it._cluster || [it];
-                  const k = seen.get(key) || 0; seen.set(key, k + 1);
-                  it.style.transitionDelay = (140 + k * 340) + 'ms';
+                  const acc = seen.has(key) ? seen.get(key) + (+it.dataset.gap || 340) : 0; seen.set(key, acc);
+                  it.style.transitionDelay = (140 + acc) + 'ms';
                   it.classList.add('is-revealed');
                   observer.unobserve(it);
                 });
@@ -1811,6 +1813,16 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
             .forEach(item => item.classList.add('is-revealed'));
         }
       }
+
+      // Free layout: the title block stays put while the right column (image + text) scrolls past it;
+      // once the text lines up with it, the whole page scrolls.
+      overlay.addEventListener('scroll', () => {
+        const c = body.querySelector('.project-copy');
+        if (!c) return;
+        if (!overlay.classList.contains('free-layout') || innerWidth <= 760 || !overlay._stick) { c.style.transform = ''; return; }
+        const max = overlay._stick * windowEl.getBoundingClientRect().width / 100;
+        c.style.transform = `translate3d(0, ${Math.min(overlay.scrollTop, max).toFixed(1)}px, 0)`;
+      }, { passive: true });
 
       function showOverlay(id, animateFromCard = false, sourceCard = null) {
         track('view_project', { project: id });
