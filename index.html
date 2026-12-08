@@ -1256,6 +1256,9 @@ html.device-blocked #deviceBlock { font-family: var(--font); justify-content: ce
 #deviceBlock .db-url { margin-top: 3.1em; text-transform: lowercase; opacity: .55; font-size: clamp(14px, 4.35vw, 24px); }
 #deviceBlock img { position: static; transform: none; height: clamp(54px, 16.3vw, 96px); width: auto; margin-top: 3.2em; }
 html.device-blocked #deviceBlock { padding-top: 19.5vh; }
+/* V42 — Get in touch fades out while the mail window is open and fades back in when it is minimised, closed or sent */
+.desk-contact { transition: opacity .6s cubic-bezier(.65,0,.35,1) .0s; }
+html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
 </style>
 <script>
   try { if (!/nointro/.test(location.search) && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-intro'); } catch (e) {}
@@ -2273,9 +2276,10 @@ html.device-blocked #deviceBlock { padding-top: 19.5vh; }
         const tk = ++switchToken, ease = 'cubic-bezier(.65,0,.35,1)';
         const alive = () => tk === switchToken;
         overlay.style.overflowX = 'hidden';
+        { const pre = new Image(); pre.src = projects[nid].heroSrc || ''; if (pre.decode) pre.decode().catch(() => {}); }   // warm the next hero while the current one leaves
         // 1) everything that is on screen leaves through a lateral shutter
         const W = windowEl.getBoundingClientRect().width;
-        const wipe = body.animate([{ transform: 'translateX(0px)' }, { transform: 'translateX(' + (-dir * W) + 'px)' }], { duration: 950, easing: ease, fill: 'forwards' });
+        const wipe = body.animate([{ transform: 'translateX(0px)' }, { transform: 'translateX(' + (-dir * W) + 'px)' }], { duration: 650, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' });
         try { await wipe.finished; } catch (e) { return; }
         if (!alive()) return;
         // 2) swap the content while it is fully hidden
@@ -2283,7 +2287,7 @@ html.device-blocked #deviceBlock { padding-top: 19.5vh; }
         overlay.classList.add('is-switching');
         showOverlay(nid, false, null);
         history.replaceState(history.state, '', '#project/' + nid);
-        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        await new Promise(r => requestAnimationFrame(r));
         if (!alive()) return;
         // 3) the whole new project slides in from the side of the arrow that was pressed
         const art = body.querySelector('.project-hero .project-art');
@@ -2291,7 +2295,7 @@ html.device-blocked #deviceBlock { padding-top: 19.5vh; }
         if (heroImg && !heroImg.complete) await Promise.race([heroImg.decode().catch(() => {}), new Promise(r => setTimeout(r, 1800))]);
         if (!alive()) return;
         const W2 = windowEl.getBoundingClientRect().width;
-        const slide = body.animate([{ transform: 'translateX(' + (dir * W2) + 'px)' }, { transform: 'translateX(0px)' }], { duration: 1150, easing: ease, fill: 'both' });
+        const slide = body.animate([{ transform: 'translateX(' + (dir * W2) + 'px)' }, { transform: 'translateX(0px)' }], { duration: 850, easing: 'cubic-bezier(.16,.84,.3,1)', fill: 'both' });
         wipe.cancel();
         try { await slide.finished; } catch (e) { return; }
         if (!alive()) return;
