@@ -1147,7 +1147,7 @@ html { font-synthesis: none; }
 #projectOverlay.free-layout .project-copy { position:absolute; left:5.056cqw; top:29.980cqw; width:44cqw; padding:0; display:block; will-change:transform; }
 #projectOverlay.free-layout .project-heading { display:block; position:relative; margin:0; }
 #projectOverlay.free-layout .project-year { position:absolute; left:37.867cqw; top:4.954cqw; font-size:1.02cqw; line-height:1; font-weight:400; color:rgba(255,255,255,.5); margin:0; white-space:nowrap; }
-#projectOverlay.free-layout .project-title { font-size:4.945cqw; text-transform:none; line-height:1; font-weight:600; letter-spacing:.05em; }
+#projectOverlay.free-layout .project-title { font-size:5.687cqw; text-transform:none; line-height:1; font-weight:600; letter-spacing:.05em; }
 #projectOverlay.free-layout .project-title .project-number { display:none; }
 #projectOverlay.free-layout .project-details { display:block; justify-self:auto; margin:0.607cqw 0 0 0; font-size:1.1cqw; font-weight:400; letter-spacing:0; line-height:1.1; color:rgba(255,255,255,.92); }
 #projectOverlay.free-layout .project-desc { position:absolute; left:51.567cqw; top:39.687cqw; width:47.017cqw; margin:0; white-space:nowrap; font-size:2.06cqw; line-height:2.48cqw; font-weight:600; letter-spacing:.035em; color:#fff; }
@@ -1268,6 +1268,15 @@ html.device-blocked #deviceBlock { font-family: var(--font); justify-content: ce
 #deviceBlock .db-url { margin-top: 3.1em; text-transform: lowercase; opacity: .55; font-size: clamp(14px, 4.35vw, 24px); }
 #deviceBlock img { position: static; transform: none; height: clamp(54px, 16.3vw, 96px); width: auto; margin-top: 3.2em; }
 html.device-blocked #deviceBlock { padding-top: 19.5vh; }
+/* V52 — cards a bit larger and centred in the window; more air between the two lines under the rule */
+#projectsWindow { --cardw: min(29.6cqw, calc((93.5vh - 280px) * .79)); }
+#projectsWindow .portfolio { justify-content: center; padding-top: 4.4cqw; }
+#projectsWindow .rail { gap: 1.25cqw; }
+#projectsWindow .card-tags { height: 1.2cqw; margin-bottom: .6cqw; font-size: clamp(12px, .74cqw, 19px); }
+#projectsWindow .card-info { margin-top: 1.15cqw; }
+#projectsWindow .card-name { font-size: clamp(14px, .92cqw, 24px); }
+#projectsWindow .card-text { margin-top: .7cqw; font-size: clamp(11.5px, .74cqw, 19px); }
+.card-text .card-sub { margin-top: .55em; }
 /* V51 — top-right line of the project bar: fades out when switching, comes back with the same vertical curtain as the title */
 #projectOverlay.meta-out .project-header .hc:last-child > span { opacity: 0; transition: opacity .45s ease !important; }
 #projectOverlay.is-switching .project-header .hc:last-child > span { transform: translateY(120%) !important; clip-path: inset(0 0 100% 0) !important; opacity: 1 !important; transition: none !important; }
@@ -2027,7 +2036,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         if (!r || !c || innerWidth <= 760 || !overlay._stick) return;
         const tt = c.querySelector('.project-title'), tn = c.querySelector('.project-title-name');
         if (tt && tn) { tt.style.fontSize = ''; tt.style.marginTop = ''; tt.style.paddingTop = ''; const cw = windowEl.getBoundingClientRect().width / 100, w = tn.getBoundingClientRect().width / cw, lim = 35.5;
-          if (w > lim) { const dEl = c.querySelector('.project-details') || c.lastElementChild, y0 = dEl.getBoundingClientRect().bottom, f = 4.945 * lim / w; tt.style.fontSize = f.toFixed(3) + 'cqw'; const dh = y0 - dEl.getBoundingClientRect().bottom; tt.style.paddingTop = (dh / cw).toFixed(3) + 'cqw'; } }
+          if (w > lim) { const dEl = c.querySelector('.project-details') || c.lastElementChild, y0 = dEl.getBoundingClientRect().bottom, f = 5.687 * lim / w; tt.style.fontSize = f.toFixed(3) + 'cqw'; const dh = y0 - dEl.getBoundingClientRect().bottom; tt.style.paddingTop = (dh / cw).toFixed(3) + 'cqw'; } }
         { // scroll distance after which the last description line lines up with the bottom of the title block
           const dls = body.querySelectorAll('.project-desc .dl'), dEl = c.querySelector('.project-details') || c.lastElementChild;
           if (dls.length && dEl) {
