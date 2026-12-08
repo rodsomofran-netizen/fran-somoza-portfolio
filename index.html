@@ -1208,6 +1208,9 @@ html.deep-hold .scene { background-color: transparent !important; }
 html.deep-hold .desk-video, html.deep-hold .desk-warp { opacity: 0 !important; }
 html.deep-link .desk-video { transition: opacity 2.2s ease; }
 html.deep-link .scene { transition: background-color 2.2s ease; }
+/* V48 — all projects share Native's template */
+#projectOverlay.free-layout .project-title { white-space: nowrap; }
+.art-generic { background: #292725; }
 </style>
 <script>
   try { if (!/nointro/.test(location.search) && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-intro'); } catch (e) {}
@@ -1493,6 +1496,69 @@ html.deep-link .scene { transition: background-color 2.2s ease; }
       let revealObserver = null;
       let pushedProject = false;
 
+      // ------------------------------------------------------------------
+      // PROJECTS. Native is the master page: every project below uses exactly the same template and behaviour.
+      // To publish / hide a project just set  hidden:true / false  (hidden ones stay in the file but are not shown,
+      // not counted and cannot be opened by URL). Edit tags / category / year / description / gallery per project.
+      // ------------------------------------------------------------------
+      const LOREM = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis.';
+      const std = (title, src, tags, category, year, extra = {}) => Object.assign({
+        title, tags, category, year, art: 'art-generic', heroSrc: src, description: LOREM,
+        free: { x0: 31, y0: 1380, W: 1978, H: 1000 },
+        gallery: [
+          { type: 'image', src, alt: title + ' detail', pos: [168, 1408, 719, 913] },
+          { type: 'image', src, alt: title + ' detail', pos: [1048, 1496, 893, 649] }
+        ]
+      }, extra);
+      const projects = {
+        native: {
+          title:'NATIVE', category:'Brand identity / Graphic design / Motion graphics', year:'2020', art:'art-native',
+          heroVideo:'https://freight.cargo.site/t/original/i/C3256801438762314336949830784586/native_fs_v1-1080p.mp4', keepVideoFromCard:true, free:{x0:31,y0:1380,W:1978,H:5890},
+          tags:'Brand identity / Graphic design / Motion graphics', cardText:'Native is a physical boutique launched by NWStore to showcase their most exclusive products. During this project, I had the opportunity to manage their entire communication strategy, design the logo, lead textile production, and contribute to the store\'s design.',
+          lines:['Native is a physical boutique launched by','NWStore to showcase their most exclusive','products. During this project, I had the','opportunity to manage their entire','communication strategy, design the logo,','lead textile production, and contribute to',"the store's design."],
+          description:"Native is a physical boutique launched by NWStore to showcase their most exclusive products. During this project, I had the opportunity to manage their entire communication strategy, design the logo, lead textile production, and contribute to the store's design.",
+          gallery:[
+            {type:'image', src:'https://freight.cargo.site/t/original/i/7d8608d4d81841aefe3eb2267a45c33876193cb4e490e876ca9a9e4e4c1d2ac2/native_22.jpg', alt:'Native storefront', pos:[168, 1408, 719, 913]},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/M3267235471498170393723295847274/native_4-1-copia.jpg', alt:'Native store floor detail', pos:[1048, 1496, 893, 649]},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/P3262055953911403078848736744298/N2.png', alt:'Native t-shirt, back print', pos:[153, 2538, 654, 638], fit:'c', order:0},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/B3262055953929849822922446295914/N3.png', alt:'Native t-shirt, colour logo', pos:[343, 2798, 651, 636], fit:'c', order:2, gap:560},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/920b28eccd7f9eaa0cf8f9a2c621d244c60582624b7bfc9be6ebd53045648d11/native_1.jpg', alt:'Native identity graphic', pos:[1153, 2758, 714, 825], order:1, gap:520},
+            {type:'video', src:'https://freight.cargo.site/t/original/i/V3261937336052793577277204550506/skateboardingday_v1-1080p_1.mp4', title:'Native Skateboarding Day', pos:[240, 3552, 661, 1175], fit:'phone', shrink:.639},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/E3261940420901805023725521294186/native_board_2.png', alt:'Native skateboard deck, blue', pos:[1665, 3972, 187, 708], fit:'c', gap:680},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/Y3261940420883358279651811742570/native_board_3.png', alt:'Native skateboard deck, yellow', pos:[1411, 4022, 187, 708], fit:'c', gap:680},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/T3261940420920251767799230845802/native_board_1.png', alt:'Native skateboard deck, white', pos:[1150, 4071, 186, 709], fit:'c', gap:680},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/O3262055953892956334775027192682/N1-scopia.png', alt:'Native wordmark', pos:[253, 4993, 695, 155], fit:'c'},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/O3262055953892956334775027192682/N1-scopia.png', alt:'Native wordmark', pos:[253, 5187, 695, 155], fit:'c'},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/O3262055953892956334775027192682/N1-scopia.png', alt:'Native wordmark', pos:[253, 5380, 695, 155], fit:'c'},
+            {type:'video', src:'https://freight.cargo.site/t/original/i/Q3262055953948296566996155847530/X.mp4', title:'Native plant', pos:[1230, 5157, 531, 549]},
+            {type:'video', src:'https://freight.cargo.site/t/original/i/M3261945921794674780208651391850/native_animation_v1-1080p_1.mp4', title:'Native animation', pos:[182, 5894, 827, 1063]},
+            {type:'slides', alt:'Native Skateboarding Day posters', srcs:['https://freight.cargo.site/t/original/i/2da0d5739e7aeacd81f3de3407609e2164fb4490f1c90e3af84d961dac9b2e47/3.jpg','https://freight.cargo.site/t/original/i/371c2620e7c87aa6bc2a557ddda04d50e1ac7c9c6bbc7ef86c2b91e3962a1b51/2.jpg','https://freight.cargo.site/t/original/i/3c70f8c7eab7c5cdc6a1869f6dbe805e0b5fd27b0a6a462512b1ea11fdd25802/Sin-ttulo-1-copia.jpg'], pos:[1248,6351,509,798]}
+          ]
+        },
+        wildfleur: std('WILDFLEUR', 'https://freight.cargo.site/w/600/q/75/i/09b65e3f56decf7f53df30e2b44f149f8aa43714af96133d474494953ca2200d/FRAN_SOMOsZA_WILDFLEUR_2024-1-9-copia.jpg', 'Art direction / Campaign', 'Art direction / Campaign', '2024'),
+        sunflower: std('SUNFLOWER', 'https://freight.cargo.site/t/original/i/1c48ca838c4ef27c6d3fe1ab41d148f195946e106960ef1be584850325214882/M_VIZ_2324_FRAN_SOMOZA_BODEGON_1-1.png', '3D visualization / Still life', '3D visualization / Still life', '2024'),
+        album: std('ALBUM', 'https://freight.cargo.site/w/984/q/94/i/0d90574a2fdc2a9f6978dde778d6f8e98e073b258666441d19f7299ee99701d2/ALBUM047.jpg', 'Art direction / Editorial', 'Art direction / Editorial', '2019'),
+        nws: std('NWS', 'https://freight.cargo.site/w/900/q/75/i/67465e3a81a8a5609a7f723bdf2d2ee5614408e84be95543c401c0acc299b23e/nws-fs.jpg', 'Art direction / Branding', 'Art direction / Branding', '2025'),
+        mossroom: std('MOSS ROOM', 'https://freight.cargo.site/t/original/i/1ff21c94daa5d2a099e8f85f659f62e69c68ce444041728c397d88121ac5d952/MOSS_ROOM_TICKETS.png', 'Visual identity / Graphic design', 'Visual identity / Graphic design', '2025'),
+        hay: std('HAY CANDLES', 'https://freight.cargo.site/w/900/q/75/i/c150df167dbb754408c1543343eac544055f433e377171e95bab7eddb595acc6/HAY.png', '3D visualization / Product', '3D visualization / Product', '2024'),
+        jacquemus: std('JACQUEMUS LE BISOU', 'https://freight.cargo.site/w/900/q/75/i/6ef596e47b4bdb7a3ede7b2e05afd890593fd8b20faf47d5aa0d708f3e364f0a/M_VIZ_2324_FRAN_SOMOZA_PRODUCTO_5.png', '3D visualization / Product', '3D visualization / Product', '2024'),
+        boundless: std('BOUNDLESS HORIZONS', 'https://freight.cargo.site/w/900/q/75/i/f215dffa4ff3f1df20f5847dcb733fd703af6c8b6ab37f1f6e92d4d9d8323dda/BOUNDLESS_FS_.png', 'Art direction / Motion', 'Art direction / Motion', '2024'),
+        acne: std('ACNE STUDIOS MUNICH', 'https://freight.cargo.site/w/900/q/75/i/f328b9d3350892378e16227acf17f5c7142da8f9a3b49c2601abf3d10263eee7/FRAN_SOMOZA_THE_ROOKIES_ARCHVIZ_DESIGN_4554-copiaw.jpg', 'Archviz / 3D visualization', 'Archviz / 3D visualization', '2024'),
+        suarez: std('SUAREZ', 'https://freight.cargo.site/t/original/i/F3267223559254930378748406092650/Tarjetas-superpuestas-con-rosas-acuareladas.png', 'Branding / Motion graphics', 'Art direction', '2024', { hidden: true })
+      };
+      const visibleIds = Object.keys(projects).filter(id => !projects[id].hidden);
+      const pad2 = n => String(n).padStart(2, '0');
+      visibleIds.forEach((id, i) => { projects[id].index = pad2(i + 1) + ' / ' + pad2(visibleIds.length); projects[id].id = id; });
+      const isOpenable = id => !!projects[id] && !projects[id].hidden;
+      // The rail is built from the data above (same card markup as before).
+      rail.innerHTML = visibleIds.map(id => {
+        const p = projects[id], n = p.index.split(' / ')[0], txt = p.cardText || p.description;
+        const art = p.heroVideo
+          ? `<div class="project-art ${p.art} art-with-video"><video class="art-video" src="${p.heroVideo}" autoplay muted loop playsinline preload="metadata" aria-label="${p.title} project video"></video></div>`
+          : `<div class="project-art ${p.art} art-with-photo"><img class="art-photo portrait-photo" src="${p.heroSrc}" alt="${p.title} project image" loading="lazy"></div>`;
+        return `<button class="project-card" data-project="${id}" aria-label="Open ${p.title} project"><span class="card-tags">${p.tags}</span>${art}<div class="card-info"><div class="card-name">${p.title}<span class="card-index">${n}</span></div><div class="card-rule"></div><p class="card-text"><i class="veil"></i><i class="veil"></i><i class="veil"></i><span>${txt}</span></p></div></button>`;
+      }).join('');
+
       // Infinite project rail: duplicate the existing cards on both sides.
       // Only the rail is extended; project-page markup and styles stay untouched.
       const originalCards = Array.from(rail.querySelectorAll(':scope > .project-card'));
@@ -1631,36 +1697,6 @@ html.deep-link .scene { transition: background-color 2.2s ease; }
         if (introVideo.readyState >= 3) go(); else introVideo.addEventListener('canplay', go, { once: true });
       });
 
-      const projects = {
-        native: {
-          title:'NATIVE', category:'Brand identity / Graphic design / Motion graphics', year:'2020', index:'01 / 06', art:'art-native',
-          heroVideo:'https://freight.cargo.site/t/original/i/C3256801438762314336949830784586/native_fs_v1-1080p.mp4', keepVideoFromCard:true, free:{x0:31,y0:1380,W:1978,H:5890,stick:416},
-          description:"Native is a physical boutique launched by NWStore to showcase their most exclusive products. During this project, I had the opportunity to manage their entire communication strategy, design the logo, lead textile production, and contribute to the store's design.",
-          gallery:[
-            {type:'image', src:'https://freight.cargo.site/t/original/i/7d8608d4d81841aefe3eb2267a45c33876193cb4e490e876ca9a9e4e4c1d2ac2/native_22.jpg', alt:'Native storefront', pos:[168, 1408, 719, 913]},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/M3267235471498170393723295847274/native_4-1-copia.jpg', alt:'Native store floor detail', pos:[1048, 1496, 893, 649]},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/P3262055953911403078848736744298/N2.png', alt:'Native t-shirt, back print', pos:[153, 2538, 654, 638], fit:'c', order:0},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/B3262055953929849822922446295914/N3.png', alt:'Native t-shirt, colour logo', pos:[343, 2798, 651, 636], fit:'c', order:2, gap:560},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/920b28eccd7f9eaa0cf8f9a2c621d244c60582624b7bfc9be6ebd53045648d11/native_1.jpg', alt:'Native identity graphic', pos:[1153, 2758, 714, 825], order:1, gap:520},
-            {type:'video', src:'https://freight.cargo.site/t/original/i/V3261937336052793577277204550506/skateboardingday_v1-1080p_1.mp4', title:'Native Skateboarding Day', pos:[240, 3552, 661, 1175], fit:'phone', shrink:.639},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/E3261940420901805023725521294186/native_board_2.png', alt:'Native skateboard deck, blue', pos:[1665, 3972, 187, 708], fit:'c', gap:680},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/Y3261940420883358279651811742570/native_board_3.png', alt:'Native skateboard deck, yellow', pos:[1411, 4022, 187, 708], fit:'c', gap:680},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/T3261940420920251767799230845802/native_board_1.png', alt:'Native skateboard deck, white', pos:[1150, 4071, 186, 709], fit:'c', gap:680},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/O3262055953892956334775027192682/N1-scopia.png', alt:'Native wordmark', pos:[253, 4993, 695, 155], fit:'c'},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/O3262055953892956334775027192682/N1-scopia.png', alt:'Native wordmark', pos:[253, 5187, 695, 155], fit:'c'},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/O3262055953892956334775027192682/N1-scopia.png', alt:'Native wordmark', pos:[253, 5380, 695, 155], fit:'c'},
-            {type:'video', src:'https://freight.cargo.site/t/original/i/Q3262055953948296566996155847530/X.mp4', title:'Native plant', pos:[1230, 5157, 531, 549]},
-            {type:'video', src:'https://freight.cargo.site/t/original/i/M3261945921794674780208651391850/native_animation_v1-1080p_1.mp4', title:'Native animation', pos:[182, 5894, 827, 1063]},
-            {type:'slides', alt:'Native Skateboarding Day posters', srcs:['https://freight.cargo.site/t/original/i/2da0d5739e7aeacd81f3de3407609e2164fb4490f1c90e3af84d961dac9b2e47/3.jpg','https://freight.cargo.site/t/original/i/371c2620e7c87aa6bc2a557ddda04d50e1ac7c9c6bbc7ef86c2b91e3962a1b51/2.jpg','https://freight.cargo.site/t/original/i/3c70f8c7eab7c5cdc6a1869f6dbe805e0b5fd27b0a6a462512b1ea11fdd25802/Sin-ttulo-1-copia.jpg'], pos:[1248,6351,509,798]}
-          ]
-        },
-        nws: { title:'NWS', category:'Art direction', year:'2025', index:'02 / 06', art:'art-nws', heroSrc:'https://freight.cargo.site/t/original/i/X3256863976471351169302690109002/Captura-de-pantalla-2026-12-01-120219.png', description:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem.' },
-        mossroom: { title:'MOSSROOM', category:'Visual identity', year:'2025', index:'03 / 06', art:'art-mossroom', heroSrc:'https://freight.cargo.site/t/original/i/X3256863976471351169302690109002/Captura-de-pantalla-2026-12-01-120219.png', description:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem.' },
-        album: { title:'ALBUM', category:'Art direction', year:'2025', index:'04 / 06', art:'art-album', heroSrc:'https://freight.cargo.site/t/original/i/X3256863976471351169302690109002/Captura-de-pantalla-2026-12-01-120219.png', description:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem.' },
-        sunflower: { title:'SUNFLOWER', category:'Campaign', year:'2025', index:'05 / 06', art:'art-sunflower', heroSrc:'https://freight.cargo.site/t/original/i/X3256863976471351169302690109002/Captura-de-pantalla-2026-12-01-120219.png', description:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem.' },
-        suarez: { title:'SUAREZ', category:'Art direction', year:'2024', index:'06 / 06', art:'art-suarez', heroSrc:'https://freight.cargo.site/t/original/i/F3267223559254930378748406092650/Tarjetas-superpuestas-con-rosas-acuareladas.png', description:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis, sit amet dignissim lorem.' }
-      };
-
       let lastScroll = 0;
       let activeId = null;
       let nativeVideoReturnCard = null;
@@ -1679,7 +1715,7 @@ html.deep-link .scene { transition: background-color 2.2s ease; }
               ${p.free ? '' : `<p class="project-description text-curtain"><span>${p.description}</span></p>`}
             </div>${p.free ? '</div>' : ''}
             <div class="project-hero"><div class="project-art ${p.art} ${p.heroVideo ? 'art-with-video' : 'art-with-photo'}">${p.heroVideo && !p.keepVideoFromCard ? `<video class="art-video" src="${p.heroVideo}" autoplay muted loop playsinline preload="metadata" aria-label="${p.title} project video"></video>` : (!p.heroVideo ? `<img class="art-photo landscape-photo" src="${p.heroSrc || ''}" alt="${p.title} project image" loading="lazy">` : '')}</div></div>
-            ${p.free ? `<p class="project-desc">${p.description.replace(/(Native is a physical boutique launched by) (NWStore to showcase their most exclusive) (products\. During this project, I had the) (opportunity to manage their entire) (communication strategy, design the logo,) (lead textile production, and contribute to) (the store's design\.)/, '<span class="dl"><span>$1</span></span><span class="dl"><span>$2</span></span><span class="dl"><span>$3</span></span><span class="dl"><span>$4</span></span><span class="dl"><span>$5</span></span><span class="dl"><span>$6</span></span><span class="dl"><span>$7</span></span>')}</p>` : ''}
+            ${p.free ? `<p class="project-desc">${p.lines ? p.lines.map(l => `<span class="dl"><span>${l}</span></span>`).join('') : `<span class="dl-src">${p.description}</span>`}</p>` : ''}
           </div>
           <div class="project-gallery${p.free ? ' is-free' : ''}"${p.free ? ` style="aspect-ratio:${p.free.W} / ${p.free.H - 0}"` : ''}>
             ${p.gallery ? p.gallery.map((item, i) => {
@@ -1702,7 +1738,19 @@ html.deep-link .scene { transition: background-color 2.2s ease; }
           <div class="project-end"><span>${p.title}</span><span>End of project — <button class="back-button" data-close>Back to projects ↑</button></span></div>
         `;
         body.querySelector('[data-close]').addEventListener('click', closeProject);
-        if (p.free) { overlay._stick = p.free.stick / p.free.W * 100; overlay._updateDesc && overlay._updateDesc(); [60, 500, 1700].forEach(ms => setTimeout(() => overlay._layoutRail && overlay._layoutRail(), ms)); requestAnimationFrame(() => overlay._layoutRail && overlay._layoutRail()); }
+        // Projects without hand-set line breaks: split the description into its real visual lines (same look as Native).
+        body.querySelectorAll('.project-desc > .dl-src').forEach(src => {
+          const par = src.parentElement, text = src.textContent, words = text.trim().split(/\s+/);
+          par.style.whiteSpace = 'normal';
+          const tn = document.createTextNode(text); src.replaceChildren(tn);
+          const range = document.createRange(), groups = []; let cur = [], prevTop = null, cursor = 0;
+          for (const w of words) { const i = text.indexOf(w, cursor); if (i < 0) continue; range.setStart(tn, i); range.setEnd(tn, i + w.length);
+            const top = Math.round(range.getBoundingClientRect().top); if (prevTop !== null && top !== prevTop) { groups.push(cur); cur = []; } cur.push(w); prevTop = top; cursor = i + w.length; }
+          if (cur.length) groups.push(cur);
+          par.style.whiteSpace = '';
+          par.replaceChildren(...groups.map(g => { const l = document.createElement('span'); l.className = 'dl'; const i = document.createElement('span'); i.textContent = g.join(' '); l.appendChild(i); return l; }));
+        });
+        if (p.free) { const nLines = body.querySelectorAll('.project-desc .dl').length; overlay._stick = 3.687 + nLines * 2.48; overlay._updateDesc && overlay._updateDesc(); [60, 500, 1700].forEach(ms => setTimeout(() => overlay._layoutRail && overlay._layoutRail(), ms)); requestAnimationFrame(() => overlay._layoutRail && overlay._layoutRail()); }
         body.querySelectorAll('.media-phone').forEach(box => {
           const vid = box.querySelector('video'); if (!vid || !p.free) return;
           const fit = () => { if (!vid.videoWidth) return; const f = p.free, q = p.gallery.find(g => g.fit === 'phone').pos, h = q[2] * vid.videoHeight / vid.videoWidth, top = q[1] + q[3] / 2 - h / 2;
@@ -1846,6 +1894,9 @@ html.deep-link .scene { transition: background-color 2.2s ease; }
       const layoutRail = () => {
         const r = body.querySelector('.copy-rail'), c = body.querySelector('.project-copy');
         if (!r || !c || innerWidth <= 760 || !overlay._stick) return;
+        const tt = c.querySelector('.project-title'), tn = c.querySelector('.project-title-name');
+        if (tt && tn) { tt.style.fontSize = ''; tt.style.marginTop = ''; tt.style.paddingTop = ''; const cw = windowEl.getBoundingClientRect().width / 100, w = tn.getBoundingClientRect().width / cw, lim = 35.5;
+          if (w > lim) { const dEl = c.querySelector('.project-details') || c.lastElementChild, y0 = dEl.getBoundingClientRect().bottom, f = 4.3 * lim / w; tt.style.fontSize = f.toFixed(3) + 'cqw'; const dh = y0 - dEl.getBoundingClientRect().bottom; tt.style.paddingTop = (dh / cw).toFixed(3) + 'cqw'; } }
         r.style.setProperty('--rail-h', (c.offsetHeight + stickPxNow()) + 'px');
         r.style.setProperty('--stick-top', (r.getBoundingClientRect().top - overlay.getBoundingClientRect().top + overlay.scrollTop).toFixed(2) + 'px');
       };
@@ -1870,7 +1921,7 @@ html.deep-link .scene { transition: background-color 2.2s ease; }
           const currentNativePlayer = rail.querySelector(`.project-card[data-project="${id}"] video.art-video`);
           nativeVideoReturnCard = currentNativePlayer?.closest('.project-card') || sourceCard || originalCards.find(card => card.dataset.project === id) || null;
         }
-        overlay.classList.toggle('native-project-active', id === 'native');
+        overlay.classList.toggle('native-project-active', !!p.free);
         overlay.classList.toggle('free-layout', !!p.free);
         makeProjectContent(p);
         overlayIndex.textContent = p.index;
@@ -1978,84 +2029,26 @@ html.deep-link .scene { transition: background-color 2.2s ease; }
             return;
           }
 
-          // Other projects keep their existing image/background transition.
-          const sourceImg = sourceArt.querySelector('img');
-          const visual = document.createElement('div');
-          visual.className = 'project-transition-visual art-with-photo';
-          visual.style.position = 'absolute';
-          visual.style.maxWidth = 'none';
-          visual.style.minWidth = '0';
-          visual.style.margin = '0';
-          visual.style.transform = 'none';
-          visual.style.transition = 'none';
-          visual.style.aspectRatio = 'auto';
-          visual.style.overflow = 'visible';
-          visual.style.width = targetRect.width + 'px';
-          visual.style.height = targetRect.height + 'px';
-          visual.style.left = ((startRect.width - targetRect.width) / 2) + 'px';
-          visual.style.top = ((startRect.height - targetRect.height) / 2) + 'px';
-
-          // Sunflower swaps from the portrait menu crop to the supplied
-          // landscape crop. The landscape stays at final size behind the
-          // moving clip; widening the frame reveals the additional sides.
-          const alternateLandscape = (id === 'sunflower' && typeof sunflowerLandscape !== 'undefined') ? sunflowerLandscape : null;
-          if (alternateLandscape) {
-            const landscapeImg = document.createElement('img');
-            landscapeImg.className = 'art-photo landscape-photo';
-            landscapeImg.src = alternateLandscape;
-            landscapeImg.alt = 'Sunflower project image';
-            landscapeImg.style.position = 'absolute';
-            landscapeImg.style.inset = '0';
-            landscapeImg.style.width = '100%';
-            landscapeImg.style.height = '100%';
-            landscapeImg.style.objectFit = 'cover';
-            landscapeImg.style.objectPosition = 'center';
-            visual.appendChild(landscapeImg);
-          } else if (sourceImg && sourceImg.naturalWidth && sourceImg.naturalHeight) {
-            const clonedImg = sourceImg.cloneNode(true);
-            clonedImg.style.position = 'absolute';
-            clonedImg.style.inset = '0';
-            clonedImg.style.width = '100%';
-            clonedImg.style.height = '100%';
-            clonedImg.style.objectFit = 'cover';
-            visual.appendChild(clonedImg);
-          } else {
-            const computed = getComputedStyle(sourceArt);
-            visual.style.backgroundImage = computed.backgroundImage;
-            visual.style.backgroundColor = computed.backgroundColor;
-            visual.style.backgroundRepeat = computed.backgroundRepeat;
-            visual.style.backgroundPosition = computed.backgroundPosition;
-            visual.style.backgroundSize = computed.backgroundSize;
-          }
-
-          // Pseudo-elements are part of the artwork and scale with its plane.
-          // The frame alone changes geometry throughout the transition.
-          frame.appendChild(visual);
-          windowEl.appendChild(frame);
-          targetArt.classList.add('is-arriving');
-
-          const transitionTiming = { duration: 1450, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' };
-          const frameAnimation = frame.animate([
-            { left: (startRect.left - winRect.left) + 'px', top: (startRect.top - winRect.top) + 'px', width: startRect.width + 'px', height: startRect.height + 'px' },
-            { left: (targetRect.left - winRect.left) + 'px', top: (targetRect.top - winRect.top) + 'px', width: targetRect.width + 'px', height: targetRect.height + 'px' }
-          ], transitionTiming);
-
-          // The landscape image begins centered behind the narrow portrait mask.
-          // Its internal offset must move to exactly 0 as the mask reaches the
-          // final hero dimensions; otherwise removing the mask causes a visible
-          // last-frame jump to the hero's naturally centered image.
-          const visualAnimation = visual.animate([
-            { left: ((startRect.width - targetRect.width) / 2) + 'px', top: ((startRect.height - targetRect.height) / 2) + 'px' },
-            { left: '0px', top: '0px' }
-          ], transitionTiming);
-
-          Promise.all([frameAnimation.finished, visualAnimation.finished]).then(() => {
-            frame.remove();
-            targetArt.classList.remove('is-arriving');
-          }).catch(() => {
-            frame.remove();
-            targetArt.classList.remove('is-arriving');
-          });
+          // Photo projects: the same morph as the video one (clip-path + transform only, last frame identical to the hero).
+          const heroImg = targetArt.querySelector('img'), cardImg = sourceArt.querySelector('img');
+          if (heroImg && cardImg) {
+            const mimg = document.createElement('img');
+            mimg.src = cardImg.currentSrc || cardImg.src; mimg.alt = ''; mimg.decoding = 'async';
+            const iw = cardImg.naturalWidth || 1600, ih = cardImg.naturalHeight || 1200;
+            const C = { x: startRect.left - winRect.left, y: startRect.top - winRect.top, w: startRect.width, h: startRect.height };
+            const T = { x: targetRect.left - winRect.left, y: targetRect.top - winRect.top, w: targetRect.width, h: targetRect.height };
+            const sT = Math.max(T.w / iw, T.h / ih), sC = Math.max(C.w / iw, C.h / ih), dw = iw * sT, dh = ih * sT;
+            Object.assign(frame.style, { left: T.x + 'px', top: T.y + 'px', width: T.w + 'px', height: T.h + 'px', overflow: 'visible', background: 'transparent' });
+            Object.assign(mimg.style, { position: 'absolute', left: ((T.w - dw) / 2) + 'px', top: ((T.h - dh) / 2) + 'px', width: dw + 'px', height: dh + 'px', maxWidth: 'none', display: 'block', transformOrigin: '50% 50%' });
+            const clipFrom = 'inset(' + (C.y - T.y) + 'px ' + ((T.x + T.w) - (C.x + C.w)) + 'px ' + ((T.y + T.h) - (C.y + C.h)) + 'px ' + (C.x - T.x) + 'px)';
+            frame.style.clipPath = clipFrom;
+            frame.appendChild(mimg); windowEl.appendChild(frame); targetArt.classList.add('is-arriving');
+            const timing = { duration: 1450, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' };
+            const clipAnim = frame.animate([{ clipPath: clipFrom }, { clipPath: 'inset(0px 0px 0px 0px)' }], timing);
+            const moveAnim = mimg.animate([{ transform: 'translate(' + ((C.x + C.w / 2) - (T.x + T.w / 2)) + 'px,' + ((C.y + C.h / 2) - (T.y + T.h / 2)) + 'px) scale(' + (sC / sT) + ')' }, { transform: 'translate(0px,0px) scale(1)' }], timing);
+            const done = () => { targetArt.classList.remove('is-arriving'); requestAnimationFrame(() => requestAnimationFrame(() => { clipAnim.cancel(); frame.remove(); })); };
+            Promise.all([clipAnim.finished, moveAnim.finished]).then(done).catch(() => { frame.remove(); targetArt.classList.remove('is-arriving'); });
+          } else { frame.remove(); }
         });
       }
 
@@ -2092,7 +2085,7 @@ html.deep-link .scene { transition: background-color 2.2s ease; }
       }
 
       async function openProject(id, card) {
-        if (!projects[id] || isAnimating) return;
+        if (!isOpenable(id) || isAnimating) return;
         isAnimating = true;
         rail.classList.add('is-clicking');
         lastScroll = rail.scrollLeft;
@@ -2204,7 +2197,7 @@ html.deep-link .scene { transition: background-color 2.2s ease; }
 
       window.addEventListener('popstate', () => {
         const match = location.hash.match(/^#project\/([^/]+)$/);
-        if (match && projects[match[1]]) {
+        if (match && isOpenable(match[1])) {
           showOverlay(match[1]);
         } else {
           pushedProject = false;
@@ -2283,8 +2276,8 @@ html.deep-link .scene { transition: background-color 2.2s ease; }
         const max = railCycleWidth || (rail.scrollWidth - rail.clientWidth);
         const relative = railCycleWidth > 0 ? ((rail.scrollLeft - centralRailStart) % railCycleWidth + railCycleWidth) % railCycleWidth : 0;
         const progress = railCycleWidth > 0 ? relative / railCycleWidth : 0;
-        const current = Math.min(6, Math.max(1, Math.floor(progress * 6) + 1));
-        counter.textContent = String(current).padStart(2,'0') + ' — 06';
+        const total = visibleIds.length, current = Math.min(total, Math.max(1, Math.floor(progress * total) + 1));
+        counter.textContent = String(current).padStart(2,'0') + ' — ' + String(total).padStart(2,'0');
       }, { passive: true });
 
       // ------------------------------------------------------------------
@@ -2450,7 +2443,7 @@ html.deep-link .scene { transition: background-color 2.2s ease; }
 
       // Direct project links also work when loaded or refreshed.
       const initial = location.hash.match(/^#project\/([^/]+)$/);
-      if (initial && projects[initial[1]]) {
+      if (initial && isOpenable(initial[1])) {
         // Deep link: logo plays, then the window rises from the bottom over the fading intro with the project already open.
         rootEl.classList.add('deep-instant');
         const hasIntro = rootEl.classList.contains('is-intro');
