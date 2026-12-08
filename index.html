@@ -1210,6 +1210,42 @@ html.deep-link .desk-video { transition: opacity 2.2s ease; }
 html.deep-link .scene { transition: background-color 2.2s ease; }
 /* V48 — all projects share Native's template */
 #projectOverlay.free-layout .project-title { white-space: nowrap; }
+/* V41 */
+#deviceBlock { display: none; }
+html.device-blocked body > *:not(#deviceBlock) { display: none !important; }
+html.device-blocked, html.device-blocked body { overflow: hidden; height: 100%; background: #141313; }
+html.device-blocked #deviceBlock { position: fixed; inset: 0; z-index: 2147483647; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 8vw 8vw 0; background: #141313; color: #fff; font-family: "PP Mori", "Inter", system-ui, sans-serif; }
+#deviceBlock p { margin: 0; font-size: 18px; line-height: 1.45; font-weight: 400; letter-spacing: -.01em; max-width: 26em; }
+#deviceBlock .db-url { margin-top: 1.4em; opacity: .6; font-size: 15px; }
+#deviceBlock img { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); height: 52px; width: auto; }
+/* window title bar fades out while the other projects shrink */
+#projectsWindow .window-bar { transition: opacity .75s cubic-bezier(.65,0,.35,1); }
+#projectsWindow.bar-out .window-bar { opacity: 0; pointer-events: none; }
+/* project bar: the bar itself fades in with the hero, its texts come in with the vertical curtain */
+.project-header { background: none !important; border-bottom: 0 !important; backdrop-filter: none !important; }
+.project-header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(20,19,19,.94); border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); opacity: 0; pointer-events: none; }
+.project-overlay.is-open .project-header::before { opacity: 1; transition: opacity 1.1s cubic-bezier(.65,0,.35,1); }
+.project-header .hc { display: block; overflow: hidden; padding: .45em 0; margin: -.45em 0; min-width: 0; }
+.project-header .hc > span { display: flex; align-items: center; gap: 0; transform: translateY(120%); clip-path: inset(0 0 100% 0); }
+.project-overlay.is-open .project-header .hc > span { transform: translateY(0); clip-path: inset(-60% 0 -60% 0); transition: transform 1.15s cubic-bezier(.65,0,.35,1) .62s, clip-path 1.15s cubic-bezier(.65,0,.35,1) .62s; }
+.project-header .hc-nav { gap: 14px; }
+.project-header .project-header-name { gap: .3em; }
+.hdr-arrow { background: none; border: 0; color: inherit; font: inherit; font-size: 16px; line-height: 1; padding: 6px 8px; cursor: pointer; opacity: .65; transition: opacity .2s ease, transform .25s ease; }
+.hdr-arrow:hover { opacity: 1; }
+#prevProject:hover { transform: translateX(-3px); }
+#nextProject:hover { transform: translateX(3px); }
+/* project-to-project switch: new curtains wait hidden, then play right after the hero has arrived */
+#projectOverlay.is-switching .curtain-line > span, #projectOverlay.is-switching .text-curtain > span { transform: translateY(108%) !important; clip-path: inset(0 0 100% 0) !important; transition: none !important; }
+#projectOverlay.switch-in .curtain-line:nth-child(1) > span { transition-delay: 0.05s !important; }
+#projectOverlay.switch-in .curtain-line:nth-child(2) > span { transition-delay: 0.13s !important; }
+#projectOverlay.switch-in .curtain-line:nth-child(3) > span { transition-delay: 0.21s !important; }
+#projectOverlay.switch-in .curtain-line:nth-child(4) > span { transition-delay: 0.29s !important; }
+#projectOverlay.switch-in .curtain-line:nth-child(5) > span { transition-delay: 0.37s !important; }
+#projectOverlay.switch-in .curtain-line:nth-child(6) > span { transition-delay: 0.45s !important; }
+#projectOverlay.switch-in .curtain-line:nth-child(7) > span { transition-delay: 0.53s !important; }
+#projectOverlay.switch-in .curtain-line:nth-child(8) > span { transition-delay: 0.61s !important; }
+#projectOverlay.switch-in .curtain-line:nth-child(9) > span { transition-delay: 0.69s !important; }
+#projectOverlay.switch-in .curtain-line:nth-child(10) > span { transition-delay: 0.77s !important; }
 .art-generic { background: #292725; }
 </style>
 <script>
@@ -1218,8 +1254,17 @@ html.deep-link .scene { transition: background-color 2.2s ease; }
   <script>window.va = window.va || function () { (window.va.q = window.va.q || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <link rel="preload" as="image" href="https://freight.cargo.site/t/original/i/A3267212881560037496785258238826/fs_v1-1080p.00_00_00_00.Imagen-fija001.png" fetchpriority="high">
+<script>
+  (function () {
+    var ua = navigator.userAgent || '', touch = navigator.maxTouchPoints > 1;
+    var mobileUA = /Android|iPhone|iPad|iPod|Mobile|Silk|Kindle|Tablet|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua) || (/Macintosh/.test(ua) && touch);
+    var coarse = window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches;
+    if (mobileUA || coarse || Math.min(screen.width, innerWidth) < 760) document.documentElement.classList.add('device-blocked');
+  })();
+</script>
 </head>
 <body>
+<div id="deviceBlock" role="alert"><p>This portfolio is best viewed on a desktop or laptop.<br>Mobile devices are not supported.</p><p class="db-url">Fransomoza.com</p><img src="data:image/png;base64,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" alt="Fran Somoza logo" width="60" height="104"></div>
   <div class="intro" id="intro" aria-hidden="true">
     <video id="introVideo" src="./assets/logo-animado.mp4" muted playsinline preload="auto"></video>
   </div>
@@ -1473,9 +1518,9 @@ html.deep-link .scene { transition: background-color 2.2s ease; }
 
   <section class="project-overlay" id="projectOverlay" aria-hidden="true">
     <header class="project-header">
-      <button class="back-button" id="backButton">← Back to projects</button>
-      <span id="overlayIndex">01 / 06</span>
-      <span class="project-header-name">Fran Somoza <span class="subtle">2026</span></span>
+      <span class="hc"><span><button class="back-button" id="backButton">← Back to projects</button></span></span>
+      <span class="hc"><span class="hc-nav"><button class="hdr-arrow" id="prevProject" type="button" aria-label="Previous project">←</button><span id="overlayIndex">01 / 06</span><button class="hdr-arrow" id="nextProject" type="button" aria-label="Next project">→</button></span></span>
+      <span class="hc"><span class="project-header-name">Fran Somoza <span class="subtle">2026</span></span></span>
     </header>
     <div class="project-body" id="projectBody"></div>
   </section>
@@ -1917,6 +1962,7 @@ html.deep-link .scene { transition: background-color 2.2s ease; }
         const p = projects[id];
         if (!p) return;
         activeId = id;
+        windowEl.classList.add('bar-out');
         if (p.keepVideoFromCard) {
           const currentNativePlayer = rail.querySelector(`.project-card[data-project="${id}"] video.art-video`);
           nativeVideoReturnCard = currentNativePlayer?.closest('.project-card') || sourceCard || originalCards.find(card => card.dataset.project === id) || null;
@@ -2105,6 +2151,7 @@ html.deep-link .scene { transition: background-color 2.2s ease; }
 
         await new Promise(resolve => setTimeout(resolve, 850));
         rail.classList.add('is-transitioning');
+        windowEl.classList.add('bar-out');
         card.classList.add('is-selected');
 
         // Let every surrounding card finish shrinking and fading before the
@@ -2121,6 +2168,8 @@ html.deep-link .scene { transition: background-color 2.2s ease; }
       function closeVisual() {
         if (closingSequence) return;
         closingSequence = true;
+        cancelSwitch();
+        windowEl.classList.remove('bar-out');
 
         // The project page travels down and out; the complete menu enters from above.
         overlay.classList.remove('is-returning');
@@ -2184,6 +2233,70 @@ html.deep-link .scene { transition: background-color 2.2s ease; }
       }
 
       backButton.addEventListener('click', closeProject);
+
+      // ---- Project-to-project navigation (arrows beside the counter) ----
+      let switching = false, switchToken = 0;
+      function cancelSwitch() {
+        switchToken++; switching = false;
+        overlay.style.overflowX = '';
+        overlay.classList.remove('is-switching', 'switch-in');
+        body.getAnimations().forEach(a => a.cancel());
+        body.querySelectorAll('.project-art').forEach(el => el.getAnimations().forEach(a => a.cancel()));
+      }
+      function releaseHeroVideo() {
+        const v = body.querySelector('.project-hero video.art-video');
+        if (!v) return;
+        const card = nativeVideoReturnCard || originalCards.find(c => c.dataset.project === activeId);
+        const art = card && card.querySelector('.project-art');
+        if (v.getAnimations) v.getAnimations().forEach(a => a.cancel());
+        if (art && !art.querySelector('video.art-video')) {
+          ['position', 'inset', 'left', 'top', 'width', 'height', 'objectFit', 'display', 'transformOrigin', 'transform'].forEach(k => { v.style[k] = ''; });
+          art.appendChild(v); v.muted = true; v.loop = true; v.playsInline = true; v.play().catch(() => {});
+        } else v.remove();
+        nativeVideoReturnCard = null;
+      }
+      async function switchProject(dir) {
+        if (switching || isAnimating || closingSequence || !activeId) return;
+        const i = visibleIds.indexOf(activeId);
+        if (i < 0 || visibleIds.length < 2) return;
+        const nid = visibleIds[(i + dir + visibleIds.length) % visibleIds.length];
+        switching = true;
+        const tk = ++switchToken, ease = 'cubic-bezier(.65,0,.35,1)';
+        const alive = () => tk === switchToken;
+        overlay.style.overflowX = 'hidden';
+        // 1) everything that is on screen leaves through a lateral shutter
+        const out = dir > 0 ? 'inset(0px 100% 0px 0px)' : 'inset(0px 0px 0px 100%)';
+        const wipe = body.animate([{ clipPath: 'inset(0px 0px 0px 0px)' }, { clipPath: out }], { duration: 850, easing: ease, fill: 'forwards' });
+        try { await wipe.finished; } catch (e) { return; }
+        if (!alive()) return;
+        // 2) swap the content while it is fully hidden
+        releaseHeroVideo();
+        overlay.classList.add('is-switching');
+        showOverlay(nid, false, null);
+        history.replaceState(history.state, '', '#project/' + nid);
+        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        if (!alive()) return;
+        // 3) the new hero image slides in from the side of the arrow that was pressed
+        const art = body.querySelector('.project-hero .project-art');
+        const heroImg = art.querySelector('img');
+        if (heroImg && !heroImg.complete) await Promise.race([heroImg.decode().catch(() => {}), new Promise(r => setTimeout(r, 1800))]);
+        if (!alive()) return;
+        const wr = windowEl.getBoundingClientRect(), r = art.getBoundingClientRect();
+        const fromX = dir > 0 ? (wr.right - r.left) : -(r.right - wr.left);
+        const slide = art.animate([{ transform: 'translateX(' + fromX + 'px)' }, { transform: 'translateX(0px)' }], { duration: 1100, easing: ease, fill: 'both' });
+        wipe.cancel();
+        try { await slide.finished; } catch (e) { return; }
+        if (!alive()) return;
+        // 4) the normal text curtains play
+        overlay.classList.add('switch-in');
+        overlay.classList.remove('is-switching');
+        slide.cancel();
+        overlay.style.overflowX = '';
+        switching = false;
+        setTimeout(() => { if (alive()) overlay.classList.remove('switch-in'); }, 2600);
+      }
+      document.getElementById('prevProject').addEventListener('click', () => switchProject(-1));
+      document.getElementById('nextProject').addEventListener('click', () => switchProject(1));
       overlay.addEventListener('scroll', () => {
         if (overlay.scrollTop > 24) overlay.classList.add('has-scrolled');
         else overlay.classList.remove('has-scrolled');
@@ -2255,6 +2368,8 @@ html.deep-link .scene { transition: background-color 2.2s ease; }
       window.addEventListener('keydown', event => {
         if (event.key === 'Escape' && activeId) closeProject();
         else if (event.key === 'Escape' && openWin && !windowBusy()) closeDeskWindow();
+        if (activeId && event.key === 'ArrowRight') switchProject(1);
+        else if (activeId && event.key === 'ArrowLeft') switchProject(-1);
         if (!activeId && windowOpen() && event.key === 'ArrowRight') rail.scrollBy({ left: 420, behavior: 'smooth' });
         if (!activeId && windowOpen() && event.key === 'ArrowLeft') rail.scrollBy({ left: -420, behavior: 'smooth' });
         if (!activeId && !windowOpen() && !windowBusy() && (event.key === 'ArrowDown' || event.key === 'PageDown')) setWindowTarget(1);
