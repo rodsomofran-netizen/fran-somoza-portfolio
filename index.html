@@ -2490,7 +2490,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
       (() => {
         const v = document.getElementById('deskVideo');
         if (!v || !matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        const LENS_D = 240, LENS_ZOOM = 3.4, EDGE_BLUR = 16;
+        const LENS_D = 1584, LENS_ZOOM = 1.7, EDGE_BLUR = 28;   // diameter 66x the pointer, zoom 1.7x
         const cv = document.createElement('canvas');
         cv.className = 'desk-warp'; cv.setAttribute('aria-hidden', 'true'); v.after(cv);
         Object.assign(cv.style, { inset: 'auto', left: '0px', top: '0px', width: LENS_D + 'px', height: LENS_D + 'px', transform: 'translate3d(-999px,-999px,0)', opacity: '0', transition: 'none', willChange: 'transform, opacity' });
@@ -2543,7 +2543,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
           const U = n => gl.getUniformLocation(pr, n);
           const u = { boxPos: U('boxPos'), vp: U('vp'), T: U('T'), mL: U('mL'), ts: U('ts'), s: U('s'), boxSize: U('boxSize'), sc: U('sc'), Z: U('Z'), grow: U('grow'), blurPx: U('blurPx') };
-          const k = Math.min(devicePixelRatio || 1, 2), N = Math.round(LENS_D * k);
+          const k = Math.min(devicePixelRatio || 1, 2, 2000 / LENS_D), N = Math.round(LENS_D * k);
           cv.width = N; cv.height = N; gl.viewport(0, 0, N, N);
           gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
           draw = (T, sc, Z) => {
@@ -2560,7 +2560,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         };
         // Fallback (image host without CORS): plain 2D lens with a soft radial mask.
         const start2D = () => {
-          const gd = cv.getContext('2d'), k = Math.min(devicePixelRatio || 1, 2), N = Math.round(LENS_D * k);
+          const gd = cv.getContext('2d'), k = Math.min(devicePixelRatio || 1, 2, 2000 / LENS_D), N = Math.round(LENS_D * k);
           cv.width = N; cv.height = N;
           draw = (T, sc, Z) => {
             const iw = v.naturalWidth, ih = v.naturalHeight; if (!iw || !v.complete) return false;
