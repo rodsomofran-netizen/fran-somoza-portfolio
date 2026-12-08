@@ -2053,24 +2053,8 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         const lines = body.querySelectorAll('.project-desc .dl'); if (!lines.length) return;
         const free = overlay.classList.contains('free-layout') && innerWidth > 760 && overlay._stick;
         const t = free ? overlay.scrollTop / stickPxNow() : 1;
-        lines.forEach((l, i) => {
-          l._tp = free ? easeP(Math.max(0, Math.min(1, (t - (.3 + i * .07)) / .3))) : 1;
-          if (l._pc === undefined) { l._pc = l._tp; l.style.setProperty('--p', l._pc.toFixed(4)); }
-        });
-        if (!descRaf) { descLast = performance.now(); descRaf = requestAnimationFrame(descStep); }
-      };
-      // The lines never move faster than DESC_RATE (full reveal of one line takes ~1.4 s), whatever the scroll speed.
-      let descRaf = 0, descLast = 0; const DESC_RATE = .72;
-      const descStep = now => {
-        descRaf = 0; const dt = Math.min(.05, (now - descLast) / 1000 || .016); descLast = now;
-        let moving = false;
-        body.querySelectorAll('.project-desc .dl').forEach(l => {
-          if (l._pc === undefined || l._tp === undefined) return;
-          const d = l._tp - l._pc; if (Math.abs(d) < .0006) { if (l._pc !== l._tp) { l._pc = l._tp; l.style.setProperty('--p', l._pc.toFixed(4)); } return; }
-          const step = Math.min(Math.abs(d), Math.min(DESC_RATE * dt, Math.abs(d) * (1 - Math.exp(-dt * 5)) + .004));
-          l._pc += Math.sign(d) * step; l.style.setProperty('--p', l._pc.toFixed(4)); moving = true;
-        });
-        if (moving) { descRaf = requestAnimationFrame(descStep); }
+        // The lines start once the text has travelled a good way up into the window (not as soon as it appears), same speed as before.
+        lines.forEach((l, i) => l.style.setProperty('--p', free ? easeP(Math.max(0, Math.min(1, (t - (.42 + i * .045)) / .3))).toFixed(4) : 1));
       };
       overlay._updateDesc = updateDesc;
       overlay.addEventListener('scroll', updateDesc, { passive: true });
