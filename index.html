@@ -861,8 +861,7 @@ html, body { height: 100%; overflow: hidden; background: #2f2f2f; }
 .project-card:hover .card-text .veil:nth-child(1), .project-card:focus-visible .card-text .veil:nth-child(1) { transition-delay: .18s; }
 .project-card:hover .card-text .veil:nth-child(2), .project-card:focus-visible .card-text .veil:nth-child(2) { transition-delay: .30s; }
 .project-card:hover .card-text .veil:nth-child(3), .project-card:focus-visible .card-text .veil:nth-child(3) { transition-delay: .42s; }
-.rail.is-clicking .project-card:hover .card-rule { transform: scaleX(0); }
-.rail.is-clicking .project-card:hover .card-text .veil { transform: scaleY(1); transition-delay: 0s; }
+/* a click no longer retracts the line / text: they finish appearing, then the transition starts */
 .rail.is-transitioning .project-card.is-selected .card-tags,
 .rail.is-transitioning .project-card.is-selected .card-info { opacity: 0; transition: opacity .55s ease; }
 /* hover only moves the image of the hovered card; nothing changes size, so the rest of the rail stays put */
@@ -1229,7 +1228,7 @@ html.device-blocked #deviceBlock { position: fixed; inset: 0; z-index: 214748364
 .project-header .hc > span { display: flex; align-items: center; gap: 0; transform: translateY(120%); clip-path: inset(0 0 100% 0); }
 .project-overlay.is-open .project-header .hc > span { transform: translateY(0); clip-path: inset(-60% 0 -60% 0); transition: transform 1.15s cubic-bezier(.65,0,.35,1) .62s, clip-path 1.15s cubic-bezier(.65,0,.35,1) .62s; }
 .project-header .hc-nav { gap: 14px; }
-.project-header .project-header-name { gap: .3em; }
+.project-header .project-header-name { gap: .3em; white-space: nowrap; }
 .hdr-arrow { background: none; border: 0; color: inherit; font: inherit; font-size: 16px; line-height: 1; padding: 6px 8px; cursor: pointer; opacity: .65; transition: opacity .2s ease, transform .25s ease; }
 .hdr-arrow:hover { opacity: 1; }
 #prevProject:hover { transform: translateX(-3px); }
@@ -1256,6 +1255,13 @@ html.device-blocked #deviceBlock { font-family: var(--font); justify-content: ce
 #deviceBlock .db-url { margin-top: 3.1em; text-transform: lowercase; opacity: .55; font-size: clamp(14px, 4.35vw, 24px); }
 #deviceBlock img { position: static; transform: none; height: clamp(54px, 16.3vw, 96px); width: auto; margin-top: 3.2em; }
 html.device-blocked #deviceBlock { padding-top: 19.5vh; }
+/* V48 — Selected work rises a bit more gently (About / CV keep their own timing) */
+#projectsWindow { transition: transform 1.35s cubic-bezier(.23,.77,.24,1), visibility 0s linear 1.35s; }
+#projectsWindow.is-open { transition: transform 1.35s cubic-bezier(.23,.77,.24,1), visibility 0s; }
+/* V47 — the project cards come in one after another once the window is on its way up */
+@keyframes cardIn { from { opacity: 0; translate: 0 34px; } }
+.rail.rail-enter .project-card { animation: cardIn 1.05s cubic-bezier(.22,.7,.2,1) backwards; }
+
 /* V42 — Get in touch fades out while the mail window is open and fades back in when it is minimised, closed or sent */
 .desk-contact { transition: opacity .6s cubic-bezier(.65,0,.35,1) .0s; }
 html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
@@ -1532,7 +1538,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
     <header class="project-header">
       <span class="hc"><span><button class="back-button" id="backButton">← Back to projects</button></span></span>
       <span class="hc"><span class="hc-nav"><button class="hdr-arrow" id="prevProject" type="button" aria-label="Previous project">←</button><span id="overlayIndex">01 / 06</span><button class="hdr-arrow" id="nextProject" type="button" aria-label="Next project">→</button></span></span>
-      <span class="hc"><span class="project-header-name">Fran Somoza <span class="subtle">2026</span></span></span>
+      <span class="hc"><span class="project-header-name" id="overlayMeta"></span></span>
     </header>
     <div class="project-body" id="projectBody"></div>
   </section>
@@ -1561,6 +1567,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
       const LOREM = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis.';
       const std = (title, src, tags, category, year, extra = {}) => Object.assign({
         title, tags, category, year, art: 'art-generic', heroSrc: src, description: LOREM,
+        cardText: category.replace(/ \/ /g, ' + ') + '. Client project.',
         free: { x0: 31, y0: 1380, W: 1978, H: 1000 },
         gallery: [
           { type: 'image', src, alt: title + ' detail', pos: [168, 1408, 719, 913] },
@@ -1571,7 +1578,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         native: {
           title:'NATIVE', category:'Brand identity / Graphic design / Motion graphics', year:'2020', art:'art-native',
           heroVideo:'https://freight.cargo.site/t/original/i/C3256801438762314336949830784586/native_fs_v1-1080p.mp4', keepVideoFromCard:true, free:{x0:31,y0:1380,W:1978,H:5890},
-          tags:'Brand identity / Graphic design / Motion graphics', cardText:'Native is a physical boutique launched by NWStore to showcase their most exclusive products. During this project, I had the opportunity to manage their entire communication strategy, design the logo, lead textile production, and contribute to the store\'s design.',
+          tags:'Brand identity / Graphic design / Motion graphics', cardText:'Graphic design + Creative direction. Client project.',
           lines:['Native is a physical boutique launched by','NWStore to showcase their most exclusive','products. During this project, I had the','opportunity to manage their entire','communication strategy, design the logo,','lead textile production, and contribute to',"the store's design."],
           description:"Native is a physical boutique launched by NWStore to showcase their most exclusive products. During this project, I had the opportunity to manage their entire communication strategy, design the logo, lead textile production, and contribute to the store's design.",
           gallery:[
@@ -1637,6 +1644,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
       trailingClones.forEach(card => rail.appendChild(card));
       let railCycleWidth = 0;
       let centralRailStart = 0;
+      rail.querySelectorAll('img').forEach(im => { im.loading = 'eager'; im.decoding = 'async'; if (im.decode) im.decode().catch(() => {}); });   // decoded before the window rises
       const positionInfiniteRail = () => {
         const firstOriginal = originalCards[0];
         const firstLeadingClone = leadingClones[0];
@@ -1708,7 +1716,15 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         rootEl.classList.add('window-open');
         if (instant) { void w.offsetWidth; w.style.transition = ''; w.classList.add('is-settled'); }
         else settleTimer = setTimeout(() => w.classList.add('is-settled'), 1100);
-        if (w === windowEl) positionInfiniteRail();
+        if (w === windowEl) {
+          positionInfiniteRail();
+          if (!instant) {
+            const cw = originalCards[0].getBoundingClientRect().width || 400;
+            rail.querySelectorAll('.project-card').forEach(c => { const k = Math.round((c.offsetLeft - rail.scrollLeft) / cw); c.style.animationDelay = (k >= -1 && k < 5 ? .3 + Math.max(0, k) * .09 : 0) + 's'; });
+            rail.classList.remove('rail-enter'); void rail.offsetWidth; rail.classList.add('rail-enter');
+            clearTimeout(rail.__enterT); rail.__enterT = setTimeout(() => { rail.classList.remove('rail-enter'); rail.querySelectorAll('.project-card').forEach(c => { c.style.animationDelay = ''; }); }, 2200);
+          }
+        }
       }
       function closeDeskWindow() {
         const w = openWin;
@@ -1716,7 +1732,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         openWin = null; clearTimeout(settleTimer);
         w.classList.remove('is-open', 'is-settled'); clearTimeout(w.__rvT); w.__rvT = setTimeout(() => w.classList.remove('rv-done'), 1400);   // content stays until the window has left
         rootEl.classList.remove('window-open');
-        settleTimer = setTimeout(() => { if (!openWin) w.setAttribute('inert', ''); }, 1350);
+        settleTimer = setTimeout(() => { if (!openWin) w.setAttribute('inert', ''); }, 1500);
       }
       document.querySelectorAll('.desk-icon').forEach(btn => btn.addEventListener('click', () => openDeskWindow(document.getElementById(btn.dataset.window))));
       document.querySelectorAll('.window-back').forEach(btn => btn.addEventListener('click', closeDeskWindow));
@@ -2010,6 +2026,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         overlay.classList.toggle('free-layout', !!p.free);
         makeProjectContent(p);
         overlayIndex.textContent = p.index;
+        document.getElementById('overlayMeta').textContent = p.cardText || '';
         overlay.scrollTop = 0;
         overlay.classList.remove('has-scrolled');
         document.body.classList.add('project-active');
@@ -2188,7 +2205,8 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         rail.querySelectorAll('.project-card.is-selected, .project-card.is-moving')
           .forEach(c => c.classList.remove('is-selected', 'is-moving'));
 
-        await new Promise(resolve => setTimeout(resolve, 850));
+        const heard = card._hoverT ? performance.now() - card._hoverT : 99999;
+        await new Promise(resolve => setTimeout(resolve, Math.max(450, 950 - heard + 250)));   // let the hover line + text finish appearing first
         rail.classList.add('is-transitioning');
         windowEl.classList.add('bar-out');
         card.classList.add('is-selected');
@@ -2306,7 +2324,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         { const pre = new Image(); pre.src = projects[nid].heroSrc || ''; if (pre.decode) pre.decode().catch(() => {}); }   // warm the next hero while the current one leaves
         // 1) everything that is on screen leaves through a lateral shutter
         const W = windowEl.getBoundingClientRect().width;
-        const wipe = body.animate([{ transform: 'translateX(0px)' }, { transform: 'translateX(' + (-dir * W) + 'px)' }], { duration: 650, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' });
+        const wipe = body.animate([{ transform: 'translateX(0px)' }, { transform: 'translateX(' + (-dir * W) + 'px)' }], { duration: 700, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' });
         try { await wipe.finished; } catch (e) { return; }
         if (!alive()) return;
         // 2) swap the content while it is fully hidden
@@ -2322,7 +2340,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         if (heroImg && !heroImg.complete) await Promise.race([heroImg.decode().catch(() => {}), new Promise(r => setTimeout(r, 1800))]);
         if (!alive()) return;
         const W2 = windowEl.getBoundingClientRect().width;
-        const slide = body.animate([{ transform: 'translateX(' + (dir * W2) + 'px)' }, { transform: 'translateX(0px)' }], { duration: 850, easing: 'cubic-bezier(.16,.84,.3,1)', fill: 'both' });
+        const slide = body.animate([{ transform: 'translateX(' + (dir * W2) + 'px)' }, { transform: 'translateX(0px)' }], { duration: 1100, easing: 'cubic-bezier(.22,.72,.28,1)', fill: 'both' });
         wipe.cancel();
         try { await slide.finished; } catch (e) { return; }
         if (!alive()) return;
@@ -2342,6 +2360,8 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
       }, { passive: true });
 
       rail.querySelectorAll('.project-card').forEach(card => {
+        card.addEventListener('pointerenter', () => { card._hoverT = performance.now(); });
+        card.addEventListener('pointerleave', () => { card._hoverT = 0; });
         card.addEventListener('click', () => {
           openProject(card.dataset.project, card);
         });
@@ -2588,6 +2608,8 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           px += (tx - px) * .05; py += (ty - py) * .05;
           const blocked = rootEl.classList.contains('window-open') || rootEl.classList.contains('is-intro') || rootEl.classList.contains('mail-open') || !seen;
           gt = blocked ? 0 : 1;
+          if (blocked && g > .01) { g = 0; cv.style.transition = 'opacity .35s ease'; cv.style.opacity = '0'; }   // a window is rising: stop all lens drawing at once
+          else if (!blocked) cv.style.transition = 'none';
           g += (gt - g) * (1 - Math.pow(.001, dt));           // the lens opens / closes smoothly
           const f = 1 - Math.pow(.0005, dt); cx += (mx - cx) * f; cy += (my - cy) * f;   // and glides after the pointer
           if (!blocked || g > .01) {
