@@ -2458,70 +2458,94 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         imgs.forEach(im => { im.addEventListener('load', apply); }); apply();
       })();
 
-      // Living background: the blurred video drifts with the mouse and, the more the mouse is shaken,
-      // the more it churns AND distorts (a low-res canvas copy of the video is bent in waves while the mouse moves).
+      // Living background: the picture drifts gently with the mouse and a big, soft-edged magnifying lens follows the pointer.
+      // The lens is a small WebGL canvas (bicubic sampling of the full-resolution image, so the zoom stays sharp);
+      // its rim fades out and blurs. Tune LENS_D (diameter, px) and LENS_ZOOM below.
       (() => {
         const v = document.getElementById('deskVideo');
         if (!v || !matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const LENS_D = 240, LENS_ZOOM = 3.4, EDGE_BLUR = 16;
         const cv = document.createElement('canvas');
         cv.className = 'desk-warp'; cv.setAttribute('aria-hidden', 'true'); v.after(cv);
-        let e = 0, lx = null, ly = null, px = 0, py = 0, tx = 0, ty = 0, ph = 0, last = 0, raf = 0;
-        let draw = () => false;   // replaced by the WebGL (or fallback 2D) renderer once the image is ready
-        // Same soft flow-field as before, but evaluated per PIXEL on the GPU over the full-resolution image,
-        // so the warped picture keeps the sharpness of the still one (no mesh, no blocks).
-        const fieldGLSL = `
-          vec2 field(vec2 uv, float A, float ph) {
-            float x = uv.x * 480.0, y = uv.y * 230.0;
-            float dx = A * (sin(x*.021 + ph*.9 + sin(y*.035 + ph*.6)*1.8) + .6*cos(y*.028 - ph*.7 + x*.012));
-            float dy = A * (cos(y*.026 - ph*.8 + sin(x*.03 - ph*.5)*1.8) + .6*sin(x*.019 + ph*.65 + y*.014));
-            return vec2(dx / 480.0, dy / 230.0);
-          }`;
+        Object.assign(cv.style, { inset: 'auto', left: '0px', top: '0px', width: LENS_D + 'px', height: LENS_D + 'px', transform: 'translate3d(-999px,-999px,0)', opacity: '0', transition: 'none', willChange: 'transform, opacity' });
+        let tx = 0, ty = 0, px = 0, py = 0, mx = -999, my = -999, cx = -999, cy = -999, g = 0, gt = 0, last = 0, raf = 0, seen = false;
+        let draw = () => false;
         const startGL = img => {
-          const gl = cv.getContext('webgl', { alpha: false, antialias: false, premultipliedAlpha: false });
+          const gl = cv.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true });
           if (!gl) return false;
           const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
           const pr = gl.createProgram();
-          gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p; varying vec2 uv; void main(){ uv = vec2(p.x*.5+.5, .5-p.y*.5); gl_Position = vec4(p,0.,1.); }'));
-          gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, 'precision highp float; varying vec2 uv; uniform sampler2D tex; uniform float A, ph, ca, ia;' + fieldGLSL +
-            'void main(){ vec2 d = uv + field(uv, A, ph); vec2 s = ca > ia ? vec2(1., ia/ca) : vec2(ca/ia, 1.); gl_FragColor = vec4(texture2D(tex, (d - .5) * s + .5).rgb, 1.); }'));
+          gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p; varying vec2 vuv; void main(){ vuv = vec2(p.x*.5+.5, .5-p.y*.5); gl_Position = vec4(p,0.,1.); }'));
+          gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision highp float; varying vec2 vuv; uniform sampler2D tex;
+            uniform vec2 boxPos, vp, T, mL, ts, s; uniform float boxSize, sc, Z, grow, blurPx;
+            vec4 crw(float f){ return vec4(-.5*f*f*f+f*f-.5*f, 1.5*f*f*f-2.5*f*f+1., -1.5*f*f*f+2.*f*f+.5*f, .5*f*f*f-.5*f*f); }
+            vec3 bicubic(vec2 uv){
+              vec2 p = uv*ts - .5, f = fract(p), i = floor(p) - 1.;
+              vec4 wx = crw(f.x), wy = crw(f.y); vec3 acc = vec3(0.);
+              for (int j = 0; j < 4; j++) for (int k = 0; k < 4; k++) {
+                float w = wx[k] * wy[j];
+                acc += w * texture2D(tex, (i + vec2(float(k), float(j)) + .5) / ts).rgb;
+              }
+              return acc;
+            }
+            void main(){
+              vec2 P = boxPos + vuv * boxSize, rel = P - mL;
+              float r = length(rel) / (boxSize * .5 * max(grow, .001));
+              float a = (1. - smoothstep(.58, 1., r)) * smoothstep(0., .25, grow);
+              if (a <= 0.) { gl_FragColor = vec4(0.); return; }
+              vec2 c = (((mL - vp*.5 - T)/sc + vp*.5) / vp - .5) * s + .5;
+              vec2 k = (1. / (sc * Z * vp)) * s;
+              vec2 t = c + rel * k;
+              vec3 col = bicubic(t);
+              float w = smoothstep(.62, 1., r);
+              if (w > 0.) {
+                float rad = w * blurPx; vec3 b = col;
+                for (int n = 0; n < 12; n++) { float an = float(n) * .5236; b += texture2D(tex, t + vec2(cos(an), sin(an)) * rad * k).rgb; }
+                col = mix(col, b / 13., min(1., w * 1.4));
+              }
+              gl_FragColor = vec4(clamp(col, 0., 1.) * a, a);
+            }`));
           gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false;
           gl.useProgram(pr);
           const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
           gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
           const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
           const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+          gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
           gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
           gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
           gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
           const U = n => gl.getUniformLocation(pr, n);
-          const uA = U('A'), uPh = U('ph'), uCa = U('ca'), uIa = U('ia');
-          const size = () => { const k = Math.min(devicePixelRatio || 1, 2), w = Math.min(3200, Math.round(innerWidth * k)), h = Math.round(w * innerHeight / innerWidth); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } gl.viewport(0, 0, cv.width, cv.height); };
-          draw = () => {
-            size();
-            gl.uniform1f(uA, e * 6.93); gl.uniform1f(uPh, ph); gl.uniform1f(uCa, cv.width / cv.height); gl.uniform1f(uIa, img.naturalWidth / img.naturalHeight);
+          const u = { boxPos: U('boxPos'), vp: U('vp'), T: U('T'), mL: U('mL'), ts: U('ts'), s: U('s'), boxSize: U('boxSize'), sc: U('sc'), Z: U('Z'), grow: U('grow'), blurPx: U('blurPx') };
+          const k = Math.min(devicePixelRatio || 1, 2), N = Math.round(LENS_D * k);
+          cv.width = N; cv.height = N; gl.viewport(0, 0, N, N);
+          gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+          draw = (T, sc, Z) => {
+            const ca = innerWidth / innerHeight, ia = img.naturalWidth / img.naturalHeight;
+            gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+            gl.uniform2f(u.boxPos, cx - LENS_D / 2, cy - LENS_D / 2); gl.uniform2f(u.vp, innerWidth, innerHeight); gl.uniform2f(u.T, T[0], T[1]);
+            gl.uniform2f(u.mL, cx, cy); gl.uniform2f(u.ts, img.naturalWidth, img.naturalHeight);
+            gl.uniform2f(u.s, ca > ia ? 1 : ca / ia, ca > ia ? ia / ca : 1);
+            gl.uniform1f(u.boxSize, LENS_D); gl.uniform1f(u.sc, sc); gl.uniform1f(u.Z, Z); gl.uniform1f(u.grow, g); gl.uniform1f(u.blurPx, EDGE_BLUR);
             gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
             return true;
           };
           return true;
         };
-        // Fallback (image host without CORS): finer 2D mesh at half the screen resolution.
+        // Fallback (image host without CORS): plain 2D lens with a soft radial mask.
         const start2D = () => {
-          const tmp = document.createElement('canvas'), g = tmp.getContext('2d'), gd = cv.getContext('2d');
-          const GX = 72, GY = 40; gd.imageSmoothingQuality = 'high';
-          draw = () => {
-            const vw = v.naturalWidth, vh = v.naturalHeight; if (!vw || !v.complete) return false;
-            const W = Math.round(innerWidth / 2), H = Math.round(innerHeight / 2);
-            if (cv.width !== W || cv.height !== H) { cv.width = tmp.width = W; cv.height = tmp.height = H; }
-            const k = Math.max(W / vw, H / vh), sw = W / k, sh = H / k, sx = (vw - sw) / 2, sy = (vh - sh) / 2;
-            const A = e * 6.93 * W / 480, cw = W / GX, ch = H / GY, fx = 480 / W, fy = 230 / H;
-            g.clearRect(0, 0, W, H);
-            for (let j = 0; j < GY; j++) for (let i = 0; i < GX; i++) {
-              const x = i * cw, y = j * ch, xn = x * fx, yn = y * fy;
-              const dx = A * (Math.sin(xn * .021 + ph * .9 + Math.sin(yn * .035 + ph * .6) * 1.8) + .6 * Math.cos(yn * .028 - ph * .7 + xn * .012));
-              const dy = A * (Math.cos(yn * .026 - ph * .8 + Math.sin(xn * .03 - ph * .5) * 1.8) + .6 * Math.sin(xn * .019 + ph * .65 + yn * .014));
-              g.drawImage(v, sx + sw * i / GX, sy + sh * j / GY, sw / GX, sh / GY, x + dx - .5, y + dy - .5, cw + 1, ch + 1);
-            }
-            gd.drawImage(tmp, 0, 0);
+          const gd = cv.getContext('2d'), k = Math.min(devicePixelRatio || 1, 2), N = Math.round(LENS_D * k);
+          cv.width = N; cv.height = N;
+          draw = (T, sc, Z) => {
+            const iw = v.naturalWidth, ih = v.naturalHeight; if (!iw || !v.complete) return false;
+            const W = innerWidth, H = innerHeight, cs = Math.max(W / iw, H / ih);
+            const lx = (cx - W / 2 - T[0]) / sc + W / 2, ly = (cy - H / 2 - T[1]) / sc + H / 2;
+            const ix = (lx - W / 2) / cs + iw / 2, iy = (ly - H / 2) / cs + ih / 2, half = LENS_D / 2 / (sc * Z * cs);
+            gd.globalCompositeOperation = 'source-over'; gd.clearRect(0, 0, N, N); gd.imageSmoothingQuality = 'high';
+            gd.drawImage(v, ix - half, iy - half, half * 2, half * 2, 0, 0, N, N);
+            const gr = gd.createRadialGradient(N / 2, N / 2, N * .5 * .5, N / 2, N / 2, N * .5 * Math.max(g, .01));
+            gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+            gd.globalCompositeOperation = 'destination-in'; gd.fillStyle = gr; gd.fillRect(0, 0, N, N);
             return true;
           };
         };
@@ -2531,25 +2555,31 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           im.onerror = () => start2D();
           im.src = v.currentSrc || v.src;
         })();
+        const ease = t => t * t * (3 - 2 * t);
         const tick = now => {
           raf = 0; const dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
-          e *= Math.pow(.972, dt * 60); px += (tx - px) * .05; py += (ty - py) * .05; ph += dt * (.6 + 3.2 * e);
-          if (!rootEl.classList.contains('window-open')) {
-            const x = -px * 40 + e * (Math.sin(ph * 1.3) * 24.2 + Math.sin(ph * 2.7 + 1) * 11);
-            const y = -py * 26 + e * (Math.cos(ph * 1.1) * 17.6 + Math.sin(ph * 3.1) * 8.8);
-            const r = e * Math.sin(ph * .9) * .5, sc = 1.1 + e * (.03 + .015 * Math.sin(ph * 1.7));
-            const tf = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + r.toFixed(3) + 'deg) scale(' + sc.toFixed(4) + ')';
-            v.style.transform = cv.style.transform = tf;
-            if (e > .015 && draw()) cv.style.opacity = '1'; else cv.style.opacity = '0';
-          }
-          if (e > .003 || Math.abs(tx - px) > .001 || Math.abs(ty - py) > .001) raf = requestAnimationFrame(tick); else cv.style.opacity = '0';
+          px += (tx - px) * .05; py += (ty - py) * .05;
+          const blocked = rootEl.classList.contains('window-open') || rootEl.classList.contains('is-intro') || rootEl.classList.contains('mail-open') || !seen;
+          gt = blocked ? 0 : 1;
+          g += (gt - g) * (1 - Math.pow(.001, dt));           // the lens opens / closes smoothly
+          const f = 1 - Math.pow(.0005, dt); cx += (mx - cx) * f; cy += (my - cy) * f;   // and glides after the pointer
+          if (!blocked || g > .01) {
+            const T = [-px * 40, -py * 26], sc = 1.1;
+            v.style.transform = 'translate3d(' + T[0].toFixed(1) + 'px,' + T[1].toFixed(1) + 'px,0) scale(1.1)';
+            if (g > .01 && draw(T, sc, 1 + (LENS_ZOOM - 1) * ease(Math.min(1, g)))) {
+              cv.style.transform = 'translate3d(' + (cx - LENS_D / 2).toFixed(1) + 'px,' + (cy - LENS_D / 2).toFixed(1) + 'px,0)'; cv.style.opacity = '1';
+            } else cv.style.opacity = '0';
+          } else cv.style.opacity = '0';
+          if (g > .01 || gt > 0 || Math.abs(tx - px) > .001 || Math.abs(ty - py) > .001 || Math.hypot(mx - cx, my - cy) > .3) raf = requestAnimationFrame(tick);
         };
+        const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
         addEventListener('pointermove', ev => {
-          if (rootEl.classList.contains('is-intro')) { lx = ev.clientX; ly = ev.clientY; return; }   // no warp work while the intro sequence runs
-          if (lx !== null) e = Math.min(1, e + Math.hypot(ev.clientX - lx, ev.clientY - ly) / 650);
-          lx = ev.clientX; ly = ev.clientY; tx = ev.clientX / innerWidth - .5; ty = ev.clientY / innerHeight - .5;
-          if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+          if (!seen) { seen = true; cx = ev.clientX; cy = ev.clientY; }
+          mx = ev.clientX; my = ev.clientY; tx = ev.clientX / innerWidth - .5; ty = ev.clientY / innerHeight - .5;
+          kick();
         }, { passive: true });
+        document.documentElement.addEventListener('pointerleave', () => { seen = false; kick(); });
+        new MutationObserver(kick).observe(rootEl, { attributes: true, attributeFilter: ['class'] });
       })();
 
 
