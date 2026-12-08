@@ -1912,7 +1912,8 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
             // entrance waits (same animation speed, only the waiting before it starts shrinks), items just below the
             // viewport are started ahead of the scroll, and items already scrolled past are shown instantly.
             let vel = 0, lastY = overlay.scrollTop, lastT = performance.now();
-            const fastNow = () => Math.min(1, Math.abs(vel) / 2200);
+            const FAST0 = 2600;   // px/s: below this the page behaves exactly as before; only a really hard flick gets priority handling
+            const fastNow = () => Math.max(0, Math.min(1, (Math.abs(vel) - FAST0) / 2500));
             const trigger = (it, instant) => {
               if (it.classList.contains('is-revealed')) return;
               if (revealObserver) revealObserver.unobserve(it);
@@ -1953,11 +1954,11 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
                 const now = performance.now(), y = overlay.scrollTop, dt = Math.max(8, now - lastT);
                 vel = vel * .55 + ((y - lastY) / dt * 1000) * .45; lastY = y; lastT = now;
                 const ob = overlay.getBoundingClientRect(), vh = overlay.clientHeight;
-                const look = vel > 0 ? Math.min(vh * 1.5, vel * .8) : 0;     // how far the scroll will travel while an entrance plays
+                const look = vel > FAST0 ? Math.min(vh * .6, (vel - FAST0) * .35) : 0;     // how far the scroll will travel while an entrance plays
                 revealItems.forEach(it => {
                   if (it.classList.contains('is-revealed')) return;
                   const r = it.getBoundingClientRect();
-                  if (r.bottom < ob.top - 40) trigger(it, true);                       // already above: nothing to animate
+                  if (r.bottom < ob.top - vh * .3 && fastNow() > 0) trigger(it, true);                       // already above: nothing to animate
                   else if (look > 40 && r.top < ob.bottom - vh * .08 + look && r.bottom > ob.top) trigger(it, false);   // on screen, or about to be
                 });
               });
@@ -2490,7 +2491,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
       (() => {
         const v = document.getElementById('deskVideo');
         if (!v || !matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        const LENS_D = 1584, LENS_ZOOM = 1.7, EDGE_BLUR = 28;   // diameter 66x the pointer, zoom 1.7x
+        const LENS_D = 1440, LENS_ZOOM = 1.7, EDGE_BLUR = 37;   // diameter 60x the pointer, zoom 1.7x, rim softness
         const cv = document.createElement('canvas');
         cv.className = 'desk-warp'; cv.setAttribute('aria-hidden', 'true'); v.after(cv);
         Object.assign(cv.style, { inset: 'auto', left: '0px', top: '0px', width: LENS_D + 'px', height: LENS_D + 'px', transform: 'translate3d(-999px,-999px,0)', opacity: '0', transition: 'none', willChange: 'transform, opacity' });
@@ -2517,13 +2518,13 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
             void main(){
               vec2 P = boxPos + vuv * boxSize, rel = P - mL;
               float r = length(rel) / (boxSize * .5 * max(grow, .001));
-              float a = (1. - smoothstep(.58, 1., r)) * smoothstep(0., .25, grow);
+              float a = (1. - smoothstep(.44, 1., r)) * smoothstep(0., .25, grow);
               if (a <= 0.) { gl_FragColor = vec4(0.); return; }
               vec2 c = (((mL - vp*.5 - T)/sc + vp*.5) / vp - .5) * s + .5;
               vec2 k = (1. / (sc * Z * vp)) * s;
               vec2 t = c + rel * k;
               vec3 col = bicubic(t);
-              float w = smoothstep(.62, 1., r);
+              float w = smoothstep(.48, 1., r);
               if (w > 0.) {
                 float rad = w * blurPx; vec3 b = col;
                 for (int n = 0; n < 12; n++) { float an = float(n) * .5236; b += texture2D(tex, t + vec2(cos(an), sin(an)) * rad * k).rgb; }
