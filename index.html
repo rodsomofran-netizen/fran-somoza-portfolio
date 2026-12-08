@@ -12,14 +12,12 @@
   <meta property="og:title" content="Portfolio Fran Somoza">
   <meta property="og:description" content="Visual Designer 2027 ©">
   <meta property="og:url" content="https://portfolio.fransomoza.com/">
-  <meta property="og:image" content="https://portfolio.fransomoza.com/assets/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="1200">
+  <meta property="og:image" content="https://freight.cargo.site/t/original/i/M3268089334885916351438655148906/1FSFS.jpg">
   <meta property="og:image:alt" content="FS — Fran Somoza">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Portfolio Fran Somoza">
   <meta name="twitter:description" content="Visual Designer 2027 ©">
-  <meta name="twitter:image" content="https://portfolio.fransomoza.com/assets/og-image.png">
+  <meta name="twitter:image" content="https://freight.cargo.site/t/original/i/M3268089334885916351438655148906/1FSFS.jpg">
   <style>
     /* PP Mori: each weight used on the site snaps to the closest file (200 / 400 / 600 / 900) */
     @font-face { font-family: "PP Mori"; src: url("./fonts/PPMori-Extralight.otf") format("opentype"), url("./assets/fonts/PPMori-Extralight.otf") format("opentype"), url("./Fonts/PPMori-Extralight.otf") format("opentype"), url("./assets/PPMori-Extralight.otf") format("opentype"); font-style: normal; font-weight: 100 200; font-display: swap; }
@@ -1276,7 +1274,7 @@ html.device-blocked #deviceBlock { padding-top: 19.5vh; }
 #projectsWindow .card-info { margin-top: 1.15cqw; }
 #projectsWindow .card-name { font-size: clamp(14px, .92cqw, 24px); }
 #projectsWindow .card-text { margin-top: .7cqw; font-size: clamp(11.5px, .74cqw, 19px); }
-.card-text .card-sub { margin-top: .55em; }
+.card-text .card-sub { margin-top: .28em; }
 /* V51 — top-right line of the project bar: fades out when switching, comes back with the same vertical curtain as the title */
 #projectOverlay.meta-out .project-header .hc:last-child > span { opacity: 0; transition: opacity .45s ease !important; }
 #projectOverlay.is-switching .project-header .hc:last-child > span { transform: translateY(120%) !important; clip-path: inset(0 0 100% 0) !important; opacity: 1 !important; transition: none !important; }
@@ -2055,7 +2053,24 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         const lines = body.querySelectorAll('.project-desc .dl'); if (!lines.length) return;
         const free = overlay.classList.contains('free-layout') && innerWidth > 760 && overlay._stick;
         const t = free ? overlay.scrollTop / stickPxNow() : 1;
-        lines.forEach((l, i) => l.style.setProperty('--p', free ? easeP(Math.max(0, Math.min(1, (t - (.3 + i * .07)) / .3))).toFixed(4) : 1));
+        lines.forEach((l, i) => {
+          l._tp = free ? easeP(Math.max(0, Math.min(1, (t - (.3 + i * .07)) / .3))) : 1;
+          if (l._pc === undefined) { l._pc = l._tp; l.style.setProperty('--p', l._pc.toFixed(4)); }
+        });
+        if (!descRaf) { descLast = performance.now(); descRaf = requestAnimationFrame(descStep); }
+      };
+      // The lines never move faster than DESC_RATE (full reveal of one line takes ~1.4 s), whatever the scroll speed.
+      let descRaf = 0, descLast = 0; const DESC_RATE = .72;
+      const descStep = now => {
+        descRaf = 0; const dt = Math.min(.05, (now - descLast) / 1000 || .016); descLast = now;
+        let moving = false;
+        body.querySelectorAll('.project-desc .dl').forEach(l => {
+          if (l._pc === undefined || l._tp === undefined) return;
+          const d = l._tp - l._pc; if (Math.abs(d) < .0006) { if (l._pc !== l._tp) { l._pc = l._tp; l.style.setProperty('--p', l._pc.toFixed(4)); } return; }
+          const step = Math.min(Math.abs(d), Math.min(DESC_RATE * dt, Math.abs(d) * (1 - Math.exp(-dt * 5)) + .004));
+          l._pc += Math.sign(d) * step; l.style.setProperty('--p', l._pc.toFixed(4)); moving = true;
+        });
+        if (moving) { descRaf = requestAnimationFrame(descStep); }
       };
       overlay._updateDesc = updateDesc;
       overlay.addEventListener('scroll', updateDesc, { passive: true });
