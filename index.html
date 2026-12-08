@@ -1908,35 +1908,61 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
               });
             }
 
-            revealObserver = new IntersectionObserver((entries, observer) => {
-              if (p.free) {
-                const hits = entries.filter(e => e.isIntersecting).map(e => e.target);
-                const now = performance.now();
-                hits.forEach(it => {
-                  const cl = it._cluster;
-                  if (cl && cl.t0 === null) cl.t0 = now;
-                  const wait = cl ? Math.max(0, cl.t0 + it._off - now) : 0;
-                  it.style.transitionDelay = (140 + wait) + 'ms';
-                  it.classList.add('is-revealed');
-                  observer.unobserve(it);
-                });
+            // Reveal scheduling. Priority goes to what is on screen / about to be: the faster the scroll, the less the
+            // entrance waits (same animation speed, only the waiting before it starts shrinks), items just below the
+            // viewport are started ahead of the scroll, and items already scrolled past are shown instantly.
+            let vel = 0, lastY = overlay.scrollTop, lastT = performance.now();
+            const fastNow = () => Math.min(1, Math.abs(vel) / 2200);
+            const trigger = (it, instant) => {
+              if (it.classList.contains('is-revealed')) return;
+              if (revealObserver) revealObserver.unobserve(it);
+              const now = performance.now(), fast = fastNow();
+              if (instant) {
+                it.style.transition = 'none'; it.style.transitionDelay = '0ms'; it.classList.add('is-revealed');
+                requestAnimationFrame(() => requestAnimationFrame(() => { it.style.transition = ''; }));
                 return;
               }
-              entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                  const group = entry.target._row || [entry.target];
-                  group.forEach((it, k) => {
-                    it.style.transitionDelay = (320 + k * 420) + 'ms';
-                    it.classList.add('is-revealed');
-                    observer.unobserve(it);
-                  });
-                }
-              });
+              if (p.free) {
+                const cl = it._cluster;
+                if (cl && cl.t0 === null) cl.t0 = now;
+                const wait = cl ? Math.max(0, cl.t0 + it._off - now) * (1 - .85 * fast) : 0;
+                it.style.transitionDelay = (140 * (1 - fast) + wait) + 'ms';
+                it.classList.add('is-revealed');
+              } else {
+                (it._row || [it]).forEach((g, k) => {
+                  if (g.classList.contains('is-revealed')) return;
+                  g.style.transitionDelay = ((320 + k * 420) * (1 - .75 * fast)) + 'ms';
+                  g.classList.add('is-revealed');
+                  if (revealObserver) revealObserver.unobserve(g);
+                });
+              }
+            };
+            revealObserver = new IntersectionObserver(entries => {
+              entries.forEach(entry => { if (entry.isIntersecting) trigger(entry.target, false); });
             }, {
               root: overlay,
               threshold: 0.12,
               rootMargin: '0px 0px -8% 0px'
             });
+            if (overlay._sweep) overlay.removeEventListener('scroll', overlay._sweep);
+            let sweepQueued = false;
+            overlay._sweep = () => {
+              if (sweepQueued) return; sweepQueued = true;
+              requestAnimationFrame(() => {
+                sweepQueued = false;
+                const now = performance.now(), y = overlay.scrollTop, dt = Math.max(8, now - lastT);
+                vel = vel * .55 + ((y - lastY) / dt * 1000) * .45; lastY = y; lastT = now;
+                const ob = overlay.getBoundingClientRect(), vh = overlay.clientHeight;
+                const look = vel > 0 ? Math.min(vh * 1.5, vel * .8) : 0;     // how far the scroll will travel while an entrance plays
+                revealItems.forEach(it => {
+                  if (it.classList.contains('is-revealed')) return;
+                  const r = it.getBoundingClientRect();
+                  if (r.bottom < ob.top - 40) trigger(it, true);                       // already above: nothing to animate
+                  else if (look > 40 && r.top < ob.bottom - vh * .08 + look && r.bottom > ob.top) trigger(it, false);   // on screen, or about to be
+                });
+              });
+            };
+            overlay.addEventListener('scroll', overlay._sweep, { passive: true });
             revealItems.forEach(item => revealObserver.observe(item));
           }));
         } else if (p.gallery) {
