@@ -1675,17 +1675,17 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
             ] }
           ]
         }),
-        sunflower: std('ZARA SUNFLOWER', 'https://freight.cargo.site/t/original/i/R3269892249258905337737954022250/Perfume-Zara-Sunflower-en-piedra-beige-1.png', 'Packaging Design / Rendering', '3D visualization / Still life', '2024', {
+        sunflower: std('ZARA SUNFLOWER', 'https://freight.cargo.site/t/original/i/1c48ca838c4ef27c6d3fe1ab41d148f195946e106960ef1be584850325214882/M_VIZ_2324_FRAN_SOMOZA_BODEGON_1-1.png', 'Packaging Design / Rendering', '3D visualization / Still life', '2024', {
           cardText: ['Graphic Designer + 3D Artist', 'Personal project'],
           description: 'A personal project encompassing the entire design process for a new Zara perfume. This involved everything from the initial briefing and concept development to the final 3D visualization. The project included bottle design, packaging design, labeling, and more.',
           free: { x0: 31, y0: 1380, W: 1978, H: 2691 },
           gallery: [
-            {type:'image', src:'https://freight.cargo.site/t/original/i/R3269888986251239627402787771242/M_VIZ_2324_FRAN_SOMOZA_BODEGON_1-1-1-2.png', alt:'Zara Sunflower — BODEGON_1', pos:[111, 1409, 1031, 658]},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/D3269888986232792883329078219626/ZARA_FS_-2-1.png', alt:'Zara Sunflower — ZARA_FS', pos:[1248, 1570, 647, 825]},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/O3269888986269686371476497322858/Perfume-Zara-Sunflower-en-piedra-beige-1.png', alt:'Zara Sunflower — Perfume', pos:[142, 2194, 682, 778]},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/B3269888986306579859623916426090/ZARA_BOX_1_FS_low-copia-1-1.png', alt:'Zara Sunflower — BOX_1', pos:[947, 2509, 1001, 647]},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/R3269888986288133115550206874474/M_VIZ_2324_FRAN_SOMOZA_BODEGON_2-1-2-1.png', alt:'Zara Sunflower — BODEGON_2', pos:[208, 3101, 612, 721]},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/K3269888986325026603697625977706/ZARA_BOX_2_FS_low_-2-1.png', alt:'Zara Sunflower — BOX_2', pos:[1044, 3242, 589, 708]}
+            {type:'image', src:'https://freight.cargo.site/t/original/i/R3269888986251239627402787771242/M_VIZ_2324_FRAN_SOMOZA_BODEGON_1-1-1-2.png', alt:'Zara Sunflower A', pos:[111, 1409, 1031, 658], natural:true},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/R3269892249258905337737954022250/Perfume-Zara-Sunflower-en-piedra-beige-1.png', alt:'Zara Sunflower B', pos:[1248, 1570, 647, 825], natural:true},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/B3269888986306579859623916426090/ZARA_BOX_1_FS_low-copia-1-1.png', alt:'Zara Sunflower C', pos:[142, 2194, 682, 778], natural:true},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/D3269888986232792883329078219626/ZARA_FS_-2-1.png', alt:'Zara Sunflower D', pos:[947, 2509, 1001, 647], natural:true},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/R3269888986288133115550206874474/M_VIZ_2324_FRAN_SOMOZA_BODEGON_2-1-2-1.png', alt:'Zara Sunflower E', pos:[208, 3101, 612, 721], natural:true},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/K3269888986325026603697625977706/ZARA_BOX_2_FS_low_-2-1.png', alt:'Zara Sunflower F', pos:[1044, 3242, 589, 708], natural:true}
           ]
         }),
         wildfleur: std('WILDFLEUR', 'https://freight.cargo.site/w/600/q/75/i/09b65e3f56decf7f53df30e2b44f149f8aa43714af96133d474494953ca2200d/FRAN_SOMOsZA_WILDFLEUR_2024-1-9-copia.jpg', 'Art direction / Campaign', 'Art direction / Campaign', '2024'),
@@ -1884,7 +1884,8 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
               let st = '';
               if (item.pos && p.free) { const f = p.free, q = item.pos;
                 st = ` style="--l:${((q[0]-f.x0)/f.W*100).toFixed(3)}%;--t:${((q[1]-f.y0)/f.H*100).toFixed(3)}%;--w:${(q[2]/f.W*100).toFixed(3)}%;--ar:${q[2]} / ${q[3]}"`; }
-              const cls = (item.fit ? ' media-contain media-' + item.fit : '') + (item.letter != null ? ' media-letter' : '');
+              const cls = (item.fit ? ' media-contain media-' + item.fit : '') + (item.letter != null ? ' media-letter' : '') + (item.natural ? ' media-natural' : '');
+              if (item.natural) st = st.replace('style="', 'data-slot="' + item.pos.join(',') + '" style="');
               if (item.letter != null) st = st.replace('style="', 'data-letter="' + item.letter + '" style="--rot:' + [-14, 11, -16, 13, -11, 15][item.letter % 6] + 'deg;');
               if (item.gap) st = st.replace('style="', 'data-gap="' + item.gap + '" style="');
               if (item.shrink) st = st.replace('style="', 'data-shrink="' + item.shrink + '" style="');
@@ -1935,6 +1936,14 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           const fit = () => { if (!vid.videoWidth) return; const f = p.free, q = p.gallery.find(g => g.fit === 'phone').pos, h = q[2] * vid.videoHeight / vid.videoWidth, top = q[1] + q[3] / 2 - h / 2;
             box.style.setProperty('--ar', q[2] + ' / ' + h.toFixed(1)); box.style.setProperty('--t', ((top - f.y0) / f.H * 100).toFixed(3) + '%'); };
           if (vid.readyState >= 1) fit(); else vid.addEventListener('loadedmetadata', fit, { once: true });
+        });
+        // Images that keep their own proportions: scaled to fit inside their slot of the layout and centred in it.
+        body.querySelectorAll('.media-natural').forEach(box => {
+          const img = box.querySelector('img'); if (!img || !p.free) return; const f = p.free, [x, y, w, h] = box.dataset.slot.split(',').map(Number);
+          const fit = () => { if (!img.naturalWidth) return; const r = img.naturalWidth / img.naturalHeight; let nw = w, nh = w / r; if (nh > h) { nh = h; nw = h * r; }
+            box.style.setProperty('--l', ((x + (w - nw) / 2 - f.x0) / f.W * 100).toFixed(3) + '%'); box.style.setProperty('--t', ((y + (h - nh) / 2 - f.y0) / f.H * 100).toFixed(3) + '%');
+            box.style.setProperty('--w', (nw / f.W * 100).toFixed(3) + '%'); box.style.setProperty('--ar', nw.toFixed(1) + ' / ' + nh.toFixed(1)); };
+          if (img.complete && img.naturalWidth) fit(); else img.addEventListener('load', fit, { once: true });
         });
         // Video that keeps its own proportions: fixed height, centred on the point of the layout.
         body.querySelectorAll('.media-center').forEach(box => {
