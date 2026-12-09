@@ -1266,6 +1266,16 @@ html.device-blocked #deviceBlock { font-family: var(--font); justify-content: ce
 #deviceBlock .db-url { margin-top: 3.1em; text-transform: lowercase; opacity: .55; font-size: clamp(14px, 4.35vw, 24px); }
 #deviceBlock img { position: static; transform: none; height: clamp(54px, 16.3vw, 96px); width: auto; margin-top: 3.2em; }
 html.device-blocked #deviceBlock { padding-top: 19.5vh; }
+/* V56 — the veils sit exactly on the two lines under the rule: line 2 appears after line 1, never half-shown */
+.card-text .veil:nth-child(1) { top: 0; height: 1.3em; }
+.card-text .veil:nth-child(2) { top: 1.3em; height: 1.5em; }
+.card-text .veil:nth-child(3) { display: none; }
+.project-card:hover .card-text .veil:nth-child(2), .project-card:focus-visible .card-text .veil:nth-child(2) { transition-delay: .42s; }
+/* V56b — pinned horizontal row */
+#projectOverlay .project-gallery.is-free > .project-art.media-hrow:nth-child(n) { overflow: visible !important; aspect-ratio: var(--ar) !important; background: transparent !important; }
+.media-hrow .hrow-stick { position: sticky; top: var(--hr-top, 8cqw); width: 100%; }
+.media-hrow .hrow-track { position: absolute; left: 0; top: 0; transform: translate3d(var(--hx, 0px), 0, 0); will-change: transform; }
+.media-hrow .hrow-track img { position: absolute; top: 0; height: 100%; object-fit: cover; display: block; }
 /* V52 — cards a bit larger and centred in the window; more air between the two lines under the rule */
 #projectsWindow { --cardw: min(29.6cqw, calc((93.5vh - 280px) * .79)); }
 #projectsWindow .portfolio { justify-content: center; padding-top: 4.4cqw; }
@@ -1308,7 +1318,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
 </script>
   <script>window.va = window.va || function () { (window.va.q = window.va.q || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <link rel="preload" as="image" href="https://freight.cargo.site/t/original/i/A3267212881560037496785258238826/fs_v1-1080p.00_00_00_00.Imagen-fija001.png" fetchpriority="high">
+  <link rel="preload" as="image" href="https://freight.cargo.site/t/original/i/U3269686382820279488046118294378/fs_v1-1080p.00_00_00_00.Imagen-fija001.png" fetchpriority="high">
 <script>
   (function () {
     var ua = navigator.userAgent || '', touch = navigator.maxTouchPoints > 1;
@@ -1324,7 +1334,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
     <video id="introVideo" src="./assets/logo-animado.mp4" muted playsinline preload="auto"></video>
   </div>
   <div class="scene" id="scene">
-  <img class="desk-video" id="deskVideo" src="https://freight.cargo.site/t/original/i/A3267212881560037496785258238826/fs_v1-1080p.00_00_00_00.Imagen-fija001.png" alt="" decoding="async" fetchpriority="high" aria-hidden="true" draggable="false">
+  <img class="desk-video" id="deskVideo" src="https://freight.cargo.site/t/original/i/U3269686382820279488046118294378/fs_v1-1080p.00_00_00_00.Imagen-fija001.png" alt="" decoding="async" fetchpriority="high" aria-hidden="true" draggable="false">
   <header class="desk-top">
     <span class="desk-name">Fran Somoza <span class="subtle">2027</span></span>
     <a class="desk-contact" href="mailto:fran.somo.rod@gmail.com">Get in touch <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 8.5 8.5 1.5M3 1.5h5.5V7" fill="none" stroke="currentColor" stroke-width=".9"/></svg></a>
@@ -1643,8 +1653,21 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         mossroom: std('MOSS ROOM', 'https://freight.cargo.site/t/original/i/1ff21c94daa5d2a099e8f85f659f62e69c68ce444041728c397d88121ac5d952/MOSS_ROOM_TICKETS.png', 'Visual identity / Graphic design', 'Visual identity / Graphic design', '2025'),
         hay: std('HAY CANDLES', 'https://freight.cargo.site/w/900/q/75/i/c150df167dbb754408c1543343eac544055f433e377171e95bab7eddb595acc6/HAY.png', '3D visualization / Product', '3D visualization / Product', '2024'),
         jacquemus: std('JACQUEMUS LE BISOU', 'https://freight.cargo.site/w/900/q/75/i/6ef596e47b4bdb7a3ede7b2e05afd890593fd8b20faf47d5aa0d708f3e364f0a/M_VIZ_2324_FRAN_SOMOZA_PRODUCTO_5.png', '3D visualization / Product', '3D visualization / Product', '2024'),
-        boundless: std('BOUNDLESS HORIZONS', 'https://freight.cargo.site/t/original/i/Z3268635981530832499632885027690/Frame-43.png', 'Art direction / Motion', 'Art direction / Motion', '2024'),
-        acne: std('ACNE STUDIOS MUNICH', 'https://freight.cargo.site/w/900/q/75/i/f328b9d3350892378e16227acf17f5c7142da8f9a3b49c2601abf3d10263eee7/FRAN_SOMOZA_THE_ROOKIES_ARCHVIZ_DESIGN_4554-copiaw.jpg', 'Archviz / 3D visualization', 'Archviz / 3D visualization', '2024'),
+        boundless: std('BOUNDLESS HORIZONS', 'https://freight.cargo.site/t/original/i/Z3268635981530832499632885027690/Frame-43.png', 'Editorial Design / Rendering', 'Art direction / Motion', '2026', {
+          cardText: ['Graphic Design', 'Personal project'],
+          description: 'A personal project showcasing the complete visual identity for a hypothetical Montana Colors contemporary graffiti exhibition at Ca2m. The illustrations were created and rendered in Blender and painted in Photoshop.\n\nThe Mockup images are from a stock library.',
+          free: { x0: 31, y0: 1380, W: 1978, H: 2940 },
+          gallery: [
+            { type: 'image', src: 'https://freight.cargo.site/t/original/i/T3269673681259307303113224442730/FS_CARTEL_BOUNDLESS_WEB_2.jpg', alt: 'Boundless Horizons poster mockup', pos: [143, 1408, 835, 1178] },
+            { type: 'image', src: 'https://freight.cargo.site/t/original/i/Y3269673681277754047186933994346/FS_CARTEL_BOUNDLESS_WEB_1-1.jpg', alt: 'Boundless Horizons poster', pos: [1220, 1604, 589, 831] },
+            // bottom row: pinned while it scrolls sideways (the right-hand image starts hidden, the left one leaves almost completely)
+            { type: 'hrow', pos: [143, 2775, 1866, 1243], rowH: 789, shift: 454, trackW: 2294, panels: [
+              { src: 'https://freight.cargo.site/t/original/i/Q3269673681314647535334353097578/sxCapa-1-4.png', x: 0, w: 539, alt: 'Boundless Horizons illustration' },
+              { src: 'https://freight.cargo.site/t/original/i/K3269673681296200791260643545962/azCapa-1-2.png', x: 570, w: 1154, alt: 'Boundless Horizons spread' },
+              { src: 'https://freight.cargo.site/t/original/i/S3269673681240860559039514891114/sxCapa-1-5.png', x: 1755, w: 539, alt: 'Boundless Horizons illustration' }
+            ] }
+          ]
+        }),        acne: std('ACNE STUDIOS MUNICH', 'https://freight.cargo.site/w/900/q/75/i/f328b9d3350892378e16227acf17f5c7142da8f9a3b49c2601abf3d10263eee7/FRAN_SOMOZA_THE_ROOKIES_ARCHVIZ_DESIGN_4554-copiaw.jpg', 'Archviz / 3D visualization', 'Archviz / 3D visualization', '2024'),
         suarez: std('SUAREZ', 'https://freight.cargo.site/t/original/i/F3267223559254930378748406092650/Tarjetas-superpuestas-con-rosas-acuareladas.png', 'Branding / Motion graphics', 'Art direction', '2024', { hidden: true })
       };
       Object.values(projects).forEach(p => { if (!p.displayTitle) p.displayTitle = p.title.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase()); });   // 'ACNE STUDIOS MUNICH' -> 'Acne Studios Munich'
@@ -1837,6 +1860,10 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
               if (item.gap) st = st.replace('style="', 'data-gap="' + item.gap + '" style="');
               if (item.shrink) st = st.replace('style="', 'data-shrink="' + item.shrink + '" style="');
               if (item.order != null) st = st.replace('style="', 'data-order="' + item.order + '" style="');
+              if (item.type === 'hrow') {
+                const f = p.free, tw = item.trackW / f.W * 100, rh = item.rowH / f.W * 100;
+                return `<div class="project-art media-hrow"${st} data-shift="${item.shift / f.W * 100}" data-rowh="${rh}"><div class="hrow-stick" style="height:${rh}cqw"><div class="hrow-track" style="width:${tw}cqw;height:${rh}cqw">${item.panels.map(pn => `<img src="${pn.src}" alt="${pn.alt}" style="left:${(pn.x / item.trackW * 100).toFixed(3)}%;width:${(pn.w / item.trackW * 100).toFixed(3)}%" loading="lazy">`).join('')}</div></div></div>`;
+              }
               if (item.type === 'slides') return `<div class="project-art media-art media-image media-slides"${st}>${item.srcs.map((u, n) => `<img src="${u}" alt="${item.alt}"${n ? ' loading="lazy"' : ''} class="${n ? '' : 'on'}">`).join('')}</div>`;
               if (item.type === 'vimeo') return `<div class="project-art media-art media-vimeo"${st}><iframe src="${item.src}" title="${item.title}" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
               if (item.type === 'video') return `<div class="project-art media-art media-video${cls}"${st}><video src="${item.src}" autoplay muted loop playsinline preload="metadata" aria-label="${item.title}"></video></div>`;
@@ -1851,17 +1878,20 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         body.querySelector('[data-close]').addEventListener('click', closeProject);
         // Projects without hand-set line breaks: split the description into its real visual lines (same look as Native).
         body.querySelectorAll('.project-desc > .dl-src').forEach(src => {
-          const par = src.parentElement, text = src.textContent, words = text.trim().split(/\s+/);
+          const par = src.parentElement, paras = src.textContent.split(/\n\s*\n/).map(t => t.trim()).filter(Boolean), out = [];
           par.style.whiteSpace = 'normal';
-          const tn = document.createTextNode(text); src.replaceChildren(tn);
-          const range = document.createRange(), groups = []; let cur = [], prevTop = null, cursor = 0;
-          for (const w of words) { const i = text.indexOf(w, cursor); if (i < 0) continue; range.setStart(tn, i); range.setEnd(tn, i + w.length);
-            const top = Math.round(range.getBoundingClientRect().top); if (prevTop !== null && top !== prevTop) { groups.push(cur); cur = []; } cur.push(w); prevTop = top; cursor = i + w.length; }
-          if (cur.length) groups.push(cur);
+          paras.forEach((text, pi) => {
+            const words = text.split(/\s+/), tn = document.createTextNode(text); src.replaceChildren(tn);
+            const range = document.createRange(); let cur = [], prevTop = null, cursor = 0;
+            for (const w of words) { const i = text.indexOf(w, cursor); if (i < 0) continue; range.setStart(tn, i); range.setEnd(tn, i + w.length);
+              const top = Math.round(range.getBoundingClientRect().top); if (prevTop !== null && top !== prevTop) { out.push(cur.join(' ')); cur = []; } cur.push(w); prevTop = top; cursor = i + w.length; }
+            if (cur.length) out.push(cur.join(' '));
+            if (pi < paras.length - 1) out.push('');            // blank line between paragraphs
+          });
           par.style.whiteSpace = '';
-          par.replaceChildren(...groups.map(g => { const l = document.createElement('span'); l.className = 'dl'; const i = document.createElement('span'); i.textContent = g.join(' '); l.appendChild(i); return l; }));
+          par.replaceChildren(...out.map(g => { const l = document.createElement('span'); l.className = 'dl'; const i = document.createElement('span'); i.innerHTML = g || '&nbsp;'; l.appendChild(i); return l; }));
         });
-        if (p.free) { const nLines = body.querySelectorAll('.project-desc .dl').length; overlay._stick = 3.687 + nLines * 2.48; overlay._updateDesc && overlay._updateDesc(); [60, 500, 1700].forEach(ms => setTimeout(() => overlay._layoutRail && overlay._layoutRail(), ms)); requestAnimationFrame(() => overlay._layoutRail && overlay._layoutRail()); }
+        if (p.free) { const nLines = body.querySelectorAll('.project-desc .dl').length; overlay._stick = 3.687 + nLines * 2.48; overlay._updateDesc && overlay._updateDesc(); requestAnimationFrame(() => overlay._hrowStep && overlay._hrowStep()); [60, 500, 1700].forEach(ms => setTimeout(() => overlay._layoutRail && overlay._layoutRail(), ms)); requestAnimationFrame(() => overlay._layoutRail && overlay._layoutRail()); }
         body.querySelectorAll('.media-phone').forEach(box => {
           const vid = box.querySelector('video'); if (!vid || !p.free) return;
           const fit = () => { if (!vid.videoWidth) return; const f = p.free, q = p.gallery.find(g => g.fit === 'phone').pos, h = q[2] * vid.videoHeight / vid.videoWidth, top = q[1] + q[3] / 2 - h / 2;
@@ -2057,6 +2087,21 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         lines.forEach((l, i) => l.style.setProperty('--p', free ? easeP(Math.max(0, Math.min(1, (t - (.42 + i * .045)) / .3))).toFixed(4) : 1));
       };
       overlay._updateDesc = updateDesc;
+      // Pinned horizontal row: while it is pinned, vertical scroll slides the row sideways.
+      const hrowStep = () => {
+        const rows = body.querySelectorAll('.media-hrow'); if (!rows.length) return;
+        const ov = overlay.getBoundingClientRect(), cw = windowEl.getBoundingClientRect().width / 100;
+        rows.forEach(w => {
+          const stick = w.querySelector('.hrow-stick'), track = w.querySelector('.hrow-track');
+          const rowPx = parseFloat(w.dataset.rowh) * cw, shiftPx = parseFloat(w.dataset.shift) * cw;
+          const top = Math.max(64, (overlay.clientHeight - rowPx) / 2); stick.style.setProperty('--hr-top', top + 'px');
+          const prog = Math.max(0, Math.min(1, (ov.top + top - w.getBoundingClientRect().top) / shiftPx));
+          track.style.setProperty('--hx', (-prog * shiftPx).toFixed(1) + 'px');
+        });
+      };
+      overlay._hrowStep = hrowStep;
+      overlay.addEventListener('scroll', () => requestAnimationFrame(hrowStep), { passive: true });
+      addEventListener('resize', hrowStep);
       overlay.addEventListener('scroll', updateDesc, { passive: true });
 
       function showOverlay(id, animateFromCard = false, sourceCard = null) {
