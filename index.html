@@ -1273,6 +1273,8 @@ html.device-blocked #deviceBlock { padding-top: 19.5vh; }
 .project-card:hover .card-text .veil:nth-child(2), .project-card:focus-visible .card-text .veil:nth-child(2) { transition-delay: .42s; }
 /* V56b — pinned horizontal row */
 #projectOverlay .project-gallery.is-free > .project-art.media-hrow:nth-child(n) { overflow: visible !important; aspect-ratio: auto !important; height: var(--hr-wh, 60cqw) !important; top: var(--hr-wtop, 0px) !important; background: transparent !important; }
+#projectOverlay .project-gallery.is-free > .project-art.media-hrow::before, #projectOverlay .project-gallery.is-free > .project-art.media-hrow::after { display: none !important; content: none !important; background: none !important; }
+#projectOverlay .media-hrow, #projectOverlay .media-hrow .hrow-stick, #projectOverlay .media-hrow .hrow-track { background: transparent !important; background-image: none !important; box-shadow: none !important; filter: none !important; mix-blend-mode: normal !important; }
 #projectOverlay.pin-end .project-end { display: none !important; }
 #projectOverlay.pin-end #projectBody { padding-bottom: 0 !important; margin-bottom: 0 !important; }
 .media-hrow .hrow-stick { position: sticky; top: var(--hr-top, 8cqw); width: 100%; }
@@ -1658,12 +1660,12 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         boundless: std('BOUNDLESS HORIZONS', 'https://freight.cargo.site/t/original/i/Z3268635981530832499632885027690/Frame-43.png', 'Editorial Design / Rendering', 'Art direction / Motion', '2026', {
           cardText: ['Graphic Design', 'Personal project'],
           description: 'A personal project showcasing the complete visual identity for a hypothetical Montana Colors contemporary graffiti exhibition at Ca2m. The illustrations were created and rendered in Blender and painted in Photoshop.\n\nThe Mockup images are from a stock library.',
-          free: { x0: 31, y0: 1380, W: 1978, H: 2300, endPin: true },
+          free: { x0: 31, y0: 1380, W: 1978, H: 2666, endPin: true },
           gallery: [
-            { type: 'image', src: 'https://freight.cargo.site/t/original/i/Y3269673681277754047186933994346/FS_CARTEL_BOUNDLESS_WEB_1-1.jpg', alt: 'Boundless Horizons poster mockup', pos: [165, 1042, 727, 1030] },
-            { type: 'image', src: 'https://freight.cargo.site/t/original/i/T3269673681259307303113224442730/FS_CARTEL_BOUNDLESS_WEB_2.jpg', alt: 'Boundless Horizons poster', pos: [1230, 1232, 507, 718] },
+            { type: 'image', src: 'https://freight.cargo.site/t/original/i/Y3269673681277754047186933994346/FS_CARTEL_BOUNDLESS_WEB_1-1.jpg', alt: 'Boundless Horizons poster mockup', pos: [165, 1408, 727, 1030] },
+            { type: 'image', src: 'https://freight.cargo.site/t/original/i/T3269673681259307303113224442730/FS_CARTEL_BOUNDLESS_WEB_2.jpg', alt: 'Boundless Horizons poster', pos: [1230, 1598, 507, 718] },
             // bottom row: pinned while it scrolls sideways; the page ends when the row has finished moving
-            { type: 'hrow', pos: [31, 2255, 1978, 680], rowH: 680, shift: 665, trackW: 2352, y: 2255, panels: [
+            { type: 'hrow', pos: [31, 2621, 1978, 680], rowH: 680, shift: 665, trackW: 2352, y: 2621, panels: [
               { src: 'https://freight.cargo.site/t/original/i/S3269673681240860559039514891114/sxCapa-1-5.png', x: 260, w: 465, alt: 'Boundless Horizons illustration' },
               { src: 'https://freight.cargo.site/t/original/i/K3269673681296200791260643545962/azCapa-1-2.png', x: 806, w: 1000, alt: 'Boundless Horizons spread' },
               { src: 'https://freight.cargo.site/t/original/i/Q3269673681314647535334353097578/sxCapa-1-4.png', x: 1887, w: 465, alt: 'Boundless Horizons illustration' }
@@ -1846,7 +1848,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
               <div class="project-heading">
                 ${p.free ? `<div class="project-year"><span class="curtain-line"><span>${p.year}</span></span></div>` : ''}
                 <h1 class="project-title"><span class="curtain-line"><span><span class="project-title-name">${p.displayTitle}</span><span class="project-number">${p.index.split(' / ')[0]}</span></span></span></h1>
-                <div class="project-details"><span class="curtain-line"><span>${p.category}</span></span></div>
+                <div class="project-details"><span class="curtain-line"><span>${p.tags}</span></span></div>
               </div>
               ${p.free ? '' : `<p class="project-description text-curtain"><span>${p.description}</span></p>`}
             </div>${p.free ? '</div>' : ''}
@@ -1880,18 +1882,27 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         body.querySelector('[data-close]').addEventListener('click', closeProject);
         // Projects without hand-set line breaks: split the description into its real visual lines (same look as Native).
         body.querySelectorAll('.project-desc > .dl-src').forEach(src => {
-          const par = src.parentElement, paras = src.textContent.split(/\n\s*\n/).map(t => t.trim()).filter(Boolean), out = [];
-          par.style.whiteSpace = 'normal';
-          paras.forEach((text, pi) => {
-            const words = text.split(/\s+/), tn = document.createTextNode(text); src.replaceChildren(tn);
-            const range = document.createRange(); let cur = [], prevTop = null, cursor = 0;
-            for (const w of words) { const i = text.indexOf(w, cursor); if (i < 0) continue; range.setStart(tn, i); range.setEnd(tn, i + w.length);
-              const top = Math.round(range.getBoundingClientRect().top); if (prevTop !== null && top !== prevTop) { out.push(cur.join(' ')); cur = []; } cur.push(w); prevTop = top; cursor = i + w.length; }
-            if (cur.length) out.push(cur.join(' '));
-            if (pi < paras.length - 1) out.push('');            // blank line between paragraphs
-          });
+          const par = src.parentElement, paras = src.textContent.split(/\n\s*\n/).map(t => t.trim()).filter(Boolean);
+          // Split into lines; if a paragraph would end with a one-word line (widow), compress the tracking a touch until it doesn't.
+          const split = ls => {
+            const out = []; let widow = false;
+            par.style.whiteSpace = 'normal'; par.style.letterSpacing = ls ? ls + 'em' : '';
+            paras.forEach((text, pi) => {
+              const words = text.split(/\s+/), tn = document.createTextNode(text); src.replaceChildren(tn);
+              const range = document.createRange(); let cur = [], prevTop = null, cursor = 0, lines = [];
+              for (const w of words) { const i = text.indexOf(w, cursor); if (i < 0) continue; range.setStart(tn, i); range.setEnd(tn, i + w.length);
+                const top = Math.round(range.getBoundingClientRect().top); if (prevTop !== null && top !== prevTop) { lines.push(cur); cur = []; } cur.push(w); prevTop = top; cursor = i + w.length; }
+              if (cur.length) lines.push(cur);
+              if (lines.length > 1 && lines[lines.length - 1].length === 1) widow = true;
+              lines.forEach(l => out.push(l.join(' ')));
+              if (pi < paras.length - 1) out.push('');            // blank line between paragraphs
+            });
+            return { out, widow };
+          };
+          let res = split(0);
+          for (const ls of [-.004, -.008, -.012, -.016, -.02, -.025]) { if (!res.widow) break; res = split(ls); }
           par.style.whiteSpace = '';
-          par.replaceChildren(...out.map(g => { const l = document.createElement('span'); l.className = 'dl'; const i = document.createElement('span'); i.innerHTML = g || '&nbsp;'; l.appendChild(i); return l; }));
+          par.replaceChildren(...res.out.map(g => { const l = document.createElement('span'); l.className = 'dl'; const i = document.createElement('span'); i.innerHTML = g || '&nbsp;'; l.appendChild(i); return l; }));
         });
         if (p.free) { const nLines = body.querySelectorAll('.project-desc .dl').length; overlay._stick = 3.687 + nLines * 2.48; overlay._updateDesc && overlay._updateDesc(); requestAnimationFrame(() => overlay._hrowStep && overlay._hrowStep()); [60, 500, 1700].forEach(ms => setTimeout(() => overlay._layoutRail && overlay._layoutRail(), ms)); requestAnimationFrame(() => overlay._layoutRail && overlay._layoutRail()); }
         body.querySelectorAll('.media-phone').forEach(box => {
