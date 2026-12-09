@@ -1272,7 +1272,9 @@ html.device-blocked #deviceBlock { padding-top: 19.5vh; }
 .card-text .veil:nth-child(3) { display: none; }
 .project-card:hover .card-text .veil:nth-child(2), .project-card:focus-visible .card-text .veil:nth-child(2) { transition-delay: .42s; }
 /* V56b — pinned horizontal row */
-#projectOverlay .project-gallery.is-free > .project-art.media-hrow:nth-child(n) { overflow: visible !important; aspect-ratio: var(--ar) !important; background: transparent !important; }
+#projectOverlay .project-gallery.is-free > .project-art.media-hrow:nth-child(n) { overflow: visible !important; aspect-ratio: auto !important; height: var(--hr-wh, 60cqw) !important; top: var(--hr-wtop, 0px) !important; background: transparent !important; }
+#projectOverlay.pin-end .project-end { display: none !important; }
+#projectOverlay.pin-end #projectBody { padding-bottom: 0 !important; margin-bottom: 0 !important; }
 .media-hrow .hrow-stick { position: sticky; top: var(--hr-top, 8cqw); width: 100%; }
 .media-hrow .hrow-track { position: absolute; left: 0; top: 0; transform: translate3d(var(--hx, 0px), 0, 0); will-change: transform; }
 .media-hrow .hrow-track img { position: absolute; top: 0; height: 100%; object-fit: cover; display: block; }
@@ -1656,15 +1658,15 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         boundless: std('BOUNDLESS HORIZONS', 'https://freight.cargo.site/t/original/i/Z3268635981530832499632885027690/Frame-43.png', 'Editorial Design / Rendering', 'Art direction / Motion', '2026', {
           cardText: ['Graphic Design', 'Personal project'],
           description: 'A personal project showcasing the complete visual identity for a hypothetical Montana Colors contemporary graffiti exhibition at Ca2m. The illustrations were created and rendered in Blender and painted in Photoshop.\n\nThe Mockup images are from a stock library.',
-          free: { x0: 31, y0: 1380, W: 1978, H: 2940 },
+          free: { x0: 31, y0: 1380, W: 1978, H: 2300, endPin: true },
           gallery: [
-            { type: 'image', src: 'https://freight.cargo.site/t/original/i/T3269673681259307303113224442730/FS_CARTEL_BOUNDLESS_WEB_2.jpg', alt: 'Boundless Horizons poster mockup', pos: [143, 1408, 835, 1178] },
-            { type: 'image', src: 'https://freight.cargo.site/t/original/i/Y3269673681277754047186933994346/FS_CARTEL_BOUNDLESS_WEB_1-1.jpg', alt: 'Boundless Horizons poster', pos: [1220, 1604, 589, 831] },
-            // bottom row: pinned while it scrolls sideways (the right-hand image starts hidden, the left one leaves almost completely)
-            { type: 'hrow', pos: [143, 2775, 1866, 1243], rowH: 789, shift: 454, trackW: 2294, panels: [
-              { src: 'https://freight.cargo.site/t/original/i/Q3269673681314647535334353097578/sxCapa-1-4.png', x: 0, w: 539, alt: 'Boundless Horizons illustration' },
-              { src: 'https://freight.cargo.site/t/original/i/K3269673681296200791260643545962/azCapa-1-2.png', x: 570, w: 1154, alt: 'Boundless Horizons spread' },
-              { src: 'https://freight.cargo.site/t/original/i/S3269673681240860559039514891114/sxCapa-1-5.png', x: 1755, w: 539, alt: 'Boundless Horizons illustration' }
+            { type: 'image', src: 'https://freight.cargo.site/t/original/i/Y3269673681277754047186933994346/FS_CARTEL_BOUNDLESS_WEB_1-1.jpg', alt: 'Boundless Horizons poster mockup', pos: [165, 1042, 727, 1030] },
+            { type: 'image', src: 'https://freight.cargo.site/t/original/i/T3269673681259307303113224442730/FS_CARTEL_BOUNDLESS_WEB_2.jpg', alt: 'Boundless Horizons poster', pos: [1230, 1232, 507, 718] },
+            // bottom row: pinned while it scrolls sideways; the page ends when the row has finished moving
+            { type: 'hrow', pos: [31, 2255, 1978, 680], rowH: 680, shift: 665, trackW: 2352, y: 2255, panels: [
+              { src: 'https://freight.cargo.site/t/original/i/S3269673681240860559039514891114/sxCapa-1-5.png', x: 260, w: 465, alt: 'Boundless Horizons illustration' },
+              { src: 'https://freight.cargo.site/t/original/i/K3269673681296200791260643545962/azCapa-1-2.png', x: 806, w: 1000, alt: 'Boundless Horizons spread' },
+              { src: 'https://freight.cargo.site/t/original/i/Q3269673681314647535334353097578/sxCapa-1-4.png', x: 1887, w: 465, alt: 'Boundless Horizons illustration' }
             ] }
           ]
         }),        acne: std('ACNE STUDIOS MUNICH', 'https://freight.cargo.site/w/900/q/75/i/f328b9d3350892378e16227acf17f5c7142da8f9a3b49c2601abf3d10263eee7/FRAN_SOMOZA_THE_ROOKIES_ARCHVIZ_DESIGN_4554-copiaw.jpg', 'Archviz / 3D visualization', 'Archviz / 3D visualization', '2024'),
@@ -1862,7 +1864,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
               if (item.order != null) st = st.replace('style="', 'data-order="' + item.order + '" style="');
               if (item.type === 'hrow') {
                 const f = p.free, tw = item.trackW / f.W * 100, rh = item.rowH / f.W * 100;
-                return `<div class="project-art media-hrow"${st} data-shift="${item.shift / f.W * 100}" data-rowh="${rh}"><div class="hrow-stick" style="height:${rh}cqw"><div class="hrow-track" style="width:${tw}cqw;height:${rh}cqw">${item.panels.map(pn => `<img src="${pn.src}" alt="${pn.alt}" style="left:${(pn.x / item.trackW * 100).toFixed(3)}%;width:${(pn.w / item.trackW * 100).toFixed(3)}%" loading="lazy">`).join('')}</div></div></div>`;
+                return `<div class="project-art media-hrow"${st} data-shift="${item.shift / f.W * 100}" data-rowh="${rh}" data-y="${(item.y - f.y0) / f.W}" data-endpin="${f.endPin ? 1 : 0}"><div class="hrow-stick" style="height:${rh}cqw"><div class="hrow-track" style="width:${tw}cqw;height:${rh}cqw">${item.panels.map(pn => `<img src="${pn.src}" alt="${pn.alt}" style="left:${(pn.x / item.trackW * 100).toFixed(3)}%;width:${(pn.w / item.trackW * 100).toFixed(3)}%" loading="lazy">`).join('')}</div></div></div>`;
               }
               if (item.type === 'slides') return `<div class="project-art media-art media-image media-slides"${st}>${item.srcs.map((u, n) => `<img src="${u}" alt="${item.alt}"${n ? ' loading="lazy"' : ''} class="${n ? '' : 'on'}">`).join('')}</div>`;
               if (item.type === 'vimeo') return `<div class="project-art media-art media-vimeo"${st}><iframe src="${item.src}" title="${item.title}" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
@@ -2089,12 +2091,16 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
       overlay._updateDesc = updateDesc;
       // Pinned horizontal row: while it is pinned, vertical scroll slides the row sideways.
       const hrowStep = () => {
-        const rows = body.querySelectorAll('.media-hrow'); if (!rows.length) return;
-        const ov = overlay.getBoundingClientRect(), cw = windowEl.getBoundingClientRect().width / 100;
+        const rows = body.querySelectorAll('.media-hrow'); if (!rows.length) { overlay.classList.remove('pin-end'); return; }
+        const ov = overlay.getBoundingClientRect(), gal = body.querySelector('.project-gallery'), gw = gal.getBoundingClientRect().width, cw = gw / 100;
+        overlay.classList.toggle('pin-end', rows[0].dataset.endpin === '1');
         rows.forEach(w => {
           const stick = w.querySelector('.hrow-stick'), track = w.querySelector('.hrow-track');
-          const rowPx = parseFloat(w.dataset.rowh) * cw, shiftPx = parseFloat(w.dataset.shift) * cw;
-          const top = Math.max(64, (overlay.clientHeight - rowPx) / 2); stick.style.setProperty('--hr-top', top + 'px');
+          const rowPx = parseFloat(w.dataset.rowh) * cw, shiftPx = parseFloat(w.dataset.shift) * cw, wTop = parseFloat(w.dataset.y) * gw;
+          const top = Math.max(64, (overlay.clientHeight - rowPx) / 2), wh = shiftPx + (w.dataset.endpin === '1' ? overlay.clientHeight - top : rowPx);
+          w.style.setProperty('--hr-wtop', wTop + 'px'); w.style.setProperty('--hr-wh', wh + 'px');
+          if (w.dataset.endpin === '1') { const f = gal.style.aspectRatio.split('/'); gal.style.aspectRatio = gw + ' / ' + (wTop + wh); }
+          stick.style.setProperty('--hr-top', top + 'px');
           const prog = Math.max(0, Math.min(1, (ov.top + top - w.getBoundingClientRect().top) / shiftPx));
           track.style.setProperty('--hx', (-prog * shiftPx).toFixed(1) + 'px');
         });
