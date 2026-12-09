@@ -1214,6 +1214,7 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
 #projectOverlay.free-layout .project-desc .dl > span { display:block; transform:translate3d(0, calc((1 - var(--p, 1)) * 108%), 0); clip-path:inset(0 0 calc((1 - var(--p, 1)) * 100%) 0); }
 
 /* V47 — direct project link: logo stage stays behind the rising window; the picture fades in afterwards */
+html.deep-live .scene { pointer-events: auto !important; }
 html.deep-hold .scene { background-color: transparent !important; }
 html.deep-hold .desk-video, html.deep-hold .desk-warp { opacity: 0 !important; }
 html.deep-link .desk-video { transition: opacity 2.2s ease; }
@@ -1271,6 +1272,9 @@ html.device-blocked #deviceBlock { padding-top: 19.5vh; }
 .card-text .veil:nth-child(2) { top: 1.3em; height: 1.5em; }
 .card-text .veil:nth-child(3) { display: none; }
 .project-card:hover .card-text .veil:nth-child(2), .project-card:focus-visible .card-text .veil:nth-child(2) { transition-delay: .42s; }
+/* V60 — Native letters appear one by one with the scroll */
+#projectOverlay.native-project-active .project-gallery.is-free > .project-art.media-letter:nth-child(n) { -webkit-mask-size: 100% 101% !important; mask-size: 100% 101% !important; opacity: 0; transform: translate3d(0, 2.4cqw, 0) scale(.94) !important; transition: opacity .55s ease, transform .8s cubic-bezier(.22,.72,.28,1) !important; }
+#projectOverlay.native-project-active .project-gallery.is-free > .project-art.media-letter.is-on:nth-child(n) { opacity: 1; transform: none !important; }
 /* V56b — pinned horizontal row */
 #projectOverlay .project-gallery.is-free > .project-art.media-hrow:nth-child(n) { overflow: visible !important; aspect-ratio: auto !important; height: var(--hr-wh, 60cqw) !important; top: var(--hr-wtop, 0px) !important; background: transparent !important; }
 #projectOverlay .project-gallery.is-free > .project-art.media-hrow::before, #projectOverlay .project-gallery.is-free > .project-art.media-hrow::after { display: none !important; content: none !important; background: none !important; }
@@ -1628,36 +1632,34 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
       const projects = {
         native: {
           title:'NATIVE', category:'Brand identity / Graphic design / Motion graphics', year:'2020', art:'art-native',
-          heroVideo:'https://freight.cargo.site/t/original/i/C3256801438762314336949830784586/native_fs_v1-1080p.mp4', keepVideoFromCard:true, free:{x0:31,y0:1380,W:1978,H:5890},
+          heroVideo:'https://freight.cargo.site/t/original/i/C3256801438762314336949830784586/native_fs_v1-1080p.mp4', keepVideoFromCard:true, free:{x0:31,y0:1380,W:1978,H:7210},
           tags:'Brand Identity / Graphic design / Motion graphics', cardText:['Graphic Designer + Creative Director','Client project'],
           lines:['Native is a physical boutique launched by','NWStore to showcase their most exclusive','products. During this project, I had the','opportunity to manage their entire','communication strategy, design the logo,','lead textile production, and contribute to',"the store's design."],
           description:"Native is a physical boutique launched by NWStore to showcase their most exclusive products. During this project, I had the opportunity to manage their entire communication strategy, design the logo, lead textile production, and contribute to the store's design.",
           gallery:[
             {type:'image', src:'https://freight.cargo.site/t/original/i/7d8608d4d81841aefe3eb2267a45c33876193cb4e490e876ca9a9e4e4c1d2ac2/native_22.jpg', alt:'Native storefront', pos:[168, 1408, 719, 913]},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/M3267235471498170393723295847274/native_4-1-copia.jpg', alt:'Native store floor detail', pos:[1048, 1496, 893, 649]},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/M3267235471498170393723295847274/native_4-1-copia.jpg', alt:'Native store floor detail', pos:[1118, 1545, 761, 552]},
             {type:'image', src:'https://freight.cargo.site/t/original/i/P3262055953911403078848736744298/N2.png', alt:'Native t-shirt, back print', pos:[153, 2538, 654, 638], fit:'c', order:0},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/B3262055953929849822922446295914/N3.png', alt:'Native t-shirt, colour logo', pos:[343, 2798, 651, 636], fit:'c', order:2, gap:560},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/920b28eccd7f9eaa0cf8f9a2c621d244c60582624b7bfc9be6ebd53045648d11/native_1.jpg', alt:'Native identity graphic', pos:[1153, 2758, 714, 825], order:1, gap:520},
-            {type:'video', src:'https://freight.cargo.site/t/original/i/V3261937336052793577277204550506/skateboardingday_v1-1080p_1.mp4', title:'Native Skateboarding Day', pos:[240, 3552, 661, 1175], fit:'phone', shrink:.639},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/E3261940420901805023725521294186/native_board_2.png', alt:'Native skateboard deck, blue', pos:[1665, 3972, 187, 708], fit:'c', gap:680},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/Y3261940420883358279651811742570/native_board_3.png', alt:'Native skateboard deck, yellow', pos:[1411, 4022, 187, 708], fit:'c', gap:680},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/T3261940420920251767799230845802/native_board_1.png', alt:'Native skateboard deck, white', pos:[1150, 4071, 186, 709], fit:'c', gap:680},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/O3262055953892956334775027192682/N1-scopia.png', alt:'Native wordmark', pos:[253, 4993, 695, 155], fit:'c'},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/O3262055953892956334775027192682/N1-scopia.png', alt:'Native wordmark', pos:[253, 5187, 695, 155], fit:'c'},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/O3262055953892956334775027192682/N1-scopia.png', alt:'Native wordmark', pos:[253, 5380, 695, 155], fit:'c'},
-            {type:'video', src:'https://freight.cargo.site/t/original/i/Q3262055953948296566996155847530/X.mp4', title:'Native plant', pos:[1230, 5157, 531, 549]},
-            {type:'video', src:'https://freight.cargo.site/t/original/i/M3261945921794674780208651391850/native_animation_v1-1080p_1.mp4', title:'Native animation', pos:[182, 5894, 827, 1063]},
-            {type:'slides', alt:'Native Skateboarding Day posters', srcs:['https://freight.cargo.site/t/original/i/2da0d5739e7aeacd81f3de3407609e2164fb4490f1c90e3af84d961dac9b2e47/3.jpg','https://freight.cargo.site/t/original/i/371c2620e7c87aa6bc2a557ddda04d50e1ac7c9c6bbc7ef86c2b91e3962a1b51/2.jpg','https://freight.cargo.site/t/original/i/3c70f8c7eab7c5cdc6a1869f6dbe805e0b5fd27b0a6a462512b1ea11fdd25802/Sin-ttulo-1-copia.jpg'], pos:[1248,6351,509,798]}
+            {type:'image', src:'https://freight.cargo.site/t/original/i/Y3269754125665538343096866657130/Capa-8-copia.png', alt:'Native letter N', pos:[142, 3053, 193, 177], fit:'c', letter:0},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/B3269754125683985087170576208746/Capa-9-copia.png', alt:'Native letter A', pos:[318, 3269, 135, 167], fit:'c', letter:1},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/X3269754125702431831244285760362/Capa-10-copia.png', alt:'Native letter T', pos:[531, 3310, 167, 235], fit:'c', letter:2},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/Q3269754125720878575317995311978/Capa-11-copia-2.png', alt:'Native letter I', pos:[462, 3647, 112, 169], fit:'c', letter:3},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/C3269754125739325319391704863594/Capa-12-copia.png', alt:'Native letter V', pos:[697, 3636, 144, 177], fit:'c', letter:4},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/V3269754125757772063465414415210/Capa-13-copia.png', alt:'Native letter E', pos:[848, 3855, 142, 165], fit:'c', letter:5},
+            {type:'video', src:'https://freight.cargo.site/t/original/i/D3269752559795220902187868181354/Comp-1.mp4', title:'Native glass letters', pos:[1153, 2758, 714, 825], order:1, gap:520},
+            {type:'video', src:'https://freight.cargo.site/t/original/i/V3261937336052793577277204550506/skateboardingday_v1-1080p_1.mp4', title:'Native Skateboarding Day', pos:[220, 4162, 661, 1175], fit:'phone', shrink:.639},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/E3261940420901805023725521294186/native_board_2.png', alt:'Native skateboard deck, blue', pos:[1639, 5081, 187, 708], fit:'c', gap:680},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/Y3261940420883358279651811742570/native_board_3.png', alt:'Native skateboard deck, yellow', pos:[1385, 4991, 187, 708], fit:'c', gap:680},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/T3261940420920251767799230845802/native_board_1.png', alt:'Native skateboard deck, white', pos:[1123, 4862, 186, 709], fit:'c', gap:680},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/O3262055953892956334775027192682/N1-scopia.png', alt:'Native wordmark', pos:[228, 5865, 695, 155], fit:'c'},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/O3262055953892956334775027192682/N1-scopia.png', alt:'Native wordmark', pos:[228, 6059, 695, 155], fit:'c'},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/O3262055953892956334775027192682/N1-scopia.png', alt:'Native wordmark', pos:[228, 6253, 695, 155], fit:'c'},
+            {type:'video', src:'https://freight.cargo.site/t/original/i/Q3262055953948296566996155847530/X.mp4', title:'Native plant', pos:[1275, 6140, 531, 549]},
+            {type:'video', src:'https://freight.cargo.site/t/original/i/M3261945921794674780208651391850/native_animation_v1-1080p_1.mp4', title:'Native animation', pos:[221, 7061, 741, 955]},
+            {type:'slides', alt:'Native Skateboarding Day posters', srcs:['https://freight.cargo.site/t/original/i/2da0d5739e7aeacd81f3de3407609e2164fb4490f1c90e3af84d961dac9b2e47/3.jpg','https://freight.cargo.site/t/original/i/371c2620e7c87aa6bc2a557ddda04d50e1ac7c9c6bbc7ef86c2b91e3962a1b51/2.jpg','https://freight.cargo.site/t/original/i/3c70f8c7eab7c5cdc6a1869f6dbe805e0b5fd27b0a6a462512b1ea11fdd25802/Sin-ttulo-1-copia.jpg'], pos:[1287,7671,509,798]}
           ]
         },
-        wildfleur: std('WILDFLEUR', 'https://freight.cargo.site/w/600/q/75/i/09b65e3f56decf7f53df30e2b44f149f8aa43714af96133d474494953ca2200d/FRAN_SOMOsZA_WILDFLEUR_2024-1-9-copia.jpg', 'Art direction / Campaign', 'Art direction / Campaign', '2024'),
-        sunflower: std('SUNFLOWER', 'https://freight.cargo.site/t/original/i/1c48ca838c4ef27c6d3fe1ab41d148f195946e106960ef1be584850325214882/M_VIZ_2324_FRAN_SOMOZA_BODEGON_1-1.png', '3D visualization / Still life', '3D visualization / Still life', '2024'),
-        album: std('ALBUM', 'https://freight.cargo.site/w/984/q/94/i/0d90574a2fdc2a9f6978dde778d6f8e98e073b258666441d19f7299ee99701d2/ALBUM047.jpg', 'Art direction / Editorial', 'Art direction / Editorial', '2019'),
-        nws: std('NWS', 'https://freight.cargo.site/w/900/q/75/i/67465e3a81a8a5609a7f723bdf2d2ee5614408e84be95543c401c0acc299b23e/nws-fs.jpg', 'Art direction / Branding', 'Art direction / Branding', '2025', { displayTitle: 'NWS' }),
-        mossroom: std('MOSS ROOM', 'https://freight.cargo.site/t/original/i/1ff21c94daa5d2a099e8f85f659f62e69c68ce444041728c397d88121ac5d952/MOSS_ROOM_TICKETS.png', 'Visual identity / Graphic design', 'Visual identity / Graphic design', '2025'),
-        hay: std('HAY CANDLES', 'https://freight.cargo.site/w/900/q/75/i/c150df167dbb754408c1543343eac544055f433e377171e95bab7eddb595acc6/HAY.png', '3D visualization / Product', '3D visualization / Product', '2024'),
-        jacquemus: std('JACQUEMUS LE BISOU', 'https://freight.cargo.site/w/900/q/75/i/6ef596e47b4bdb7a3ede7b2e05afd890593fd8b20faf47d5aa0d708f3e364f0a/M_VIZ_2324_FRAN_SOMOZA_PRODUCTO_5.png', '3D visualization / Product', '3D visualization / Product', '2024'),
-        boundless: std('BOUNDLESS HORIZONS', 'https://freight.cargo.site/t/original/i/Z3268635981530832499632885027690/Frame-43.png', 'Editorial Design / Rendering', 'Art direction / Motion', '2026', {
+        boundless: std('BOUNDLESS HORIZONS', 'https://freight.cargo.site/t/original/i/Z3268635981530832499632885027690/Frame-43.png', 'Editorial Design / Rendering', 'Art direction / Motion', '2024', {
           cardText: ['Graphic Design', 'Personal project'],
           description: 'A personal project showcasing the complete visual identity for a hypothetical Montana Colors contemporary graffiti exhibition at Ca2m. The illustrations were created and rendered in Blender and painted in Photoshop.\n\nThe Mockup images are from a stock library.',
           free: { x0: 31, y0: 1380, W: 1978, H: 2666, endPin: true },
@@ -1671,7 +1673,15 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
               { src: 'https://freight.cargo.site/t/original/i/Q3269673681314647535334353097578/sxCapa-1-4.png', x: 1887, w: 465, alt: 'Boundless Horizons illustration' }
             ] }
           ]
-        }),        acne: std('ACNE STUDIOS MUNICH', 'https://freight.cargo.site/w/900/q/75/i/f328b9d3350892378e16227acf17f5c7142da8f9a3b49c2601abf3d10263eee7/FRAN_SOMOZA_THE_ROOKIES_ARCHVIZ_DESIGN_4554-copiaw.jpg', 'Archviz / 3D visualization', 'Archviz / 3D visualization', '2024'),
+        }),
+        wildfleur: std('WILDFLEUR', 'https://freight.cargo.site/w/600/q/75/i/09b65e3f56decf7f53df30e2b44f149f8aa43714af96133d474494953ca2200d/FRAN_SOMOsZA_WILDFLEUR_2024-1-9-copia.jpg', 'Art direction / Campaign', 'Art direction / Campaign', '2024'),
+        sunflower: std('SUNFLOWER', 'https://freight.cargo.site/t/original/i/1c48ca838c4ef27c6d3fe1ab41d148f195946e106960ef1be584850325214882/M_VIZ_2324_FRAN_SOMOZA_BODEGON_1-1.png', '3D visualization / Still life', '3D visualization / Still life', '2024'),
+        album: std('ALBUM', 'https://freight.cargo.site/w/984/q/94/i/0d90574a2fdc2a9f6978dde778d6f8e98e073b258666441d19f7299ee99701d2/ALBUM047.jpg', 'Art direction / Editorial', 'Art direction / Editorial', '2019'),
+        nws: std('NWS', 'https://freight.cargo.site/w/900/q/75/i/67465e3a81a8a5609a7f723bdf2d2ee5614408e84be95543c401c0acc299b23e/nws-fs.jpg', 'Art direction / Branding', 'Art direction / Branding', '2025', { displayTitle: 'NWS' }),
+        mossroom: std('MOSS ROOM', 'https://freight.cargo.site/t/original/i/1ff21c94daa5d2a099e8f85f659f62e69c68ce444041728c397d88121ac5d952/MOSS_ROOM_TICKETS.png', 'Visual identity / Graphic design', 'Visual identity / Graphic design', '2025'),
+        hay: std('HAY CANDLES', 'https://freight.cargo.site/w/900/q/75/i/c150df167dbb754408c1543343eac544055f433e377171e95bab7eddb595acc6/HAY.png', '3D visualization / Product', '3D visualization / Product', '2024'),
+        jacquemus: std('JACQUEMUS LE BISOU', 'https://freight.cargo.site/w/900/q/75/i/6ef596e47b4bdb7a3ede7b2e05afd890593fd8b20faf47d5aa0d708f3e364f0a/M_VIZ_2324_FRAN_SOMOZA_PRODUCTO_5.png', '3D visualization / Product', '3D visualization / Product', '2024'),
+        acne: std('ACNE STUDIOS MUNICH', 'https://freight.cargo.site/w/900/q/75/i/f328b9d3350892378e16227acf17f5c7142da8f9a3b49c2601abf3d10263eee7/FRAN_SOMOZA_THE_ROOKIES_ARCHVIZ_DESIGN_4554-copiaw.jpg', 'Archviz / 3D visualization', 'Archviz / 3D visualization', '2024'),
         suarez: std('SUAREZ', 'https://freight.cargo.site/t/original/i/F3267223559254930378748406092650/Tarjetas-superpuestas-con-rosas-acuareladas.png', 'Branding / Motion graphics', 'Art direction', '2024', { hidden: true })
       };
       Object.values(projects).forEach(p => { if (!p.displayTitle) p.displayTitle = p.title.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase()); });   // 'ACNE STUDIOS MUNICH' -> 'Acne Studios Munich'
@@ -1824,6 +1834,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         };
         // the desktop video downloads while the logo plays; once the logo ends we wait (max 3 s) until it can play, so the reveal never shows an empty background
         const finishWhenReady = () => {
+          if (root.classList.contains('deep-link')) { finish(); return; }   // direct project links never wait for the background
           deskReady.then(finish); setTimeout(finish, 4000);
         };
         introVideo.addEventListener('ended', finishWhenReady, { once: true });
@@ -1860,7 +1871,8 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
               let st = '';
               if (item.pos && p.free) { const f = p.free, q = item.pos;
                 st = ` style="--l:${((q[0]-f.x0)/f.W*100).toFixed(3)}%;--t:${((q[1]-f.y0)/f.H*100).toFixed(3)}%;--w:${(q[2]/f.W*100).toFixed(3)}%;--ar:${q[2]} / ${q[3]}"`; }
-              const cls = item.fit ? ' media-contain media-' + item.fit : '';
+              const cls = (item.fit ? ' media-contain media-' + item.fit : '') + (item.letter != null ? ' media-letter' : '');
+              if (item.letter != null) st = st.replace('style="', 'data-letter="' + item.letter + '" style="');
               if (item.gap) st = st.replace('style="', 'data-gap="' + item.gap + '" style="');
               if (item.shrink) st = st.replace('style="', 'data-shrink="' + item.shrink + '" style="');
               if (item.order != null) st = st.replace('style="', 'data-order="' + item.order + '" style="');
@@ -1967,7 +1979,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         // Initialize after the overlay is opened so hidden layout measurements cannot
         // cause every item to be revealed at once.
         if (p.gallery && 'IntersectionObserver' in window) {
-          const revealItems = Array.from(body.querySelectorAll('.project-gallery > .project-art'));
+          const revealItems = Array.from(body.querySelectorAll('.project-gallery > .project-art:not(.media-letter)'));
           revealItems.forEach(item => item.classList.remove('is-revealed'));
 
           // Stagger items within each visual row from right to left. Measuring after
@@ -2101,7 +2113,13 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
       };
       overlay._updateDesc = updateDesc;
       // Pinned horizontal row: while it is pinned, vertical scroll slides the row sideways.
+      const letterStep = () => {
+        const ls = body.querySelectorAll('.media-letter'); if (!ls.length) return;
+        const ov = overlay.getBoundingClientRect(), line = ov.top + ov.height * .8;
+        ls.forEach(l => l.classList.toggle('is-on', l.getBoundingClientRect().top < line));
+      };
       const hrowStep = () => {
+        letterStep();
         const rows = body.querySelectorAll('.media-hrow'); if (!rows.length) { overlay.classList.remove('pin-end'); return; }
         const ov = overlay.getBoundingClientRect(), gal = body.querySelector('.project-gallery'), gw = gal.getBoundingClientRect().width, cw = gw / 100;
         overlay.classList.toggle('pin-end', rows[0].dataset.endpin === '1');
@@ -2378,6 +2396,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           delete rail.dataset.previousPaddingRight;
           rail.style.overflowAnchor = rail.dataset.previousOverflowAnchor || '';
           delete rail.dataset.previousOverflowAnchor;
+          if (!lastScroll) { positionInfiniteRail(); lastScroll = centralRailStart; }
           rail.scrollLeft = lastScroll;
           wheelTarget = lastScroll;
 
@@ -2768,6 +2787,8 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         introDone.then(() => {
           openDeskWindow(windowEl);
           showOverlay(initial[1], false, null);
+          rootEl.classList.add('deep-live');          // scrolling works at once, even while the background is still loading
+          positionInfiniteRail(); lastScroll = centralRailStart; wheelTarget = centralRailStart;   // the project rail starts on project 1
           setTimeout(() => rootEl.classList.remove('deep-instant'), 5200);
           if (hasIntro) setTimeout(() => {            // window is up and still: the picture fades in slowly
             rootEl.classList.remove('deep-hold');
