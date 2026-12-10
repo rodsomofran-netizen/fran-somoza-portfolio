@@ -1691,7 +1691,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           gallery: [
             {type:'image', src:'https://freight.cargo.site/t/original/i/R3269888986288133115550206874474/M_VIZ_2324_FRAN_SOMOZA_BODEGON_2-1-2-1.png', alt:'Zara Sunflower A', pos:[110, 1408, 1032, 659], natural:true},
             {type:'image', src:'https://freight.cargo.site/t/original/i/R3270055383741097462958633079658/M_VIZ_2324_FRAN_SOMOZA_BODEGON_1-1-1-2.png', alt:'Zara Sunflower C', pos:[171, 2698, 668, 788], natural:true},
-            {type:'text', pos:[171, 2193, 668, 295]},
+            {type:'text', lines:['A personal project covering the','entire design process of a new','Zara perfume, from concept to the','final 3D visualization.'], pos:[171, 2193, 668, 200]},
             {type:'text', pos:[181, 3662, 660, 295]},
             {type:'image', src:'https://freight.cargo.site/t/original/i/D3269888986232792883329078219626/ZARA_FS_-2-1.png', alt:'Zara Sunflower D', pos:[955, 2580, 1005, 649], natural:true},
             {type:'image', src:'https://freight.cargo.site/t/original/i/K3269888986325026603697625977706/ZARA_BOX_2_FS_low_-2-1.png', alt:'Zara Sunflower E', pos:[1310, 1664, 589, 709], natural:true},
@@ -1902,7 +1902,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
               if (item.shrink) st = st.replace('style="', 'data-shrink="' + item.shrink + '" style="');
               if (item.order != null) st = st.replace('style="', 'data-order="' + item.order + '" style="');
               if (item.type === 'text') {
-                return `<div class="project-art media-text"${st}><p>${p.lines && !item.text ? p.lines.join('<br>') : (item.text || p.description).replace(/\n\s*\n/g, '</p><p>')}</p></div>`;
+                return `<div class="project-art media-text"${st}><p>${item.lines ? item.lines.join('<br>') : p.lines && !item.text ? p.lines.join('<br>') : (item.text || p.description).replace(/\n\s*\n/g, '</p><p>')}</p></div>`;
               }
               if (item.type === 'hrow') {
                 const f = p.free, tw = item.trackW / f.W * 100, rh = item.rowH / f.W * 100;
@@ -1944,6 +1944,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           par.style.whiteSpace = '';
           par.replaceChildren(...res.out.map(g => { const l = document.createElement('span'); l.className = 'dl'; const i = document.createElement('span'); i.innerHTML = g || '&nbsp;'; l.appendChild(i); return l; }));
         });
+        if (p.free && p.lines) { const fitDesc = () => { const d = body.querySelector('.project-desc'); if (!d) return; d.style.fontSize = ''; const spans = [...d.querySelectorAll('.dl > span')]; spans.forEach(sp => sp.style.display = 'inline-block'); const mw = Math.max(...spans.map(sp => sp.getBoundingClientRect().width)); spans.forEach(sp => sp.style.display = ''); const avail = d.getBoundingClientRect().width; if (mw > avail + .5 && mw > 0) d.style.fontSize = `calc(2.06cqw * ${(avail / mw * .985).toFixed(4)})`; }; fitDesc(); [60, 400, 1200].forEach(t => setTimeout(fitDesc, t)); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitDesc); addEventListener('resize', fitDesc); }
         if (p.free) { const nLines = body.querySelectorAll('.project-desc .dl').length; overlay._stick = 3.687 + nLines * 2.48; overlay._updateDesc && overlay._updateDesc(); requestAnimationFrame(() => overlay._hrowStep && overlay._hrowStep()); [60, 500, 1700].forEach(ms => setTimeout(() => overlay._layoutRail && overlay._layoutRail(), ms)); requestAnimationFrame(() => overlay._layoutRail && overlay._layoutRail()); }
         body.querySelectorAll('.media-phone').forEach(box => {
           const vid = box.querySelector('video'); if (!vid || !p.free) return;
