@@ -1705,7 +1705,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         hay: std('HAY CANDLES', 'https://freight.cargo.site/w/900/q/75/i/c150df167dbb754408c1543343eac544055f433e377171e95bab7eddb595acc6/HAY.png', '3D visualization / Product', '3D visualization / Product', '2024'),
         jacquemus: std('JACQUEMUS LE BISOU', 'https://freight.cargo.site/w/900/q/75/i/6ef596e47b4bdb7a3ede7b2e05afd890593fd8b20faf47d5aa0d708f3e364f0a/M_VIZ_2324_FRAN_SOMOZA_PRODUCTO_5.png', '3D visualization / Product', '3D visualization / Product', '2024'),
         acne: std('ACNE STUDIOS MUNICH', 'https://freight.cargo.site/w/900/q/75/i/f328b9d3350892378e16227acf17f5c7142da8f9a3b49c2601abf3d10263eee7/FRAN_SOMOZA_THE_ROOKIES_ARCHVIZ_DESIGN_4554-copiaw.jpg', 'Archviz / 3D visualization', 'Archviz / 3D visualization', '2024'),
-        suarez: std('SUAREZ', 'https://freight.cargo.site/t/original/i/F3267223559254930378748406092650/Tarjetas-superpuestas-con-rosas-acuareladas.png', 'Branding / Motion graphics', 'Art direction', '2024', { hidden: true })
+        suarez: std('SUAREZ', 'https://freight.cargo.site/t/original/i/F3267223559254930378748406092650/Tarjetas-superpuestas-con-rosas-acuareladas.png', 'Branding / Motion graphics', 'Art direction', '2024', {  })
       };
       Object.values(projects).forEach(p => { if (!p.displayTitle) p.displayTitle = p.title.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase()); });   // 'ACNE STUDIOS MUNICH' -> 'Acne Studios Munich'
       const visibleIds = Object.keys(projects).filter(id => !projects[id].hidden);
