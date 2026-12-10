@@ -1276,7 +1276,7 @@ html.device-blocked #deviceBlock { padding-top: 19.5vh; }
 #projectOverlay.native-project-active .project-gallery.is-free > .project-art.media-letter:nth-child(n) { -webkit-mask-size: 100% 101% !important; mask-size: 100% 101% !important; opacity: 0; transform: translate3d(0, 2.4cqw, 0) rotate(var(--rot, 12deg)) scale(.9) !important; transform-origin: 50% 55%; transition: opacity .5s ease, transform 1s cubic-bezier(.22,.8,.3,1) !important; }
 #projectOverlay.native-project-active .project-gallery.is-free > .project-art.media-letter.is-on:nth-child(n) { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1) !important; }
 /* V74 — static text blocks inside the gallery (same type as the sticky description) */
-#projectOverlay .project-gallery.is-free > .project-art.media-text:nth-child(n) { aspect-ratio: auto !important; height: auto !important; overflow: visible !important; background: transparent !important; }
+#projectOverlay .project-gallery.is-free > .project-art.media-text:nth-child(n) { width: max-content !important; max-width: none !important; aspect-ratio: auto !important; height: auto !important; overflow: visible !important; background: transparent !important; }
 #projectOverlay .project-gallery.is-free > .project-art.media-text::before, #projectOverlay .project-gallery.is-free > .project-art.media-text::after { display: none !important; content: none !important; background: none !important; }
 .media-text p { white-space: nowrap; margin: 0 0 2.48cqw; font-size: 2.06cqw; line-height: 2.48cqw; font-weight: 600; letter-spacing: .035em; color: #fff; }
 .media-text p:last-child { margin-bottom: 0; }
@@ -1694,8 +1694,8 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
             {type:'text', pos:[171, 2193, 668, 295]},
             {type:'text', pos:[181, 3662, 660, 295]},
             {type:'image', src:'https://freight.cargo.site/t/original/i/D3269888986232792883329078219626/ZARA_FS_-2-1.png', alt:'Zara Sunflower D', pos:[955, 2580, 1005, 649], natural:true},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/K3269888986325026603697625977706/ZARA_BOX_2_FS_low_-2-1.png', alt:'Zara Sunflower E', pos:[1275, 1664, 589, 709], natural:true},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/B3269888986306579859623916426090/ZARA_BOX_1_FS_low-copia-1-1.png', alt:'Zara Sunflower G', pos:[1160, 3428, 648, 825], natural:true}
+            {type:'image', src:'https://freight.cargo.site/t/original/i/K3269888986325026603697625977706/ZARA_BOX_2_FS_low_-2-1.png', alt:'Zara Sunflower E', pos:[1310, 1664, 589, 709], natural:true},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/B3269888986306579859623916426090/ZARA_BOX_1_FS_low-copia-1-1.png', alt:'Zara Sunflower G', pos:[1330, 3428, 648, 825], natural:true}
           ]
         }),
         wildfleur: std('WILDFLEUR', 'https://freight.cargo.site/w/600/q/75/i/09b65e3f56decf7f53df30e2b44f149f8aa43714af96133d474494953ca2200d/FRAN_SOMOsZA_WILDFLEUR_2024-1-9-copia.jpg', 'Art direction / Campaign', 'Art direction / Campaign', '2024'),
