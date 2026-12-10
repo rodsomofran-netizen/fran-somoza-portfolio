@@ -1278,7 +1278,7 @@ html.device-blocked #deviceBlock { padding-top: 19.5vh; }
 /* V74 — static text blocks inside the gallery (same type as the sticky description) */
 #projectOverlay .project-gallery.is-free > .project-art.media-text:nth-child(n) { aspect-ratio: auto !important; height: auto !important; overflow: visible !important; background: transparent !important; }
 #projectOverlay .project-gallery.is-free > .project-art.media-text::before, #projectOverlay .project-gallery.is-free > .project-art.media-text::after { display: none !important; content: none !important; background: none !important; }
-.media-text p { margin: 0 0 2.48cqw; font-size: 2.06cqw; line-height: 2.48cqw; font-weight: 600; letter-spacing: .035em; color: #fff; }
+.media-text p { white-space: nowrap; margin: 0 0 2.48cqw; font-size: 2.06cqw; line-height: 2.48cqw; font-weight: 600; letter-spacing: .035em; color: #fff; }
 .media-text p:last-child { margin-bottom: 0; }
 /* V56b — pinned horizontal row */
 #projectOverlay .project-gallery.is-free > .project-art.media-hrow:nth-child(n) { overflow: visible !important; aspect-ratio: auto !important; height: var(--hr-wh, 60cqw) !important; top: var(--hr-wtop, 0px) !important; background: transparent !important; }
@@ -1685,16 +1685,17 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         }),
         sunflower: std('ZARA SUNFLOWER', 'https://freight.cargo.site/t/original/i/1c48ca838c4ef27c6d3fe1ab41d148f195946e106960ef1be584850325214882/M_VIZ_2324_FRAN_SOMOZA_BODEGON_1-1.png', 'Packaging Design / Rendering', '3D visualization / Still life', '2024', {
           cardText: ['Graphic Designer + 3D Artist', 'Personal project'],
+          lines: ['A personal project encompassing the entire','design process for a new Zara perfume. This','involved everything from the initial briefing and','concept development to the final 3D','visualization. The project included bottle design,','packaging design, labeling, and more.'],
           description: 'A personal project encompassing the entire design process for a new Zara perfume. This involved everything from the initial briefing and concept development to the final 3D visualization. The project included bottle design, packaging design, labeling, and more.',
           free: { x0: 31, y0: 1380, W: 1978, H: 2994 },
           gallery: [
             {type:'image', src:'https://freight.cargo.site/t/original/i/R3269888986288133115550206874474/M_VIZ_2324_FRAN_SOMOZA_BODEGON_2-1-2-1.png', alt:'Zara Sunflower A', pos:[110, 1408, 1032, 659], natural:true},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/O3269888986269686371476497322858/Perfume-Zara-Sunflower-en-piedra-beige-1.png', alt:'Zara Sunflower C', pos:[171, 2698, 668, 788], natural:true},
-            {type:'text', pos:[171, 2193, 668, 375]},
-            {type:'text', pos:[181, 3662, 660, 287]},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/R3270055383741097462958633079658/M_VIZ_2324_FRAN_SOMOZA_BODEGON_1-1-1-2.png', alt:'Zara Sunflower C', pos:[171, 2698, 668, 788], natural:true},
+            {type:'text', pos:[171, 2193, 668, 295]},
+            {type:'text', pos:[181, 3662, 660, 295]},
             {type:'image', src:'https://freight.cargo.site/t/original/i/D3269888986232792883329078219626/ZARA_FS_-2-1.png', alt:'Zara Sunflower D', pos:[955, 2580, 1005, 649], natural:true},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/R3270055383741097462958633079658/M_VIZ_2324_FRAN_SOMOZA_BODEGON_1-1-1-2.png', alt:'Zara Sunflower E', pos:[1275, 1664, 589, 709], natural:true},
-            {type:'image', src:'https://freight.cargo.site/t/original/i/C3270055280125736000932081652586/image-45.png', alt:'Zara Sunflower G', pos:[1160, 3428, 648, 825], natural:true}
+            {type:'image', src:'https://freight.cargo.site/t/original/i/K3269888986325026603697625977706/ZARA_BOX_2_FS_low_-2-1.png', alt:'Zara Sunflower E', pos:[1275, 1664, 589, 709], natural:true},
+            {type:'image', src:'https://freight.cargo.site/t/original/i/B3269888986306579859623916426090/ZARA_BOX_1_FS_low-copia-1-1.png', alt:'Zara Sunflower G', pos:[1160, 3428, 648, 825], natural:true}
           ]
         }),
         wildfleur: std('WILDFLEUR', 'https://freight.cargo.site/w/600/q/75/i/09b65e3f56decf7f53df30e2b44f149f8aa43714af96133d474494953ca2200d/FRAN_SOMOsZA_WILDFLEUR_2024-1-9-copia.jpg', 'Art direction / Campaign', 'Art direction / Campaign', '2024'),
@@ -1901,7 +1902,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
               if (item.shrink) st = st.replace('style="', 'data-shrink="' + item.shrink + '" style="');
               if (item.order != null) st = st.replace('style="', 'data-order="' + item.order + '" style="');
               if (item.type === 'text') {
-                return `<div class="project-art media-text"${st}><p>${(item.text || p.description).replace(/\n\s*\n/g, '</p><p>')}</p></div>`;
+                return `<div class="project-art media-text"${st}><p>${p.lines && !item.text ? p.lines.join('<br>') : (item.text || p.description).replace(/\n\s*\n/g, '</p><p>')}</p></div>`;
               }
               if (item.type === 'hrow') {
                 const f = p.free, tw = item.trackW / f.W * 100, rh = item.rowH / f.W * 100;
