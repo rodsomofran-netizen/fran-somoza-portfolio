@@ -1291,15 +1291,13 @@ html.device-blocked #deviceBlock { padding-top: 19.5vh; }
 .media-stage { -webkit-mask: none !important; mask: none !important; }
 .media-stage .st-img { position: absolute; left: 0; top: 0; overflow: hidden; will-change: transform; visibility: hidden; transition: transform 1.5s cubic-bezier(.16,.8,.22,1), visibility 0s linear 1.5s; }
 .media-stage .st-img.shown { visibility: visible; transition: transform 1.5s cubic-bezier(.16,.8,.22,1), visibility 0s; }
-.media-stage .tr-img, .media-stage .nl-col img { overflow: hidden; -webkit-mask: linear-gradient(#000 0 0) no-repeat 0 0 / 100% 0%; mask: linear-gradient(#000 0 0) no-repeat 0 0 / 100% 0%; transition: -webkit-mask-size 1.9s cubic-bezier(.45,0,.2,1), mask-size 1.9s cubic-bezier(.45,0,.2,1); }
+.media-stage .tr-img { overflow: hidden; -webkit-mask: linear-gradient(#000 0 0) no-repeat 0 0 / 100% 0%; mask: linear-gradient(#000 0 0) no-repeat 0 0 / 100% 0%; transition: -webkit-mask-size 1.9s cubic-bezier(.45,0,.2,1), mask-size 1.9s cubic-bezier(.45,0,.2,1); }
 .media-stage .tr-img { position: absolute; top: 0; }
-.media-stage .tr-img.on, .media-stage .nl-col.on img { -webkit-mask-size: 100% 101%; mask-size: 100% 101%; }
+.media-stage .tr-img.on { -webkit-mask-size: 100% 101%; mask-size: 100% 101%; }
 .media-stage .tr-img img { display: block; width: 100%; height: 100%; object-fit: cover; transform: translate3d(0, 16%, 0); transition: transform 2.2s cubic-bezier(.16,.8,.22,1); }
 .media-stage .tr-img.on img { transform: none; }
-.media-stage .nl-col { position: absolute; top: 0; will-change: transform; transition: transform .8s cubic-bezier(.22,.7,.2,1); }
-.media-stage .nl-rise { transform: translate3d(0, 9%, 0); transition: transform 2.2s cubic-bezier(.16,.8,.22,1); }
-.media-stage .nl-col.on .nl-rise { transform: none; }
-.media-stage .nl-col img { position: relative !important; inset: auto !important; display: block; width: 100% !important; height: auto !important; max-height: none !important; margin-bottom: 2cqw; }
+.media-stage .nl-col { position: absolute; top: 0; will-change: transform; }
+.media-stage .nl-col img { position: relative !important; inset: auto !important; display: block; width: 100% !important; height: auto !important; max-height: none !important; margin-bottom: 2cqw; -webkit-mask: none !important; mask: none !important; transition: none !important; }
 .media-stage .nl-col img:last-child { margin-bottom: 0; }
 /* V88 — header: "2027" comes in after "Fran Somoza" / "Get in touch" */
 html.is-intro .desk-name .subtle { opacity: 0; }
@@ -1662,7 +1660,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           cardText: ['Art Direction', 'Personal project'],
           lines: ['A personal project encompassing the entire','design process for a new Zara perfume. This','involved everything from the initial briefing and','concept development to the final 3D','visualization. The project included bottle design,','packaging design, labeling, and more.'],
           description: 'A personal project encompassing the entire design process for a new Zara perfume. This involved everything from the initial briefing and concept development to the final 3D visualization. The project included bottle design, packaging design, labeling, and more.',
-          free: { x0: 31, y0: 1380, W: 1978, H: 18210 },
+          free: { x0: 31, y0: 1380, W: 1978, H: 18410 },
           gallery: [
             { type: 'video', src: 'https://freight.cargo.site/t/original/i/I3277721581108093723861112673130/fs_suarez_v1-1080p-2.mp4', title: 'Suarez gold diamond', pos: [662, 1406, 1303, 730] },
             { type: 'text', lines: ['A personal project encompassing the entire design process for a new', 'Zara perfume. This involved everything from the initial briefing and', 'concept development to the final 3D visualization. The project', 'included bottle design, packaging design, labeling, and more.'], pos: [147, 2266, 1317, 187] },
@@ -1693,7 +1691,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
               { src: 'https://freight.cargo.site/t/original/i/V3279612622273690919445048415082/7.png', x: 1791, w: 377 },
               { src: 'https://freight.cargo.site/t/original/i/D3279612622255244175371338863466/6.png', x: 2204, w: 377 }
             ] },
-            { type: 'hrow', stage: 'trio', pos: [31, 13327, 1978, 670], rowH: 670, shift: 3350, trackW: 1978, y: 13327, imgs: [
+            { type: 'hrow', stage: 'trio', pos: [31, 13327, 1978, 670], rowH: 670, shift: 3550, trackW: 1978, y: 13327, imgs: [
               { src: 'https://freight.cargo.site/t/original/i/Q3279612622199903943150210208618/Group-184.png', x: 707, w: 377 },
               { src: 'https://freight.cargo.site/t/original/i/S3279612622218350687223919760234/Group-185.png', x: 1118, w: 377 },
               { src: 'https://freight.cargo.site/t/original/i/D3279612622236797431297629311850/Group-186.png', x: 1530, w: 377 },
@@ -1701,7 +1699,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
               { src: 'https://freight.cargo.site/t/original/i/E3279612622163010455002791105386/NL-5.png', nl: true, x: 141, w: 345 },
               { src: 'https://freight.cargo.site/t/original/i/W3279612622181457199076500657002/NL-6.png', nl: true, x: 141, w: 345 }
             ] },
-            { type: 'hrow', vertical: true, pos: [31, 17457, 1978, 613], rowH: 613, shift: 1400, trackW: 1978, y: 17457, panels: [
+            { type: 'hrow', vertical: true, pos: [31, 17657, 1978, 613], rowH: 613, shift: 1400, trackW: 1978, y: 17657, panels: [
               { src: 'https://freight.cargo.site/t/original/i/Q3279612622365924639813596173162/Group-1807.png', x: 492, w: 924, alt: 'Suarez site' },
               { src: 'https://freight.cargo.site/t/original/i/G3279612622384371383887305724778/Group-1808.png', x: 1516, w: 368, alt: 'Suarez site' }
             ] }
@@ -2276,12 +2274,10 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
                 el.style.transform = `translate3d(${(x * u).toFixed(1)}px,0,0)`; el.classList.toggle('shown', on); });
               const prev = w.previousElementSibling; if (prev) { prev.style.transition = 'opacity .9s ease'; prev.style.opacity = n >= 2 ? 0 : 1; }
             } else {
-              const tr = [...w.querySelectorAll('.tr-img:not(.nl-col)')], col = w.querySelector('.nl-col'), on = sp > 40;
+              const tr = [...w.querySelectorAll('.tr-img:not(.nl-col)')], col = w.querySelector('.nl-col'), on = (w.getBoundingClientRect().top - ov.top) < overlay.clientHeight * .8;
               tr.forEach((el, i) => { if (on === el.classList.contains('on')) return; const d = on ? (i * 480) + 'ms' : '0ms'; el.style.transitionDelay = d; el.firstElementChild.style.transitionDelay = d; el.classList.toggle('on', on); });
               if (col) {
-                if (on !== col.classList.contains('on')) { col.querySelectorAll('img,.nl-rise').forEach(g => { g.style.transitionDelay = on ? '1500ms' : '0ms'; }); col.classList.toggle('on', on); }
-                const imgs = col.querySelectorAll('img'), h1 = imgs[0] ? imgs[0].offsetHeight : 0, sH = col.firstElementChild.offsetHeight, T0 = 900, T1 = shiftPx / u - 150;
-                const y0 = (rowPx - h1) / 2, y1 = rowPx - sH, q = cl((sp - T0) / (T1 - T0));
+                const sH = col.firstElementChild.offsetHeight, y0 = overlay.clientHeight - parseFloat(getComputedStyle(w.querySelector('.hrow-stick')).top || 0) + 4, y1 = rowPx - sH, q = cl(sp / (shiftPx / u - 150));
                 col.style.transform = `translate3d(0,${(y0 + (y1 - y0) * q).toFixed(1)}px,0)`;
               }
             }
