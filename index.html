@@ -1681,8 +1681,8 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
             ] },
             { type: 'text', lines: ['A personal project encompassing the entire design process for a new', 'Zara perfume. This involved everything from the initial briefing and', 'concept development to the final 3D visualization. The project included', 'bottle design, packaging design, labeling, and more.'], pos: [215, 7350, 1358, 189] },
             { type: 'hrow', vertical: true, fixed: true, pos: [31, 7646, 1978, 777], rowH: 777, shift: 1400, trackW: 1978, y: 7646, panels: [
-              { src: 'https://freight.cargo.site/t/original/i/G3279612622421264872034724828010/SUAVELANDINGMOB.png', x: 193, w: 468, alt: 'Suarez mobile site' },
-              { src: 'https://freight.cargo.site/t/original/i/L3279612622439711616108434379626/zSUAVELANDINGDEKS.jpg', x: 872, w: 925, alt: 'Suarez desktop site' }
+              { src: 'https://freight.cargo.site/t/original/i/S3279786744171608924212246958954/SUAVELANDINGMOB.png', x: 193, w: 468, alt: 'Suarez mobile site' },
+              { src: 'https://freight.cargo.site/t/original/i/J3279786744153162180138537407338/SUAVELANDINGDEKS.png', x: 872, w: 925, alt: 'Suarez desktop site' }
             ] },
             { type: 'hrow', stage: 'stories', pos: [31, 9934, 1978, 670], rowH: 670, shift: 260, trackW: 1978, y: 9934, hshift: 0, beat: 330, imgs: [
               { src: 'https://freight.cargo.site/t/original/i/N3279612622310584407592467518314/36.png', x: 141, w: 377 },
@@ -1694,12 +1694,12 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
             ] },
             { type: 'text', lines: ['A personal project encompassing the entire', 'design process for a new Zara perfume. This', 'involved everything from the initial briefing and', 'concept development to the final 3D', 'visualization. The project included bottle', 'design, packaging design, labeling, and more.'], pos: [947, 10973, 899, 287] },
             { type: 'hrow', stage: 'trio', pos: [31, 11377, 1978, 670], rowH: 670, shift: 3550, trackW: 1978, y: 11377, imgs: [
-              { src: 'https://freight.cargo.site/t/original/i/Q3279612622199903943150210208618/Group-184.png', x: 707, w: 377 },
-              { src: 'https://freight.cargo.site/t/original/i/S3279612622218350687223919760234/Group-185.png', x: 1118, w: 377 },
+              { src: 'https://freight.cargo.site/t/original/i/F3279786744060928459769989649258/Group-184.png', x: 707, w: 377 },
+              { src: 'https://freight.cargo.site/t/original/i/H3279786744079375203843699200874/Group-1812.png', x: 1118, w: 377 },
               { src: 'https://freight.cargo.site/t/original/i/D3279612622236797431297629311850/Group-186.png', x: 1530, w: 377 },
-              { src: 'https://freight.cargo.site/t/original/i/T3279612622144563710929081553770/NL-1.png', nl: true, x: 141, w: 345 },
-              { src: 'https://freight.cargo.site/t/original/i/E3279612622163010455002791105386/NL-5.png', nl: true, x: 141, w: 345 },
-              { src: 'https://freight.cargo.site/t/original/i/W3279612622181457199076500657002/NL-6.png', nl: true, x: 141, w: 345 }
+              { src: 'https://freight.cargo.site/t/original/i/S3279786744097821947917408752490/NL-1.png', nl: true, x: 141, w: 345 },
+              { src: 'https://freight.cargo.site/t/original/i/K3279786744116268691991118304106/NL-5.png', nl: true, x: 141, w: 345 },
+              { src: 'https://freight.cargo.site/t/original/i/C3279786744134715436064827855722/NL-6.png', nl: true, x: 141, w: 345 }
             ] },
             { type: 'hrow', vertical: true, pos: [31, 15707, 1978, 613], rowH: 613, shift: 1400, trackW: 1978, y: 15707, panels: [
               { src: 'https://freight.cargo.site/t/original/i/Q3279612622365924639813596173162/Group-1807.png', x: 492, w: 924, alt: 'Suarez site' },
@@ -2279,13 +2279,13 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
               if (!w.__init) { w.__init = 1; w.__p = 0; w.__t = 0;
                 const K = 420, FREE = X.filter((x, i) => S[i] === 0).length;
                 const loop = ts => { const dt = Math.min(50, ts - (w.__ts || ts)); w.__ts = ts; const d = w.__t - w.__p;
-                  if (Math.abs(d) < 2e-3) { w.__p = w.__t; w.__draw(); w.__ts = 0; w.__raf = 0; if (w.__p >= N - 1e-3 || w.__t <= 1) overlay._lockY = null; return; }
+                  if (Math.abs(d) < 2e-3) { w.__p = w.__t; w.__draw(); w.__ts = 0; w.__raf = 0; if (w.__p >= N - 1e-3 || w.__t <= 1) overlay._lockY = null; if (Math.abs(w.__t - FREE) < 1e-3) w.__hold = performance.now() + 500; return; }
                   if (w.__t <= FREE + 1e-6) w.__p += Math.sign(d) * Math.min(Math.abs(d), dt / 700); else w.__p += d * (1 - Math.exp(-dt / 95)); w.__draw(); w.__raf = requestAnimationFrame(loop); };
                 w.__kick = () => { if (!w.__raf) { w.__ts = 0; w.__raf = requestAnimationFrame(loop); } };
                 w.__acc = 0;
                 const move = dpx => { if (overlay._toTop || w.__t < 1) return false;
                   if (dpx > 0) { if (w.__t >= N) return false;
-                    if (w.__t >= FREE - 1e-6) { w.__t = Math.min(N, w.__t + dpx / K); w.__kick(); return true; }
+                    if (w.__t >= FREE - 1e-6) { if (performance.now() < (w.__hold || 0) || Math.abs(w.__p - w.__t) > 2e-3 && w.__t <= FREE + 1e-6) return true; w.__t = Math.min(N, w.__t + dpx / K); w.__kick(); return true; }
                     w.__acc = Math.max(0, w.__acc) + dpx; const nw = performance.now(); if (w.__acc < 30 || nw - (w.__lt || 0) < 350 || w.__t - w.__p >= 1.6) return true;
                     w.__acc = 0; w.__lt = nw; w.__t = Math.min(FREE, Math.floor(w.__t + 1e-6) + 1); w.__kick(); return true; }
                   if (!(w.__pz && w.__t > 1)) return false;
