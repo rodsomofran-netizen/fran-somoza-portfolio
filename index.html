@@ -1288,6 +1288,8 @@ html.device-blocked #deviceBlock { padding-top: 19.5vh; }
 #projectOverlay.pin-end #projectBody { padding-bottom: 0 !important; margin-bottom: 0 !important; }
 .media-hrow .hrow-stick { position: sticky; top: var(--hr-top, 8cqw); width: 100%; }
 .media-hrow .hrow-track { position: absolute; left: 0; top: 0; transform: translate3d(var(--hx, 0px), 0, 0); will-change: transform; }
+.media-vrow .vf { position: absolute; top: 0; height: 100%; overflow: hidden; border-radius: 1.05cqw; }
+.media-vrow .hrow-track .vf img { position: static; display: block; width: 100%; height: auto; object-fit: initial; will-change: transform; }
 .media-hrow .hrow-track img, .media-hrow .hrow-track video { position: absolute; top: 0; height: 100%; object-fit: cover; display: block; }
 /* V52 — cards a bit larger and centred in the window; more air between the two lines under the rule */
 #projectsWindow { --cardw: min(29.6cqw, calc((93.5vh - 280px) * .79)); }
@@ -1644,7 +1646,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           cardText: ['Art Direction', 'Personal project'],
           lines: ['A personal project encompassing the entire','design process for a new Zara perfume. This','involved everything from the initial briefing and','concept development to the final 3D','visualization. The project included bottle design,','packaging design, labeling, and more.'],
           description: 'A personal project encompassing the entire design process for a new Zara perfume. This involved everything from the initial briefing and concept development to the final 3D visualization. The project included bottle design, packaging design, labeling, and more.',
-          free: { x0: 31, y0: 1380, W: 1978, H: 9275 },
+          free: { x0: 31, y0: 1380, W: 1978, H: 10040 },
           gallery: [
             { type: 'video', src: 'https://freight.cargo.site/t/original/i/I3277721581108093723861112673130/fs_suarez_v1-1080p-2.mp4', title: 'Suarez gold diamond', pos: [662, 1406, 1303, 730] },
             { type: 'text', lines: ['A personal project encompassing the entire design process for a new', 'Zara perfume. This involved everything from the initial briefing and', 'concept development to the final 3D visualization. The project', 'included bottle design, packaging design, labeling, and more.'], pos: [147, 2266, 1317, 187] },
@@ -1656,16 +1658,18 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
             { type: 'text', lines: ['A personal project encompassing the', 'entire design process for a new Zara', 'perfume. This involved everything from', 'the initial briefing and concept', 'development to the final 3D visualization.', 'The project included bottle design,', 'packaging design, labeling, and more.'], pos: [1094, 4423, 786, 335] },
             { type: 'image', src: 'https://freight.cargo.site/t/original/i/W3278309930418017771680938152810/7d64bb201154579.66871539c7a8d-1-1.png', alt: 'Suarez rose cards', natural: true, pos: [1062, 4915, 648, 806] },
             { type: 'text', lines: ['A personal project', 'encompassing the entire', 'design process for a new', 'Zara perfume. This', 'involved everything from', 'the initial briefing and', 'concept development to', 'the final 3D visualization.', 'The project included bottle', 'design, packaging design,', 'labeling, and more.'], pos: [241, 5025, 516, 533] },
-            { type: 'hrow', pos: [31, 6110, 1978, 792], rowH: 792, shift: 597, trackW: 2575, y: 6110, panels: [
+            { type: 'hrow', pos: [31, 5851, 1978, 792], rowH: 792, shift: 597, trackW: 2575, y: 5851, panels: [
               { src: 'https://freight.cargo.site/t/original/i/D3278311075628783355717321577322/suarez_bag_4_FS---copia.png', x: 165, w: 632, alt: 'Suarez packaging' },
               { src: 'https://freight.cargo.site/t/original/i/B3278311075610336611643612025706/suarez_bag_2_FS---copia.png', x: 1012, w: 632, alt: 'Suarez packaging' },
               { src: 'https://freight.cargo.site/t/original/i/N3278311075591889867569902474090/suarez_bag_3_FS---copia.png', x: 1857, w: 632, alt: 'Suarez packaging' }
             ] },
-            { type: 'text', lines: ['A personal project encompassing the entire design process for a new', 'Zara perfume. This involved everything from the initial briefing and', 'concept development to the final 3D visualization. The project included', 'bottle design, packaging design, labeling, and more.'], pos: [215, 7719, 1358, 189] },
-            { type: 'image', src: 'https://freight.cargo.site/t/original/i/S3278300338387800603819741107050/Frame-168.png', alt: 'Suarez mobile site', natural: true, pos: [198, 8066, 520, 864] },
-            { type: 'image', src: 'https://freight.cargo.site/t/original/i/P3278300338406247347893450658666/Frame-167.png', alt: 'Suarez desktop site', natural: true, pos: [851, 8066, 1028, 864] },
-            { type: 'text', lines: ['A personal project encompassing the entire', 'design process for a new Zara perfume. This', 'involved everything from the initial briefing and', 'concept development to the final 3D', 'visualization. The project included bottle', 'design, packaging design, labeling, and more.'], pos: [947, 9124, 899, 287] },
-            { type: 'image', src: 'https://freight.cargo.site/t/original/i/K3278317026695995487008349311850/CUIDADOS-1.png', alt: 'Suarez jewelry workshop', natural: true, pos: [981, 9679, 536, 855] }
+            { type: 'text', lines: ['A personal project encompassing the entire design process for a new', 'Zara perfume. This involved everything from the initial briefing and', 'concept development to the final 3D visualization. The project included', 'bottle design, packaging design, labeling, and more.'], pos: [215, 7350, 1358, 189] },
+            { type: 'hrow', vertical: true, pos: [31, 7646, 1978, 864], rowH: 864, shift: 1400, trackW: 1978, y: 7646, panels: [
+              { src: 'https://freight.cargo.site/t/original/i/M3279500124177768103238393484138/Group-85.png', x: 167, w: 520, alt: 'Suarez mobile site' },
+              { src: 'https://freight.cargo.site/t/original/i/C3279500124196214847312103035754/Group-84.png', x: 820, w: 1028, alt: 'Suarez desktop site' }
+            ] },
+            { type: 'text', lines: ['A personal project encompassing the entire', 'design process for a new Zara perfume. This', 'involved everything from the initial briefing and', 'concept development to the final 3D', 'visualization. The project included bottle', 'design, packaging design, labeling, and more.'], pos: [947, 10020, 899, 287] },
+            { type: 'image', src: 'https://freight.cargo.site/t/original/i/K3278317026695995487008349311850/CUIDADOS-1.png', alt: 'Suarez jewelry workshop', natural: true, pos: [981, 10444, 536, 855] }
           ]
         }),
         native: {
@@ -1935,6 +1939,10 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
               if (item.order != null) st = st.replace('style="', 'data-order="' + item.order + '" style="');
               if (item.type === 'text') {
                 return `<div class="project-art media-text"${st}><p>${item.lines ? item.lines.join('<br>') : p.lines && !item.text ? p.lines.join('<br>') : (item.text || p.description).replace(/\n\s*\n/g, '</p><p>')}</p></div>`;
+              }
+              if (item.type === 'hrow' && item.vertical) {
+                const f = p.free, rh = item.rowH / f.W * 100;
+                return `<div class="project-art media-hrow media-vrow"${st} data-v="1" data-shift="${item.shift / f.W * 100}" data-rowh="${rh}" data-y="${(item.y - f.y0) / f.W}" data-endpin="0"><div class="hrow-stick" style="height:${rh}cqw"><div class="hrow-track" style="width:100%;height:${rh}cqw">${item.panels.map(pn => `<div class="vf" style="left:${(pn.x / item.trackW * 100).toFixed(3)}%;width:${(pn.w / item.trackW * 100).toFixed(3)}%"><img src="${pn.src}" alt="${pn.alt}" decoding="async" onload="window.__hrs && window.__hrs()"></div>`).join('')}</div></div></div>`;
               }
               if (item.type === 'hrow') {
                 const f = p.free, tw = item.trackW / f.W * 100, rh = item.rowH / f.W * 100;
@@ -2214,10 +2222,17 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           if (w.dataset.endpin === '1') { const f = gal.style.aspectRatio.split('/'); gal.style.aspectRatio = gw + ' / ' + (wTop + wh); }
           stick.style.setProperty('--hr-top', top + 'px');
           const prog = Math.max(0, Math.min(1, (ov.top + top - w.getBoundingClientRect().top) / shiftPx));
+          if (w.dataset.v === '1') {
+            const fr = [...w.querySelectorAll('.vf')], ims = fr.map(x => x.firstElementChild);
+            if (!w.__sw && ims.length === 2 && ims.every(i => i.complete && i.naturalWidth)) {   // the narrower, taller screenshot is the mobile one (left frame)
+              w.__sw = 1; if (ims[0].naturalHeight / ims[0].naturalWidth < ims[1].naturalHeight / ims[1].naturalWidth) { const t0 = ims[0].src; ims[0].src = ims[1].src; ims[1].src = t0; }
+            }
+            fr.forEach(x => { const im = x.firstElementChild, dd = Math.max(0, im.offsetHeight - x.clientHeight); im.style.transform = `translate3d(0,${(-prog * dd).toFixed(1)}px,0)`; });
+          } else
           track.style.setProperty('--hx', (-prog * shiftPx).toFixed(1) + 'px');
         });
       };
-      overlay._hrowStep = hrowStep;
+      overlay._hrowStep = hrowStep; window.__hrs = hrowStep;
       overlay.addEventListener('scroll', () => requestAnimationFrame(hrowStep), { passive: true });
       addEventListener('resize', hrowStep);
       overlay.addEventListener('scroll', updateDesc, { passive: true });
