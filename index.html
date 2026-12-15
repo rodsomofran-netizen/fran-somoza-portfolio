@@ -1289,8 +1289,7 @@ html.device-blocked #deviceBlock { padding-top: 19.5vh; }
 .media-hrow .hrow-stick { position: sticky; top: var(--hr-top, 8cqw); width: 100%; }
 .media-hrow .hrow-track { position: absolute; left: 0; top: 0; transform: translate3d(var(--hx, 0px), 0, 0); will-change: transform; }
 .media-stage { -webkit-mask: none !important; mask: none !important; }
-.media-stage .st-img { position: absolute; left: 0; top: 0; overflow: hidden; will-change: transform; visibility: hidden; transition: transform 1.5s cubic-bezier(.25,.1,.15,1), visibility 0s linear 1.5s; }
-.media-stage .st-img.shown { visibility: visible; transition: transform 1.5s cubic-bezier(.25,.1,.15,1), visibility 0s; }
+.media-stage .st-img { position: absolute; left: 0; top: 0; overflow: hidden; will-change: transform; visibility: hidden; }
 .media-stage .tr-img { overflow: hidden; -webkit-mask: linear-gradient(#000 0 0) no-repeat 0 0 / 100% 0%; mask: linear-gradient(#000 0 0) no-repeat 0 0 / 100% 0%; transition: -webkit-mask-size 1.3s cubic-bezier(.4,0,.15,1), mask-size 1.3s cubic-bezier(.4,0,.15,1); }
 .media-stage .tr-img { position: absolute; top: 0; }
 .media-stage .tr-img.on { -webkit-mask-size: 100% 101%; mask-size: 100% 101%; }
@@ -2268,27 +2267,30 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           if (w.dataset.stage) {
             const u = gw / 1978, sp = prog * shiftPx / u, cl = v => Math.max(0, Math.min(1, v)), ez = v => 1 - Math.pow(1 - v, 3);
             if (w.dataset.stage === 'stories') {
-              const im = [...w.querySelectorAll('.st-img')], SW = im.length ? im[0].offsetWidth / u : 377, DUR = 1500;
+              const im = [...w.querySelectorAll('.st-img')], SW = im.length ? im[0].offsetWidth / u : 377, N = im.length;
               const X = im.map(e => +e.dataset.x), lim = 1978 - 86, wtop = w.getBoundingClientRect().top - ov.top, vis = wtop < overlay.clientHeight * .9;
-              if (!w.__init) { w.__init = 1; w.__n = 0; w.__busy = 0; w.__done = false;
-                const adv = () => { if (w.__done || w.__n >= im.length || w.__n < 1) return; const now = performance.now();
-                  if (now < w.__busy) { w.__pend = true; return; }
-                  w.__n++; w.__busy = now + DUR; hrowStep();
-                  setTimeout(() => { if (w.__n >= im.length) { w.__done = true; overlay._lockY = null; hrowStep(); } else if (w.__pend) { w.__pend = false; adv(); } }, DUR + 40); };
-                w.__adv = adv; let last = overlay.scrollTop;
+              const S = X.map(x => Math.max(0, x + SW - lim)), ez = x => { x = Math.max(0, Math.min(1, x)); return .5 * (1 - Math.pow(1 - x, 3)) + .5 * x * x * (3 - 2 * x); };
+              w.__draw = () => { const p = w.__p || 0, uu = gal.getBoundingClientRect().width / 1978; let sh = 0;
+                im.forEach((el, i) => { sh += (S[i] - (i ? S[i - 1] : 0)) * ez(p - i); });
+                im.forEach((el, i) => { const e = ez(p - i), x = X[i] - sh + (1 - e) * (2100 - X[i] + S[i]);
+                  el.style.transform = `translate3d(${(x * uu).toFixed(1)}px,0,0)`; el.style.visibility = e > 0 ? 'visible' : 'hidden'; }); };
+              if (!w.__init) { w.__init = 1; w.__p = 0; w.__t = 0;
+                const loop = ts => { const dt = Math.min(50, ts - (w.__ts || ts)); w.__ts = ts; const d = w.__t - w.__p;
+                  if (Math.abs(d) < 1e-3) { w.__p = w.__t; w.__draw(); w.__ts = 0; w.__raf = 0; if (w.__p >= N) { overlay._lockY = null; } return; }
+                  w.__p += Math.sign(d) * Math.min(Math.abs(d), dt / 1050); w.__draw(); w.__raf = requestAnimationFrame(loop); };
+                w.__kick = () => { if (!w.__raf) { w.__ts = 0; w.__raf = requestAnimationFrame(loop); } };
+                const adv = () => { const nw = performance.now(); if (nw - (w.__lt || 0) < 350) return; if (w.__t < 1 || w.__t >= N) return; w.__lt = nw; if (w.__t - w.__p >= 1.6) return; w.__t++; w.__kick(); };
+                let last = overlay.scrollTop, acc = 0;
                 const stop = e => { if (overlay._lockY != null) { e.preventDefault(); e.stopPropagation(); } };
-                overlay.addEventListener('wheel', e => { stop(e); if (e.deltaY > 0) adv(); }, { passive: false, capture: true });
-                overlay.addEventListener('touchmove', e => { stop(e); adv(); }, { passive: false, capture: true });
-                window.addEventListener('keydown', e => { if (/^(ArrowDown|PageDown| |End)$/.test(e.key)) { if (overlay._lockY != null) { e.preventDefault(); e.stopImmediatePropagation(); } adv(); } }, true);
-                overlay.addEventListener('scroll', () => { if (overlay._lockY != null) { if (Math.abs(overlay.scrollTop - overlay._lockY) > 1) overlay.scrollTop = overlay._lockY; } else if (overlay.scrollTop > last + 1) adv(); last = overlay.scrollTop; });
+                overlay.addEventListener('wheel', e => { w.__li = performance.now(); stop(e); if (e.deltaY > 0) { acc += e.deltaY; if (acc > 30) { acc = 0; adv(); } } }, { passive: false, capture: true });
+                overlay.addEventListener('touchmove', e => { w.__li = performance.now(); stop(e); acc += 12; if (acc > 30) { acc = 0; adv(); } }, { passive: false, capture: true });
+                window.addEventListener('keydown', e => { if (/^(ArrowDown|PageDown| |End)$/.test(e.key)) { w.__li = performance.now(); if (overlay._lockY != null) { e.preventDefault(); e.stopImmediatePropagation(); } adv(); } }, true);
+                overlay.addEventListener('scroll', () => { if (overlay._lockY != null) { if (Math.abs(overlay.scrollTop - overlay._lockY) > 1) overlay.scrollTop = overlay._lockY; } else if (overlay.scrollTop > last + 1 && performance.now() - (w.__li || 0) > 900) { acc += overlay.scrollTop - last; if (acc > 30) { acc = 0; adv(); } } last = overlay.scrollTop; });
               }
-              if (!w.__done && wtop <= top + 2 && prog < 1 && overlay._lockY == null) { overlay._lockY = overlay.scrollTop + (wtop - top); overlay.scrollTop = overlay._lockY; }
-              if (wtop > overlay.clientHeight) { w.__done = false; w.__n = 0; w.__pend = false; if (overlay._lockY != null) overlay._lockY = null; }
-              if (vis && w.__n < 1) w.__n = 1;
-              const n = w.__done ? im.length : w.__n;
-              const sh = n ? Math.max(0, X[n - 1] + SW - lim) : 0;
-              im.forEach((el, i) => { const on = i < n, x = on ? X[i] - sh : 2100;
-                el.style.transform = `translate3d(${(x * u).toFixed(1)}px,0,0)`; el.classList.toggle('shown', on); });
+              if (vis && w.__t < 1) { w.__t = 1; w.__kick(); }
+              if (w.__t < N && wtop <= top + 2 && prog < 1 && overlay._lockY == null) { overlay._lockY = overlay.scrollTop + (wtop - top); overlay.scrollTop = overlay._lockY; }
+              if (wtop > overlay.clientHeight && w.__t > 0) { w.__t = 0; if (overlay._lockY != null) overlay._lockY = null; w.__kick(); }
+              w.__draw();
             } else {
               const tr = [...w.querySelectorAll('.tr-img:not(.nl-col)')], col = w.querySelector('.nl-col'), on = (w.getBoundingClientRect().top - ov.top) < overlay.clientHeight * .8;
               const nl0 = col ? [...col.querySelectorAll('img')] : [], lim = ov.top + overlay.clientHeight + 320;
