@@ -1288,7 +1288,7 @@ html.device-blocked #deviceBlock { padding-top: 19.5vh; }
 #projectOverlay.pin-end #projectBody { padding-bottom: 0 !important; margin-bottom: 0 !important; }
 .media-hrow .hrow-stick { position: sticky; top: var(--hr-top, 8cqw); width: 100%; }
 .media-hrow .hrow-track { position: absolute; left: 0; top: 0; transform: translate3d(var(--hx, 0px), 0, 0); will-change: transform; }
-.media-hrow .hrow-track img { position: absolute; top: 0; height: 100%; object-fit: cover; display: block; }
+.media-hrow .hrow-track img, .media-hrow .hrow-track video { position: absolute; top: 0; height: 100%; object-fit: cover; display: block; }
 /* V52 — cards a bit larger and centred in the window; more air between the two lines under the rule */
 #projectsWindow { --cardw: min(29.6cqw, calc((93.5vh - 280px) * .79)); }
 #projectsWindow .portfolio { justify-content: center; padding-top: 4.4cqw; }
@@ -1640,6 +1640,35 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         ]
       }, extra);
       const projects = {
+        suarez: std('SUAREZ', 'https://freight.cargo.site/t/original/i/F3267223559254930378748406092650/Tarjetas-superpuestas-con-rosas-acuareladas.png', 'Branding / Motion graphics', 'Art direction', '2024', {
+          cardText: ['Art Direction', 'Personal project'],
+          pageImage: 'https://freight.cargo.site/t/original/i/D3278311075628783355717321577322/suarez_bag_4_FS---copia.png',
+          lines: ['A personal project encompassing the entire','design process for a new Zara perfume. This','involved everything from the initial briefing and','concept development to the final 3D','visualization. The project included bottle design,','packaging design, labeling, and more.'],
+          description: 'A personal project encompassing the entire design process for a new Zara perfume. This involved everything from the initial briefing and concept development to the final 3D visualization. The project included bottle design, packaging design, labeling, and more.',
+          free: { x0: 31, y0: 1380, W: 1978, H: 8799 },
+          gallery: [
+            { type: 'video', src: 'https://freight.cargo.site/t/original/i/I3277721581108093723861112673130/fs_suarez_v1-1080p-2.mp4', title: 'Suarez gold diamond', pos: [690, 1406, 1133, 635] },
+            { type: 'text', lines: ['A personal project encompassing the entire design process for a new', 'Zara perfume. This involved everything from the initial briefing and', 'concept development to the final 3D visualization. The project', 'included bottle design, packaging design, labeling, and more.'], pos: [147, 2266, 1317, 187] },
+            { type: 'video', src: 'https://freight.cargo.site/t/original/i/P3279381089312062071388737459050/Recurso-3_1_7_2_3.mp4', title: 'Suarez phone 1', pos: [224, 2689, 305, 620] },
+            { type: 'video', src: 'https://freight.cargo.site/t/original/i/S3279381089330508815462447010666/Recurso-3_1_7_2_2.mp4', title: 'Suarez phone 2', pos: [714, 2689, 305, 620] },
+            { type: 'video', src: 'https://freight.cargo.site/t/original/i/I3279381089348955559536156562282/Recurso-3_1_7_2_1.mp4', title: 'Suarez phone 3', pos: [1204, 2689, 305, 620] },
+            { type: 'image', src: 'https://freight.cargo.site/t/original/i/K3278309930399571027607228601194/KolorMxxarc-White-Paper-Texture-copia-3.png', alt: 'Suarez portrait drawing', natural: true, pos: [202, 3671, 684, 968] },
+            { type: 'image', src: 'https://freight.cargo.site/t/original/i/I3278309208264880774099411489642/KolorMarc-Wsshite-Paper-Texture-copia-2.png', alt: 'Suarez pattern card', natural: true, pos: [1239, 3626, 481, 614] },
+            { type: 'text', lines: ['A personal project encompassing the', 'entire design process for a new Zara', 'perfume. This involved everything from', 'the initial briefing and concept', 'development to the final 3D visualization.', 'The project included bottle design,', 'packaging design, labeling, and more.'], pos: [1094, 4423, 786, 335] },
+            { type: 'image', src: 'https://freight.cargo.site/t/original/i/W3278309930418017771680938152810/7d64bb201154579.66871539c7a8d-1-1.png', alt: 'Suarez rose cards', natural: true, pos: [1062, 5115, 648, 806] },
+            { type: 'text', lines: ['A personal project', 'encompassing the entire', 'design process for a new', 'Zara perfume. This', 'involved everything from', 'the initial briefing and', 'concept development to', 'the final 3D visualization.', 'The project included bottle', 'design, packaging design,', 'labeling, and more.'], pos: [241, 5225, 516, 533] },
+            { type: 'hrow', pos: [31, 6310, 1978, 792], rowH: 792, shift: 597, trackW: 2575, y: 6310, panels: [
+              { src: 'https://freight.cargo.site/t/original/i/G3279405387068208056430773228394/Adobe-Express---Recurso-3_1_7_2_4_4.mp4', video: true, x: 165, w: 632, alt: 'Suarez packaging' },
+              { src: 'https://freight.cargo.site/t/original/i/B3278311075610336611643612025706/suarez_bag_2_FS---copia.png', x: 1012, w: 632, alt: 'Suarez packaging' },
+              { src: 'https://freight.cargo.site/t/original/i/N3278311075591889867569902474090/suarez_bag_3_FS---copia.png', x: 1857, w: 632, alt: 'Suarez packaging' }
+            ] },
+            { type: 'text', lines: ['A personal project encompassing the entire design process for a new', 'Zara perfume. This involved everything from the initial briefing and', 'concept development to the final 3D visualization. The project included', 'bottle design, packaging design, labeling, and more.'], pos: [215, 7243, 1358, 189] },
+            { type: 'image', src: 'https://freight.cargo.site/t/original/i/S3278300338387800603819741107050/Frame-168.png', alt: 'Suarez mobile site', natural: true, pos: [250, 7677, 416, 691] },
+            { type: 'image', src: 'https://freight.cargo.site/t/original/i/P3278300338406247347893450658666/Frame-167.png', alt: 'Suarez desktop site', natural: true, pos: [954, 7677, 823, 691] },
+            { type: 'text', lines: ['A personal project encompassing the', 'entire design process for a new Zara perfume.', 'This involved everything from the initial', 'briefing and concept development to the final 3D', 'visualization. The project included bottle', 'design, packaging design, labeling, and more.'], pos: [947, 8648, 899, 287] },
+            { type: 'image', src: 'https://freight.cargo.site/t/original/i/K3278317026695995487008349311850/CUIDADOS-1.png', alt: 'Suarez jewelry workshop', natural: true, pos: [981, 9203, 536, 855] }
+          ]
+        }),
         native: {
           title:'NATIVE', category:'Brand identity / Graphic design / Motion graphics', year:'2020', art:'art-native',
           heroVideo:'https://freight.cargo.site/t/original/i/C3256801438762314336949830784586/native_fs_v1-1080p.mp4', keepVideoFromCard:true, free:{x0:31,y0:1380,W:1978,H:6888},
@@ -1710,35 +1739,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         hay: std('HAY CANDLES', 'https://freight.cargo.site/w/900/q/75/i/c150df167dbb754408c1543343eac544055f433e377171e95bab7eddb595acc6/HAY.png', '3D visualization / Product', '3D visualization / Product', '2024'),
         jacquemus: std('JACQUEMUS LE BISOU', 'https://freight.cargo.site/w/900/q/75/i/6ef596e47b4bdb7a3ede7b2e05afd890593fd8b20faf47d5aa0d708f3e364f0a/M_VIZ_2324_FRAN_SOMOZA_PRODUCTO_5.png', '3D visualization / Product', '3D visualization / Product', '2024'),
         acne: std('ACNE STUDIOS MUNICH', 'https://freight.cargo.site/w/900/q/75/i/f328b9d3350892378e16227acf17f5c7142da8f9a3b49c2601abf3d10263eee7/FRAN_SOMOZA_THE_ROOKIES_ARCHVIZ_DESIGN_4554-copiaw.jpg', 'Archviz / 3D visualization', 'Archviz / 3D visualization', '2024'),
-        suarez: std('SUAREZ', 'https://freight.cargo.site/t/original/i/F3267223559254930378748406092650/Tarjetas-superpuestas-con-rosas-acuareladas.png', 'Branding / Motion graphics', 'Art direction', '2024', {
-          cardText: ['Art Direction', 'Personal project'],
-          pageVideo: 'https://freight.cargo.site/t/original/i/I3277721581108093723861112673130/fs_suarez_v1-1080p-2.mp4',
-          lines: ['A personal project encompassing the entire','design process for a new Zara perfume. This','involved everything from the initial briefing and','concept development to the final 3D','visualization. The project included bottle design,','packaging design, labeling, and more.'],
-          description: 'A personal project encompassing the entire design process for a new Zara perfume. This involved everything from the initial briefing and concept development to the final 3D visualization. The project included bottle design, packaging design, labeling, and more.',
-          free: { x0: 31, y0: 1380, W: 1978, H: 9760 },
-          gallery: [
-            { type: 'video', src: 'https://freight.cargo.site/t/original/i/A3278296959313221181704076088170/Recurso-3_1_7_1.mp4', title: 'Suarez gold diamond', pos: [548,1327, 1417, 793] },
-            { type: 'text', lines: ['A personal project encompassing the entire design process for a new', 'Zara perfume. This involved everything from the initial briefing and', 'concept development to the final 3D visualization. The project', 'included bottle design, packaging design, labeling, and more.'], pos: [147,2266, 1317, 187] },
-            { type: 'video', src: 'https://freight.cargo.site/t/original/i/R3278293958618256199518733816682/Recurso-3_1_2.mp4', title: 'Suarez phone 1', pos: [185,2612, 381, 775] },
-            { type: 'video', src: 'https://freight.cargo.site/t/original/i/V3278293958636702943592443368298/Recurso-3_1_1.mp4', title: 'Suarez phone 2', pos: [676,2612, 381, 775] },
-            { type: 'video', src: 'https://freight.cargo.site/t/original/i/I3278293958655149687666152919914/Recurso-3_1_5.mp4', title: 'Suarez phone 3', pos: [1166,2612, 381, 775] },
-            { type: 'image', src: 'https://freight.cargo.site/t/original/i/K3278309930399571027607228601194/KolorMxxarc-White-Paper-Texture-copia-3.png', alt: 'Suarez portrait drawing', natural: true, pos: [117,3550, 854, 1210] },
-            { type: 'image', src: 'https://freight.cargo.site/t/original/i/I3278309208264880774099411489642/KolorMarc-Wsshite-Paper-Texture-copia-2.png', alt: 'Suarez pattern card', natural: true, pos: [1179,3550, 601, 768] },
-            { type: 'text', lines: ['A personal project encompassing the', 'entire design process for a new Zara', 'perfume. This involved everything from', 'the initial briefing and concept', 'development to the final 3D visualization.', 'The project included bottle design,', 'packaging design, labeling, and more.'], pos: [1094,4423, 786, 335] },
-            { type: 'image', src: 'https://freight.cargo.site/t/original/i/W3278309930418017771680938152810/7d64bb201154579.66871539c7a8d-1-1.png', alt: 'Suarez rose cards', natural: true, pos: [981,5014, 810, 1008] },
-            { type: 'text', lines: ['A personal project', 'encompassing the entire', 'design process for a new', 'Zara perfume. This', 'involved everything from', 'the initial briefing and', 'concept development to', 'the final 3D visualization.', 'The project included bottle', 'design, packaging design,', 'labeling, and more.'], pos: [241,5225, 516, 533] },
-            { type: 'hrow', pos: [31,6211, 1978, 989], rowH: 989, shift: 676, trackW: 2654, y: 6211, panels: [
-              { src: 'https://freight.cargo.site/t/original/i/D3278311075628783355717321577322/suarez_bag_4_FS---copia.png', x: 86, w: 790, alt: 'Suarez packaging bag' },
-              { src: 'https://freight.cargo.site/t/original/i/B3278311075610336611643612025706/suarez_bag_2_FS---copia.png', x: 933, w: 790, alt: 'Suarez packaging bag' },
-              { src: 'https://freight.cargo.site/t/original/i/N3278311075591889867569902474090/suarez_bag_3_FS---copia.png', x: 1778, w: 790, alt: 'Suarez packaging bag' }
-            ] },
-            { type: 'text', lines: ['A personal project encompassing the entire design process for a new', 'Zara perfume. This involved everything from the initial briefing and', 'concept development to the final 3D visualization. The project included', 'bottle design, packaging design, labeling, and more.'], pos: [215,8097, 1358, 189] },
-            { type: 'image', src: 'https://freight.cargo.site/t/original/i/P3278300338406247347893450658666/Frame-167.png', alt: 'Suarez mobile site', natural: true, pos: [198,8444, 520, 864] },
-            { type: 'image', src: 'https://freight.cargo.site/t/original/i/S3278300338387800603819741107050/Frame-168.png', alt: 'Suarez desktop site', natural: true, pos: [851,8444, 1028, 864] },
-            { type: 'text', lines: ['A personal project encompassing the', 'entire design process for a new Zara perfume.', 'This involved everything from the initial', 'briefing and concept development to the final 3D', 'visualization. The project included bottle', 'design, packaging design, labeling, and more.'], pos: [947,9502, 899, 287] },
-            { type: 'image', src: 'https://freight.cargo.site/t/original/i/K3278317026695995487008349311850/CUIDADOS-1.png', alt: 'Suarez jewelry workshop', natural: true, pos: [914,9950, 670, 1069] }
-          ]
-        }),      };
+      };
       Object.values(projects).forEach(p => { if (!p.displayTitle) p.displayTitle = p.title.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase()); });   // 'ACNE STUDIOS MUNICH' -> 'Acne Studios Munich'
       const visibleIds = Object.keys(projects).filter(id => !projects[id].hidden);
       const pad2 = n => String(n).padStart(2, '0');
@@ -1918,7 +1919,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
               </div>
               ${p.free ? '' : `<p class="project-description text-curtain"><span>${p.description}</span></p>`}
             </div>${p.free ? '</div>' : ''}
-            <div class="project-hero"><div class="project-art ${p.art} ${(p.heroVideo || p.pageVideo) ? 'art-with-video' : 'art-with-photo'}">${(p.heroVideo || p.pageVideo) && !p.keepVideoFromCard ? `<video class="art-video" src="${p.heroVideo || p.pageVideo}" autoplay muted loop playsinline preload="metadata" aria-label="${p.title} project video"></video>` : (!(p.heroVideo || p.pageVideo) ? `<img class="art-photo landscape-photo" src="${p.heroSrc || ''}" alt="${p.title} project image" loading="lazy">` : '')}</div></div>
+            <div class="project-hero"><div class="project-art ${p.art} ${(p.heroVideo || p.pageVideo) ? 'art-with-video' : 'art-with-photo'}">${(p.heroVideo || p.pageVideo) && !p.keepVideoFromCard ? `<video class="art-video" src="${p.heroVideo || p.pageVideo}" autoplay muted loop playsinline preload="metadata" aria-label="${p.title} project video"></video>` : (!(p.heroVideo || p.pageVideo) ? `<img class="art-photo landscape-photo" src="${p.pageImage || p.heroSrc || ''}" alt="${p.title} project image" loading="lazy">` : '')}</div></div>
             ${p.free ? `<p class="project-desc">${p.lines ? p.lines.map(l => `<span class="dl"><span>${l}</span></span>`).join('') : `<span class="dl-src">${p.description}</span>`}</p>` : ''}
           </div>
           <div class="project-gallery${p.free ? ' is-free' : ''}"${p.free ? ` style="aspect-ratio:${p.free.W} / ${p.free.H - 0}"` : ''}>
@@ -1938,7 +1939,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
               }
               if (item.type === 'hrow') {
                 const f = p.free, tw = item.trackW / f.W * 100, rh = item.rowH / f.W * 100;
-                return `<div class="project-art media-hrow"${st} data-shift="${item.shift / f.W * 100}" data-rowh="${rh}" data-y="${(item.y - f.y0) / f.W}" data-endpin="${f.endPin ? 1 : 0}"><div class="hrow-stick" style="height:${rh}cqw"><div class="hrow-track" style="width:${tw}cqw;height:${rh}cqw">${item.panels.map(pn => `<img src="${pn.src}" alt="${pn.alt}" style="left:${(pn.x / item.trackW * 100).toFixed(3)}%;width:${(pn.w / item.trackW * 100).toFixed(3)}%" loading="lazy">`).join('')}</div></div></div>`;
+                return `<div class="project-art media-hrow"${st} data-shift="${item.shift / f.W * 100}" data-rowh="${rh}" data-y="${(item.y - f.y0) / f.W}" data-endpin="${f.endPin ? 1 : 0}"><div class="hrow-stick" style="height:${rh}cqw"><div class="hrow-track" style="width:${tw}cqw;height:${rh}cqw">${item.panels.map(pn => (pn.video ? `<video src="${pn.src}" style="left:${(pn.x / item.trackW * 100).toFixed(3)}%;width:${(pn.w / item.trackW * 100).toFixed(3)}%" autoplay muted loop playsinline preload="auto"></video>` : `<img src="${pn.src}" alt="${pn.alt}" style="left:${(pn.x / item.trackW * 100).toFixed(3)}%;width:${(pn.w / item.trackW * 100).toFixed(3)}%" loading="lazy">`)).join('')}</div></div></div>`;
               }
               if (item.type === 'slides') return `<div class="project-art media-art media-image media-slides"${st}>${item.srcs.map((u, n) => `<img src="${u}" alt="${item.alt}"${n ? ' loading="lazy"' : ''} class="${n ? '' : 'on'}">`).join('')}</div>`;
               if (item.type === 'vimeo') return `<div class="project-art media-art media-vimeo"${st}><iframe src="${item.src}" title="${item.title}" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
