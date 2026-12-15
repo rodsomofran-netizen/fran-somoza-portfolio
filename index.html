@@ -1316,6 +1316,11 @@ html.device-blocked #deviceBlock { padding-top: 19.5vh; }
 .project-header .project-header-name { text-transform: uppercase; font-weight: 500; letter-spacing: -.01em; font-size: 13.5px; }
 .project-header .back-button, .project-header #overlayIndex { font-weight: 500; }
 /* V48 — Selected work rises a bit more gently (About / CV keep their own timing) */
+
+/* V81 — inside a project: the black window rises (and the site header fades) while scrolling down, drops back on scroll up */
+#projectsWindow.is-open.proj-up { transform: translateY(-4.5vh); bottom: -4.5vh; transition: transform .75s cubic-bezier(.23,.77,.24,1), visibility 0s; }
+#projectsWindow.is-open.proj-ret { transition: transform .75s cubic-bezier(.23,.77,.24,1), bottom 0s linear .75s, visibility 0s; }
+html.proj-up .desk-top { opacity: 0 !important; pointer-events: none; transition: opacity .35s ease !important; }
 #projectsWindow { transition: transform 1.35s cubic-bezier(.23,.77,.24,1), visibility 0s linear 1.35s; }
 #projectsWindow.is-open { transition: transform 1.35s cubic-bezier(.23,.77,.24,1), visibility 0s; }
 /* V47 — the project cards come in one after another once the window is on its way up */
@@ -1855,7 +1860,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         const w = openWin;
         if (!w || windowBusy()) return;
         openWin = null; clearTimeout(settleTimer);
-        w.classList.remove('is-open', 'is-settled'); clearTimeout(w.__rvT); w.__rvT = setTimeout(() => w.classList.remove('rv-done'), 1400);   // content stays until the window has left
+        w.classList.remove('is-open', 'is-settled', 'proj-up', 'proj-ret'); document.documentElement.classList.remove('proj-up'); clearTimeout(w.__rvT); w.__rvT = setTimeout(() => w.classList.remove('rv-done'), 1400);   // content stays until the window has left
         rootEl.classList.remove('window-open');
         settleTimer = setTimeout(() => { if (!openWin) w.setAttribute('inert', ''); }, 1500);
       }
@@ -2462,7 +2467,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           if (revealObserver) { revealObserver.disconnect(); revealObserver = null; }
           body.replaceChildren();
           nativeVideoReturnCard = null;
-          overlay.classList.remove('is-returning', 'is-open', 'native-project-active', 'free-layout');
+          overlay.classList.remove('is-returning', 'is-open', 'native-project-active', 'free-layout'); overlay._setProjUp && overlay._setProjUp(false);
           overlay.setAttribute('aria-hidden', 'true');
           document.body.classList.remove('project-active');
           activeId = null;
@@ -2565,6 +2570,22 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
       overlay.addEventListener('scroll', () => {
         if (overlay.scrollTop > 24) overlay.classList.add('has-scrolled');
         else overlay.classList.remove('has-scrolled');
+      }, { passive: true });
+      // the window rises as soon as the page starts going down and comes back after a short scroll up
+      let lastSt = 0, upAcc = 0, projUp = false, retT = 0;
+      const setProjUp = on => {
+        if (on === projUp) return; projUp = on;
+        clearTimeout(retT);
+        windowEl.classList.toggle('proj-up', on); document.documentElement.classList.toggle('proj-up', on);
+        if (!on) { windowEl.classList.add('proj-ret'); retT = setTimeout(() => windowEl.classList.remove('proj-ret'), 900); }
+      };
+      overlay._setProjUp = setProjUp;
+      overlay.addEventListener('scroll', () => {
+        if (!overlay.classList.contains('is-open')) return;
+        const st = overlay.scrollTop, d = st - lastSt; lastSt = st;
+        if (st <= 24) { upAcc = 0; setProjUp(false); return; }
+        if (d > 0) { upAcc = 0; if (st > 24) setProjUp(true); }
+        else if (d < 0) { upAcc += -d; if (upAcc > 60) setProjUp(false); }
       }, { passive: true });
 
       rail.querySelectorAll('.project-card').forEach(card => {
