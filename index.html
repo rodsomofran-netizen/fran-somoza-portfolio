@@ -1289,11 +1289,13 @@ html.device-blocked #deviceBlock { padding-top: 19.5vh; }
 .media-hrow .hrow-stick { position: sticky; top: var(--hr-top, 8cqw); width: 100%; }
 .media-hrow .hrow-track { position: absolute; left: 0; top: 0; transform: translate3d(var(--hx, 0px), 0, 0); will-change: transform; }
 .media-stage { -webkit-mask: none !important; mask: none !important; }
-.media-stage .st-img, .media-stage .tr-img { position: absolute; top: 0; overflow: hidden; will-change: transform; }
+.media-stage .st-img { position: absolute; left: 0; top: 0; overflow: hidden; will-change: transform; visibility: hidden; }
+.media-stage .tr-img { position: absolute; top: 0; overflow: hidden; -webkit-mask: linear-gradient(#000 0 0) no-repeat 0 0 / 100% 0%; mask: linear-gradient(#000 0 0) no-repeat 0 0 / 100% 0%; transition: -webkit-mask-size 1.45s cubic-bezier(.65,0,.35,1), mask-size 1.45s cubic-bezier(.65,0,.35,1); }
+.media-stage .tr-img.on { -webkit-mask-size: 100% 101%; mask-size: 100% 101%; }
 .media-stage .st-img img, .media-stage .tr-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.media-stage .tr-img { opacity: 0; }
-.media-stage .nl-img { position: absolute; top: 50%; opacity: 0; transform: translate3d(0, -50%, 0); will-change: transform, opacity; }
-.media-stage .nl-img img { position: relative !important; inset: auto !important; display: block; width: 100% !important; height: auto !important; max-height: none !important; }
+.media-stage .nl-col { overflow: visible; will-change: transform; }
+.media-stage .nl-col img { position: relative !important; inset: auto !important; display: block; width: 100% !important; height: auto !important; max-height: none !important; object-fit: fill; margin-bottom: 2cqw; }
+.media-stage .nl-col img:last-child { margin-bottom: 0; }
 /* V88 — header: "2027" comes in after "Fran Somoza" / "Get in touch" */
 html.is-intro .desk-name .subtle { opacity: 0; }
 .desk-name .subtle { transition: opacity .9s ease .25s; }
@@ -1655,7 +1657,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           cardText: ['Art Direction', 'Personal project'],
           lines: ['A personal project encompassing the entire','design process for a new Zara perfume. This','involved everything from the initial briefing and','concept development to the final 3D','visualization. The project included bottle design,','packaging design, labeling, and more.'],
           description: 'A personal project encompassing the entire design process for a new Zara perfume. This involved everything from the initial briefing and concept development to the final 3D visualization. The project included bottle design, packaging design, labeling, and more.',
-          free: { x0: 31, y0: 1380, W: 1978, H: 17239 },
+          free: { x0: 31, y0: 1380, W: 1978, H: 18466 },
           gallery: [
             { type: 'video', src: 'https://freight.cargo.site/t/original/i/I3277721581108093723861112673130/fs_suarez_v1-1080p-2.mp4', title: 'Suarez gold diamond', pos: [662, 1406, 1303, 730] },
             { type: 'text', lines: ['A personal project encompassing the entire design process for a new', 'Zara perfume. This involved everything from the initial briefing and', 'concept development to the final 3D visualization. The project', 'included bottle design, packaging design, labeling, and more.'], pos: [147, 2266, 1317, 187] },
@@ -1678,7 +1680,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
               { src: 'https://freight.cargo.site/t/original/i/L3279612622439711616108434379626/zSUAVELANDINGDEKS.jpg', x: 872, w: 925, alt: 'Suarez desktop site' }
             ] },
             { type: 'text', lines: ['A personal project encompassing the entire', 'design process for a new Zara perfume. This', 'involved everything from the initial briefing and', 'concept development to the final 3D', 'visualization. The project included bottle', 'design, packaging design, labeling, and more.'], pos: [947, 9934, 899, 287] },
-            { type: 'hrow', stage: 'stories', pos: [31, 10338, 1978, 670], rowH: 670, shift: 1989, trackW: 1978, y: 10338, hshift: 689, beat: 260, imgs: [
+            { type: 'hrow', stage: 'stories', pos: [31, 10034, 1978, 670], rowH: 670, shift: 2770, trackW: 1978, y: 10034, hshift: 0, beat: 420, imgs: [
               { src: 'https://freight.cargo.site/t/original/i/N3279612622310584407592467518314/36.png', x: 141, w: 377 },
               { src: 'https://freight.cargo.site/t/original/i/D3279612622329031151666177069930/37.png', x: 554, w: 377 },
               { src: 'https://freight.cargo.site/t/original/i/Q3279612622292137663518757966698/10.png', x: 966, w: 377 },
@@ -1686,7 +1688,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
               { src: 'https://freight.cargo.site/t/original/i/V3279612622273690919445048415082/7.png', x: 1791, w: 377 },
               { src: 'https://freight.cargo.site/t/original/i/D3279612622255244175371338863466/6.png', x: 2204, w: 377 }
             ] },
-            { type: 'hrow', stage: 'trio', pos: [31, 13106, 1978, 670], rowH: 670, shift: 2600, trackW: 1978, y: 13106, imgs: [
+            { type: 'hrow', stage: 'trio', pos: [31, 13583, 1978, 670], rowH: 670, shift: 3350, trackW: 1978, y: 13583, imgs: [
               { src: 'https://freight.cargo.site/t/original/i/Q3279612622199903943150210208618/Group-184.png', x: 707, w: 377 },
               { src: 'https://freight.cargo.site/t/original/i/S3279612622218350687223919760234/Group-185.png', x: 1118, w: 377 },
               { src: 'https://freight.cargo.site/t/original/i/D3279612622236797431297629311850/Group-186.png', x: 1530, w: 377 },
@@ -1694,7 +1696,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
               { src: 'https://freight.cargo.site/t/original/i/E3279612622163010455002791105386/NL-5.png', nl: true, x: 141, w: 431 },
               { src: 'https://freight.cargo.site/t/original/i/W3279612622181457199076500657002/NL-6.png', nl: true, x: 141, w: 431 }
             ] },
-            { type: 'hrow', vertical: true, pos: [31, 16486, 1978, 613], rowH: 613, shift: 1400, trackW: 1978, y: 16486, panels: [
+            { type: 'hrow', vertical: true, pos: [31, 17713, 1978, 613], rowH: 613, shift: 1400, trackW: 1978, y: 17713, panels: [
               { src: 'https://freight.cargo.site/t/original/i/Q3279612622365924639813596173162/Group-1807.png', x: 492, w: 924, alt: 'Suarez site' },
               { src: 'https://freight.cargo.site/t/original/i/G3279612622384371383887305724778/Group-1808.png', x: 1516, w: 368, alt: 'Suarez site' }
             ] }
@@ -1970,11 +1972,12 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
               }
               if (item.type === 'hrow' && item.stage) {
                 const f = p.free, rh = item.rowH / f.W * 100, pc = v => (v / item.trackW * 100).toFixed(3);
-                const inner = item.imgs.map(im => item.stage === 'stories'
-                  ? `<div class="st-img" style="left:${pc(im.x)}%;width:${pc(im.w)}%;height:${rh}cqw"><img src="${im.src}" alt="" decoding="async"></div>`
-                  : im.nl ? `<div class="nl-img" style="left:${pc(im.x)}%;width:${pc(im.w)}%"><img src="${im.src}" alt="" decoding="async" onload="window.__hrs && window.__hrs()"></div>`
-                          : `<div class="tr-img" style="left:${pc(im.x)}%;width:${pc(im.w)}%;height:${rh}cqw"><img src="${im.src}" alt="" decoding="async"></div>`).join('');
-                return `<div class="project-art media-hrow media-stage"${st} data-stage="${item.stage}" data-beat="${item.beat || 0}" data-hshift="${item.hshift || 0}" data-shift="${item.shift / f.W * 100}" data-rowh="${rh}" data-y="${(item.y - f.y0) / f.W}" data-endpin="0"><div class="hrow-stick" style="height:${rh}cqw"><div class="hrow-track" style="width:100%;height:${rh}cqw">${inner}</div></div></div>`;
+                const nls = item.imgs.filter(im => im.nl), nx = nls.length ? nls[0] : null;
+                const inner = item.stage === 'stories'
+                  ? item.imgs.map(im => `<div class="st-img" data-x="${im.x}" style="width:${pc(im.w)}%;height:${rh}cqw"><img src="${im.src}" alt="" decoding="async"></div>`).join('')
+                  : item.imgs.filter(im => !im.nl).map(im => `<div class="tr-img" style="left:${pc(im.x)}%;width:${pc(im.w)}%;height:${rh}cqw"><img src="${im.src}" alt="" decoding="async"></div>`).join('')
+                    + `<div class="nl-col tr-img" style="left:${pc(nx.x)}%;width:${pc(nx.w)}%;height:auto">${nls.map(im => `<img src="${im.src}" alt="" decoding="async" onload="window.__hrs && window.__hrs()">`).join('')}</div>`;
+                return `<div class="project-art media-hrow media-stage"${st} data-stage="${item.stage}" data-beat="${item.beat || 0}" data-shift="${item.shift / f.W * 100}" data-rowh="${rh}" data-y="${(item.y - f.y0) / f.W}" data-endpin="0"><div class="hrow-stick" style="height:${rh}cqw"><div class="hrow-track" style="width:100%;height:${rh}cqw">${inner}</div></div></div>`;
               }
               if (item.type === 'hrow' && item.vertical) {
                 const f = p.free, rh = item.rowH / f.W * 100;
@@ -2261,16 +2264,22 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           if (w.dataset.stage) {
             const u = gw / 1978, sp = prog * shiftPx / u, cl = v => Math.max(0, Math.min(1, v)), ez = v => 1 - Math.pow(1 - v, 3);
             if (w.dataset.stage === 'stories') {
-              const im = [...w.querySelectorAll('.st-img')], beat = +w.dataset.beat, hs = +w.dataset.hshift;
-              im.forEach((el, i) => { const q = i < 5 ? ez(cl((sp - i * beat) / (beat * .9))) : 1;
-                el.style.opacity = q > 0 ? 1 : 0; el.style.clipPath = q >= 1 ? 'none' : `inset(0 ${((1 - q) * 100).toFixed(1)}% 0 0)`; el.style.transform = q >= 1 ? 'none' : `translate3d(${(-(1 - q) * 70 * u).toFixed(1)}px,0,0)`; });
-              track.style.setProperty('--hx', (-cl((sp - 5 * beat) / hs) * hs * u).toFixed(1) + 'px');
+              const im = [...w.querySelectorAll('.st-img')], B = +w.dataset.beat, SW = im.length ? im[0].offsetWidth / u : 377;
+              const X = im.map((e, i) => +e.dataset.x), lim = 1978 - 86;
+              const S = X.map(x => Math.max(0, x + SW - lim)), E = im.map((e, i) => ez(cl((sp - i * B) / (B * .95))));
+              let sh = 0; S.forEach((s, i) => { sh += (s - (i ? S[i - 1] : 0)) * E[i]; });
+              im.forEach((el, i) => { const x = X[i] - sh + (1 - E[i]) * (1978 - X[i] + S[i]);
+                el.style.transform = `translate3d(${(x * u).toFixed(1)}px,0,0)`; el.style.visibility = E[i] > 0 ? 'visible' : 'hidden'; });
+              const prev = w.previousElementSibling; if (prev) prev.style.opacity = (1 - cl(sp / (B * .7))).toFixed(3);
             } else {
-              const tr = [...w.querySelectorAll('.tr-img')], nl = [...w.querySelectorAll('.nl-img')], T = [750, 1250, 1750];
-              tr.forEach((el, i) => { const q = ez(cl((sp - i * 250) / 220)); el.style.opacity = q; el.style.transform = `translate3d(${((1 - q) * 90 * u).toFixed(1)}px,0,0)`; });
-              nl.forEach((el, k) => { const en = ez(cl((sp - T[k]) / 200)), ex = k < 2 ? ez(cl((sp - T[k + 1]) / 200)) : 0;
-                const dx = -(1 - en) * 70 * u - ex * 70 * u, up = k === 2 ? cl((sp - 2250) / 343) * Math.max(0, (el.offsetHeight - rowPx) / 2) : 0;
-                el.style.opacity = (en * (1 - ex)).toFixed(3); el.style.transform = `translate3d(${dx.toFixed(1)}px,calc(-50% - ${up.toFixed(1)}px),0)`; });
+              const tr = [...w.querySelectorAll('.tr-img:not(.nl-col)')], col = w.querySelector('.nl-col'), on = sp > 40;
+              tr.forEach((el, i) => { if (on === el.classList.contains('on')) return; el.style.transitionDelay = on ? (i * 480) + 'ms' : '0ms'; el.classList.toggle('on', on); });
+              if (col) {
+                if (on !== col.classList.contains('on')) { col.style.transitionDelay = on ? '1500ms' : '0ms'; col.classList.toggle('on', on); }
+                const imgs = col.querySelectorAll('img'), h1 = imgs[0] ? imgs[0].offsetHeight : 0, sH = col.offsetHeight, T0 = 900, T1 = shiftPx / u - 150;
+                const y0 = (rowPx - h1) / 2, y1 = rowPx - sH, q = cl((sp - T0) / (T1 - T0));
+                col.style.transform = `translate3d(0,${(y0 + (y1 - y0) * q).toFixed(1)}px,0)`;
+              }
             }
           } else
           if (w.dataset.v === '1') {
