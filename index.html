@@ -1289,19 +1289,19 @@ html.device-blocked #deviceBlock { padding-top: 19.5vh; }
 .media-hrow .hrow-stick { position: sticky; top: var(--hr-top, 8cqw); width: 100%; }
 .media-hrow .hrow-track { position: absolute; left: 0; top: 0; transform: translate3d(var(--hx, 0px), 0, 0); will-change: transform; }
 .media-stage { -webkit-mask: none !important; mask: none !important; }
-.media-stage .st-img { position: absolute; left: 0; top: 0; overflow: hidden; will-change: transform; visibility: hidden; transition: transform 1.5s cubic-bezier(.16,.8,.22,1), visibility 0s linear 1.5s; }
-.media-stage .st-img.shown { visibility: visible; transition: transform 1.5s cubic-bezier(.16,.8,.22,1), visibility 0s; }
-.media-stage .tr-img { overflow: hidden; -webkit-mask: linear-gradient(#000 0 0) no-repeat 0 0 / 100% 0%; mask: linear-gradient(#000 0 0) no-repeat 0 0 / 100% 0%; transition: -webkit-mask-size 1.9s cubic-bezier(.45,0,.2,1), mask-size 1.9s cubic-bezier(.45,0,.2,1); }
+.media-stage .st-img { position: absolute; left: 0; top: 0; overflow: hidden; will-change: transform; visibility: hidden; transition: transform 2.6s cubic-bezier(.3,.05,.12,1), visibility 0s linear 2.6s; }
+.media-stage .st-img.shown { visibility: visible; transition: transform 2.6s cubic-bezier(.3,.05,.12,1), visibility 0s; }
+.media-stage .tr-img { overflow: hidden; -webkit-mask: linear-gradient(#000 0 0) no-repeat 0 0 / 100% 0%; mask: linear-gradient(#000 0 0) no-repeat 0 0 / 100% 0%; transition: -webkit-mask-size 2.6s cubic-bezier(.4,0,.15,1), mask-size 2.6s cubic-bezier(.4,0,.15,1); }
 .media-stage .tr-img { position: absolute; top: 0; }
 .media-stage .tr-img.on { -webkit-mask-size: 100% 101%; mask-size: 100% 101%; }
-.media-stage .tr-img img { display: block; width: 100%; height: 100%; object-fit: cover; transform: translate3d(0, 16%, 0); transition: transform 2.2s cubic-bezier(.16,.8,.22,1); }
+.media-stage .tr-img img { display: block; width: 100%; height: 100%; object-fit: cover; transform: translate3d(0, 16%, 0); transition: transform 3s cubic-bezier(.25,.05,.12,1); }
 .media-stage .tr-img.on img { transform: none; }
 .media-stage .nl-col { position: absolute; top: 0; will-change: transform; }
 .media-stage .nl-col img { position: relative !important; inset: auto !important; display: block; width: 100% !important; height: auto !important; max-height: none !important; margin-bottom: 2cqw; -webkit-mask: none !important; mask: none !important; transition: none !important; }
 .media-stage .nl-col img:last-child { margin-bottom: 0; }
 /* V88 — header: "2027" comes in after "Fran Somoza" / "Get in touch" */
 html.is-intro:not(.intro-out) .desk-name .subtle { opacity: 0; transition: none; }
-html.is-intro.intro-out .desk-name .subtle { opacity: 1; transition: opacity .7s ease 2.1s; }
+html.is-intro.intro-out .desk-name .subtle { opacity: 1; transition: opacity .8s ease 2.5s; }
 .desk-name .subtle { transition: opacity .5s ease; }
 .media-vrow .vf { position: absolute; top: 0; height: 100%; overflow: hidden; border-radius: 1.25cqw; background: #fff; }
 .media-vrow .hrow-track .vf img { position: static; display: block; width: 100%; height: auto; object-fit: initial; will-change: transform; }
@@ -2269,13 +2269,15 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
             const u = gw / 1978, sp = prog * shiftPx / u, cl = v => Math.max(0, Math.min(1, v)), ez = v => 1 - Math.pow(1 - v, 3);
             if (w.dataset.stage === 'stories') {
               const im = [...w.querySelectorAll('.st-img')], B = +w.dataset.beat, SW = im.length ? im[0].offsetWidth / u : 377;
-              const X = im.map(e => +e.dataset.x), lim = 1978 - 86, n = Math.max(0, Math.min(im.length, Math.floor((sp - 40) / B) + 1));
+              const X = im.map(e => +e.dataset.x), lim = 1978 - 86, vis = (w.getBoundingClientRect().top - ov.top) < overlay.clientHeight * .8, n = Math.max(vis ? 1 : 0, Math.min(im.length, Math.floor((sp - 40) / B) + 1));
               const sh = n ? Math.max(0, X[n - 1] + SW - lim) : 0;
               im.forEach((el, i) => { const on = i < n, x = on ? X[i] - sh : 2100;
                 el.style.transform = `translate3d(${(x * u).toFixed(1)}px,0,0)`; el.classList.toggle('shown', on); });
             } else {
               const tr = [...w.querySelectorAll('.tr-img:not(.nl-col)')], col = w.querySelector('.nl-col'), on = (w.getBoundingClientRect().top - ov.top) < overlay.clientHeight * .8;
-              tr.forEach((el, i) => { if (on === el.classList.contains('on')) return; const d = on ? (i * 480) + 'ms' : '0ms'; el.style.transitionDelay = d; el.firstElementChild.style.transitionDelay = d; el.classList.toggle('on', on); });
+              const nl0 = col ? [...col.querySelectorAll('img')] : [], lim = ov.top + overlay.clientHeight * .9;
+              const conds = [on, on && nl0[1] && nl0[1].getBoundingClientRect().top < lim, on && nl0[2] && nl0[2].getBoundingClientRect().top < lim];
+              tr.forEach((el, i) => { const c = !!conds[i]; if (c === el.classList.contains('on')) return; el.classList.toggle('on', c); });
               if (col) {
                 const sH = col.firstElementChild.offsetHeight, y0 = overlay.clientHeight - parseFloat(getComputedStyle(w.querySelector('.hrow-stick')).top || 0) + 4, y1 = rowPx - sH, q = cl(sp / (shiftPx / u - 150));
                 col.style.transform = `translate3d(0,${(y0 + (y1 - y0) * q).toFixed(1)}px,0)`;
