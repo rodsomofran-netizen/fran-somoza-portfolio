@@ -1292,6 +1292,16 @@ html.device-blocked #deviceBlock { padding-top: 19.5vh; }
 .media-hrow .hrow-track { position: absolute; left: 0; top: 0; transform: translate3d(var(--hx, 0px), 0, 0); will-change: transform; }
 .media-stage { -webkit-mask: none !important; mask: none !important; }
 .media-video:has(video[src*='fs_suarez']), .media-video:has(video[src*='fs_suarez']) video { border-radius: 1.6cqw; overflow: hidden; }
+.media-round, .media-round video, .media-round img { border-radius: 1.6cqw; overflow: hidden; }
+.media-wf .wf-l { position: absolute; will-change: transform; }
+.media-wf .wf-l img, .media-wf .wf-l video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.media-wf .wf-r, .media-wf .wf-r img, .media-wf .wf-r video { border-radius: 1.6cqw; overflow: hidden; }
+.media-wf .wf-static { overflow: hidden; -webkit-mask: linear-gradient(#000 0 0) no-repeat 0 0 / 100% 0%; mask: linear-gradient(#000 0 0) no-repeat 0 0 / 100% 0%; transition: -webkit-mask-size 1.3s cubic-bezier(.4,0,.15,1), mask-size 1.3s cubic-bezier(.4,0,.15,1); }
+.media-wf .wf-static.on { -webkit-mask-size: 100% 101%; mask-size: 100% 101%; }
+.media-wf .wf-rise > img, .media-wf .wf-rise > video, .media-wf .wf-rise > p { transform: translate3d(0, 16%, 0); transition: transform 1.5s cubic-bezier(.25,.05,.12,1); }
+.media-wf .wf-rise.on > * { transform: none; }
+.media-wf .wf-t { width: max-content; height: auto !important; }
+.media-wf .wf-t p { white-space: nowrap; margin: 0; font-size: 2.06cqw; line-height: 2.48cqw; font-weight: 600; letter-spacing: .035em; color: #fff; }
 .media-stage .st-img { position: absolute; left: 0; top: 0; overflow: hidden; will-change: transform; visibility: hidden; }
 .media-stage .tr-img { overflow: hidden; -webkit-mask: linear-gradient(#000 0 0) no-repeat 0 0 / 100% 0%; mask: linear-gradient(#000 0 0) no-repeat 0 0 / 100% 0%; transition: -webkit-mask-size 1.3s cubic-bezier(.4,0,.15,1), mask-size 1.3s cubic-bezier(.4,0,.15,1); }
 .media-stage .tr-img { position: absolute; top: 0; }
@@ -1659,7 +1669,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         ]
       }, extra);
       const projects = {
-        suarez: std('SUAREZ', 'https://freight.cargo.site/t/original/i/D3278311075628783355717321577322/suarez_bag_4_FS---copia.png', 'Branding / Motion graphics', 'Art direction', '2024', {
+        suarez: std('SUAREZ', 'https://freight.cargo.site/t/original/i/D3278311075628783355717321577322/suarez_bag_4_FS---copia.png', 'Graphic design / 3D Rendering / Social media / Web / NLs / Illustration / Packaging', 'Art direction', '2024', {
           cardText: ['Graphic designer + 3D artist + Illustrator', 'In-house project'],
           lines: ['A personal project encompassing the entire','design process for a new Zara perfume. This','involved everything from the initial briefing and','concept development to the final 3D','visualization. The project included bottle design,','packaging design, labeling, and more.'],
           description: 'A personal project encompassing the entire design process for a new Zara perfume. This involved everything from the initial briefing and concept development to the final 3D visualization. The project included bottle design, packaging design, labeling, and more.',
@@ -1771,7 +1781,38 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
             ] }
           ]
         }),
-        wildfleur: std('WILDFLEUR', 'https://freight.cargo.site/w/600/q/75/i/09b65e3f56decf7f53df30e2b44f149f8aa43714af96133d474494953ca2200d/FRAN_SOMOsZA_WILDFLEUR_2024-1-9-copia.jpg', 'Art direction / Campaign', 'Art direction / Campaign', '2024'),
+        wildfleur: std('WILDFLEUR', 'https://freight.cargo.site/t/original/i/J3280967175803714984232729793386/FRAN_SOMOZA_WILDFLEUR_2024-1-9-1-2.png', 'Art direction / Campaign', 'Art direction / Campaign', '2024', {
+          lines: ['A personal project encompassing the entire','design process for a new Zara perfume. This','involved everything from the initial briefing and','concept development to the final 3D','visualization. The project included bottle design,','packaging design, labeling, and more.'],
+          description: 'A personal project encompassing the entire design process for a new Zara perfume. This involved everything from the initial briefing and concept development to the final 3D visualization. The project included bottle design, packaging design, labeling, and more.',
+          free: { x0: 31, y0: 1380, W: 1978, H: 16344 },
+          gallery: [
+            { type: 'video', src: 'https://freight.cargo.site/t/original/i/A3280952528664645345153427002218/XC15_ULTA_DRAFT-1.mp4', title: 'Wildfleur Ulta draft', pos: [145, 1399, 1319, 769], round: true },
+            { type: 'image', src: 'https://freight.cargo.site/t/original/i/Z3280950607196442395345402024810/moodboard_1.png', alt: 'Wildfleur moodboard 1', natural: true, pos: [280, 2396, 525, 653], gap: 420, order: 0 },
+            { type: 'image', src: 'https://freight.cargo.site/t/original/i/Z3280950607214889139419111576426/moodboard_2.png', alt: 'Wildfleur moodboard 2', natural: true, pos: [838, 2396, 523, 653], gap: 420, order: 1 },
+            { type: 'image', src: 'https://freight.cargo.site/t/original/i/E3280950607233335883492821128042/moodboard_3.png', alt: 'Wildfleur moodboard 3', natural: true, pos: [1391, 2396, 525, 655], gap: 420, order: 2 },
+            { type: 'video', src: 'https://freight.cargo.site/t/original/i/N3280945799735129113678026724202/Wildfleur_madera_v2_1080x1350_1.mp4', title: 'Wildfleur wood', pos: [167, 3279, 671, 840], round: true },
+            { type: 'text', lines: ['A personal project encompassing the', 'entire design process for a new Zara', 'perfume. This involved everything from', 'the initial briefing and concept', 'development to the final 3D visualization.', 'The project included bottle design,', 'packaging design, labeling, and more.'], pos: [1023, 3589, 790, 338] },
+            {'type': 'wf', 'kind': 'slide', 'pos': [31, 4421, 1978, 732], 'rowH': 732, 'shift': 120, 'y': 4421, 'layers': [{'t': 'img', 'x': 661.2, 'y': 0.0, 'w': 588.1, 'h': 732.4, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/K3280950607325569603861368886122/Frame-2086.png'}, {'t': 'img', 'x': 1295.5, 'y': 0.0, 'w': 588.1, 'h': 732.4, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/S3280950607307122859787659334506/Frame-2087.png'}, {'t': 'text', 'x': 97.1, 'y': 199.7, 'w': 519.7, 'h': 532.6, 'k': 'st', 'lines': ['A personal project', 'encompassing the entire', 'design process for a new', 'Zara perfume. This', 'involved everything from', 'the initial briefing and', 'concept development to', 'the final 3D visualization.', 'The project included bottle', 'design, packaging design,', 'labeling, and more.'], 'z': 2}], 'dir': 'rtl'},
+            {'type': 'wf', 'kind': 'scene', 'pos': [31, 5528, 1978, 938], 'rowH': 938, 'shift': 804, 'y': 5528, 'layers': [{'t': 'img', 'x': 152.6, 'y': 0.0, 'w': 856.3, 'h': 937.7, 'k': 'static', 'rise': true, 'z': 0, 'delay': 0, 'src': 'https://freight.cargo.site/t/original/i/P3280950607177995651271692473194/FRAN_SOMOZA_WILDFLEUR_2024-1-7-copia.jpg'}, {'t': 'img', 'x': 330.1, 'y': 90.6, 'w': 499.4, 'h': 643.6, 'k': 'drop', 'start': 0, 'dist': 740, 'z': 2, 'src': 'https://freight.cargo.site/t/original/i/V3280950607159548907197982921578/Group-358.png'}, {'t': 'text', 'x': 1217.9, 'y': 120.2, 'w': 519.7, 'h': 532.6, 'k': 'static', 'rise': true, 'z': 1, 'delay': 480, 'lines': ['A personal project', 'encompassing the entire', 'design process for a new', 'Zara perfume. This', 'involved everything from', 'the initial briefing and', 'concept development to', 'the final 3D visualization.', 'The project included bottle', 'design, packaging design,', 'labeling, and more.']}]},
+            { type: 'video', src: 'https://freight.cargo.site/t/original/i/F3280951964563211571115338584938/wf_slide_v1-1080p-1.mp4', title: 'Wildfleur slide 1', pos: [468, 7509, 453, 570], round: true, gap: 420, order: 0 },
+            { type: 'video', src: 'https://freight.cargo.site/t/original/i/Y3280951964581658315189048136554/wf_slide_v1-1080p.mp4', title: 'Wildfleur slide 2', pos: [946, 7509, 449, 568], round: true, gap: 420, order: 1 },
+            { type: 'video', src: 'https://freight.cargo.site/t/original/i/K3280951964600105059262757688170/wf_slide.mp4', title: 'Wildfleur slide 3', pos: [1419, 7509, 448, 566], round: true, gap: 420, order: 2 },
+            {'type': 'wf', 'kind': 'slide', 'pos': [31, 8315, 1978, 503], 'rowH': 503, 'shift': 120, 'y': 8315, 'layers': [{'t': 'img', 'x': 1130.9, 'y': 0.0, 'w': 504.0, 'h': 503.1, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/M3280950607288676115713949782890/Frame-71.png'}, {'t': 'img', 'x': 605.7, 'y': 0.0, 'w': 504.9, 'h': 503.1, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/S3280950607270229371640240231274/Frame-62.png'}, {'t': 'img', 'x': 80.5, 'y': 0.0, 'w': 501.2, 'h': 503.1, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/I3280950607251782627566530679658/Frame-73.png'}], 'dir': 'ltr'},
+            { type: 'video', src: 'https://freight.cargo.site/t/original/i/H3280963754504538377395901125482/LIQUID_4_2.mp4', title: 'Wildfleur liquid', pos: [1206, 9143, 612, 777] },
+            { type: 'text', lines: ['A personal project encompassing the', 'entire design process for a new Zara', 'perfume. This involved everything from', 'the initial briefing and concept', 'development to the final 3D visualization.', 'The project included bottle design,', 'packaging design, labeling, and more.'], pos: [187, 9352, 788, 337] },
+            {'type': 'wf', 'kind': 'scene', 'pos': [31, 10320, 1978, 590], 'rowH': 590, 'shift': 900, 'y': 10320, 'layers': [{'t': 'img', 'x': 104.5, 'y': 0.0, 'w': 471.6, 'h': 590.0, 'k': 'static', 'rise': true, 'z': 1, 'delay': 0, 'src': 'https://freight.cargo.site/t/original/i/R3280962983061701214862452544362/716571607.png'}, {'t': 'img', 'x': 616.8, 'y': 0.0, 'w': 473.5, 'h': 590.0, 'k': 'static', 'rise': true, 'z': 1, 'delay': 480, 'src': 'https://freight.cargo.site/t/original/i/V3280962983135488191157290750826/716571605.png'}, {'t': 'img', 'x': 1143.9, 'y': 0.0, 'w': 471.6, 'h': 590.0, 'k': 'static', 'rise': true, 'z': 1, 'delay': 960, 'src': 'https://freight.cargo.site/t/original/i/R3280962983153934935231000302442/716571606.png'}, {'t': 'img', 'x': 104.5, 'y': 0.0, 'w': 471.6, 'h': 590.0, 'k': 'static', 'z': 2, 'when': 140, 'delay': 0, 'src': 'https://freight.cargo.site/t/original/i/A3280962983080147958936162095978/1.png'}, {'t': 'img', 'x': 616.8, 'y': 0.0, 'w': 473.5, 'h': 590.0, 'k': 'static', 'z': 2, 'when': 140, 'delay': 480, 'src': 'https://freight.cargo.site/t/original/i/V3280962983135488191157290750826/716571605.png'}, {'t': 'img', 'x': 1143.9, 'y': 0.0, 'w': 471.6, 'h': 590.0, 'k': 'static', 'z': 2, 'when': 140, 'delay': 960, 'src': 'https://freight.cargo.site/t/original/i/P3280962983098594703009871647594/2.png'}]},
+            { type: 'video', src: 'https://freight.cargo.site/t/original/i/A3280962462328562758115519976298/Comp-1_23_2_1-copia.mp4', title: 'Wildfleur grid', pos: [1121, 12126, 608, 1056] },
+            { type: 'video', src: 'https://freight.cargo.site/t/original/i/G3280951964618551803336467239786/FEED_FLOWER_BLOOM.mp4', title: 'Wildfleur flower', pos: [335, 12784, 559, 695], round: true },
+            { type: 'video', src: 'https://freight.cargo.site/t/original/i/L3280948740017007254464587453290/Comp-1_23_2.mp4', title: 'Wildfleur folders', pos: [992, 13356, 560, 1008], round: true },
+            { type: 'video', src: 'https://freight.cargo.site/t/original/i/H3280951964544764827041629033322/ulta_flc_stories_3_v1-1080p.mp4', title: 'Wildfleur story 1', pos: [113, 14687, 350, 623], round: true, gap: 420, order: 0 },
+            { type: 'image', src: 'https://freight.cargo.site/t/original/i/R3280950607344016347935078437738/ULTA_FLC_STORIES_4.png', alt: 'Wildfleur story 2', natural: true, round: true, pos: [478, 14687, 353, 621], gap: 420, order: 1 },
+            { type: 'video', src: 'https://freight.cargo.site/t/original/i/N3280951964526318082967919481706/ULTA_FLC_STORIES_2.mp4', title: 'Wildfleur story 3', pos: [844, 14687, 351, 623], round: true, gap: 420, order: 2 },
+            { type: 'image', src: 'https://freight.cargo.site/t/original/i/N3280950607362463092008787989354/ULTA_FLC_STORIES_9.png', alt: 'Wildfleur story 4', natural: true, round: true, pos: [1204, 14687, 348, 620], gap: 420, order: 3 },
+            { type: 'image', src: 'https://freight.cargo.site/t/original/i/U3280950607380909836082497540970/ULTA_FLC_STORIES_8.png', alt: 'Wildfleur story 5', natural: true, round: true, pos: [1565, 14687, 357, 623], gap: 420, order: 4 },
+            { type: 'text', lines: ['A personal project encompassing the entire design process for a new', 'Zara perfume. This involved everything from the initial briefing and', 'concept development to the final 3D visualization. The project included', 'bottle design, packaging design, labeling, and more.'], pos: [108, 15566, 1361, 192] },
+            {'type': 'wf', 'kind': 'scene', 'pos': [31, 15993, 1978, 770], 'rowH': 770, 'shift': 840, 'y': 15993, 'layers': [{'t': 'img', 'x': 182.2, 'y': 5.5, 'w': 565.9, 'h': 765.7, 'k': 'static', 'rise': true, 'z': 2, 'delay': 0, 'src': 'https://freight.cargo.site/t/original/i/C3280949939424306927059633525610/axttulo-3.png'}, {'t': 'img', 'x': 825.8, 'y': 0.0, 'w': 564.1, 'h': 773.1, 'k': 'static', 'rise': true, 'z': 2, 'delay': 0, 'src': 'https://freight.cargo.site/t/original/i/F3280949939405860182985923973994/Sin-xsttulo-4.png'}, {'t': 'img', 'x': 184.0, 'y': 16.6, 'w': 556.2, 'h': 753.2, 'k': 'drop', 'start': 0, 'dist': 773, 'z': 1, 'src': 'https://freight.cargo.site/t/original/i/Y3280948855733432828844604740458/sCapa-2.png'}, {'t': 'img', 'x': 827.2, 'y': 16.6, 'w': 556.2, 'h': 753.2, 'k': 'drop', 'start': 0, 'dist': 773, 'z': 1, 'src': 'https://freight.cargo.site/t/original/i/G3280948855751879572918314292074/sCapga-3.png'}]}
+          ]
+        }),
         album: std('ALBUM', 'https://freight.cargo.site/w/984/q/94/i/0d90574a2fdc2a9f6978dde778d6f8e98e073b258666441d19f7299ee99701d2/ALBUM047.jpg', 'Art direction / Editorial', 'Art direction / Editorial', '2019'),
         nws: std('NWS', 'https://freight.cargo.site/w/900/q/75/i/67465e3a81a8a5609a7f723bdf2d2ee5614408e84be95543c401c0acc299b23e/nws-fs.jpg', 'Art direction / Branding', 'Art direction / Branding', '2025', { displayTitle: 'NWS' }),
         mossroom: std('MOSS ROOM', 'https://freight.cargo.site/t/original/i/1ff21c94daa5d2a099e8f85f659f62e69c68ce444041728c397d88121ac5d952/MOSS_ROOM_TICKETS.png', 'Visual identity / Graphic design', 'Visual identity / Graphic design', '2025'),
@@ -1966,7 +2007,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
               let st = '';
               if (item.pos && p.free) { const f = p.free, q = item.pos;
                 st = ` style="--l:${((q[0]-f.x0)/f.W*100).toFixed(3)}%;--t:${((q[1]-f.y0)/f.H*100).toFixed(3)}%;--w:${(q[2]/f.W*100).toFixed(3)}%;--ar:${q[2]} / ${q[3]}"`; }
-              const cls = (item.fit ? ' media-contain media-' + item.fit : '') + (item.letter != null ? ' media-letter' : '') + (item.natural ? ' media-natural' : '');
+              const cls = (item.fit ? ' media-contain media-' + item.fit : '') + (item.letter != null ? ' media-letter' : '') + (item.natural ? ' media-natural' : '') + (item.round ? ' media-round' : '');
               if (item.natural) st = st.replace('style="', 'data-slot="' + item.pos.join(',') + '" style="');
               if (item.letter != null) st = st.replace('style="', 'data-letter="' + item.letter + '" style="--rot:' + [-14, 11, -16, 13, -11, 15][item.letter % 6] + 'deg;');
               if (item.board != null) st = st.replace('style="', 'data-board="' + item.board + '" style="');
@@ -1975,6 +2016,17 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
               if (item.order != null) st = st.replace('style="', 'data-order="' + item.order + '" style="');
               if (item.type === 'text') {
                 return `<div class="project-art media-text"${st}><p>${item.lines ? item.lines.join('<br>') : p.lines && !item.text ? p.lines.join('<br>') : (item.text || p.description).replace(/\n\s*\n/g, '</p><p>')}</p></div>`;
+              }
+              if (item.type === 'wf') {
+                const f = p.free, rh = item.rowH / f.W * 100, W = f.W, pc = v => (v / W * 100).toFixed(3);
+                const inner = item.layers.map(l => {
+                  const box = `left:${pc(l.x)}%;top:${pc(l.y)}cqw;width:${pc(l.w)}%;height:${pc(l.h)}cqw`;
+                  const media = l.t === 'video' ? `<video src="${l.src}" autoplay muted loop playsinline preload="metadata"></video>` : l.t === 'img' ? `<img src="${l.src}" alt="" decoding="async">` : `<p>${l.lines.join('<br>')}</p>`;
+                  if (l.k === 'slide') return `<div class="st-img" data-x="${l.x}" style="top:${pc(l.y)}cqw;width:${pc(l.w)}%;height:${pc(l.h)}cqw"><img src="${l.src}" alt="" decoding="async"></div>`;
+                  const tx = l.t === 'text' ? ' wf-t' : '', stt = l.k === 'st' ? ' st-text' : '';
+                  return `<div class="wf-l wf-${l.k === 'st' ? 'static' : l.k}${tx}${stt}${l.rise || l.t === 'text' ? ' wf-rise' : ''}${l.round ? ' wf-r' : ''}" data-k="${l.k}" data-when="${l.when || 0}" data-delay="${l.delay || 0}" data-start="${l.start || 0}" data-dist="${l.dist || 1}" style="${l.t === 'text' ? `left:${pc(l.x)}%;top:${pc(l.y)}cqw` : box};z-index:${l.z == null ? 1 : l.z}">${media}</div>`;
+                }).join('');
+                return `<div class="project-art media-hrow media-stage media-wf"${st} data-stage="${item.kind === 'slide' ? 'wslide' : 'wscene'}" data-dir="${item.dir || 'rtl'}" data-beat="0" data-shift="${item.shift / f.W * 100}" data-rowh="${rh}" data-y="${(item.y - f.y0) / f.W}" data-endpin="0"><div class="hrow-stick" style="height:${rh}cqw"><div class="hrow-track" style="width:100%;height:${rh}cqw">${inner}</div></div></div>`;
               }
               if (item.type === 'hrow' && item.stage) {
                 const f = p.free, rh = item.rowH / f.W * 100, pc = v => (v / item.trackW * 100).toFixed(3);
@@ -2269,14 +2321,14 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           const prog = Math.max(0, Math.min(1, (ov.top + top - w.getBoundingClientRect().top) / shiftPx));
           if (w.dataset.stage) {
             const u = gw / 1978, sp = prog * shiftPx / u, cl = v => Math.max(0, Math.min(1, v)), ez = v => 1 - Math.pow(1 - v, 3);
-            if (w.dataset.stage === 'stories') {
+            if (w.dataset.stage === 'stories' || w.dataset.stage === 'wslide') {
               const im = [...w.querySelectorAll('.st-img')], SW = im.length ? im[0].offsetWidth / u : 377, N = im.length;
               const X = im.map(e => +e.dataset.x), lim = 1978 - 86, wtop = w.getBoundingClientRect().top - ov.top, vis = wtop < overlay.clientHeight * .9;
-              const S = X.map(x => Math.max(0, x + SW - lim)), ez = x => { x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - x, 2.9); };
+              const isW = w.dataset.stage === 'wslide', S = X.map(x => isW ? 0 : Math.max(0, x + SW - lim)), ez = x => { x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - x, 2.9); };
               w.__draw = () => { const p = w.__p || 0, uu = gal.getBoundingClientRect().width / 1978; let sh = 0;
                 im.forEach((el, i) => { sh += (S[i] - (i ? S[i - 1] : 0)) * Math.max(0, Math.min(1, p - i)); });
-                im.forEach((el, i) => { const e = ez(p - i), x = X[i] - sh + (1 - e) * (1990 - X[i] + S[i]);
-                  el.style.transform = `translate3d(${(x * uu).toFixed(1)}px,0,0)`; el.style.visibility = e > 0 ? 'visible' : 'hidden'; }); };
+                im.forEach((el, i) => { const e = ez(p - i), x = X[i] - sh + (1 - e) * (isW && w.dataset.dir === 'ltr' ? -(X[i] + el.offsetWidth / uu + 24) : 1990 - X[i] + S[i]);
+                  el.style.transform = `translate3d(${(x * uu).toFixed(1)}px,0,0)`; el.style.visibility = e > 0 ? 'visible' : 'hidden'; }); const tx = w.querySelector('.st-text'); if (tx) { const on = p >= im.length - .02; if (on !== tx.classList.contains('on')) tx.classList.toggle('on', on); } };
               if (!w.__init) { w.__init = 1; w.__p = 0; w.__t = 0;
                 const K = 420, FREE = X.filter((x, i) => S[i] === 0).length;
                 const loop = ts => { const dt = Math.min(50, ts - (w.__ts || ts)); w.__ts = ts; const d = w.__t - w.__p;
@@ -2295,17 +2347,17 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
                   w.__acc = 0; w.__lt = nw; w.__t = Math.max(1, Math.ceil(w.__t - 1e-6) - 1); w.__kick(); return true; };
                 let last = overlay.scrollTop, ty = null;
                 const stop = e => { if (overlay._lockY != null) { e.preventDefault(); e.stopPropagation(); } };
-                overlay.addEventListener('wheel', e => { w.__li = performance.now();
+                overlay.addEventListener('wheel', e => { if (!w.isConnected) return; w.__li = performance.now();
                   if (e.deltaY < 0 && w.__pz && w.__t > 1 && !overlay._toTop) { if (overlay._lockY == null) overlay._lockY = overlay.scrollTop; w.__ret = true; stop(e); move(e.deltaY); return; }
                   stop(e); if (e.deltaY > 0) { w.__ret = false; move(e.deltaY); } }, { passive: false, capture: true });
                 overlay.addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true, capture: true });
-                overlay.addEventListener('touchmove', e => { w.__li = performance.now(); const y = e.touches[0].clientY, dy = ty == null ? 0 : ty - y; ty = y;
+                overlay.addEventListener('touchmove', e => { if (!w.isConnected) return; w.__li = performance.now(); const y = e.touches[0].clientY, dy = ty == null ? 0 : ty - y; ty = y;
                   if (dy < 0 && w.__pz && w.__t > 1 && !overlay._toTop) { if (overlay._lockY == null) overlay._lockY = overlay.scrollTop; w.__ret = true; stop(e); move(dy); return; }
                   stop(e); if (dy > 0) { w.__ret = false; move(dy); } }, { passive: false, capture: true });
-                window.addEventListener('keydown', e => { const dn = /^(ArrowDown|PageDown| |End)$/.test(e.key), up = /^(ArrowUp|PageUp|Home)$/.test(e.key);
+                window.addEventListener('keydown', e => { if (!w.isConnected) return; const dn = /^(ArrowDown|PageDown| |End)$/.test(e.key), up = /^(ArrowUp|PageUp|Home)$/.test(e.key);
                   if (up && w.__pz && w.__t > 1 && !overlay._toTop) { if (overlay._lockY == null) overlay._lockY = overlay.scrollTop; w.__ret = true; e.preventDefault(); e.stopImmediatePropagation(); move(-K); return; }
                   if (dn) { if (overlay._lockY != null) { e.preventDefault(); e.stopImmediatePropagation(); } w.__ret = false; move(K); } }, true);
-                overlay.addEventListener('scroll', () => { const d = overlay.scrollTop - last;
+                overlay.addEventListener('scroll', () => { if (!w.isConnected) return; const d = overlay.scrollTop - last;
                   if (overlay._lockY != null) { if (Math.abs(overlay.scrollTop - overlay._lockY) > 1) overlay.scrollTop = overlay._lockY; }
                   else if (!overlay._toTop && performance.now() - (w.__li || 0) > 900 && Math.abs(d) > 1) {
                     if (d < 0 && w.__pz && w.__t > 1) { overlay._lockY = last; overlay.scrollTop = last; w.__ret = true; move(d); } else if (d > 0) { w.__ret = false; move(d); } }
@@ -2316,6 +2368,19 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
               if (w.__t < N && w.__pz && !w.__ret && overlay._lockY == null) { overlay._lockY = overlay.scrollTop + (wtop - top); overlay.scrollTop = overlay._lockY; }
               if (wtop > overlay.clientHeight && w.__t > 0) { w.__t = 0; if (overlay._lockY != null) overlay._lockY = null; w.__kick(); }
               w.__draw();
+            } else if (w.dataset.stage === 'wscene') {
+              const wtop = w.getBoundingClientRect().top - ov.top, vis = wtop < overlay.clientHeight * .85, cwpx = gw / 100, sTop = stick.getBoundingClientRect().top;
+              w.querySelectorAll('.wf-l').forEach(el => {
+                const kd = el.dataset.k;
+                if (kd === 'drop') {
+                  const lt = parseFloat(el.style.top) * cwpx, lh = parseFloat(el.style.height) * cwpx, q = cl((sp - parseFloat(el.dataset.start)) / Math.max(1, parseFloat(el.dataset.dist)));
+                  const ty0 = -(sTop + lt + lh - ov.top);
+                  el.style.transform = `translate3d(0,${(ty0 * (1 - q)).toFixed(1)}px,0)`;
+                } else if (kd === 'static') {
+                  const when = parseFloat(el.dataset.when), on = when > 0 ? sp > when : vis;
+                  if (on !== el.classList.contains('on')) { const d = on ? el.dataset.delay + 'ms' : '0ms'; el.style.transitionDelay = d; if (el.firstElementChild) el.firstElementChild.style.transitionDelay = d; el.classList.toggle('on', on); }
+                }
+              });
             } else {
               const tr = [...w.querySelectorAll('.tr-img:not(.nl-col)')], col = w.querySelector('.nl-col'), on = (w.getBoundingClientRect().top - ov.top) < overlay.clientHeight * .8;
               const nl0 = col ? [...col.querySelectorAll('img')] : [], lim = ov.top + overlay.clientHeight;
