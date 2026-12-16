@@ -1313,6 +1313,7 @@ html.device-blocked #deviceBlock { padding-top: 19.5vh; }
 .media-wf .wf-rise > .fl-p { transform: translate3d(0, 16%, 0); transition: transform 1.5s cubic-bezier(.25,.05,.12,1); }
 .media-wf .wf-rise.on > .fl-p { transform: none; }
 #projectOverlay.wf-proj .project-end { padding-top: 1.2vh !important; }
+#projectOverlay.mo-proj.native-project-active .project-gallery.is-free { margin-top: -155px !important; }
 #projectsWindow.is-open { will-change: transform; }
 #projectOverlay.is-fast *, #projectOverlay.is-fast *::before, #projectOverlay.is-fast *::after { transition: none !important; }
 #projectOverlay.is-fast .project-gallery { pointer-events: none; }
@@ -1832,7 +1833,18 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         hay: std('HAY CANDLES', 'https://freight.cargo.site/w/900/q/75/i/c150df167dbb754408c1543343eac544055f433e377171e95bab7eddb595acc6/HAY.png', '3D visualization / Product', '3D visualization / Product', '2024'),
         jacquemus: std('JACQUEMUS LE BISOU', 'https://freight.cargo.site/w/900/q/75/i/6ef596e47b4bdb7a3ede7b2e05afd890593fd8b20faf47d5aa0d708f3e364f0a/M_VIZ_2324_FRAN_SOMOZA_PRODUCTO_5.png', '3D visualization / Product', '3D visualization / Product', '2024'),
         acne: std('ACNE STUDIOS MUNICH', 'https://freight.cargo.site/w/900/q/75/i/f328b9d3350892378e16227acf17f5c7142da8f9a3b49c2601abf3d10263eee7/FRAN_SOMOZA_THE_ROOKIES_ARCHVIZ_DESIGN_4554-copiaw.jpg', 'Archviz / 3D visualization', 'Archviz / 3D visualization', '2024'),
+        meiso: std('MEISO NO MORI', '', '3D artist / Creative Director / Video editor', '3D artist / Creative Director / Video editor', '2025', {
+          heroVideo: 'https://freight.cargo.site/t/original/i/S3281118964449943877730301465450/M_VIZ_2324_FRAN_SOMOZA_UNREAL_AUDIOVISUAL_3.mp4',
+          cardText: ['3D artist + Creative Director + Video editor', 'Personal project'],
+          lines: ['A personal project encompassing the entire','design process for a new Zara perfume. This','involved everything from the initial briefing and','concept development to the final 3D','visualization. The project included bottle design,','packaging design, labeling, and more.'],
+          description: 'A personal project encompassing the entire design process for a new Zara perfume. This involved everything from the initial briefing and concept development to the final 3D visualization. The project included bottle design, packaging design, labeling, and more.',
+          free: { x0: 31, y0: 1380, W: 1978, H: 1000 },
+          gallery: [
+            { type: 'vimeo', src: 'https://player.vimeo.com/video/1007204396', title: 'Meiso No Mori', pos: [189, 1440, 1710, 790] }
+          ]
+        }),
       };
+      ['mossroom', 'hay', 'jacquemus', 'acne'].forEach(id => { if (projects[id]) projects[id].hidden = true; });
       Object.values(projects).forEach(p => { if (!p.displayTitle) p.displayTitle = p.title.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase()); });   // 'ACNE STUDIOS MUNICH' -> 'Acne Studios Munich'
       const visibleIds = Object.keys(projects).filter(id => !projects[id].hidden);
       const pad2 = n => String(n).padStart(2, '0');
@@ -2449,7 +2461,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           nativeVideoReturnCard = currentNativePlayer?.closest('.project-card') || sourceCard || originalCards.find(card => card.dataset.project === id) || null;
         }
         overlay.classList.toggle('native-project-active', !!p.free);
-        overlay.classList.toggle('free-layout', !!p.free); overlay.classList.toggle('wf-proj', id === 'wildfleur');
+        overlay.classList.toggle('free-layout', !!p.free); overlay.classList.toggle('wf-proj', id === 'wildfleur'); overlay.classList.toggle('mo-proj', id === 'meiso');
         makeProjectContent(p);
         overlayIndex.textContent = p.index;
         document.getElementById('overlayMeta').textContent = (Array.isArray(p.cardText) ? p.cardText[0] : p.cardText) || '';
