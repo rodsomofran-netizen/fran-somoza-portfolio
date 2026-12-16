@@ -1378,7 +1378,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
 .album-cover { position: fixed; inset: 0; z-index: 99998; opacity: 0; pointer-events: all; }
 .album-logo { position: fixed; z-index: 99999; display: block; max-width: none; visibility: hidden; pointer-events: none; will-change: transform; }
 #projectOverlay.al-proj { transition: none !important; }
-#projectOverlay.al-proj .al-logo { position: absolute; display: block; max-width: none; height: auto; z-index: 3; pointer-events: none; }
+#projectOverlay.al-proj .al-logo { position: absolute; display: block; max-width: none; height: auto; z-index: 1; pointer-events: none; }
 #projectOverlay:not(.al-proj) .al-logo { display: none; }
 #projectOverlay.al-proj .project-desc { font-size: 2.112cqw; line-height: 2.467cqw; }
 #projectOverlay.al-proj .copy-rail { visibility: hidden; pointer-events: none; }
@@ -1386,6 +1386,9 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
 #projectOverlay.al-proj.al-hold-img .project-hero { clip-path: inset(0 0 100% 0); }
 #projectOverlay.al-proj.al-hold .project-desc .dl > span { transform: translate3d(0,108%,0); clip-path: inset(0 0 100% 0); }
 #projectOverlay.al-proj .project-desc .dl > span { transform: translate3d(0, calc((1 - var(--p, 1)) * 108%), 0); clip-path: inset(0 0 calc((1 - var(--p, 1)) * 100%) 0); }
+
+.project-header, .project-header::before { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.project-header::before { background: rgb(20,19,19) !important; }
 </style>
 <script>
   try { if (!/nointro/.test(location.search) && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-intro'); } catch (e) {}
@@ -2335,7 +2338,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         const free = overlay.classList.contains('free-layout') && innerWidth > 760 && overlay._stick;
         const t = free ? overlay.scrollTop / stickPxNow() : 1;
         // The lines start once the text has travelled a good way up into the window (not as soon as it appears), same speed as before.
-        lines.forEach((l, i) => l.style.setProperty('--p', free ? easeP(Math.max(0, Math.min(1, (t - (.42 + i * .045)) / .3))).toFixed(4) : 1));
+        lines.forEach((l, i) => { const v = free ? easeP(Math.max(0, Math.min(1, (t - (.42 + i * .045)) / .3))).toFixed(4) : '1'; if (l.__pv !== v) { l.__pv = v; l.style.setProperty('--p', v); } });
       };
       overlay._updateDesc = updateDesc;
       // Pinned horizontal row: while it is pinned, vertical scroll slides the row sideways.
@@ -2475,6 +2478,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         }
         overlay.classList.toggle('native-project-active', !!p.free);
         overlay.classList.toggle('free-layout', !!p.free); overlay.classList.toggle('wf-proj', id === 'wildfleur'); overlay.classList.toggle('mo-proj', id === 'meiso');
+        rail.querySelectorAll('video').forEach(v => { if (!v.paused) v.pause(); });
         overlay.classList.toggle('al-proj', !!p.albumHead); if (!p.albumHead) overlay.classList.remove('al-hold', 'al-hold-img');
         makeProjectContent(p);
         if (p.albumHead) placeAlbum(p);
@@ -2802,6 +2806,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           overlay.classList.remove('is-returning', 'is-open', 'native-project-active', 'free-layout'); overlay._setProjUp && overlay._setProjUp(false);
           overlay.setAttribute('aria-hidden', 'true');
           document.body.classList.remove('project-active');
+          rail.querySelectorAll('video').forEach(v => { const r = v.getBoundingClientRect(); if (v.paused && r.right > 0 && r.left < innerWidth) v.play().catch(() => {}); });
           activeId = null;
           overlay.scrollTop = 0;
 
@@ -3203,7 +3208,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         const warm = () => { q = false; const vh = ov.clientHeight, ob = ov.getBoundingClientRect();
           ov.querySelectorAll('.project-gallery video[data-lazy]:not([data-warm]), .project-gallery .project-art img[loading="lazy"]:not([data-warm])').forEach(m => {
             const r = m.closest('.project-art').getBoundingClientRect();
-            if (r.top < ob.bottom + vh * 1.6 && r.bottom > ob.top - vh) { m.dataset.warm = '1'; if (m.tagName === 'VIDEO') { m.preload = 'auto'; m.load(); } else m.loading = 'eager'; }
+            if (r.top < ob.bottom + vh * (m.tagName === 'VIDEO' ? 3 : 1.6) && r.bottom > ob.top - vh) { m.dataset.warm = '1'; if (m.tagName === 'VIDEO') { m.preload = 'auto'; m.load(); } else m.loading = 'eager'; }
           }); };
         const kick = () => { if (!q) { q = true; requestAnimationFrame(warm); } };
         ov.addEventListener('scroll', kick, { passive: true });
@@ -3242,15 +3247,17 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
       // up to 6 cover videos were being decoded at once, even those far outside the window).
       (() => {
         if (!('IntersectionObserver' in window)) return;
-        const io = new IntersectionObserver(es => es.forEach(e => {
+        const mkIo = root => new IntersectionObserver(es => es.forEach(e => {
           const v = e.target;
           if (e.isIntersecting) {
-            if (v.dataset.lazy && !v.dataset.st) { const rb = e.rootBounds, vh = rb ? rb.height : innerHeight; if (e.intersectionRatio < .3 && e.intersectionRect.height < vh * .3) return; v.dataset.st = '1'; try { v.currentTime = 0; } catch (_) {} }
+            if (document.body.classList.contains('project-active') && v.closest('#rail')) { v.pause(); return; }   // covered by the open project: never decode it
+            if (v.dataset.lazy && !v.dataset.st) { v.dataset.st = '1'; try { v.currentTime = 0; } catch (_) {} }
             const p = v.play(); if (p && p.catch) p.catch(() => {});
           } else v.pause();
-        }), { threshold: [0.01, 0.3] });
+        }), { root, threshold: [0, 0.3], rootMargin: '18% 0px 38% 0px' });
+        const io = mkIo(null), ioO = mkIo(document.getElementById('projectOverlay'));   // inside the scrolling overlay the margin only counts when the overlay is the root
         const seen = new WeakSet();
-        const add = v => { if (!seen.has(v)) { seen.add(v); io.observe(v); } };
+        const add = v => { if (!seen.has(v)) { seen.add(v); (v.closest('#projectOverlay') ? ioO : io).observe(v); } };
         const scan = root => { if (root.matches && root.matches('.project-art video')) add(root); if (root.querySelectorAll) root.querySelectorAll('.project-art video').forEach(add); };
         scan(document);
         new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) scan(n); }))).observe(document.body, { childList: true, subtree: true });
