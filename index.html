@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+	<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -1306,7 +1306,7 @@ html.is-intro:not(.intro-out) .desk-name .subtle { opacity: 0; transition: none;
 html.is-intro.intro-out .desk-name .subtle { opacity: 1; transition: opacity .8s ease 2.5s; }
 .desk-name .subtle { transition: opacity .5s ease; }
 .media-vrow .vf { position: absolute; top: 0; height: 100%; overflow: hidden; border-radius: 1.25cqw; background: #fff; }
-.media-vrow .hrow-track .vf img { position: static; display: block; width: 100%; height: auto; object-fit: initial; will-change: transform; }
+.media-vrow .hrow-track .vf img { position: static; display: block; width: calc(100% + 3px); max-width: none; margin-left: -1.5px; height: auto; object-fit: initial; will-change: transform; }
 .media-hrow .hrow-track img, .media-hrow .hrow-track video { position: absolute; top: 0; height: 100%; object-fit: cover; display: block; }
 /* V52 — cards a bit larger and centred in the window; more air between the two lines under the rule */
 #projectsWindow { --cardw: min(29.6cqw, calc((93.5vh - 280px) * .79)); }
@@ -2318,7 +2318,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
               w.__draw();
             } else {
               const tr = [...w.querySelectorAll('.tr-img:not(.nl-col)')], col = w.querySelector('.nl-col'), on = (w.getBoundingClientRect().top - ov.top) < overlay.clientHeight * .8;
-              const nl0 = col ? [...col.querySelectorAll('img')] : [], lim = ov.top + overlay.clientHeight + 320;
+              const nl0 = col ? [...col.querySelectorAll('img')] : [], lim = ov.top + overlay.clientHeight;
               const conds = [on, on && nl0[1] && nl0[1].getBoundingClientRect().top < lim, on && nl0[2] && nl0[2].getBoundingClientRect().top < lim];
               tr.forEach((el, i) => { const c = !!conds[i]; if (c === el.classList.contains('on')) return; el.classList.toggle('on', c); });
               if (col) {
