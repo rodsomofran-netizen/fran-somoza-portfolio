@@ -1178,10 +1178,10 @@ html { font-synthesis: none; }
 /* V35 — images are uncovered from the bottom up like a curtain (no fade) */
 #projectOverlay.native-project-active .project-gallery.is-free > .project-art:nth-child(n) {
   opacity:1; transform:none !important;
-  -webkit-mask: linear-gradient(#000 0 0) no-repeat 0 0 / 100% 0%; mask: linear-gradient(#000 0 0) no-repeat 0 0 / 100% 0%;
-  transition: -webkit-mask-size 1.45s cubic-bezier(.65,0,.35,1), mask-size 1.45s cubic-bezier(.65,0,.35,1);
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.45s cubic-bezier(.65,0,.35,1);
 }
-#projectOverlay.native-project-active .project-gallery.is-free > .project-art.is-revealed:nth-child(n) { -webkit-mask-size:100% 101%; mask-size:100% 101%; }
+#projectOverlay.native-project-active .project-gallery.is-free > .project-art.is-revealed:nth-child(n) { clip-path: inset(0 0 0 0); }
 
 /* V32 — smoother window close: gentle ease both ways, and the page content stays put until the window has left */
 .projects-window:not(.is-open) { transition: transform 1.3s cubic-bezier(.6,0,.2,1), visibility 0s linear 1.3s; }
@@ -1273,7 +1273,7 @@ html.device-blocked #deviceBlock { padding-top: 19.5vh; }
 .card-text .veil:nth-child(3) { display: none; }
 .project-card:hover .card-text .veil:nth-child(2), .project-card:focus-visible .card-text .veil:nth-child(2) { transition-delay: .42s; }
 /* V60 — Native letters appear one by one with the scroll */
-#projectOverlay.native-project-active .project-gallery.is-free > .project-art.media-letter:nth-child(n) { -webkit-mask-size: 100% 101% !important; mask-size: 100% 101% !important; opacity: 0; transform: translate3d(0, 2.4cqw, 0) rotate(var(--rot, 12deg)) scale(.9) !important; transform-origin: 50% 55%; transition: opacity .5s ease, transform 1s cubic-bezier(.22,.8,.3,1) !important; }
+#projectOverlay.native-project-active .project-gallery.is-free > .project-art.media-letter:nth-child(n) { clip-path: inset(0 0 0 0) !important; opacity: 0; transform: translate3d(0, 2.4cqw, 0) rotate(var(--rot, 12deg)) scale(.9) !important; transform-origin: 50% 55%; transition: opacity .5s ease, transform 1s cubic-bezier(.22,.8,.3,1) !important; }
 #projectOverlay.native-project-active .project-gallery.is-free > .project-art.media-letter.is-on:nth-child(n) { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1) !important; }
 /* V74 — static text blocks inside the gallery (same type as the sticky description) */
 #projectOverlay .project-gallery.is-free > .project-art.media-text:nth-child(n) { width: max-content !important; max-width: none !important; aspect-ratio: auto !important; height: auto !important; overflow: visible !important; background: transparent !important; }
@@ -1290,17 +1290,17 @@ html.device-blocked #deviceBlock { padding-top: 19.5vh; }
 #projectOverlay.pin-end #projectBody { padding-bottom: 0 !important; margin-bottom: 0 !important; }
 .media-hrow .hrow-stick { position: sticky; top: var(--hr-top, 8cqw); width: 100%; }
 .media-hrow .hrow-track { position: absolute; left: 0; top: 0; transform: translate3d(var(--hx, 0px), 0, 0); will-change: transform; }
-.media-stage { -webkit-mask: none !important; mask: none !important; }
+.media-stage { -webkit-mask: none !important; mask: none !important; clip-path: none !important; }
 .media-video:has(video[src*='fs_suarez']), .media-video:has(video[src*='fs_suarez']) video { border-radius: 1.6cqw; overflow: hidden; }
 .media-round, .media-round video, .media-round img { border-radius: 1.6cqw; overflow: hidden; }
 .media-wf .wf-l { position: absolute; }
 .media-wf .wf-drop { will-change: transform; }
-.media-wf .wf-static.rv-done { -webkit-mask: none !important; mask: none !important; overflow: visible; }
-#projectOverlay .project-gallery.is-free > .project-art.rv-done:nth-child(n) { -webkit-mask: none !important; mask: none !important; }
+.media-wf .wf-static.rv-done { -webkit-mask: none !important; mask: none !important; clip-path: none !important; overflow: visible; }
+#projectOverlay .project-gallery.is-free > .project-art.rv-done:nth-child(n) { -webkit-mask: none !important; mask: none !important; clip-path: none !important; }
 .media-wf .wf-l img, .media-wf .wf-l video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .media-wf .wf-r, .media-wf .wf-r img, .media-wf .wf-r video { border-radius: 1.6cqw; overflow: hidden; }
-.media-wf .wf-static { overflow: hidden; -webkit-mask: linear-gradient(#000 0 0) no-repeat 0 0 / 100% 0%; mask: linear-gradient(#000 0 0) no-repeat 0 0 / 100% 0%; transition: -webkit-mask-size 1.3s cubic-bezier(.4,0,.15,1), mask-size 1.3s cubic-bezier(.4,0,.15,1); }
-.media-wf .wf-static.on { -webkit-mask-size: 100% 101%; mask-size: 100% 101%; }
+.media-wf .wf-static { overflow: hidden; clip-path: inset(0 0 100% 0); transition: clip-path 1.3s cubic-bezier(.4,0,.15,1); }
+.media-wf .wf-static.on { clip-path: inset(0 0 0 0); }
 .media-wf .wf-rise > img, .media-wf .wf-rise > video, .media-wf .wf-rise > p { transform: translate3d(0, 16%, 0); transition: transform 1.5s cubic-bezier(.25,.05,.12,1); }
 .media-wf .wf-rise.on > * { transform: none; }
 .media-wf .wf-t { width: max-content; height: auto !important; }
@@ -1309,7 +1309,7 @@ html.device-blocked #deviceBlock { padding-top: 19.5vh; }
 .media-wf .fl-in { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
 .media-wf .fl-in img { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 .media-wf .fl-b { transform: rotateY(180deg); }
-.media-wf .wf-static.flipping { -webkit-mask: none; mask: none; overflow: visible; }
+.media-wf .wf-static.flipping { -webkit-mask: none; mask: none; clip-path: none; overflow: visible; }
 .media-wf .wf-rise > .fl-p { transform: translate3d(0, 16%, 0); transition: transform 1.5s cubic-bezier(.25,.05,.12,1); }
 .media-wf .wf-rise.on > .fl-p { transform: none; }
 #projectOverlay.wf-proj .project-end { padding-top: 1.2vh !important; }
@@ -1318,13 +1318,13 @@ html.device-blocked #deviceBlock { padding-top: 19.5vh; }
 #projectOverlay.is-fast *, #projectOverlay.is-fast *::before, #projectOverlay.is-fast *::after { transition: none !important; }
 #projectOverlay.is-fast .project-gallery { pointer-events: none; }
 .media-stage .st-img { position: absolute; left: 0; top: 0; overflow: hidden; will-change: transform; visibility: hidden; }
-.media-stage .tr-img { overflow: hidden; -webkit-mask: linear-gradient(#000 0 0) no-repeat 0 0 / 100% 0%; mask: linear-gradient(#000 0 0) no-repeat 0 0 / 100% 0%; transition: -webkit-mask-size 1.3s cubic-bezier(.4,0,.15,1), mask-size 1.3s cubic-bezier(.4,0,.15,1); }
+.media-stage .tr-img { overflow: hidden; clip-path: inset(0 0 100% 0); transition: clip-path 1.3s cubic-bezier(.4,0,.15,1); }
 .media-stage .tr-img { position: absolute; top: 0; }
-.media-stage .tr-img.on { -webkit-mask-size: 100% 101%; mask-size: 100% 101%; }
+.media-stage .tr-img.on { clip-path: inset(0 0 0 0); }
 .media-stage .tr-img img { display: block; width: 100%; height: 100%; object-fit: cover; transform: translate3d(0, 16%, 0); transition: transform 1.5s cubic-bezier(.25,.05,.12,1); }
 .media-stage .tr-img.on img { transform: none; }
 .media-stage .nl-col { position: absolute; top: 0; will-change: transform; }
-.media-stage .nl-col img { position: relative !important; inset: auto !important; display: block; width: 100% !important; height: auto !important; max-height: none !important; margin-bottom: 2cqw; -webkit-mask: none !important; mask: none !important; transition: none !important; }
+.media-stage .nl-col img { position: relative !important; inset: auto !important; display: block; width: 100% !important; height: auto !important; max-height: none !important; margin-bottom: 2cqw; -webkit-mask: none !important; mask: none !important; clip-path: none !important; transition: none !important; }
 .media-stage .nl-col img:last-child { margin-bottom: 0; }
 /* V88 — header: "2027" comes in after "Fran Somoza" / "Get in touch" */
 html.is-intro:not(.intro-out) .desk-name .subtle { opacity: 0; transition: none; }
@@ -2264,8 +2264,8 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
               entries.forEach(entry => { if (entry.isIntersecting) trigger(entry.target, false); });
             }, {
               root: overlay,
-              threshold: 0.12,
-              rootMargin: '0px 0px -8% 0px'
+              threshold: 0,
+              rootMargin: '0px 0px -10% 0px'
             });
             if (overlay._sweep) overlay.removeEventListener('scroll', overlay._sweep);
             let sweepQueued = false;
@@ -3106,8 +3106,28 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
 
       (() => {
         const ov = document.getElementById('projectOverlay'); if (!ov) return;
-        ov.addEventListener('transitionend', e => { if (!/mask-size/.test(e.propertyName)) return; const t = e.target;
+        ov.addEventListener('transitionend', e => { if (!/clip-path/.test(e.propertyName)) return; const t = e.target;
           if (t.classList && ((t.classList.contains('is-revealed') && t.parentElement && t.parentElement.classList.contains('project-gallery')) || (t.classList.contains('wf-static') && t.classList.contains('on')))) t.classList.add('rv-done'); });
+      })();
+      (() => {
+        const ov = document.getElementById('projectOverlay'); if (!ov) return;
+        let target = null, raf = 0, last = 0;
+        const step = now => { raf = 0;
+          if (target == null || ov._lockY != null || ov._toTop) { target = null; return; }
+          const dt = Math.min(48, now - last); last = now;
+          const cur = ov.scrollTop, d = target - cur;
+          if (Math.abs(d) < .6) { ov.scrollTop = target; target = null; return; }
+          ov.scrollTop = cur + d * (1 - Math.exp(-dt / 85));
+          raf = requestAnimationFrame(step); };
+        ov.addEventListener('wheel', e => {
+          if (e.ctrlKey || e.defaultPrevented || !ov.classList.contains('is-open') || ov._lockY != null || ov._toTop) return;
+          if (e.deltaMode === 0 && Math.abs(e.deltaY) < 40) return;                      // trackpads already scroll smoothly
+          if (e.deltaMode === 0 && e.wheelDeltaY !== undefined && e.wheelDeltaY % 120 !== 0) return;
+          e.preventDefault();
+          const dy = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY, mx = ov.scrollHeight - ov.clientHeight;
+          target = Math.max(0, Math.min(mx, (target == null ? ov.scrollTop : target) + dy));
+          if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } }, { passive: false });
+        ov.addEventListener('scroll', () => { if (target != null && ov._lockY == null && Math.abs(ov.scrollTop - target) > 4000) target = null; }, { passive: true });
       })();
       // Project videos only play while they are on screen (the rail keeps 3 copies of every card, so before this
       // up to 6 cover videos were being decoded at once, even those far outside the window).
