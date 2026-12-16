@@ -1375,8 +1375,17 @@ html.proj-up .desk-top { opacity: 0 !important; pointer-events: none; transition
 .desk-contact { transition: opacity .6s cubic-bezier(.65,0,.35,1) .0s; }
 html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
 
-.album-cover { position: fixed; inset: 0; z-index: 99999; opacity: 0; pointer-events: all; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.album-logo { display: block; width: min(52vw, 900px); height: auto; max-height: 70vh; object-fit: contain; visibility: hidden; will-change: transform; }
+.album-cover { position: fixed; inset: 0; z-index: 99998; opacity: 0; pointer-events: all; }
+.album-logo { position: fixed; z-index: 99999; display: block; max-width: none; visibility: hidden; pointer-events: none; will-change: transform; }
+#projectOverlay.al-proj { transition: none !important; }
+#projectOverlay.al-proj .al-logo { position: absolute; display: block; max-width: none; height: auto; z-index: 3; pointer-events: none; }
+#projectOverlay:not(.al-proj) .al-logo { display: none; }
+#projectOverlay.al-proj .project-desc { font-size: 2.112cqw; line-height: 2.467cqw; }
+#projectOverlay.al-proj .copy-rail { visibility: hidden; pointer-events: none; }
+#projectOverlay.al-proj .project-hero { transition: clip-path 1.7s cubic-bezier(.65,0,.35,1); clip-path: inset(0 0 0 0); }
+#projectOverlay.al-proj.al-hold-img .project-hero { clip-path: inset(0 0 100% 0); }
+#projectOverlay.al-proj.al-hold .project-desc .dl > span { transform: translate3d(0,108%,0); clip-path: inset(0 0 100% 0); }
+#projectOverlay.al-proj .project-desc .dl > span { transform: translate3d(0, calc((1 - var(--p, 1)) * 108%), 0); clip-path: inset(0 0 calc((1 - var(--p, 1)) * 100%) 0); }
 </style>
 <script>
   try { if (!/nointro/.test(location.search) && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-intro'); } catch (e) {}
@@ -1830,7 +1839,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
             ] }
           ]
         }),
-        album: std('ALBUM', 'https://freight.cargo.site/t/original/i/Q3281177691891758565006726746986/album_fs_7.jpg', 'Art direction / Editorial', 'Art direction / Editorial', '2019', { cardSrc: 'https://freight.cargo.site/w/984/q/94/i/0d90574a2fdc2a9f6978dde778d6f8e98e073b258666441d19f7299ee99701d2/ALBUM047.jpg', gallery: [{ type: 'image', src: 'https://freight.cargo.site/w/984/q/94/i/0d90574a2fdc2a9f6978dde778d6f8e98e073b258666441d19f7299ee99701d2/ALBUM047.jpg', alt: 'ALBUM detail', pos: [168, 1408, 719, 913] }, { type: 'image', src: 'https://freight.cargo.site/w/984/q/94/i/0d90574a2fdc2a9f6978dde778d6f8e98e073b258666441d19f7299ee99701d2/ALBUM047.jpg', alt: 'ALBUM detail', pos: [1048, 1496, 893, 649] }], introLogo: 'https://freight.cargo.site/t/original/i/M3281177566343218399339518448490/logo-ALBUM-copia.png' }),
+        album: std('ALBUM', 'https://freight.cargo.site/t/original/i/Q3281177691891758565006726746986/album_fs_7.jpg', 'Art direction / Editorial', 'Art direction / Editorial', '2019', { cardSrc: 'https://freight.cargo.site/w/984/q/94/i/0d90574a2fdc2a9f6978dde778d6f8e98e073b258666441d19f7299ee99701d2/ALBUM047.jpg', lines: ['A personal project encompassing the entire', 'design process for a new Zara perfume. This', 'involved everything from the initial briefing and', 'concept development to the final 3D', 'visualization. The project included bottle design,', 'packaging design, labeling, and more.'], albumHead: { logo: 'https://freight.cargo.site/t/original/i/M3281177566343218399339518448490/logo-ALBUM-copia.png' }, gallery: [{ type: 'image', src: 'https://freight.cargo.site/w/984/q/94/i/0d90574a2fdc2a9f6978dde778d6f8e98e073b258666441d19f7299ee99701d2/ALBUM047.jpg', alt: 'ALBUM detail', pos: [168, 1408, 719, 913] }, { type: 'image', src: 'https://freight.cargo.site/w/984/q/94/i/0d90574a2fdc2a9f6978dde778d6f8e98e073b258666441d19f7299ee99701d2/ALBUM047.jpg', alt: 'ALBUM detail', pos: [1048, 1496, 893, 649] }] }),
         nws: std('NWS', 'https://freight.cargo.site/w/900/q/75/i/67465e3a81a8a5609a7f723bdf2d2ee5614408e84be95543c401c0acc299b23e/nws-fs.jpg', 'Art direction / Branding', 'Art direction / Branding', '2025', { displayTitle: 'NWS' }),
         mossroom: std('MOSS ROOM', 'https://freight.cargo.site/t/original/i/1ff21c94daa5d2a099e8f85f659f62e69c68ce444041728c397d88121ac5d952/MOSS_ROOM_TICKETS.png', 'Visual identity / Graphic design', 'Visual identity / Graphic design', '2025'),
         hay: std('HAY CANDLES', 'https://freight.cargo.site/w/900/q/75/i/c150df167dbb754408c1543343eac544055f433e377171e95bab7eddb595acc6/HAY.png', '3D visualization / Product', '3D visualization / Product', '2024'),
@@ -2027,7 +2036,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
               </div>
               ${p.free ? '' : `<p class="project-description text-curtain"><span>${p.description}</span></p>`}
             </div>${p.free ? '</div>' : ''}
-            <div class="project-hero"><div class="project-art ${p.art} ${(p.heroVideo || p.pageVideo) ? 'art-with-video' : 'art-with-photo'}">${(p.heroVideo || p.pageVideo) && !p.keepVideoFromCard ? `<video class="art-video" src="${p.heroVideo || p.pageVideo}" autoplay muted loop playsinline preload="metadata" aria-label="${p.title} project video"></video>` : (!(p.heroVideo || p.pageVideo) ? `<img class="art-photo landscape-photo" src="${p.pageImage || p.heroSrc || ''}" alt="${p.title} project image" loading="lazy">` : '')}</div></div>
+            ${p.albumHead ? `<img class="al-logo" src="${p.albumHead.logo}" alt="${p.title}" decoding="async">` : ''}<div class="project-hero"><div class="project-art ${p.art} ${(p.heroVideo || p.pageVideo) ? 'art-with-video' : 'art-with-photo'}">${(p.heroVideo || p.pageVideo) && !p.keepVideoFromCard ? `<video class="art-video" src="${p.heroVideo || p.pageVideo}" autoplay muted loop playsinline preload="metadata" aria-label="${p.title} project video"></video>` : (!(p.heroVideo || p.pageVideo) ? `<img class="art-photo landscape-photo" src="${p.pageImage || p.heroSrc || ''}" alt="${p.title} project image" loading="lazy">` : '')}</div></div>
             ${p.free ? `<p class="project-desc">${p.lines ? p.lines.map(l => `<span class="dl"><span>${l}</span></span>`).join('') : `<span class="dl-src">${p.description}</span>`}</p>` : ''}
           </div>
           <div class="project-gallery${p.free ? ' is-free' : ''}"${p.free ? ` style="aspect-ratio:${p.free.W} / ${p.free.H - 0}"` : ''}>
@@ -2322,6 +2331,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
       const easeP = p => 1 - Math.pow(1 - p, 3);
       const updateDesc = () => {
         const lines = body.querySelectorAll('.project-desc .dl'); if (!lines.length) return;
+        if (overlay.classList.contains('al-proj')) return;
         const free = overlay.classList.contains('free-layout') && innerWidth > 760 && overlay._stick;
         const t = free ? overlay.scrollTop / stickPxNow() : 1;
         // The lines start once the text has travelled a good way up into the window (not as soon as it appears), same speed as before.
@@ -2465,7 +2475,9 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         }
         overlay.classList.toggle('native-project-active', !!p.free);
         overlay.classList.toggle('free-layout', !!p.free); overlay.classList.toggle('wf-proj', id === 'wildfleur'); overlay.classList.toggle('mo-proj', id === 'meiso');
+        overlay.classList.toggle('al-proj', !!p.albumHead);
         makeProjectContent(p);
+        if (p.albumHead) placeAlbum(p);
         overlayIndex.textContent = p.index;
         document.getElementById('overlayMeta').textContent = (Array.isArray(p.cardText) ? p.cardText[0] : p.cardText) || '';
         overlay.scrollTop = 0;
@@ -2658,42 +2670,92 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         card.classList.add('is-moving');
         history.pushState({ project: id }, '', '#project/' + id);
         pushedProject = true;
-        if (id === 'album' && projects.album.introLogo) { albumEntry(id, card); return; }
+        if (projects[id].albumHead) { albumEntry(id); return; }
         showOverlay(id, true, card);
 
         setTimeout(() => { isAnimating = false; }, 2450);
       }
 
-      async function albumEntry(id, card) {
-        const p = projects[id], wait = ms => new Promise(r => setTimeout(r, ms));
+      // ---- ALBUM header geometry (fractions of the floating-window width, measured on the mockup) ----
+      const AL = { logo: { l: 3.157, t: 6.593, w: 94.04 }, photo: { l: 3.157, t: 25.32, w: 46.72, h: 31.14 }, desc: { l: 52.68, t: 25.1, w: 46.2 } };
+      // the PNG may carry transparent margins: find its visible box so the VISIBLE logo lands on the mockup rectangle
+      const alFit = {};
+      function albumLoadFit(src) {
+        if (alFit[src]) return alFit[src];
+        return alFit[src] = new Promise(res => {
+          const im = new Image(); im.crossOrigin = 'anonymous';
+          im.onload = () => { const nw = im.naturalWidth, nh = im.naturalHeight; let f = { nw, nh, l: 0, t: 0, w: 1, h: 1 };
+            try { const s = Math.min(1, 900 / nw), cw = Math.max(1, Math.round(nw * s)), ch = Math.max(1, Math.round(nh * s)), c = document.createElement('canvas'); c.width = cw; c.height = ch;
+              const x = c.getContext('2d'); x.drawImage(im, 0, 0, cw, ch); const d = x.getImageData(0, 0, cw, ch).data; let x0 = cw, y0 = ch, x1 = -1, y1 = -1;
+              for (let y = 0; y < ch; y++) for (let xx = 0; xx < cw; xx++) if (d[(y * cw + xx) * 4 + 3] > 24) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+              if (x1 >= x0 && y1 >= y0 && (x1 - x0 + 1 < cw * .995 || y1 - y0 + 1 < ch * .995)) f = { nw, nh, l: x0 / cw, t: y0 / ch, w: (x1 - x0 + 1) / cw, h: (y1 - y0 + 1) / ch };
+            } catch (e) {}
+            res(f); };
+          im.onerror = () => res(null);
+          im.src = src;
+        });
+      }
+      // image box (left, top, width, height in cqw of the window) that puts the visible logo on the mockup rectangle
+      function albumLogoBox(f) {
+        const g = AL.logo; if (!f) return { l: g.l, t: g.t, w: g.w, h: null };
+        const W = g.w / f.w, H = W * f.nh / f.nw;
+        return { l: g.l - f.l * W, t: g.t - f.t * H, w: W, h: H };
+      }
+      function placeAlbum(p) {
+        const lay = body.querySelector('.project-layout'); if (!lay) return;
+        const cw = windowEl.getBoundingClientRect().width / 100, o = overlay.getBoundingClientRect(), r = lay.getBoundingClientRect();
+        const ox = (r.left - o.left) / cw, oy = (r.top - o.top + overlay.scrollTop) / cw;
+        const put = (el, l, t, w, h) => { if (!el) return; el.style.left = (l - ox).toFixed(3) + 'cqw'; el.style.top = (t - oy).toFixed(3) + 'cqw'; el.style.right = 'auto'; if (w != null) el.style.width = w.toFixed(3) + 'cqw'; if (h != null) { el.style.height = h.toFixed(3) + 'cqw'; el.style.aspectRatio = 'auto'; } };
+        const lg = lay.querySelector('.al-logo'), apply = f => { const b = albumLogoBox(f); put(lg, b.l, b.t, b.w, null); };
+        apply(p._alFit || null);
+        albumLoadFit(p.albumHead.logo).then(f => { p._alFit = f; if (lg.isConnected) apply(f); });
+        put(lay.querySelector('.project-hero'), AL.photo.l, AL.photo.t, AL.photo.w, AL.photo.h);
+        put(lay.querySelector('.project-desc'), AL.desc.l, AL.desc.t, AL.desc.w, null);
+      }
+      async function albumEntry(id) {
+        const p = projects[id], wait = ms => new Promise(r => setTimeout(r, ms)), E = 'cubic-bezier(.65,0,.35,1)';
         const bg = getComputedStyle(windowEl).backgroundColor, bgc = (bg && bg !== 'rgba(0, 0, 0, 0)') ? bg : '#141414';
-        const logo = new Image(); logo.decoding = 'async'; logo.alt = 'ALBUM'; logo.src = p.introLogo;
-        const pre = new Image(); pre.src = p.heroSrc; try { if (pre.decode) pre.decode().catch(() => {}); } catch (e) {}
-        const cover = document.createElement('div');
-        cover.className = 'album-cover';
-        cover.style.background = bgc;
-        logo.className = 'album-logo';
-        cover.appendChild(logo);
-        document.body.appendChild(cover);
-        const ease = 'cubic-bezier(.65,0,.35,1)';
+        const fit = await Promise.race([albumLoadFit(p.albumHead.logo), wait(3000).then(() => null)]); p._alFit = fit;
+        const pre = new Image(); pre.src = p.heroSrc; try { pre.decode && pre.decode().catch(() => {}); } catch (e) {}
+        const cover = document.createElement('div'); cover.className = 'album-cover'; cover.style.background = bgc;
+        const logo = new Image(); logo.className = 'album-logo'; logo.alt = ''; logo.decoding = 'async';
+        // proxy of the page logo, fixed on the exact pixels it will have inside the project page
+        const cwp = windowEl.getBoundingClientRect().width / 100, ow = windowEl.getBoundingClientRect(), b = albumLogoBox(fit);
+        Object.assign(logo.style, { left: (ow.left + b.l * cwp) + 'px', top: (ow.top + b.t * cwp) + 'px', width: (b.w * cwp) + 'px', height: b.h ? (b.h * cwp) + 'px' : 'auto' });
+        logo.src = p.albumHead.logo;
+        document.body.append(cover, logo);
+        overlay.classList.add('al-hold', 'al-hold-img');
         try {
           await Promise.race([logo.decode().catch(() => {}), wait(2500)]);
-          // 1) the whole screen melts into the colour of the floating window
-          await cover.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 800, easing: 'ease-in-out', fill: 'forwards' }).finished;
-          await wait(150);
-          // 2) the logo crosses the screen from the bottom, on its own, with a long ease-out
+          // 1) the clicked image melts to the colour of the floating window (slow)
+          await cover.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1500, easing: 'ease-in-out', fill: 'forwards' }).finished;
+          await wait(250);
+          // 2) the logo rises from below the screen to its final place (slower, long ease-out)
+          const lt = logo.getBoundingClientRect().top, dist = Math.round(innerHeight - lt + 30);
           logo.style.visibility = 'visible';
-          const dist = Math.round(innerHeight * .5 + logo.getBoundingClientRect().height / 2 + 40);
-          await logo.animate([{ transform: 'translate3d(0,' + dist + 'px,0)' }, { transform: 'translate3d(0,0,0)' }], { duration: 2200, easing: 'cubic-bezier(.16,.84,.24,1)', fill: 'forwards' }).finished;
-          // 3) it rests 1 s in its final position
-          await wait(1000);
-          // 4) the background fades in (the floating window, still empty) ...
-          await cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1000, easing: 'ease-in-out', fill: 'forwards' }).finished;
-          // 5) ... and then the project data appears as usual
+          await logo.animate([{ transform: 'translate3d(0,' + dist + 'px,0)' }, { transform: 'translate3d(0,0,0)' }], { duration: 2900, easing: 'cubic-bezier(.17,.75,.2,1)', fill: 'forwards' }).finished;
+          await wait(350);
+          // 3) with the logo already in place, the world outside the floating window fades in
+          await cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1400, easing: 'ease-in-out', fill: 'forwards' }).finished;
+          cover.remove();
+          // 4) the page opens under the logo (it is the same logo, same pixels): counter, arrows, back button... enter
           showOverlay(id, false, null);
-        } catch (e) { showOverlay(id, false, null); }
-        cover.remove();
-        setTimeout(() => { isAnimating = false; }, 600);
+          await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+          logo.remove();
+          // 5) the text unfolds downwards, line by line ...
+          await wait(1900);
+          const lines = [...body.querySelectorAll('.project-desc .dl')];
+          lines.forEach(l => l.style.setProperty('--p', '0'));
+          overlay.classList.remove('al-hold');
+          const t0 = performance.now(), D = 1000, S = 130, ease = v => 1 - Math.pow(1 - v, 3);
+          await new Promise(res => { const step = now => { let done = true;
+            lines.forEach((l, i) => { const v = Math.max(0, Math.min(1, (now - t0 - i * S) / D)); l.style.setProperty('--p', ease(v).toFixed(4)); if (v < 1) done = false; });
+            if (!done) requestAnimationFrame(step); else res(); }; requestAnimationFrame(step); });
+          lines.forEach(l => l.style.removeProperty('--p'));
+        } catch (e) { cover.remove(); logo.remove(); if (!overlay.classList.contains('is-open')) showOverlay(id, false, null); }
+        // 6) ... and the shirt photo is uncovered
+        overlay.classList.remove('al-hold', 'al-hold-img');
+        setTimeout(() => { isAnimating = false; }, 1700);
       }
 
       function closeVisual() {
