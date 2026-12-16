@@ -2475,7 +2475,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         }
         overlay.classList.toggle('native-project-active', !!p.free);
         overlay.classList.toggle('free-layout', !!p.free); overlay.classList.toggle('wf-proj', id === 'wildfleur'); overlay.classList.toggle('mo-proj', id === 'meiso');
-        overlay.classList.toggle('al-proj', !!p.albumHead);
+        overlay.classList.toggle('al-proj', !!p.albumHead); if (!p.albumHead) overlay.classList.remove('al-hold', 'al-hold-img');
         makeProjectContent(p);
         if (p.albumHead) placeAlbum(p);
         overlayIndex.textContent = p.index;
@@ -2667,10 +2667,10 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         // Let every surrounding card finish shrinking and fading before the
         // selected artwork begins its move toward the project-page hero.
         await new Promise(resolve => setTimeout(resolve, 900));
-        card.classList.add('is-moving');
+        if (!projects[id].albumHead) card.classList.add('is-moving');
         history.pushState({ project: id }, '', '#project/' + id);
         pushedProject = true;
-        if (projects[id].albumHead) { albumEntry(id); return; }
+        if (projects[id].albumHead) { albumEntry(id, card); return; }
         showOverlay(id, true, card);
 
         setTimeout(() => { isAnimating = false; }, 2450);
@@ -2703,8 +2703,9 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
       }
       function placeAlbum(p) {
         const lay = body.querySelector('.project-layout'); if (!lay) return;
-        const cw = windowEl.getBoundingClientRect().width / 100, o = overlay.getBoundingClientRect(), r = lay.getBoundingClientRect();
-        const ox = (r.left - o.left) / cw, oy = (r.top - o.top + overlay.scrollTop) / cw;
+        const cw = windowEl.getBoundingClientRect().width / 100;
+        let px = 0, py = 0, el = lay; while (el && el !== overlay) { px += el.offsetLeft; py += el.offsetTop; el = el.offsetParent; }   // layout offsets: immune to transforms (the body may be mid-slide)
+        const ox = px / cw, oy = py / cw;
         const put = (el, l, t, w, h) => { if (!el) return; el.style.left = (l - ox).toFixed(3) + 'cqw'; el.style.top = (t - oy).toFixed(3) + 'cqw'; el.style.right = 'auto'; if (w != null) el.style.width = w.toFixed(3) + 'cqw'; if (h != null) { el.style.height = h.toFixed(3) + 'cqw'; el.style.aspectRatio = 'auto'; } };
         const lg = lay.querySelector('.al-logo'), apply = f => { const b = albumLogoBox(f); put(lg, b.l, b.t, b.w, null); };
         apply(p._alFit || null);
@@ -2712,7 +2713,18 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         put(lay.querySelector('.project-hero'), AL.photo.l, AL.photo.t, AL.photo.w, AL.photo.h);
         put(lay.querySelector('.project-desc'), AL.desc.l, AL.desc.t, AL.desc.w, null);
       }
-      async function albumEntry(id) {
+      async function albumReveal() {
+        const lines = [...body.querySelectorAll('.project-desc .dl')];
+        lines.forEach(l => l.style.setProperty('--p', '0'));
+        overlay.classList.remove('al-hold');
+        const t0 = performance.now(), D = 1000, S = 130, ease = v => 1 - Math.pow(1 - v, 3);
+        await new Promise(res => { const step = now => { let done = true;
+          lines.forEach((l, i) => { const v = Math.max(0, Math.min(1, (now - t0 - i * S) / D)); l.style.setProperty('--p', ease(v).toFixed(4)); if (v < 1) done = false; });
+          if (!done && activeId === 'album') requestAnimationFrame(step); else res(); }; requestAnimationFrame(step); });
+        lines.forEach(l => l.style.removeProperty('--p'));
+        overlay.classList.remove('al-hold-img');
+      }
+      async function albumEntry(id, card) {
         const p = projects[id], wait = ms => new Promise(r => setTimeout(r, ms)), E = 'cubic-bezier(.65,0,.35,1)';
         const bg = getComputedStyle(windowEl).backgroundColor, bgc = (bg && bg !== 'rgba(0, 0, 0, 0)') ? bg : '#141414';
         const fit = await Promise.race([albumLoadFit(p.albumHead.logo), wait(3000).then(() => null)]); p._alFit = fit;
@@ -2729,6 +2741,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           await Promise.race([logo.decode().catch(() => {}), wait(2500)]);
           // 1) the clicked image melts to the colour of the floating window (slow)
           await cover.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1500, easing: 'ease-in-out', fill: 'forwards' }).finished;
+          if (card) card.classList.add('is-moving');            // the clicked image stays until the screen is fully dark
           await wait(250);
           // 2) the logo rises from below the screen to its final place (slower, long ease-out)
           const lt = logo.getBoundingClientRect().top, dist = Math.round(innerHeight - lt + 30);
@@ -2742,16 +2755,9 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           showOverlay(id, false, null);
           await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
           logo.remove();
-          // 5) the text unfolds downwards, line by line ...
+          // 5) the text unfolds downwards, line by line, then the photo is uncovered
           await wait(1900);
-          const lines = [...body.querySelectorAll('.project-desc .dl')];
-          lines.forEach(l => l.style.setProperty('--p', '0'));
-          overlay.classList.remove('al-hold');
-          const t0 = performance.now(), D = 1000, S = 130, ease = v => 1 - Math.pow(1 - v, 3);
-          await new Promise(res => { const step = now => { let done = true;
-            lines.forEach((l, i) => { const v = Math.max(0, Math.min(1, (now - t0 - i * S) / D)); l.style.setProperty('--p', ease(v).toFixed(4)); if (v < 1) done = false; });
-            if (!done) requestAnimationFrame(step); else res(); }; requestAnimationFrame(step); });
-          lines.forEach(l => l.style.removeProperty('--p'));
+          await albumReveal();
         } catch (e) { cover.remove(); logo.remove(); if (!overlay.classList.contains('is-open')) showOverlay(id, false, null); }
         // 6) ... and the shirt photo is uncovered
         overlay.classList.remove('al-hold', 'al-hold-img');
@@ -2869,6 +2875,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         releaseHeroVideo();
         overlay.classList.add('is-switching');
         overlay.classList.remove('meta-out');
+        if (projects[nid].albumHead) overlay.classList.add('al-hold', 'al-hold-img');
         showOverlay(nid, false, null);
         history.replaceState(history.state, '', '#project/' + nid);
         await new Promise(r => requestAnimationFrame(r));
@@ -2889,6 +2896,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         slide.cancel();
         overlay.style.overflowX = '';
         switching = false;
+        if (projects[nid].albumHead) { await new Promise(r => setTimeout(r, 250)); if (alive() || activeId === nid) albumReveal(); }
         setTimeout(() => { if (alive()) overlay.classList.remove('switch-in'); }, 2600);
       }
       document.getElementById('prevProject').addEventListener('click', () => switchProject(-1));
@@ -3209,13 +3217,15 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
       })();
       (() => {
         const ov = document.getElementById('projectOverlay'); if (!ov) return;
-        let target = null, raf = 0, last = 0;
+        let target = null, raf = 0, last = 0, pos = 0, setTo = 0;
+        const stop = () => { target = null; if (raf) { cancelAnimationFrame(raf); raf = 0; } };
         const step = now => { raf = 0;
           if (target == null || ov._lockY != null || ov._toTop) { target = null; return; }
+          if (Math.abs(ov.scrollTop - setTo) > 3) { target = null; return; }          // someone else moved the page (project switch, back to top, drag...): let go
           const dt = Math.min(48, now - last); last = now;
-          const cur = ov.scrollTop, d = target - cur;
-          if (Math.abs(d) < .6) { ov.scrollTop = target; target = null; return; }
-          ov.scrollTop = cur + d * (1 - Math.exp(-dt / 85));
+          const d = target - pos;
+          if (Math.abs(d) < .5) { ov.scrollTop = target; target = null; return; }
+          pos += d * (1 - Math.exp(-dt / 85)); setTo = Math.round(pos); ov.scrollTop = pos; setTo = ov.scrollTop;
           raf = requestAnimationFrame(step); };
         ov.addEventListener('wheel', e => {
           if (e.ctrlKey || e.defaultPrevented || !ov.classList.contains('is-open') || ov._lockY != null || ov._toTop) return;
@@ -3223,9 +3233,10 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           if (e.deltaMode === 0 && e.wheelDeltaY !== undefined && e.wheelDeltaY % 120 !== 0) return;
           e.preventDefault();
           const dy = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY, mx = ov.scrollHeight - ov.clientHeight;
+          if (target == null) { pos = ov.scrollTop; setTo = pos; }
           target = Math.max(0, Math.min(mx, (target == null ? ov.scrollTop : target) + dy));
           if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } }, { passive: false });
-        ov.addEventListener('scroll', () => { if (target != null && ov._lockY == null && Math.abs(ov.scrollTop - target) > 4000) target = null; }, { passive: true });
+        ov.addEventListener('touchstart', stop, { passive: true }); ov.addEventListener('keydown', stop); ov.addEventListener('pointerdown', stop, { passive: true });
       })();
       // Project videos only play while they are on screen (the rail keeps 3 copies of every card, so before this
       // up to 6 cover videos were being decoded at once, even those far outside the window).
