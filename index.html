@@ -1382,7 +1382,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
 #projectOverlay:not(.al-proj) .al-logo { display: none; }
 #projectOverlay.al-proj .project-desc { font-size: 2.112cqw; line-height: 2.467cqw; }
 #projectOverlay.al-proj .copy-rail { visibility: hidden; pointer-events: none; }
-#projectOverlay.al-proj .project-hero { transition: clip-path 1.7s cubic-bezier(.65,0,.35,1); clip-path: inset(0 0 0 0); }
+#projectOverlay.al-proj .project-hero { transition: clip-path 1.35s cubic-bezier(.65,0,.35,1); clip-path: inset(0 0 0 0); }
 #projectOverlay.al-proj.al-hold-img .project-hero { clip-path: inset(0 0 100% 0); }
 #projectOverlay.al-proj.al-hold .project-desc .dl > span { transform: translate3d(0,108%,0); clip-path: inset(0 0 100% 0); }
 #projectOverlay.al-proj .project-desc .dl > span { transform: translate3d(0, calc((1 - var(--p, 1)) * 108%), 0); clip-path: inset(0 0 calc((1 - var(--p, 1)) * 100%) 0); }
@@ -1397,12 +1397,14 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
 .media-wf .wf-static[data-up] { clip-path: inset(100% 0 0 0); }
 .media-wf .wf-static[data-up].on { clip-path: inset(0 0 0 0); }
 .media-wf .wf-static[data-up].rv-done { clip-path: none !important; }
-.al-over.al-fast { transition-duration:1.5s; }
+.al-over.al-fast { transition-duration:2.3s; }
 #projectOverlay .project-gallery.is-free .media-art > img.al-ologo { position:absolute; left:50%; top:50%; width:36%; height:auto; transform:translate(-50%,-50%); object-fit:contain !important; }
 .media-wf .wf-fade { opacity:0; transition:opacity 2.4s ease; pointer-events:none; }
 .media-wf .wf-fade.on { opacity:1; }
 .media-wf .wf-fade img { object-fit:contain; }
 .media-wf .wf-mask { overflow:hidden; clip-path:inset(0 var(--ci,33.2%) 0 var(--ci,33.2%)); will-change:clip-path; }
+
+#projectOverlay.is-open { clip-path: inset(2px 0 0 0); }
 </style>
 <script>
   try { if (!/nointro/.test(location.search) && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-intro'); } catch (e) {}
@@ -1856,29 +1858,29 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
             ] }
           ]
         }),
-        album: std('ALBUM', 'https://freight.cargo.site/t/original/i/Q3281177691891758565006726746986/album_fs_7.jpg', 'Art direction / Editorial', 'Art direction / Editorial', '2019', { cardSrc: 'https://freight.cargo.site/w/984/q/94/i/0d90574a2fdc2a9f6978dde778d6f8e98e073b258666441d19f7299ee99701d2/ALBUM047.jpg', lines: ['A personal project encompassing the entire', 'design process for a new Zara perfume. This', 'involved everything from the initial briefing and', 'concept development to the final 3D', 'visualization. The project included bottle design,', 'packaging design, labeling, and more.'], albumHead: { logo: 'https://freight.cargo.site/t/original/i/M3281177566343218399339518448490/logo-ALBUM-copia.png' }, free: { x0: 31, y0: 1380, W: 1978, H: 20860 }, gallery: [
+        album: std('ALBUM', 'https://freight.cargo.site/t/original/i/Q3281177691891758565006726746986/album_fs_7.jpg', 'Art direction / Editorial', 'Art direction / Editorial', '2019', { cardSrc: 'https://freight.cargo.site/w/984/q/94/i/0d90574a2fdc2a9f6978dde778d6f8e98e073b258666441d19f7299ee99701d2/ALBUM047.jpg', lines: ['A personal project encompassing the entire', 'design process for a new Zara perfume. This', 'involved everything from the initial briefing and', 'concept development to the final 3D', 'visualization. The project included bottle design,', 'packaging design, labeling, and more.'], albumHead: { logo: 'https://freight.cargo.site/t/original/i/M3281177566343218399339518448490/logo-ALBUM-copia.png' }, free: { x0: 31, y0: 1380, W: 1978, H: 20525 }, gallery: [
           {'type': 'wf', 'kind': 'scene', 'pos': [31, 1380, 1978, 620], 'rowH': 620, 'shift': 900, 'y': 1380, 'layers': [{'t': 'img', 'x': 985.97, 'y': 0, 'w': 924.72, 'h': 615.95, 'k': 'drop', 'start': 0, 'dist': 828, 'z': 2, 'rev': true, 'src': 'https://freight.cargo.site/t/original/i/S3284100733590462015210191934314/album_fs_6-1.jpg'}], 'al': 's0'},
-          {'type': 'wf', 'kind': 'scene', 'pos': [31, 3009, 1978, 982], 'rowH': 982, 'shift': 700, 'y': 3009, 'layers': [{'t': 'img', 'x': 1062.8, 'y': 0.0, 'w': 779.4, 'h': 982.2, 'k': 'static', 'rise': true, 'z': 1, 'delay': 0, 'flip': 1, 'fs': 100, 'fdist': 320, 'src': 'https://freight.cargo.site/t/original/i/T3284100733811822944094706553706/pintor1-1.jpg', 'src2': 'https://freight.cargo.site/t/original/i/B3284100733424441318546805969770/pintor2-3.jpg'}, {'t': 'img', 'x': 103.5, 'y': 25.1, 'w': 843.2, 'h': 957.1, 'k': 'static', 'rise': true, 'z': 1, 'when': 470, 'delay': 0, 'hold': 1350, 'src': 'https://freight.cargo.site/t/original/i/P3284162281576339060824478405482/xdwed.png'}], 'fit': true},
-          { type: 'image', src: 'https://freight.cargo.site/t/original/i/H3284100733479781550767934624618/1111-1.jpg', alt: 'Album card', pos: [1160, 4862, 638, 798], over: 'https://freight.cargo.site/t/original/i/P3284236597845061605979106923370/111-1-copia.png' },
-          { type: 'image', src: 'https://freight.cargo.site/t/original/i/W3284100733682695735578739692394/grupo-bienrecortado-2.jpg', alt: 'Album rack', pos: [134, 5229, 925, 1158] },
-          { type: 'image', src: 'https://freight.cargo.site/t/original/i/Z3284171897421302827844706587498/ALBUM-CARD.gif', alt: 'Album card gif', natural: true, pos: [1160, 5824, 638, 697] },
-          {'type': 'wf', 'kind': 'slide', 'pos': [31, 6610, 1978, 652], 'rowH': 652, 'shift': 120, 'y': 6610, 'layers': [{'t': 'img', 'x': 103.5, 'y': 0.0, 'w': 900.1, 'h': 651.7, 'k': 'static', 'rise': true, 'z': 1, 'delay': 0, 'src': 'https://freight.cargo.site/t/original/i/M3284100733442888062620515521386/4-2.jpg'}, {'t': 'img', 'x': 1001.3, 'y': 0.0, 'w': 897.8, 'h': 651.7, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/D3284100733498228294841644176234/12345a-2.jpg'}], 'dir': 'rtl'},
-          { type: 'image', src: 'https://freight.cargo.site/t/original/i/B3284100733535121782989063279466/album_fs_1-1.jpg', alt: 'Album shadow', pos: [377, 7669, 620, 781], gap: 420, order: 0 },
-          { type: 'image', src: 'https://freight.cargo.site/t/original/i/C3284100733516675038915353727850/album_fs-1.jpg', alt: 'Album jacket', pos: [1020, 7669, 647, 815], gap: 420, order: 1 },
-          {'type': 'wf', 'kind': 'scene', 'pos': [31, 8627, 1978, 793], 'rowH': 793, 'shift': 520, 'y': 8627, 'layers': [{'t': 'img', 'x': 458.4, 'y': 0.0, 'w': 533.8, 'h': 793.0, 'k': 'static', 'rise': true, 'z': 1, 'delay': 0, 'src': 'https://freight.cargo.site/t/original/i/V3284100733848716432242125656938/planta2-1.jpg'}, {'t': 'img', 'x': 990.5, 'y': 0.0, 'w': 532.1, 'h': 793.0, 'k': 'static', 'up': true, 'when': 230, 'hold': 1500, 'z': 1, 'delay': 0, 'src': 'https://freight.cargo.site/t/original/i/E3284100733830269688168416105322/planta1-1.jpg'}], 'fit': true},
-          { type: 'image', src: 'https://freight.cargo.site/t/original/i/P3284100733701142479652449244010/image-61.jpg', alt: 'Album snow', pos: [125, 10059, 1823, 982], over: 'https://freight.cargo.site/t/original/i/X3284370160979018465923715126122/zxzsd.png', ofast: true },
-          {'type': 'wf', 'kind': 'stories', 'pos': [31, 11167, 1978, 702], 'rowH': 702, 'shift': 120, 'y': 11167, 'layers': [{'t': 'img', 'x': 220.3, 'y': 0.0, 'w': 464.9, 'h': 701.9, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/M3284100733627355503357611037546/ALBUM_SNOW_SHOOTING_4-1.jpg'}, {'t': 'img', 'x': 748.9, 'y': 0.0, 'w': 474.0, 'h': 701.9, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/Y3284100733553568527062772831082/album_fs_2-1.jpg'}, {'t': 'img', 'x': 1286.7, 'y': 0.0, 'w': 474.0, 'h': 701.9, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/K3284266992821973018312947880810/ALBUM_SNOW_SHOOTING_4-2.png'}], 'dir': 'rtl', 'lim': 30},
-          { type: 'image', src: 'https://freight.cargo.site/t/original/i/K3284100733756482711873577898858/image00023-1.jpg', alt: 'Album image', pos: [1296, 12217, 562, 833] },
-          { type: 'text', lines: ['A personal project encompassing the', 'entire design process for a new Zara', 'perfume. This involved everything from', 'the initial briefing and concept', 'development to the final 3D visualization.', 'The project included bottle design,', 'packaging design, labeling, and more.'], pos: [144, 12707, 809, 344] },
-          {'type': 'wf', 'kind': 'slide', 'pos': [31, 13172, 1978, 930], 'rowH': 930, 'shift': 120, 'y': 13172, 'layers': [{'t': 'img', 'x': 37.4, 'y': 0.0, 'w': 626.7, 'h': 929.8, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/D3284100733774929455947287450474/image00031-1.jpg'}, {'t': 'img', 'x': 686.8, 'y': 0.0, 'w': 626.7, 'h': 929.8, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/U3284100733793376200020997002090/image00032-1.jpg'}, {'t': 'img', 'x': 1336.3, 'y': 0.0, 'w': 626.7, 'h': 929.8, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/Q3284100733719589223726158795626/image00013-1.jpg'}], 'dir': 'rtl', 'fit': true},
-          {'type': 'wf', 'kind': 'scene', 'pos': [31, 14286, 1978, 1568], 'rowH': 1568, 'shift': 1050, 'y': 14286, 'layers': [{'t': 'img', 'x': 37.4, 'y': 2.3, 'w': 723.5, 'h': 1073.9, 'k': 'static', 'rise': true, 'z': 1, 'delay': 0, 'flip': 1, 'fs': 760, 'fdist': 200, 'src': 'https://freight.cargo.site/t/original/i/P3284100733258420621883420005226/image00015-1.jpg', 'src2': 'https://freight.cargo.site/t/original/i/U3284100733738035967799868347242/image00022-2.jpg'}, {'t': 'img', 'x': 846.4, 'y': 0.0, 'w': 968.5, 'h': 1439.1, 'k': 'static', 'rise': true, 'z': 1, 'delay': 480, 'flip': 1, 'fs': 100, 'fdist': 320, 'src': 'https://freight.cargo.site/t/original/i/M3284100733239973877809710453610/image00001-1.jpg', 'src2': 'https://freight.cargo.site/t/original/i/S3284100733313760854104548660074/image00050-2.jpg'}, {'t': 'img', 'x': 846.4, 'y': 0.0, 'w': 968.5, 'h': 1439.1, 'k': 'static', 'z': 2, 'when': 430, 'flip': 1, 'hp': 1, 'fs': 430, 'fdist': 320, 'src': 'https://freight.cargo.site/t/original/i/S3284100733313760854104548660074/image00050-2.jpg', 'src2': 'https://freight.cargo.site/t/original/i/K3284100733276867365957129556842/image00016-2.jpg'}], 'fit': true, 'gates': [[60, 900], [425, 700], [755, 700], [962, 700]]},
-          {'type': 'wf', 'kind': 'scene', 'pos': [31, 17009, 1978, 763], 'rowH': 763, 'shift': 430, 'y': 17009, 'layers': [{'t': 'img', 'x': 80.7, 'y': 0.0, 'w': 1813.9, 'h': 763.4, 'k': 'mask', 'start': 75, 'dist': 300, 'c': 33.17, 'z': 1, 'src': 'https://freight.cargo.site/t/original/i/C3284363150293933252608623465322/2-3-2-copia.jpg'}], 'fit': true, 'gates': [[60, 500]]},
-          { type: 'image', src: 'https://freight.cargo.site/t/original/i/P3284100733664248991505030140778/ALBUM047-1.jpg', alt: 'Album image', pos: [1103, 18268, 823, 736] },
-          { type: 'text', lines: ['A personal project encompassing the', 'entire design process for a new Zara', 'perfume. This involved everything from', 'the initial briefing and concept', 'development to the final 3D visualization.', 'The project included bottle design,', 'packaging design, labeling, and more.'], pos: [207, 18660, 809, 344] },
-          {'type': 'wf', 'kind': 'slide', 'pos': [31, 19296, 1978, 857], 'rowH': 857, 'shift': 120, 'y': 19296, 'layers': [{'t': 'img', 'x': 113.2, 'y': 0.0, 'w': 569.7, 'h': 856.8, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/U3284100733369101086325677314922/IMG_5245-1.jpg'}, {'t': 'img', 'x': 705.6, 'y': 0.0, 'w': 569.7, 'h': 856.8, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/M3284100733405994574473096418154/IMG_5254-1.jpg'}, {'t': 'img', 'x': 1298.1, 'y': 0.0, 'w': 569.7, 'h': 856.8, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/U3284100733369101086325677314922/IMG_5245-1.jpg'}], 'dir': 'rtl', 'fit': true},
-          {'type': 'wf', 'kind': 'slide', 'pos': [31, 20328, 1978, 898], 'rowH': 898, 'shift': 120, 'y': 20328, 'layers': [{'t': 'img', 'x': 117.1, 'y': 0.0, 'w': 537.8, 'h': 897.8, 'k': 'static', 'rise': true, 'z': 1, 'delay': 0, 'src': 'https://freight.cargo.site/t/original/i/G3284100733922503408536963863402/ALBUM113-1.jpg'}, {'t': 'img', 'x': 816.7, 'y': 93.4, 'w': 1057.4, 'h': 633.5, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/O3284100733904056664463254311786/ALBUM049-copy-1.jpg'}], 'dir': 'rtl'},
-          { type: 'image', src: 'https://freight.cargo.site/t/original/i/C3284100733350654342251967763306/IMG_5130-1.jpg', alt: 'Album look 1', pos: [802, 21344, 558, 836], gap: 420, order: 0 },
-          { type: 'image', src: 'https://freight.cargo.site/t/original/i/U3284100733332207598178258211690/IMG_5083-1.jpg', alt: 'Album look 2', pos: [1395, 21344, 556, 836], gap: 420, order: 1 }
+          {'type': 'wf', 'kind': 'scene', 'pos': [31, 3009, 1978, 835], 'rowH': 835, 'shift': 700, 'y': 3009, 'layers': [{'t': 'img', 'x': 1049.3, 'y': 0.0, 'w': 662.4, 'h': 834.8, 'k': 'static', 'rise': true, 'z': 1, 'delay': 0, 'flip': 1, 'fs': 100, 'fdist': 320, 'src': 'https://freight.cargo.site/t/original/i/T3284100733811822944094706553706/pintor1-1.jpg', 'src2': 'https://freight.cargo.site/t/original/i/B3284100733424441318546805969770/pintor2-3.jpg'}, {'t': 'img', 'x': 233.9, 'y': 21.3, 'w': 716.7, 'h': 813.5, 'k': 'static', 'rise': true, 'z': 1, 'when': 470, 'delay': 0, 'hold': 1350, 'src': 'https://freight.cargo.site/t/original/i/P3284162281576339060824478405482/xdwed.png'}], 'fit': true},
+          { type: 'image', src: 'https://freight.cargo.site/t/original/i/H3284100733479781550767934624618/1111-1.jpg', alt: 'Album card', pos: [1160, 4715, 638, 798], over: 'https://freight.cargo.site/t/original/i/P3284236597845061605979106923370/111-1-copia.png' },
+          { type: 'image', src: 'https://freight.cargo.site/t/original/i/W3284100733682695735578739692394/grupo-bienrecortado-2.jpg', alt: 'Album rack', pos: [134, 5082, 925, 1158] },
+          { type: 'image', src: 'https://freight.cargo.site/t/original/i/Z3284171897421302827844706587498/ALBUM-CARD.gif', alt: 'Album card gif', natural: true, pos: [1160, 5677, 638, 697] },
+          {'type': 'wf', 'kind': 'slide', 'pos': [31, 6463, 1978, 652], 'rowH': 652, 'shift': 120, 'y': 6463, 'layers': [{'t': 'img', 'x': 103.5, 'y': 0.0, 'w': 900.1, 'h': 651.7, 'k': 'static', 'rise': true, 'z': 1, 'delay': 0, 'src': 'https://freight.cargo.site/t/original/i/M3284100733442888062620515521386/4-2.jpg'}, {'t': 'img', 'x': 1001.3, 'y': 0.0, 'w': 897.8, 'h': 651.7, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/D3284100733498228294841644176234/12345a-2.jpg'}], 'dir': 'rtl', 'pin': true, 'pre': true},
+          { type: 'image', src: 'https://freight.cargo.site/t/original/i/B3284100733535121782989063279466/album_fs_1-1.jpg', alt: 'Album shadow', pos: [280, 7522, 713, 898], gap: 420, order: 0 },
+          { type: 'image', src: 'https://freight.cargo.site/t/original/i/C3284100733516675038915353727850/album_fs-1.jpg', alt: 'Album jacket', pos: [1020, 7522, 744, 938], gap: 420, order: 1 },
+          {'type': 'wf', 'kind': 'scene', 'pos': [31, 8602, 1978, 793], 'rowH': 793, 'shift': 520, 'y': 8602, 'layers': [{'t': 'img', 'x': 458.4, 'y': 0.0, 'w': 533.8, 'h': 793.0, 'k': 'static', 'rise': true, 'z': 1, 'delay': 0, 'src': 'https://freight.cargo.site/t/original/i/V3284100733848716432242125656938/planta2-1.jpg'}, {'t': 'img', 'x': 990.5, 'y': 0.0, 'w': 532.1, 'h': 793.0, 'k': 'static', 'up': true, 'when': 230, 'hold': 1500, 'z': 1, 'delay': 0, 'src': 'https://freight.cargo.site/t/original/i/E3284100733830269688168416105322/planta1-1.jpg'}], 'fit': true},
+          { type: 'image', src: 'https://freight.cargo.site/t/original/i/P3284100733701142479652449244010/image-61.jpg', alt: 'Album snow', pos: [125, 10034, 1823, 982], over: 'https://freight.cargo.site/t/original/i/X3284370160979018465923715126122/zxzsd.png', ofast: true },
+          {'type': 'wf', 'kind': 'stories', 'pos': [31, 11142, 1978, 702], 'rowH': 702, 'shift': 120, 'y': 11142, 'layers': [{'t': 'img', 'x': 220.3, 'y': 0.0, 'w': 464.9, 'h': 701.9, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/M3284100733627355503357611037546/ALBUM_SNOW_SHOOTING_4-1.jpg'}, {'t': 'img', 'x': 748.9, 'y': 0.0, 'w': 474.0, 'h': 701.9, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/Y3284100733553568527062772831082/album_fs_2-1.jpg'}, {'t': 'img', 'x': 1286.7, 'y': 0.0, 'w': 474.0, 'h': 701.9, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/K3284266992821973018312947880810/ALBUM_SNOW_SHOOTING_4-2.png'}], 'dir': 'rtl', 'lim': 30, 'pin': true},
+          { type: 'image', src: 'https://freight.cargo.site/t/original/i/K3284100733756482711873577898858/image00023-1.jpg', alt: 'Album image', pos: [1296, 12192, 562, 833] },
+          { type: 'text', lines: ['A personal project encompassing the', 'entire design process for a new Zara', 'perfume. This involved everything from', 'the initial briefing and concept', 'development to the final 3D visualization.', 'The project included bottle design,', 'packaging design, labeling, and more.'], pos: [144, 12682, 809, 344] },
+          {'type': 'wf', 'kind': 'slide', 'pos': [31, 13147, 1978, 930], 'rowH': 930, 'shift': 120, 'y': 13147, 'layers': [{'t': 'img', 'x': 37.4, 'y': 0.0, 'w': 626.7, 'h': 929.8, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/D3284100733774929455947287450474/image00031-1.jpg'}, {'t': 'img', 'x': 686.8, 'y': 0.0, 'w': 626.7, 'h': 929.8, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/U3284100733793376200020997002090/image00032-1.jpg'}, {'t': 'img', 'x': 1336.3, 'y': 0.0, 'w': 626.7, 'h': 929.8, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/Q3284100733719589223726158795626/image00013-1.jpg'}], 'dir': 'rtl', 'fit': true, 'pin': true},
+          {'type': 'wf', 'kind': 'scene', 'pos': [31, 14261, 1978, 1568], 'rowH': 1568, 'shift': 1050, 'y': 14261, 'layers': [{'t': 'img', 'x': 37.4, 'y': 2.3, 'w': 723.5, 'h': 1073.9, 'k': 'static', 'rise': true, 'z': 1, 'delay': 0, 'flip': 1, 'fs': 760, 'fdist': 200, 'src': 'https://freight.cargo.site/t/original/i/P3284100733258420621883420005226/image00015-1.jpg', 'src2': 'https://freight.cargo.site/t/original/i/U3284100733738035967799868347242/image00022-2.jpg'}, {'t': 'img', 'x': 846.4, 'y': 0.0, 'w': 968.5, 'h': 1439.1, 'k': 'static', 'rise': true, 'z': 1, 'delay': 480, 'flip': 1, 'fs': 100, 'fdist': 320, 'src': 'https://freight.cargo.site/t/original/i/M3284100733239973877809710453610/image00001-1.jpg', 'src2': 'https://freight.cargo.site/t/original/i/S3284100733313760854104548660074/image00050-2.jpg'}, {'t': 'img', 'x': 846.4, 'y': 0.0, 'w': 968.5, 'h': 1439.1, 'k': 'static', 'z': 2, 'when': 430, 'flip': 1, 'hp': 1, 'fs': 430, 'fdist': 320, 'src': 'https://freight.cargo.site/t/original/i/S3284100733313760854104548660074/image00050-2.jpg', 'src2': 'https://freight.cargo.site/t/original/i/K3284100733276867365957129556842/image00016-2.jpg'}], 'fit': true, 'gates': [[0, 700], [425, 700], [755, 700], [962, 700]], 'pin': true},
+          {'type': 'wf', 'kind': 'scene', 'pos': [31, 16984, 1978, 763], 'rowH': 763, 'shift': 120, 'y': 16984, 'layers': [{'t': 'img', 'x': 80.7, 'y': 0.0, 'w': 1813.9, 'h': 763.4, 'k': 'mask', 'timed': true, 'dur': 1700, 'c': 33.17, 'z': 1, 'src': 'https://freight.cargo.site/t/original/i/C3284363150293933252608623465322/2-3-2-copia.jpg'}], 'fit': true, 'pin': true},
+          { type: 'image', src: 'https://freight.cargo.site/t/original/i/P3284100733664248991505030140778/ALBUM047-1.jpg', alt: 'Album image', pos: [1103, 17933, 823, 736] },
+          { type: 'text', lines: ['A personal project encompassing the', 'entire design process for a new Zara', 'perfume. This involved everything from', 'the initial briefing and concept', 'development to the final 3D visualization.', 'The project included bottle design,', 'packaging design, labeling, and more.'], pos: [207, 18325, 809, 344] },
+          {'type': 'wf', 'kind': 'slide', 'pos': [31, 18961, 1978, 857], 'rowH': 857, 'shift': 120, 'y': 18961, 'layers': [{'t': 'img', 'x': 113.2, 'y': 0.0, 'w': 569.7, 'h': 856.8, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/U3284100733369101086325677314922/IMG_5245-1.jpg'}, {'t': 'img', 'x': 705.6, 'y': 0.0, 'w': 569.7, 'h': 856.8, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/M3284100733405994574473096418154/IMG_5254-1.jpg'}, {'t': 'img', 'x': 1298.1, 'y': 0.0, 'w': 569.7, 'h': 856.8, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/U3284100733369101086325677314922/IMG_5245-1.jpg'}], 'dir': 'rtl', 'fit': true, 'pin': true},
+          {'type': 'wf', 'kind': 'slide', 'pos': [31, 19993, 1978, 898], 'rowH': 898, 'shift': 120, 'y': 19993, 'layers': [{'t': 'img', 'x': 117.1, 'y': 0.0, 'w': 537.8, 'h': 897.8, 'k': 'static', 'rise': true, 'z': 1, 'delay': 0, 'src': 'https://freight.cargo.site/t/original/i/G3284100733922503408536963863402/ALBUM113-1.jpg'}, {'t': 'img', 'x': 816.7, 'y': 93.4, 'w': 1057.4, 'h': 633.5, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/O3284100733904056664463254311786/ALBUM049-copy-1.jpg'}], 'dir': 'rtl', 'pin': true, 'pre': true},
+          { type: 'image', src: 'https://freight.cargo.site/t/original/i/C3284100733350654342251967763306/IMG_5130-1.jpg', alt: 'Album look 1', pos: [802, 21009, 558, 836], gap: 420, order: 0 },
+          { type: 'image', src: 'https://freight.cargo.site/t/original/i/U3284100733332207598178258211690/IMG_5083-1.jpg', alt: 'Album look 2', pos: [1395, 21009, 556, 836], gap: 420, order: 1 }
         ] }),
         nws: std('NWS', 'https://freight.cargo.site/w/900/q/75/i/67465e3a81a8a5609a7f723bdf2d2ee5614408e84be95543c401c0acc299b23e/nws-fs.jpg', 'Art direction / Branding', 'Art direction / Branding', '2025', { displayTitle: 'NWS' }),
         mossroom: std('MOSS ROOM', 'https://freight.cargo.site/t/original/i/1ff21c94daa5d2a099e8f85f659f62e69c68ce444041728c397d88121ac5d952/MOSS_ROOM_TICKETS.png', 'Visual identity / Graphic design', 'Visual identity / Graphic design', '2025'),
@@ -2102,9 +2104,9 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
                   const media = l.t === 'video' ? `<video src="${l.src}" data-lazy="1" muted loop playsinline preload="none"></video>` : l.t === 'img' ? (l.flip ? `<div class="fl-p"><div class="fl-in" style="--fd:${l.fd || 0}ms"><img class="fl-f" src="${l.src}" alt="" decoding="async" loading="lazy"><img class="fl-b" src="${l.src2}" alt="" decoding="async" loading="lazy"></div></div>` : `<img src="${l.src}" alt="" decoding="async" loading="lazy">`) : `<p>${l.lines.join('<br>')}</p>`;
                   if (l.k === 'slide') return `<div class="st-img${l.round ? ' wf-r' : ''}" data-x="${l.x}" style="top:${pc(l.y)}cqw;width:${pc(l.w)}%;height:${pc(l.h)}cqw"><img src="${l.src}" alt="" decoding="async" loading="lazy"></div>`;
                   const tx = l.t === 'text' ? ' wf-t' : '', stt = l.k === 'st' ? ' st-text' : '';
-                  return `<div class="wf-l wf-${l.k === 'st' ? 'static' : l.k}${tx}${stt}${l.rise || l.t === 'text' ? ' wf-rise' : ''}${l.round ? ' wf-r' : ''}" data-k="${l.k}"${l.flip || l.cof != null || l.rev ? ' data-rev="1"' : ''}${l.bot ? ' data-bot="1"' : ''}${l.after ? ' data-after="1"' : ''}${l.cof != null ? ` data-cof="${l.cof}"` : ''}${l.flip ? ` data-flip="1" data-fs="${l.fs || 0}" data-fdist="${l.fdist || 1}"` : ''} ${l.c != null ? ` data-c="${l.c}"` : ''}${l.hold ? ` data-hold="${l.hold}"` : ''}${l.hp ? ' data-hp="1"' : ''}${l.up ? ' data-up="1"' : ''} data-when="${l.when || 0}" data-delay="${l.delay || 0}" data-start="${l.start || 0}" data-dist="${l.dist || 1}" style="${l.t === 'text' ? `left:${pc(l.x)}%;top:${pc(l.y)}cqw` : box};z-index:${l.z == null ? 1 : l.z}">${media}</div>`;
+                  return `<div class="wf-l wf-${l.k === 'st' ? 'static' : l.k}${tx}${stt}${l.rise || l.t === 'text' ? ' wf-rise' : ''}${l.round ? ' wf-r' : ''}" data-k="${l.k}"${l.flip || l.cof != null || l.rev ? ' data-rev="1"' : ''}${l.bot ? ' data-bot="1"' : ''}${l.after ? ' data-after="1"' : ''}${l.cof != null ? ` data-cof="${l.cof}"` : ''}${l.flip ? ` data-flip="1" data-fs="${l.fs || 0}" data-fdist="${l.fdist || 1}"` : ''} ${l.c != null ? ` data-c="${l.c}"` : ''}${l.hold ? ` data-hold="${l.hold}"` : ''}${l.hp ? ' data-hp="1"' : ''}${l.up ? ' data-up="1"' : ''}${l.timed ? ` data-timed="1" data-dur="${l.dur || 1600}"` : ''} data-when="${l.when || 0}" data-delay="${l.delay || 0}" data-start="${l.start || 0}" data-dist="${l.dist || 1}" style="${l.t === 'text' ? `left:${pc(l.x)}%;top:${pc(l.y)}cqw` : box};z-index:${l.z == null ? 1 : l.z}">${media}</div>`;
                 }).join('');
-                return `<div class="project-art media-hrow media-stage media-wf"${st} data-stage="${item.kind === 'slide' ? 'wslide' : item.kind === 'stories' ? 'stories' : 'wscene'}"${item.fit ? ' data-fit="1"' : ''}${item.lim ? ` data-lim="${item.lim}"` : ''}${item.al ? ` data-al="${item.al}"` : ''}${item.gates ? ` data-gates="${item.gates.map(q => q.join(':')).join(',')}"` : ''} data-dir="${item.dir || 'rtl'}" data-beat="0" data-shift="${item.shift / f.W * 100}" data-rowh="${rh}" data-y="${(item.y - f.y0) / f.W}" data-endpin="0"><div class="hrow-stick" style="height:${rh}cqw"><div class="hrow-track" style="width:100%;height:${rh}cqw">${inner}</div></div></div>`;
+                return `<div class="project-art media-hrow media-stage media-wf"${st} data-stage="${item.kind === 'slide' ? 'wslide' : item.kind === 'stories' ? 'stories' : 'wscene'}"${item.fit ? ' data-fit="1"' : ''}${item.lim ? ` data-lim="${item.lim}"` : ''}${item.al ? ` data-al="${item.al}"` : ''}${item.pin ? ' data-pin="1"' : ''}${item.pre ? ' data-pre="1"' : ''}${item.gates ? ` data-gates="${item.gates.map(q => q.join(':')).join(',')}"` : ''} data-dir="${item.dir || 'rtl'}" data-beat="0" data-shift="${item.shift / f.W * 100}" data-rowh="${rh}" data-y="${(item.y - f.y0) / f.W}" data-endpin="0"><div class="hrow-stick" style="height:${rh}cqw"><div class="hrow-track" style="width:100%;height:${rh}cqw">${inner}</div></div></div>`;
               }
               if (item.type === 'hrow' && item.stage) {
                 const f = p.free, rh = item.rowH / f.W * 100, pc = v => (v / item.trackW * 100).toFixed(3);
@@ -2387,7 +2389,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
       };
       const overStep = () => {
         const ov = overlay.getBoundingClientRect();
-        body.querySelectorAll('.al-over:not(.on)').forEach(o => { const r = o.parentElement.getBoundingClientRect(); if (r.height && r.top + r.height * .5 < ov.top + overlay.clientHeight * (o.classList.contains('al-fast') ? .66 : .55)) o.classList.add('on'); });
+        body.querySelectorAll('.al-over:not(.on)').forEach(o => { const r = o.parentElement.getBoundingClientRect(); if (r.height && r.top + r.height * .5 < ov.top + overlay.clientHeight * (o.classList.contains('al-fast') ? .6 : .55)) o.classList.add('on'); });
       };
       const hrowStep = () => {
         if (overlay._toTop) return;
@@ -2397,7 +2399,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         const ov = overlay.getBoundingClientRect(), gal = body.querySelector('.project-gallery'), gw = gal.getBoundingClientRect().width, cw = gw / 100;
         overlay.classList.toggle('pin-end', rows[0].dataset.endpin === '1');
         { const chh = overlay.clientHeight; let cum = 0;   // rows that are scaled to fit the window leave a blank band: pull everything after them up by it
-          [...gal.children].forEach(c0 => { const sh = cum ? '0 -' + cum.toFixed(1) + 'px' : ''; if (c0.style.translate !== sh) c0.style.translate = sh;
+          [...gal.children].forEach(c0 => { const sh = cum ? '-' + cum.toFixed(1) + 'px' : ''; if (c0.style.marginTop !== sh) c0.style.marginTop = sh;
             if (c0.dataset.fit) { const rp = parseFloat(c0.dataset.rowh) * cw; cum += rp * (1 - Math.min(1, (chh - 76) / rp)); } });
           const mb = cum ? '-' + cum.toFixed(1) + 'px' : ''; if (gal.style.marginBottom !== mb) gal.style.marginBottom = mb; }
         rows.forEach(w => {
@@ -2428,42 +2430,45 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
                   if (w.__t <= FREE + 1e-6) w.__p += Math.sign(d) * Math.min(Math.abs(d), dt / (LT ? 1100 : 700)); else w.__p += d * (1 - Math.exp(-dt / 95)); w.__draw(); if (w.__t >= N && w.__p >= N - .1) w.__rel(); w.__raf = requestAnimationFrame(loop); };
                 w.__kick = () => { if (!w.__raf) { w.__ts = 0; w.__raf = requestAnimationFrame(loop); } };
                 w.__acc = 0;
-                const move = dpx => { if (overlay._toTop || w.__t < 1 || (dpx > 0 && isW && !w.__pz)) return false;
+                const move = dpx => { if (overlay._toTop || (w.__t < 1 && !(w.dataset.pre && dpx > 0 && w.__pz)) || (dpx > 0 && !w.__pz)) return false;
+                  if (dpx > 0 && w.__arrive) { if ((w.__gap || 0) < 240) return true; w.__arrive = false; }   // the scroll that brought the stage into place never also plays its first step
+                  if (dpx > 0 && w.__t < 1 && w.dataset.pre) { w.__t = LT ? N : 1; w.__kick(); return true; }
                   if (dpx > 0) { if (w.__t >= N) return false;
                     if (w.__t >= FREE - 1e-6) { if (performance.now() < (w.__hold || 0) || Math.abs(w.__p - w.__t) > 2e-3 && w.__t <= FREE + 1e-6) return true; w.__t = Math.min(N, w.__t + dpx / (w.dataset.lim ? K * .4 : K)); w.__kick(); return true; }
                     w.__acc = Math.max(0, w.__acc) + dpx; const nw = performance.now(); if (w.__acc < 30 || nw - (w.__lt || 0) < 350 || w.__t - w.__p >= 1.6) return true;
                     w.__acc = 0; w.__lt = nw; w.__t = Math.min(FREE, Math.floor(w.__t + 1e-6) + 1); w.__kick(); return true; }
-                  if (!(w.__pz && !isW && w.__t > 1)) return false;
+                  if (!(w.__pz && !isW && w.__t > FREE + 1e-6)) return false;
                   if (w.__t > FREE + 1e-6) { w.__t = Math.max(FREE, w.__t + dpx / (w.dataset.lim ? K * .4 : K)); w.__kick(); return true; }
                   w.__acc = Math.min(0, w.__acc) + dpx; const nw = performance.now(); if (w.__acc > -30 || nw - (w.__lt || 0) < 350) return true;
                   w.__acc = 0; w.__lt = nw; w.__t = Math.max(1, Math.ceil(w.__t - 1e-6) - 1); w.__kick(); return true; };
                 let last = overlay.scrollTop, ty = null;
                 const stop = e => { if (overlay._lockY != null) { e.preventDefault(); e.stopPropagation(); } };
-                overlay.addEventListener('wheel', e => { if (!w.isConnected) return; w.__li = performance.now();
-                  if (e.deltaY < 0 && w.__pz && !isW && w.__t > 1 && !overlay._toTop) { if (overlay._lockY == null) overlay._lockY = overlay.scrollTop; w.__ret = true; stop(e); move(e.deltaY); return; }
+                overlay.addEventListener('wheel', e => { if (!w.isConnected) return; { const n0 = performance.now(); w.__gap = n0 - (w.__li || 0); w.__li = n0; }
+                  if (e.deltaY < 0 && w.__pz && !isW && w.__t > FREE + 1e-6 && !overlay._toTop) { if (overlay._lockY == null) overlay._lockY = overlay.scrollTop; w.__ret = true; stop(e); move(e.deltaY); return; }
                   stop(e); if (e.deltaY > 0) { w.__ret = false; move(e.deltaY); } }, { passive: false, capture: true });
                 overlay.addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true, capture: true });
-                overlay.addEventListener('touchmove', e => { if (!w.isConnected) return; w.__li = performance.now(); const y = e.touches[0].clientY, dy = ty == null ? 0 : ty - y; ty = y;
-                  if (dy < 0 && w.__pz && !isW && w.__t > 1 && !overlay._toTop) { if (overlay._lockY == null) overlay._lockY = overlay.scrollTop; w.__ret = true; stop(e); move(dy); return; }
+                overlay.addEventListener('touchmove', e => { if (!w.isConnected) return; { const n0 = performance.now(); w.__gap = n0 - (w.__li || 0); w.__li = n0; } const y = e.touches[0].clientY, dy = ty == null ? 0 : ty - y; ty = y;
+                  if (dy < 0 && w.__pz && !isW && w.__t > FREE + 1e-6 && !overlay._toTop) { if (overlay._lockY == null) overlay._lockY = overlay.scrollTop; w.__ret = true; stop(e); move(dy); return; }
                   stop(e); if (dy > 0) { w.__ret = false; move(dy); } }, { passive: false, capture: true });
-                window.addEventListener('keydown', e => { if (!w.isConnected) return; const dn = /^(ArrowDown|PageDown| |End)$/.test(e.key), up = /^(ArrowUp|PageUp|Home)$/.test(e.key);
-                  if (up && w.__pz && !isW && w.__t > 1 && !overlay._toTop) { if (overlay._lockY == null) overlay._lockY = overlay.scrollTop; w.__ret = true; e.preventDefault(); e.stopImmediatePropagation(); move(-K); return; }
+                window.addEventListener('keydown', e => { if (!w.isConnected) return; { const n0 = performance.now(); w.__gap = n0 - (w.__li || 0); w.__li = n0; } const dn = /^(ArrowDown|PageDown| |End)$/.test(e.key), up = /^(ArrowUp|PageUp|Home)$/.test(e.key);
+                  if (up && w.__pz && !isW && w.__t > FREE + 1e-6 && !overlay._toTop) { if (overlay._lockY == null) overlay._lockY = overlay.scrollTop; w.__ret = true; e.preventDefault(); e.stopImmediatePropagation(); move(-K); return; }
                   if (dn) { if (overlay._lockY != null) { e.preventDefault(); e.stopImmediatePropagation(); } w.__ret = false; move(K); } }, true);
                 overlay.addEventListener('scroll', () => { if (!w.isConnected) return; const d = overlay.scrollTop - last;
                   if (overlay._lockY != null) { if (Math.abs(overlay.scrollTop - overlay._lockY) > 1) overlay.scrollTop = overlay._lockY; }
                   else if (!overlay._toTop && performance.now() - (w.__li || 0) > 900 && Math.abs(d) > 1) {
-                    if (d < 0 && w.__pz && !isW && w.__t > 1) { overlay._lockY = last; overlay.scrollTop = last; w.__ret = true; move(d); } else if (d > 0) { w.__ret = false; move(d); } }
+                    if (d < 0 && w.__pz && !isW && w.__t > FREE + 1e-6) { overlay._lockY = last; overlay.scrollTop = last; w.__ret = true; move(d); } else if (d > 0) { w.__ret = false; move(d); } }
                   last = overlay.scrollTop; });
               }
-              if (vis && w.__t < 1) { if (w.querySelector('.wf-static')) { if (wtop < overlay.clientHeight * .5) { w.__t = LT ? N : 1; w.__kick(); } } else { w.__t = LT ? N : 1; w.__kick(); } }
+              if (vis && w.__t < 1 && !w.dataset.pre) { w.__t = LT ? N : 1; w.__kick(); }
               w.__pz = wtop <= top + 2 && (top - wtop) < shiftPx + rowPx * .45; if (!w.__pz) w.__ret = false;
-              if ((LT ? w.__p < N - 1e-3 : w.__t < N) && w.__pz && !w.__ret && overlay._lockY == null) { overlay._lockY = overlay.scrollTop + (wtop - top); overlay.scrollTop = overlay._lockY; }
-              if (!isW && wtop > overlay.clientHeight && w.__t > 0) { w.__t = 0; if (overlay._lockY != null) overlay._lockY = null; w.__kick(); }
+              if ((LT ? w.__p < N - 1e-3 : w.__t < N) && w.__pz && !w.__ret && overlay._lockY == null) { if (!w.__lk) { w.__lk = 1; w.__arrive = true; } overlay._lockY = overlay.scrollTop + (wtop - top); overlay.scrollTop = overlay._lockY; }
+              if (w.__t >= N - 1e-3 && Math.abs(w.__p - w.__t) < 2e-3) w.__pinDone = true;
+              if (false && !isW && wtop > overlay.clientHeight && w.__t > 0) { w.__t = 0; if (overlay._lockY != null) overlay._lockY = null; w.__kick(); }
               w.__draw();
             } else if (w.dataset.stage === 'wscene') {
               const wtop = w.getBoundingClientRect().top - ov.top, vis = wtop < overlay.clientHeight * .85 || w.__seen, cwpx = gw / 100, sTop = stick.getBoundingClientRect().top; if (vis) w.__seen = true; const spc = sp; sp = w.__spm = Math.max(w.__spm || 0, spc); w.__spc = spc;
               if (w.dataset.gates) { w.__g = w.__g || {};   // pauses: a single flick can never run through several steps of the scene
-                w.dataset.gates.split(',').some(g0 => { const [at, ms] = g0.split(':').map(Number); if (w.__g[at] || spc < at) return false; w.__g[at] = 1;
+                w.dataset.gates.split(',').some(g0 => { const [at, ms] = g0.split(':').map(Number); if (w.__g[at] || spc < at || wtop > top + 2) return false; w.__g[at] = 1; w.__pinDone = true;
                   const hy = overlay.scrollTop - (spc - at) * u; w.__holdY = hy; overlay._lockY = hy; overlay.scrollTop = hy; clearTimeout(w.__hT);
                   if (!overlay.__lwb) { overlay.__lwb = 1; ['wheel', 'touchmove', 'keydown'].forEach(ev => overlay.addEventListener(ev, () => { overlay.__lw = performance.now(); }, { passive: true, capture: true })); }
                   const t0 = performance.now(), rel = () => { if (performance.now() - t0 < ms || performance.now() - (overlay.__lw || 0) < 260) { w.__hT = setTimeout(rel, 70); return; } w.__holdY = null; if (overlay._lockY === hy) overlay._lockY = null; hrowStep(); };
@@ -2477,6 +2482,14 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
                   const lt = el.offsetTop, lh = el.offsetHeight, q = cl(((el.dataset.rev ? w.__spc : sp) - parseFloat(el.dataset.start)) / Math.max(1, Math.min(parseFloat(el.dataset.dist), (sTop + lt + lh - ov.top) / u * .92)));
                   const ty0 = -(sTop + lt + lh - ov.top);
                   el.style.transform = `translate3d(0,${(ty0 * (1 - q) - (q < 1 && el.dataset.rev ? 8 : 0)).toFixed(1)}px,0)`; w.__dqm = Math.min(w.__dqm, q); if (el.dataset.rev) { const hid = q <= 0.002; if (hid !== (el.style.visibility === 'hidden')) el.style.visibility = hid ? 'hidden' : ''; }
+                } else if (kd === 'mask' && el.dataset.timed) {
+                  if (!el.__ms && wtop <= top + 2) { el.__ms = 1; w.__pinDone = true;
+                    const hy = overlay.scrollTop - Math.max(0, w.__spc) * u; w.__holdY = hy; overlay._lockY = hy; overlay.scrollTop = hy;
+                    const D = +el.dataset.dur, c0 = parseFloat(el.dataset.c), t0 = performance.now() + 380;
+                    const fr = now => { const q = cl((now - t0) / D), e = q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2; el.style.setProperty('--ci', (c0 * (1 - e)).toFixed(2) + '%');
+                      if (q < 1) { requestAnimationFrame(fr); return; }
+                      const rel = () => { if (performance.now() - (overlay.__lw || 0) < 260) { setTimeout(rel, 70); return; } w.__holdY = null; if (overlay._lockY === hy) overlay._lockY = null; hrowStep(); }; rel(); };
+                    requestAnimationFrame(fr); }
                 } else if (kd === 'mask') {
                   const q = cl((w.__spc - parseFloat(el.dataset.start)) / parseFloat(el.dataset.dist)), e = q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2;
                   el.style.setProperty('--ci', (parseFloat(el.dataset.c) * (1 - e)).toFixed(2) + '%');
@@ -2512,6 +2525,23 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         });
       };
       overlay._hrowStep = hrowStep; window.__hrs = hrowStep;
+      // last user input (wheel / touch / key): pauses release only after the user has really stopped
+      ['wheel', 'touchmove', 'keydown'].forEach(ev => overlay.addEventListener(ev, () => { overlay.__lw = performance.now(); }, { passive: true, capture: true })); overlay.__lwb = 1;
+      // pin guard: a scroll that would cross the pin of a stage that still has to be played stops EXACTLY on the pin (no overshoot, ever)
+      overlay._guard = (y0, y1) => {
+        if (overlay._toTop || overlay._lockY != null || y1 <= y0 + .5) return y1;
+        const ovT = overlay.getBoundingClientRect().top; let best = y1;
+        body.querySelectorAll('.media-hrow[data-pin]').forEach(w => {
+          if (w.__pinDone) return;
+          const top = parseFloat(w.querySelector('.hrow-stick').style.getPropertyValue('--hr-top')); if (!(top >= 0)) return;
+          const pinY = overlay.scrollTop + (w.getBoundingClientRect().top - ovT - top);
+          if (pinY > y0 + .5 && pinY <= y1 + .5 && pinY < best) best = pinY; });
+        return best; };
+      overlay.addEventListener('wheel', e => {            // events the smooth scroller does not take (trackpads): clamp each one
+        if (e.ctrlKey || e.deltaY <= 0 || overlay._toTop || overlay._lockY != null) return;
+        if (e.deltaMode === 0 && Math.abs(e.deltaY) >= 40 && (e.wheelDeltaY === undefined || e.wheelDeltaY % 120 === 0)) return;
+        const dyp = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * overlay.clientHeight : e.deltaY, y0 = overlay.scrollTop, g = overlay._guard(y0, y0 + dyp);
+        if (g < y0 + dyp - .01) { e.preventDefault(); overlay.scrollTop = g; hrowStep(); } }, { passive: false, capture: true });
       window.__toTop = () => { if (overlay._toTop) return; overlay._toTop = true; overlay._lockY = null;
         overlay.classList.add('is-fast');
         const s0 = overlay.scrollTop, t0 = performance.now(), D = 1700, ease = x => x < .5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2;
@@ -2787,7 +2817,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         const lines = [...body.querySelectorAll('.project-desc .dl')];
         lines.forEach(l => l.style.setProperty('--p', '0'));
         overlay.classList.remove('al-hold');
-        const t0 = performance.now(), D = 1000, S = 130, ease = v => 1 - Math.pow(1 - v, 3);
+        const t0 = performance.now(), D = 900, S = 100, ease = v => 1 - Math.pow(1 - v, 3);
         await new Promise(res => { const step = now => { let done = true;
           lines.forEach((l, i) => { const v = Math.max(0, Math.min(1, (now - t0 - i * S) / D)); l.style.setProperty('--p', ease(v).toFixed(4)); if (v < 1) done = false; });
           if (!done && activeId === 'album') requestAnimationFrame(step); else res(); }; requestAnimationFrame(step); });
@@ -2810,28 +2840,28 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         try {
           await Promise.race([logo.decode().catch(() => {}), wait(2500)]);
           // 1) the clicked image melts to the colour of the floating window (slow)
-          await cover.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1500, easing: 'ease-in-out', fill: 'forwards' }).finished;
+          await cover.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1250, easing: 'ease-in-out', fill: 'forwards' }).finished;
           if (card) card.classList.add('is-moving');            // the clicked image stays until the screen is fully dark
-          await wait(250);
+          await wait(110);
           // 2) the logo rises from below the screen to its final place (slower, long ease-out)
           const lt = logo.getBoundingClientRect().top, dist = Math.round(innerHeight - lt + 30);
           logo.style.visibility = 'visible';
-          await logo.animate([{ transform: 'translate3d(0,' + dist + 'px,0)' }, { transform: 'translate3d(0,0,0)' }], { duration: 2900, easing: 'cubic-bezier(.17,.75,.2,1)', fill: 'forwards' }).finished;
-          await wait(350);
+          await logo.animate([{ transform: 'translate3d(0,' + dist + 'px,0)' }, { transform: 'translate3d(0,0,0)' }], { duration: 2500, easing: 'cubic-bezier(.17,.75,.2,1)', fill: 'forwards' }).finished;
+          await wait(90);
           // 3) with the logo already in place, the world outside the floating window fades in
-          await cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1400, easing: 'ease-in-out', fill: 'forwards' }).finished;
+          await cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1150, easing: 'ease-in-out', fill: 'forwards' }).finished;
           cover.remove();
           // 4) the page opens under the logo (it is the same logo, same pixels): counter, arrows, back button... enter
           showOverlay(id, false, null);
           await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
           logo.remove();
           // 5) the text unfolds downwards, line by line, then the photo is uncovered
-          await wait(1900);
+          await wait(650);
           await albumReveal();
         } catch (e) { cover.remove(); logo.remove(); if (!overlay.classList.contains('is-open')) showOverlay(id, false, null); }
         // 6) ... and the shirt photo is uncovered
         overlay.classList.remove('al-hold', 'al-hold-img');
-        setTimeout(() => { isAnimating = false; }, 1700);
+        setTimeout(() => { isAnimating = false; }, 1400);
       }
 
       function closeVisual() {
@@ -3296,7 +3326,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           const dt = Math.min(48, now - last); last = now;
           const d = target - pos;
           if (Math.abs(d) < .5) { ov.scrollTop = target; target = null; return; }
-          pos += d * (1 - Math.exp(-dt / 85)); setTo = Math.round(pos); ov.scrollTop = pos; setTo = ov.scrollTop;
+          pos += d * (1 - Math.exp(-dt / 85)); if (ov._guard) { const g = ov._guard(ov.scrollTop, pos); if (g < pos - .01) { pos = g; target = null; ov.scrollTop = g; setTo = ov.scrollTop; if (ov._hrowStep) ov._hrowStep(); return; } } setTo = Math.round(pos); ov.scrollTop = pos; setTo = ov.scrollTop;
           raf = requestAnimationFrame(step); };
         ov.addEventListener('wheel', e => {
           if (e.ctrlKey || e.defaultPrevented || !ov.classList.contains('is-open') || ov._lockY != null || ov._toTop) return;
