@@ -1898,12 +1898,13 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           ]
         }),
       };
-      ['mossroom', 'hay', 'jacquemus', 'acne'].forEach(id => { if (projects[id]) projects[id].hidden = true; });
+      ['nws', 'mossroom', 'hay', 'jacquemus', 'acne'].forEach((id, n) => { if (projects[id]) { const p = projects[id]; p.hidden = true; delete projects[id]; projects[String(n + 1)] = p; } });   // unlisted: open only by number (#project/1 ...)
       Object.values(projects).forEach(p => { if (!p.displayTitle) p.displayTitle = p.title.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase()); });   // 'ACNE STUDIOS MUNICH' -> 'Acne Studios Munich'
       const visibleIds = Object.keys(projects).filter(id => !projects[id].hidden);
       const pad2 = n => String(n).padStart(2, '0');
       visibleIds.forEach((id, i) => { projects[id].index = pad2(i + 1) + ' / ' + pad2(visibleIds.length); projects[id].id = id; });
-      const isOpenable = id => !!projects[id] && !projects[id].hidden;
+      Object.values(projects).forEach(p => { if (p.hidden && !p.index) p.index = ''; });
+      const isOpenable = id => !!projects[id];
       // The rail is built from the data above (same card markup as before).
       rail.innerHTML = visibleIds.map(id => {
         const p = projects[id], n = p.index.split(' / ')[0], ct = p.cardText || p.description, txt = Array.isArray(ct) ? ct[0] + '<span class="card-sub">' + (ct[1] || '') + '</span>' : ct;
