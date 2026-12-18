@@ -1389,6 +1389,14 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
 
 .project-header, .project-header::before { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 .project-header::before { background: rgb(20,19,19) !important; }
+
+.al-over { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 1.3s ease; pointer-events:none; }
+.al-over.on { opacity:1; }
+#projectOverlay .project-gallery.is-free .media-art > img.al-ologo { position:absolute; left:50%; top:50%; width:36%; height:auto; transform:translate(-50%,-50%); object-fit:contain !important; }
+.media-wf .wf-fade { opacity:0; transition:opacity 1.2s ease; pointer-events:none; }
+.media-wf .wf-fade.on { opacity:1; }
+.media-wf .wf-fade img { object-fit:contain; }
+.media-wf .wf-mask { overflow:hidden; clip-path:inset(0 var(--ci,33.2%) 0 var(--ci,33.2%)); will-change:clip-path; }
 </style>
 <script>
   try { if (!/nointro/.test(location.search) && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-intro'); } catch (e) {}
@@ -1842,7 +1850,31 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
             ] }
           ]
         }),
-        album: std('ALBUM', 'https://freight.cargo.site/t/original/i/Q3281177691891758565006726746986/album_fs_7.jpg', 'Art direction / Editorial', 'Art direction / Editorial', '2019', { cardSrc: 'https://freight.cargo.site/w/984/q/94/i/0d90574a2fdc2a9f6978dde778d6f8e98e073b258666441d19f7299ee99701d2/ALBUM047.jpg', lines: ['A personal project encompassing the entire', 'design process for a new Zara perfume. This', 'involved everything from the initial briefing and', 'concept development to the final 3D', 'visualization. The project included bottle design,', 'packaging design, labeling, and more.'], albumHead: { logo: 'https://freight.cargo.site/t/original/i/M3281177566343218399339518448490/logo-ALBUM-copia.png' }, gallery: [{ type: 'image', src: 'https://freight.cargo.site/w/984/q/94/i/0d90574a2fdc2a9f6978dde778d6f8e98e073b258666441d19f7299ee99701d2/ALBUM047.jpg', alt: 'ALBUM detail', pos: [168, 1408, 719, 913] }, { type: 'image', src: 'https://freight.cargo.site/w/984/q/94/i/0d90574a2fdc2a9f6978dde778d6f8e98e073b258666441d19f7299ee99701d2/ALBUM047.jpg', alt: 'ALBUM detail', pos: [1048, 1496, 893, 649] }] }),
+        album: std('ALBUM', 'https://freight.cargo.site/t/original/i/Q3281177691891758565006726746986/album_fs_7.jpg', 'Art direction / Editorial', 'Art direction / Editorial', '2019', { cardSrc: 'https://freight.cargo.site/w/984/q/94/i/0d90574a2fdc2a9f6978dde778d6f8e98e073b258666441d19f7299ee99701d2/ALBUM047.jpg', lines: ['A personal project encompassing the entire', 'design process for a new Zara perfume. This', 'involved everything from the initial briefing and', 'concept development to the final 3D', 'visualization. The project included bottle design,', 'packaging design, labeling, and more.'], albumHead: { logo: 'https://freight.cargo.site/t/original/i/M3281177566343218399339518448490/logo-ALBUM-copia.png' }, free: { x0: 31, y0: 1380, W: 1978, H: 22210 }, gallery: [
+          {'type': 'wf', 'kind': 'scene', 'pos': [31, 1380, 1978, 620], 'rowH': 620, 'shift': 900, 'y': 1380, 'layers': [{'t': 'img', 'x': 987.6, 'y': 0.0, 'w': 929.8, 'h': 619.8, 'k': 'drop', 'start': 0, 'dist': 828, 'z': 2, 'src': 'https://freight.cargo.site/t/original/i/S3284100733590462015210191934314/album_fs_6-1.jpg'}], 'al': 's0'},
+          {'type': 'wf', 'kind': 'scene', 'pos': [31, 3009, 1978, 982], 'rowH': 982, 'shift': 700, 'y': 3009, 'layers': [{'t': 'img', 'x': 1062.8, 'y': 0.0, 'w': 779.4, 'h': 982.2, 'k': 'static', 'rise': true, 'z': 1, 'delay': 0, 'flip': 1, 'fs': 100, 'fdist': 320, 'src': 'https://freight.cargo.site/t/original/i/T3284100733811822944094706553706/pintor1-1.jpg', 'src2': 'https://freight.cargo.site/t/original/i/B3284100733424441318546805969770/pintor2-3.jpg'}, {'t': 'img', 'x': 103.5, 'y': 25.1, 'w': 843.2, 'h': 957.1, 'k': 'static', 'rise': true, 'z': 1, 'when': 470, 'delay': 0, 'src': 'https://freight.cargo.site/t/original/i/P3284162281576339060824478405482/xdwed.png'}]},
+          { type: 'image', src: 'https://freight.cargo.site/t/original/i/H3284100733479781550767934624618/1111-1.jpg', alt: 'Album card', natural: true, pos: [1160, 4862, 638, 798], over: 'https://freight.cargo.site/t/original/i/B3284100733461334806694225073002/111-1-copia-1.jpg' },
+          { type: 'image', src: 'https://freight.cargo.site/t/original/i/W3284100733682695735578739692394/grupo-bienrecortado-2.jpg', alt: 'Album rack', natural: true, pos: [134, 5229, 925, 1158] },
+          { type: 'image', src: 'https://freight.cargo.site/t/original/i/Z3284171897421302827844706587498/ALBUM-CARD.gif', alt: 'Album card gif', natural: true, pos: [1160, 5824, 638, 697] },
+          { type: 'image', src: 'https://freight.cargo.site/t/original/i/B3284100733535121782989063279466/album_fs_1-1.jpg', alt: 'Album jacket 1', natural: true, pos: [134, 6610, 898, 652], gap: 420, order: 0 },
+          { type: 'image', src: 'https://freight.cargo.site/t/original/i/C3284100733516675038915353727850/album_fs-1.jpg', alt: 'Album jacket 2', natural: true, pos: [1032, 6610, 898, 652], gap: 420, order: 1 },
+          {'type': 'wf', 'kind': 'slide', 'pos': [31, 7524, 1978, 1133], 'rowH': 1133, 'shift': 120, 'y': 7524, 'layers': [{'t': 'img', 'x': 103.5, 'y': 25.1, 'w': 861.4, 'h': 1084.7, 'k': 'static', 'rise': true, 'z': 1, 'delay': 0, 'src': 'https://freight.cargo.site/t/original/i/M3284100733442888062620515521386/4-2.jpg'}, {'t': 'img', 'x': 992.2, 'y': 0.0, 'w': 897.8, 'h': 1132.6, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/D3284100733498228294841644176234/12345a-2.jpg'}], 'dir': 'rtl'},
+          { type: 'image', src: 'https://freight.cargo.site/t/original/i/V3284100733848716432242125656938/planta2-1.jpg', alt: 'Album plant 1', natural: true, pos: [141, 8897, 665, 991], gap: 560, order: 0 },
+          { type: 'image', src: 'https://freight.cargo.site/t/original/i/E3284100733830269688168416105322/planta1-1.jpg', alt: 'Album plant 2', natural: true, pos: [807, 8897, 665, 991], gap: 560, order: 1 },
+          { type: 'image', src: 'https://freight.cargo.site/t/original/i/P3284100733701142479652449244010/image-61.jpg', alt: 'Album snow', natural: true, pos: [125, 10009, 1823, 982], logo: { src: 'https://freight.cargo.site/t/original/i/M3281177566343218399339518448490/logo-ALBUM-copia.png', cx: 50, cy: 50, w: 36 } },
+          {'type': 'wf', 'kind': 'stories', 'pos': [31, 11117, 1978, 702], 'rowH': 702, 'shift': 120, 'y': 11117, 'layers': [{'t': 'img', 'x': 105.7, 'y': 0.0, 'w': 464.9, 'h': 701.9, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/M3284100733627355503357611037546/ALBUM_SNOW_SHOOTING_4-1.jpg'}, {'t': 'img', 'x': 634.4, 'y': 0.0, 'w': 474.0, 'h': 701.9, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/Y3284100733553568527062772831082/album_fs_2-1.jpg'}, {'t': 'img', 'x': 1172.2, 'y': 0.0, 'w': 474.0, 'h': 701.9, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/E3284100733645802247431320589162/ALBUM_SNOW_SHOOTING_4-2.jpg'}, {'t': 'img', 'x': 1710.0, 'y': 0.0, 'w': 474.0, 'h': 701.9, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/Z3284100733572015271136482382698/album_fs_3-1.jpg'}], 'dir': 'rtl'},
+          { type: 'image', src: 'https://freight.cargo.site/t/original/i/K3284100733756482711873577898858/image00023-1.jpg', alt: 'Album image', natural: true, pos: [1137, 12167, 720, 1069] },
+          { type: 'text', lines: ['A personal project encompassing the', 'entire design process for a new Zara', 'perfume. This involved everything from', 'the initial briefing and concept', 'development to the final 3D visualization.', 'The project included bottle design,', 'packaging design, labeling, and more.'], pos: [144, 12892, 809, 344] },
+          {'type': 'wf', 'kind': 'slide', 'pos': [31, 13342, 1978, 930], 'rowH': 930, 'shift': 120, 'y': 13342, 'layers': [{'t': 'img', 'x': 37.4, 'y': 0.0, 'w': 626.7, 'h': 929.8, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/D3284100733774929455947287450474/image00031-1.jpg'}, {'t': 'img', 'x': 686.8, 'y': 0.0, 'w': 626.7, 'h': 929.8, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/U3284100733793376200020997002090/image00032-1.jpg'}, {'t': 'img', 'x': 1336.3, 'y': 0.0, 'w': 626.7, 'h': 929.8, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/Q3284100733719589223726158795626/image00013-1.jpg'}], 'dir': 'rtl'},
+          {'type': 'wf', 'kind': 'scene', 'pos': [31, 14456, 1978, 1568], 'rowH': 1568, 'shift': 1150, 'y': 14456, 'layers': [{'t': 'img', 'x': 37.4, 'y': 2.3, 'w': 658.6, 'h': 977.6, 'k': 'static', 'rise': true, 'z': 1, 'delay': 0, 'flip': 1, 'fs': 760, 'fdist': 320, 'src': 'https://freight.cargo.site/t/original/i/P3284100733258420621883420005226/image00015-1.jpg', 'src2': 'https://freight.cargo.site/t/original/i/U3284100733738035967799868347242/image00022-2.jpg'}, {'t': 'img', 'x': 759.8, 'y': 0.0, 'w': 1055.1, 'h': 1567.8, 'k': 'static', 'rise': true, 'z': 1, 'delay': 480, 'flip': 1, 'fs': 100, 'fdist': 320, 'src': 'https://freight.cargo.site/t/original/i/M3284100733239973877809710453610/image00001-1.jpg', 'src2': 'https://freight.cargo.site/t/original/i/S3284100733313760854104548660074/image00050-2.jpg'}, {'t': 'img', 'x': 759.8, 'y': 0.0, 'w': 1055.1, 'h': 1567.8, 'k': 'static', 'z': 2, 'when': 430, 'flip': 1, 'fs': 430, 'fdist': 320, 'src': 'https://freight.cargo.site/t/original/i/S3284100733313760854104548660074/image00050-2.jpg', 'src2': 'https://freight.cargo.site/t/original/i/K3284100733276867365957129556842/image00016-2.jpg'}], 'fit': true},
+          {'type': 'wf', 'kind': 'scene', 'pos': [31, 17479, 1978, 763], 'rowH': 763, 'shift': 900, 'y': 17479, 'layers': [{'t': 'img', 'x': 80.7, 'y': 0.0, 'w': 1813.9, 'h': 763.4, 'k': 'mask', 'start': 100, 'dist': 600, 'c': 33.17, 'z': 1, 'src': 'https://freight.cargo.site/t/original/i/U3284100733885609920389544760170/2-3-2.jpg'}, {'t': 'img', 'x': 793.9, 'y': 335.6, 'w': 385.1, 'h': 62.7, 'k': 'fade', 'when': 710, 'z': 2, 'src': 'https://freight.cargo.site/t/original/i/M3281177566343218399339518448490/logo-ALBUM-copia.png'}]},
+          { type: 'image', src: 'https://freight.cargo.site/t/original/i/P3284100733664248991505030140778/ALBUM047-1.jpg', alt: 'Album image', natural: true, pos: [1103, 19448, 823, 736] },
+          { type: 'text', lines: ['A personal project encompassing the', 'entire design process for a new Zara', 'perfume. This involved everything from', 'the initial briefing and concept', 'development to the final 3D visualization.', 'The project included bottle design,', 'packaging design, labeling, and more.'], pos: [207, 19840, 809, 344] },
+          {'type': 'wf', 'kind': 'slide', 'pos': [31, 20476, 1978, 932], 'rowH': 932, 'shift': 120, 'y': 20476, 'layers': [{'t': 'img', 'x': 76.1, 'y': 0.0, 'w': 619.8, 'h': 932.0, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/U3284100733369101086325677314922/IMG_5245-1.jpg'}, {'t': 'img', 'x': 700.5, 'y': 0.0, 'w': 622.1, 'h': 932.0, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/M3284100733405994574473096418154/IMG_5254-1.jpg'}, {'t': 'img', 'x': 1345.4, 'y': 0.0, 'w': 619.8, 'h': 932.0, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/U3284100733369101086325677314922/IMG_5245-1.jpg'}], 'dir': 'rtl'},
+          {'type': 'wf', 'kind': 'slide', 'pos': [31, 21678, 1978, 898], 'rowH': 898, 'shift': 120, 'y': 21678, 'layers': [{'t': 'img', 'x': 117.1, 'y': 0.0, 'w': 537.8, 'h': 897.8, 'k': 'static', 'rise': true, 'z': 1, 'delay': 0, 'src': 'https://freight.cargo.site/t/original/i/G3284100733922503408536963863402/ALBUM113-1.jpg'}, {'t': 'img', 'x': 816.7, 'y': 93.4, 'w': 1057.4, 'h': 633.5, 'k': 'slide', 'src': 'https://freight.cargo.site/t/original/i/O3284100733904056664463254311786/ALBUM049-copy-1.jpg'}], 'dir': 'rtl'},
+          { type: 'image', src: 'https://freight.cargo.site/t/original/i/C3284100733350654342251967763306/IMG_5130-1.jpg', alt: 'Album look 1', natural: true, pos: [802, 22694, 558, 836], gap: 420, order: 0 },
+          { type: 'image', src: 'https://freight.cargo.site/t/original/i/U3284100733332207598178258211690/IMG_5083-1.jpg', alt: 'Album look 2', natural: true, pos: [1395, 22694, 556, 836], gap: 420, order: 1 }
+        ] }),
         nws: std('NWS', 'https://freight.cargo.site/w/900/q/75/i/67465e3a81a8a5609a7f723bdf2d2ee5614408e84be95543c401c0acc299b23e/nws-fs.jpg', 'Art direction / Branding', 'Art direction / Branding', '2025', { displayTitle: 'NWS' }),
         mossroom: std('MOSS ROOM', 'https://freight.cargo.site/t/original/i/1ff21c94daa5d2a099e8f85f659f62e69c68ce444041728c397d88121ac5d952/MOSS_ROOM_TICKETS.png', 'Visual identity / Graphic design', 'Visual identity / Graphic design', '2025'),
         hay: std('HAY CANDLES', 'https://freight.cargo.site/w/900/q/75/i/c150df167dbb754408c1543343eac544055f433e377171e95bab7eddb595acc6/HAY.png', '3D visualization / Product', '3D visualization / Product', '2024'),
@@ -2064,9 +2096,9 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
                   const media = l.t === 'video' ? `<video src="${l.src}" data-lazy="1" muted loop playsinline preload="none"></video>` : l.t === 'img' ? (l.flip ? `<div class="fl-p"><div class="fl-in" style="--fd:${l.fd || 0}ms"><img class="fl-f" src="${l.src}" alt="" decoding="async" loading="lazy"><img class="fl-b" src="${l.src2}" alt="" decoding="async" loading="lazy"></div></div>` : `<img src="${l.src}" alt="" decoding="async" loading="lazy">`) : `<p>${l.lines.join('<br>')}</p>`;
                   if (l.k === 'slide') return `<div class="st-img${l.round ? ' wf-r' : ''}" data-x="${l.x}" style="top:${pc(l.y)}cqw;width:${pc(l.w)}%;height:${pc(l.h)}cqw"><img src="${l.src}" alt="" decoding="async" loading="lazy"></div>`;
                   const tx = l.t === 'text' ? ' wf-t' : '', stt = l.k === 'st' ? ' st-text' : '';
-                  return `<div class="wf-l wf-${l.k === 'st' ? 'static' : l.k}${tx}${stt}${l.rise || l.t === 'text' ? ' wf-rise' : ''}${l.round ? ' wf-r' : ''}" data-k="${l.k}"${l.flip || l.cof != null ? ' data-rev="1"' : ''}${l.bot ? ' data-bot="1"' : ''}${l.after ? ' data-after="1"' : ''}${l.cof != null ? ` data-cof="${l.cof}"` : ''}${l.flip ? ` data-flip="1" data-fs="${l.fs || 0}" data-fdist="${l.fdist || 1}"` : ''} data-when="${l.when || 0}" data-delay="${l.delay || 0}" data-start="${l.start || 0}" data-dist="${l.dist || 1}" style="${l.t === 'text' ? `left:${pc(l.x)}%;top:${pc(l.y)}cqw` : box};z-index:${l.z == null ? 1 : l.z}">${media}</div>`;
+                  return `<div class="wf-l wf-${l.k === 'st' ? 'static' : l.k}${tx}${stt}${l.rise || l.t === 'text' ? ' wf-rise' : ''}${l.round ? ' wf-r' : ''}" data-k="${l.k}"${l.flip || l.cof != null ? ' data-rev="1"' : ''}${l.bot ? ' data-bot="1"' : ''}${l.after ? ' data-after="1"' : ''}${l.cof != null ? ` data-cof="${l.cof}"` : ''}${l.flip ? ` data-flip="1" data-fs="${l.fs || 0}" data-fdist="${l.fdist || 1}"` : ''} ${l.c != null ? ` data-c="${l.c}"` : ''} data-when="${l.when || 0}" data-delay="${l.delay || 0}" data-start="${l.start || 0}" data-dist="${l.dist || 1}" style="${l.t === 'text' ? `left:${pc(l.x)}%;top:${pc(l.y)}cqw` : box};z-index:${l.z == null ? 1 : l.z}">${media}</div>`;
                 }).join('');
-                return `<div class="project-art media-hrow media-stage media-wf"${st} data-stage="${item.kind === 'slide' ? 'wslide' : 'wscene'}" data-dir="${item.dir || 'rtl'}" data-beat="0" data-shift="${item.shift / f.W * 100}" data-rowh="${rh}" data-y="${(item.y - f.y0) / f.W}" data-endpin="0"><div class="hrow-stick" style="height:${rh}cqw"><div class="hrow-track" style="width:100%;height:${rh}cqw">${inner}</div></div></div>`;
+                return `<div class="project-art media-hrow media-stage media-wf"${st} data-stage="${item.kind === 'slide' ? 'wslide' : item.kind === 'stories' ? 'stories' : 'wscene'}"${item.fit ? ' data-fit="1"' : ''}${item.al ? ` data-al="${item.al}"` : ''} data-dir="${item.dir || 'rtl'}" data-beat="0" data-shift="${item.shift / f.W * 100}" data-rowh="${rh}" data-y="${(item.y - f.y0) / f.W}" data-endpin="0"><div class="hrow-stick" style="height:${rh}cqw"><div class="hrow-track" style="width:100%;height:${rh}cqw">${inner}</div></div></div>`;
               }
               if (item.type === 'hrow' && item.stage) {
                 const f = p.free, rh = item.rowH / f.W * 100, pc = v => (v / item.trackW * 100).toFixed(3);
@@ -2088,7 +2120,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
               if (item.type === 'slides') return `<div class="project-art media-art media-image media-slides"${st}>${item.srcs.map((u, n) => `<img src="${u}" alt="${item.alt}"${n ? ' loading="lazy"' : ''} class="${n ? '' : 'on'}">`).join('')}</div>`;
               if (item.type === 'vimeo') return `<div class="project-art media-art media-vimeo"${st}><iframe src="${item.src}" title="${item.title}" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
               if (item.type === 'video') return `<div class="project-art media-art media-video${cls}"${st}><video src="${item.src}" data-lazy="1" muted loop playsinline preload="${item.eager ? 'auto' : 'none'}" aria-label="${item.title}"></video></div>`;
-              return `<div class="project-art media-art media-image${cls}"${st}><img src="${item.src}" alt="${item.alt}" loading="lazy" decoding="async"></div>`;
+              return `<div class="project-art media-art media-image${cls}"${st}><img src="${item.src}" alt="${item.alt}" loading="lazy" decoding="async">${item.over ? `<img class="al-over" src="${item.over}" alt="" loading="lazy" decoding="async">` : ''}${item.logo ? `<img class="al-over al-ologo" src="${item.logo.src}" alt="" loading="lazy" decoding="async" style="width:${item.logo.w}%">` : ''}</div>`;
             }).join('') : `
               <div class="project-art ${p.art} ${p.heroSrc ? 'art-with-photo' : ''}">${p.heroSrc ? `<img class="art-photo landscape-photo" src="${p.heroSrc}" alt="${p.title} project detail">` : ''}</div>
               <div class="project-art ${p.art} ${p.heroSrc ? 'art-with-photo' : ''}">${p.heroSrc ? `<img class="art-photo landscape-photo" src="${p.heroSrc}" alt="${p.title} project detail">` : ''}</div>
@@ -2347,19 +2379,26 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         const ov = overlay.getBoundingClientRect(), line = ov.top + ov.height * .8;
         ls.forEach(l => l.classList.toggle('is-on', l.getBoundingClientRect().top < line));
       };
+      const overStep = () => {
+        const ov = overlay.getBoundingClientRect();
+        body.querySelectorAll('.al-over:not(.on)').forEach(o => { const r = o.parentElement.getBoundingClientRect(); if (r.height && r.top + r.height * .45 < ov.top + overlay.clientHeight * .55) o.classList.add('on'); });
+      };
       const hrowStep = () => {
         if (overlay._toTop) return;
-        letterStep();
+        letterStep(); overStep();
         const rows = body.querySelectorAll('.media-hrow'); if (!rows.length) { overlay.classList.remove('pin-end'); return; }
         const ov = overlay.getBoundingClientRect(), gal = body.querySelector('.project-gallery'), gw = gal.getBoundingClientRect().width, cw = gw / 100;
         overlay.classList.toggle('pin-end', rows[0].dataset.endpin === '1');
         rows.forEach(w => {
           const stick = w.querySelector('.hrow-stick'), track = w.querySelector('.hrow-track');
           const rowPx = parseFloat(w.dataset.rowh) * cw, shiftPx = parseFloat(w.dataset.shift) * cw, wTop = parseFloat(w.dataset.y) * gw;
-          const top = Math.max(64, (overlay.clientHeight - rowPx) / 2), wh = shiftPx + (w.dataset.endpin === '1' ? overlay.clientHeight - top : rowPx);
+          const fitS = w.dataset.fit ? Math.min(1, (overlay.clientHeight - 76) / rowPx) : 1, rowE = rowPx * fitS;
+          const top = Math.max(64, (overlay.clientHeight - rowE) / 2), wh = shiftPx + (w.dataset.endpin === '1' ? overlay.clientHeight - top : rowE);
+          if (w.dataset.fit) { stick.style.height = rowE.toFixed(1) + 'px'; track.style.transformOrigin = '50% 0'; track.style.transform = fitS < 1 ? `scale(${fitS.toFixed(4)})` : ''; }
           w.style.setProperty('--hr-wtop', wTop + 'px'); w.style.setProperty('--hr-wh', wh + 'px');
           if (w.dataset.endpin === '1') { const f = gal.style.aspectRatio.split('/'); gal.style.aspectRatio = gw + ' / ' + (wTop + wh); }
           stick.style.setProperty('--hr-top', top + 'px');
+          if (w.dataset.al === 's0') { const d = stick.getBoundingClientRect().top - w.getBoundingClientRect().top; ['.project-hero', '.project-desc'].forEach(sl => { const e = body.querySelector(sl); if (e) e.style.translate = '0 ' + d.toFixed(1) + 'px'; }); }
           const prog = Math.max(0, Math.min(1, (ov.top + top - w.getBoundingClientRect().top) / shiftPx));
           if (w.dataset.stage) {
             const u = gw / 1978; let sp = prog * shiftPx / u; const cl = v => Math.max(0, Math.min(1, v)), ez = v => 1 - Math.pow(1 - v, 3);
@@ -2370,7 +2409,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
               w.__draw = () => { const p = w.__p || 0, uu = gal.getBoundingClientRect().width / 1978; let sh = 0;
                 im.forEach((el, i) => { sh += (S[i] - (i ? S[i - 1] : 0)) * Math.max(0, Math.min(1, p - i)); });
                 im.forEach((el, i) => { const e = ez(p - i * (LT ? .5 : 1)), x = X[i] - sh + (1 - e) * (LT ? -(X[i] + el.offsetWidth / uu + 24 + i * (X[0] - X[1])) : 1990 - X[i] + S[i]);
-                  el.style.transform = `translate3d(${(x * uu).toFixed(1)}px,0,0)`; el.style.visibility = e > 0 ? 'visible' : 'hidden'; }); const tx = w.querySelector('.st-text'); if (tx) { const on = p >= im.length - .02; if (on !== tx.classList.contains('on')) tx.classList.toggle('on', on); } };
+                  el.style.transform = `translate3d(${(x * uu).toFixed(1)}px,0,0)`; el.style.visibility = e > 0 ? 'visible' : 'hidden'; }); w.querySelectorAll('.wf-static:not(.on)').forEach(e2 => { if (vis) e2.classList.add('on'); }); const tx = w.querySelector('.st-text'); if (tx) { const on = p >= im.length - .02; if (on !== tx.classList.contains('on')) tx.classList.toggle('on', on); } };
               if (!w.__init) { w.__init = 1; w.__p = 0; w.__t = 0;
                 const K = 420, FREE = LT ? N : X.filter((x, i) => S[i] === 0).length; w.__rel = () => { if (!w.querySelector('.st-text')) { overlay._lockY = null; return; } clearTimeout(w.__relT); w.__relT = setTimeout(() => { if (w.__t >= N) overlay._lockY = null; }, 1800); };
                 const loop = ts => { const dt = Math.min(50, ts - (w.__ts || ts)); w.__ts = ts; const d = w.__t - w.__p;
@@ -2405,7 +2444,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
                     if (d < 0 && w.__pz && !isW && w.__t > 1) { overlay._lockY = last; overlay.scrollTop = last; w.__ret = true; move(d); } else if (d > 0) { w.__ret = false; move(d); } }
                   last = overlay.scrollTop; });
               }
-              if (vis && w.__t < 1) { w.__t = LT ? N : 1; w.__kick(); }
+              if (vis && w.__t < 1) { if (w.querySelector('.wf-static')) { if (!w.__sd) w.__sd = setTimeout(() => { w.__t = LT ? N : 1; w.__kick(); }, 900); } else { w.__t = LT ? N : 1; w.__kick(); } }
               w.__pz = wtop <= top + 2 && (top - wtop) < shiftPx + rowPx * .45; if (!w.__pz) w.__ret = false;
               if ((LT ? w.__p < N - 1e-3 : w.__t < N) && w.__pz && !w.__ret && overlay._lockY == null) { overlay._lockY = overlay.scrollTop + (wtop - top); overlay.scrollTop = overlay._lockY; }
               if (!isW && wtop > overlay.clientHeight && w.__t > 0) { w.__t = 0; if (overlay._lockY != null) overlay._lockY = null; w.__kick(); }
@@ -2421,6 +2460,11 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
                   const lt = el.offsetTop, lh = el.offsetHeight, q = cl(((el.dataset.rev ? w.__spc : sp) - parseFloat(el.dataset.start)) / Math.max(1, Math.min(parseFloat(el.dataset.dist), (sTop + lt + lh - ov.top) / u * .92)));
                   const ty0 = -(sTop + lt + lh - ov.top);
                   el.style.transform = `translate3d(0,${(ty0 * (1 - q)).toFixed(1)}px,0)`; w.__dqm = Math.min(w.__dqm, q);
+                } else if (kd === 'mask') {
+                  const q = cl((w.__spc - parseFloat(el.dataset.start)) / parseFloat(el.dataset.dist)), e = q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2;
+                  el.style.setProperty('--ci', (parseFloat(el.dataset.c) * (1 - e)).toFixed(2) + '%');
+                } else if (kd === 'fade') {
+                  const on = sp > parseFloat(el.dataset.when); if (on !== el.classList.contains('on')) el.classList.toggle('on', on);
                 } else if (kd === 'static') {
                   const when = parseFloat(el.dataset.when), on = (el.dataset.after ? w.__dqm >= .86 : (when > 0 ? sp > when : vis)) || el.classList.contains('on');
                   if (on !== el.classList.contains('on')) { const d = on ? el.dataset.delay + 'ms' : '0ms'; el.style.transitionDelay = d; if (el.firstElementChild) el.firstElementChild.style.transitionDelay = d; el.classList.toggle('on', on); }
@@ -2710,6 +2754,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         const cw = windowEl.getBoundingClientRect().width / 100;
         let px = 0, py = 0, el = lay; while (el && el !== overlay) { px += el.offsetLeft; py += el.offsetTop; el = el.offsetParent; }   // layout offsets: immune to transforms (the body may be mid-slide)
         const ox = px / cw, oy = py / cw;
+        lay.style.height = (AL.photo.t - oy).toFixed(3) + 'cqw';
         const put = (el, l, t, w, h) => { if (!el) return; el.style.left = (l - ox).toFixed(3) + 'cqw'; el.style.top = (t - oy).toFixed(3) + 'cqw'; el.style.right = 'auto'; if (w != null) el.style.width = w.toFixed(3) + 'cqw'; if (h != null) { el.style.height = h.toFixed(3) + 'cqw'; el.style.aspectRatio = 'auto'; } };
         const lg = lay.querySelector('.al-logo'), apply = f => { const b = albumLogoBox(f); put(lg, b.l, b.t, b.w, null); };
         apply(p._alFit || null);
