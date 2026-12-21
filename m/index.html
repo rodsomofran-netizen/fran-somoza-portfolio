@@ -18,6 +18,7 @@
   } catch (e) {}
 })();
 </script>
+<script>try{if(!/[?&]nointro\b/.test(location.search)&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("is-intro")}catch(e){}</script>
 <style>
 @font-face { font-family: "PP Mori"; src: url("../fonts/PPMori-Extralight.otf") format("opentype"), url("../assets/fonts/PPMori-Extralight.otf") format("opentype"), url("../Fonts/PPMori-Extralight.otf") format("opentype"); font-weight: 100 200; font-display: swap; }
 @font-face { font-family: "PP Mori"; src: url("../fonts/PPMori-Regular.otf") format("opentype"), url("../assets/fonts/PPMori-Regular.otf") format("opentype"), url("../Fonts/PPMori-Regular.otf") format("opentype"); font-weight: 300 500; font-display: swap; }
@@ -31,6 +32,16 @@ a { color:inherit; text-decoration:none; }
 img, video { display:block; max-width:100%; }
 figure { margin:0; }
 
+/* ---------- intro (logo video, plays on every load) ---------- */
+#intro { position:fixed; inset:0; z-index:200; background:#131313; display:none; overflow:hidden; transition:opacity 1.2s ease; }
+html.is-intro #intro { display:block; }
+html.intro-out #intro { opacity:0; pointer-events:none; }
+#intro video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#131313; }
+html.is-intro:not(.intro-out) .icon { transform:translate3d(0,-115vh,0); transition:none; }
+html.is-intro:not(.intro-out) .top { opacity:0; transition:none; }
+.icon { transition:transform 1.2s cubic-bezier(.2,.8,.25,1) calc(.3s + var(--sd,0s)); }
+.icon:nth-child(1) { --sd:0s; } .icon:nth-child(2) { --sd:.17s; } .icon:nth-child(3) { --sd:.34s; }
+.top { transition:opacity .9s ease 1.45s; }
 /* ---------- home ---------- */
 #home { position:fixed; inset:0; background:#c9bda8 center/cover no-repeat; }
 #home .wall { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
@@ -131,15 +142,27 @@ figure { margin:0; }
 .fl img { width:100%; height:100%; object-fit:cover; }
 .mk.rv > img { clip-path:inset(0 var(--ci,33%) 0 var(--ci,33%)); transition:clip-path 1.8s var(--ease) .3s; }
 .mk.rv.in > img { clip-path:inset(0 0 0 0); }
-.rv > * { clip-path:inset(0 0 100% 0); transition:clip-path 1.3s var(--ease); }
-.rv.in > * { clip-path:inset(0 0 0 0); }
+.rv > * { clip-path:inset(0 0 100% 0); transform:translate3d(0,9%,0); transition:clip-path 1.45s cubic-bezier(.65,0,.35,1), transform 1.5s cubic-bezier(.25,.05,.12,1); }
+.rv.in > * { clip-path:inset(0 0 0 0); transform:none; }
 .rv.fromtop > * { clip-path:inset(100% 0 0 0); }
 .rv.fromtop.in > * { clip-path:inset(0 0 0 0); }
-.rv.done > * { clip-path:none; transition:none; }
+.rv.done > * { clip-path:none; transform:none; transition:none; }
+[data-split]:not(.sp) { visibility:hidden; }
+.cl { display:block; overflow:hidden; padding-bottom:.14em; margin-bottom:-.14em; }
+.cl > span { display:block; transform:translateY(108%); clip-path:inset(0 0 100% 0); }
+.go .cl > span { transform:none; clip-path:inset(-10% 0 -45% 0); transition:transform 1.15s cubic-bezier(.65,0,.35,1) calc(var(--d,0s) + var(--i,0) * .08s), clip-path 1.15s cubic-bezier(.65,0,.35,1) calc(var(--d,0s) + var(--i,0) * .08s); }
+.cl.gap { height:1em; }
+.bar { transition:opacity .9s ease; }
+.sheet.pre .bar { opacity:0; transition:none; }
+.sheet.pre .hero { visibility:hidden; }
+.sheet.noanim, .sheet.noanim.open { transition:none; }
+.work.leaving .card:not(.sel), .work.leaving .card .n, .work.leaving .card .s, .work.leaving .bar { opacity:0; transition:opacity .4s ease; }
+.fly { position:fixed; z-index:60; overflow:hidden; background:#1d1c1c; will-change:left,top,width,height,transform; }
+.fly img, .fly video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 .hv { opacity:0; transform:translateY(14px); transition:opacity .9s ease, transform .9s ease; }
 .hv.in { opacity:1; transform:none; }
 .card.hv { transition:opacity .9s ease, transform .9s ease; }
-@media (prefers-reduced-motion:reduce) { .rv > * , .hv { clip-path:none; opacity:1; transform:none; transition:none; } .over { opacity:1; transition:none; } }
+@media (prefers-reduced-motion:reduce) { .rv > * , .hv { clip-path:none; opacity:1; transform:none; transition:none; } .cl > span { transform:none; clip-path:none; } .over { opacity:1; transition:none; } }
 
 /* mail */
 .mail .wrap { padding-top:26px; padding-bottom:60px; }
@@ -182,6 +205,7 @@ figure { margin:0; }
 </style>
 </head>
 <body>
+<div id="intro"><video id="introVideo" muted playsinline preload="auto"></video></div>
 <main id="home">
   <img class="wall" id="wall" alt="" decoding="async" fetchpriority="high">
   <header class="top"><span>Fran Somoza <span class="subtle">2027</span></span><button id="contactBtn" type="button">Get in touch <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 8.5 8.5 1.5M3 1.5h5.5V7" fill="none" stroke="currentColor" stroke-width=".9"/></svg></button></header>
@@ -340,15 +364,44 @@ function renderProject(id) {
   $('#catTxt').textContent = p.category || '';
   $('#backTxt').textContent = vis >= 0 ? 'Back to projects' : 'Back home';
   const ct = p.cardText || [], hero = p.heroVideo && !(p.cardSrc || p.heroSrc)
-    ? '<div class="hero hv"><video data-src="' + esc(p.heroVideo) + '" muted loop playsinline preload="none"></video></div>'
-    : '<div class="hero rv"><img src="' + esc(p.cardSrc || p.heroSrc) + '" alt="' + esc(p.title) + '" decoding="async" fetchpriority="high"></div>';
+    ? '<div class="hero"><video data-src="' + esc(p.heroVideo) + '" muted loop playsinline preload="none"></video></div>'
+    : '<div class="hero"><img src="' + esc(p.cardSrc || p.heroSrc) + '" alt="' + esc(p.title) + '" decoding="async" fetchpriority="high"></div>';
   const desc = (p.lines && p.lines.length) ? p.lines.join(' ') : (p.description || '');
   $('#projBody').innerHTML = '<div class="head">' + (al ? '<img class="alogo hv" src="' + esc(p.albumHead.logo) + '" alt="' + esc(p.title) + '" decoding="async">' : '') + hero +
-    '<h1 class="hv">' + esc(p.displayTitle || p.title) + '</h1><div class="tcol hv"><div class="meta"><span>Year</span><b>' + esc(p.year || '') + '</b><span>Role</span><b>' + esc(Array.isArray(ct) ? ct[0] : ct) + '</b>' + (ct[1] ? '<span>Type</span><b>' + esc(ct[1]) + '</b>' : '') + '<span>Tags</span><b>' + esc(p.tags || '') + '</b></div><p class="desc">' + esc(desc).replace(/\n\n/g, '<br><br>') + '</p></div></div><div class="gal">' + galleryHtml(p) + '</div>';
+    '<h1 data-split data-d="0">' + esc(p.displayTitle || p.title) + '</h1><div class="tcol"><div class="cl" data-d=".22" style="--d:.22s;--i:0"><span class="meta"><span>Year</span><b>' + esc(p.year || '') + '</b><span>Role</span><b>' + esc(Array.isArray(ct) ? ct[0] : ct) + '</b>' + (ct[1] ? '<span>Type</span><b>' + esc(ct[1]) + '</b>' : '') + '<span>Tags</span><b>' + esc(p.tags || '') + '</b></span></div><p class="desc" data-split data-d=".38" data-t="' + esc(desc) + '">' + esc(desc) + '</p></div></div><div class="gal">' + galleryHtml(p) + '</div>';
   $('#projScroll').scrollTop = 0;
+  $('#projBody').classList.remove('go');
   wire($('#projBody'), $('#projScroll'));
+  splitDone = prepText();
   return true;
 }
+/* ---- text curtains: split into lines, then play the same vertical curtain as desktop ---- */
+let splitDone = Promise.resolve();
+async function prepText() {
+  try { await document.fonts.ready; } catch (e) {}
+  await new Promise(r => requestAnimationFrame(r));
+  $$('#projBody [data-split]').forEach(splitEl);
+}
+function splitEl(el) {
+  const txt = el.dataset.t || el.textContent, d = parseFloat(el.dataset.d || 0);
+  el.classList.remove('sp');
+  el.innerHTML = txt.split(/\n\n+/).map(par => par.split(/\s+/).filter(Boolean).map(w => '<span class="w">' + esc(w) + '</span>').join(' ')).join('<br>');
+  const lines = []; let cur = [], last = null;
+  [...el.childNodes].forEach(n => {
+    if (n.nodeType === 3) return;
+    if (n.tagName === 'BR') { if (cur.length) lines.push(cur); cur = []; lines.push('gap'); last = null; return; }
+    const top = n.offsetTop;
+    if (last !== null && top > last + 2) { lines.push(cur); cur = []; }
+    cur.push(n.textContent); last = top;
+  });
+  if (cur.length) lines.push(cur);
+  let i = 0;
+  el.innerHTML = lines.map(l => l === 'gap' ? '<span class="cl gap"></span>' : '<span class="cl" style="--d:' + d + 's;--i:' + (i++) + '"><span>' + esc(l.join(' ')) + '</span></span>').join('');
+  el.setAttribute('aria-label', txt.replace(/\s+/g, ' '));
+  el.classList.add('sp');
+}
+function playCurtains() { const tk = curProj; splitDone.then(() => requestAnimationFrame(() => { if (tk === curProj) $('#projBody').classList.add('go'); })); }
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 /* ---------- reveal, video, carousel, flip ---------- */
 let io = null, vio = null, vmo = null;
@@ -394,12 +447,72 @@ function parse() {
   if (h.startsWith('project/')) return { v: 'proj', id: h.slice(8) };
   return { v: h || 'home' };
 }
-function show(state) {
-  const open = [];
-  if (state.v === 'proj') { if (renderProject(state.id)) { if (VIS.includes(state.id)) open.push('work'); open.push('proj'); } }
+let pendingMode = null, flyCtx = null;
+function show(state, mode) {
+  mode = mode || pendingMode; pendingMode = null;
+  const open = [], wasOpen = sheets.proj.classList.contains('open');
+  let projOk = false;
+  if (state.v === 'proj') { projOk = renderProject(state.id); if (projOk) { if (VIS.includes(state.id)) open.push('work'); open.push('proj'); } }
   else if (sheets[state.v]) open.push(state.v);
+  if (mode === 'fly' && flyCtx && !projOk) flyAbort();
+  if (mode === 'fly' && flyCtx && projOk) sheets.proj.classList.add('pre', 'noanim');
   Object.entries(sheets).forEach(([k, el]) => { const on = open.includes(k); el.classList.toggle('open', on); el.classList.toggle('front', on && k === open[open.length - 1]); el.setAttribute('aria-hidden', on ? 'false' : 'true'); if ('inert' in el) el.inert = !on; });
   if (open.includes('work')) wireWork();
+  if (projOk) {
+    if (mode === 'fly' && flyCtx) { sheets.proj.getBoundingClientRect(); flyLand(); }
+    else if (!wasOpen) setTimeout(playCurtains, reduce ? 0 : 650);
+    else playCurtains();
+  }
+}
+/* ---- list -> project: texts fade, the picture grows slightly and settles into place, bar fades in, curtains ---- */
+async function flyIn(card, id) {
+  if (flyCtx) return;
+  const ph = $('.ph', card), media = $('img,video', ph), r = ph.getBoundingClientRect();
+  $('#sh-work').classList.add('leaving'); card.classList.add('sel');
+  const clone = document.createElement('div'); clone.className = 'fly';
+  clone.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
+  clone.appendChild(media.cloneNode(true)); document.body.appendChild(clone);
+  ph.style.visibility = 'hidden';
+  flyCtx = { clone, r, card, ph };
+  await sleep(420);
+  pendingMode = 'fly'; appHistory++; location.hash = 'project/' + id;
+}
+function flyAbort() { if (!flyCtx) return; const c = flyCtx; flyCtx = null; c.clone.remove(); c.ph.style.visibility = ''; c.card.classList.remove('sel'); $('#sh-work').classList.remove('leaving'); sheets.proj.classList.remove('pre', 'noanim'); }
+function flyLand() {
+  const c = flyCtx, r = c.r, hero = $('#projBody .hero'), t = hero.getBoundingClientRect();
+  const px = o => ({ left: o.left + 'px', top: o.top + 'px', width: o.width + 'px', height: o.height + 'px' });
+  const a = c.clone.animate([
+    Object.assign(px(r), { transform: 'scale(1)', offset: 0 }),
+    { transform: 'scale(1.045)', offset: .35 },
+    Object.assign(px(t), { transform: 'scale(1)', offset: 1 })], { duration: 1000, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
+  const end = () => {
+    if (flyCtx !== c) return; flyCtx = null;
+    sheets.proj.classList.remove('pre'); c.clone.remove(); c.ph.style.visibility = ''; c.card.classList.remove('sel');
+    sheets.proj.classList.remove('noanim'); $('#sh-work').classList.remove('leaving');
+    setTimeout(playCurtains, 420);
+  };
+  a.finished.then(end, end);
+}
+/* ---- arrows: the whole screen slides out, the next project slides in, then its curtains ---- */
+let switching = false;
+async function switchProject(dir) {
+  if (switching || flyCtx) return;
+  const i = VIS.indexOf(curProj); if (i < 0 || VIS.length < 2) return;
+  const nid = VIS[(i + dir + VIS.length) % VIS.length], body = $('#projBody'), W = $('#projScroll').clientWidth;
+  switching = true;
+  if (reduce) { history.replaceState(null, '', location.pathname + location.search + '#project/' + nid); renderProject(nid); playCurtains(); switching = false; return; }
+  try {
+    await body.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(' + (-dir * W) + 'px)' }], { duration: 700, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' }).finished;
+    history.replaceState(null, '', location.pathname + location.search + '#project/' + nid);
+    renderProject(nid);
+    await splitDone;
+    const im = $('#projBody .hero img'); if (im && !im.complete) await Promise.race([im.decode().catch(() => {}), sleep(1800)]);
+    const slide = body.animate([{ transform: 'translateX(' + (dir * W) + 'px)' }, { transform: 'translateX(0)' }], { duration: 1100, easing: 'cubic-bezier(.22,.72,.28,1)', fill: 'both' });
+    body.getAnimations().forEach(a => { if (a !== slide) a.cancel(); });
+    await slide.finished;
+    body.getAnimations().forEach(a => a.cancel());
+  } catch (e) { body.getAnimations().forEach(a => a.cancel()); }
+  playCurtains(); switching = false;
 }
 function wireWork() {
   if (wio) return; const sc = $('#sh-work .scroll');
@@ -418,14 +531,10 @@ window.addEventListener('popstate', () => show(parse()));
 document.addEventListener('click', e => {
   const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); return; }
   if (e.target.closest('[data-back]')) { back(); return; }
-  const c = e.target.closest('a.card'); if (c) { e.preventDefault(); go('project/' + c.dataset.p); }
+  const c = e.target.closest('a.card'); if (c) { e.preventDefault(); if (reduce) go('project/' + c.dataset.p); else flyIn(c, c.dataset.p); }
 });
 $('#contactBtn').addEventListener('click', () => go('mail'));
-function stepProject(d) {
-  const i = VIS.indexOf(curProj); if (i < 0) return; const nid = VIS[(i + d + VIS.length) % VIS.length];
-  history.replaceState(null, '', location.pathname + location.search + '#project/' + nid); show(parse());
-}
-$('#prev').addEventListener('click', () => stepProject(-1)); $('#next').addEventListener('click', () => stepProject(1));
+$('#prev').addEventListener('click', () => switchProject(-1)); $('#next').addEventListener('click', () => switchProject(1));
 
 /* ---------- mail ---------- */
 (function () {
@@ -440,7 +549,24 @@ $('#prev').addEventListener('click', () => stepProject(-1)); $('#next').addEvent
       .catch(() => { st.innerHTML = 'Could not send. <a href="mailto:' + esc(S.email) + '?subject=' + encodeURIComponent('Message from ' + em) + '&body=' + encodeURIComponent(tx) + '" style="text-decoration:underline">Open your mail app</a>'; });
   });
 })();
-show(parse());
+/* ---- intro: logo video on every load, whatever the URL; then the home falls in (or the project rises) ---- */
+(function () {
+  const root = document.documentElement, el = $('#intro'), v = $('#introVideo');
+  const boot = () => show(parse());
+  if (!root.classList.contains('is-intro')) { el.remove(); boot(); return; }
+  const wallReady = new Promise(res => { const w = $('#wall'); if (w.complete && w.naturalWidth) res(); else { w.addEventListener('load', () => res(), { once: true }); w.addEventListener('error', () => res(), { once: true }); setTimeout(res, 3000); } });
+  let done = false;
+  const finish = () => {
+    if (done) return; done = true;
+    wallReady.then(() => { root.classList.add('intro-out'); boot(); setTimeout(() => { root.classList.remove('is-intro', 'intro-out'); el.remove(); }, 2600); });
+  };
+  /* portrait phones: ../assets/logo-animado-m.mp4 if it exists, else the horizontal ../assets/logo-animado.mp4 */
+  const A = '../assets/logo-animado', srcs = innerHeight > innerWidth ? [A + '-m.mp4', A + '.mp4'] : [A + '.mp4']; let st = 0;
+  const load = () => { v.src = srcs[st]; v.muted = true; const p = v.play(); if (p && p.catch) p.catch(e => { if (e && e.name === 'NotAllowedError') finish(); }); };
+  v.addEventListener('error', () => { if (++st < srcs.length) load(); else finish(); });
+  v.addEventListener('ended', finish);
+  load(); setTimeout(finish, 10000);
+})();
 </script>
 </body>
 </html>
