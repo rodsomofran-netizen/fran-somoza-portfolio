@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<!-- build: mobile-anim-3 -->
+<!-- build: mobile-anim-4 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141313">
 <title>Portfolio Fran Somoza</title>
@@ -19,7 +19,7 @@
   } catch (e) {}
 })();
 </script>
-<script>try{if(!/[?&]nointro\b/.test(location.search)&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("is-intro")}catch(e){}</script>
+<script>try{if(!/[?&]nointro\b/.test(location.search))document.documentElement.classList.add("is-intro")}catch(e){}</script>
 <style>
 @font-face { font-family: "PP Mori"; src: url("../fonts/PPMori-Extralight.otf") format("opentype"), url("../assets/fonts/PPMori-Extralight.otf") format("opentype"), url("../Fonts/PPMori-Extralight.otf") format("opentype"); font-weight: 100 200; font-display: swap; }
 @font-face { font-family: "PP Mori"; src: url("../fonts/PPMori-Regular.otf") format("opentype"), url("../assets/fonts/PPMori-Regular.otf") format("opentype"), url("../Fonts/PPMori-Regular.otf") format("opentype"); font-weight: 300 500; font-display: swap; }
@@ -163,7 +163,6 @@ html.is-intro:not(.intro-out) .top { opacity:0; transition:none; }
 .hv { opacity:0; transform:translateY(14px); transition:opacity .9s ease, transform .9s ease; }
 .hv.in { opacity:1; transform:none; }
 .card.hv { transition:opacity .9s ease, transform .9s ease; }
-@media (prefers-reduced-motion:reduce) { .rv > * , .hv { clip-path:none; opacity:1; transform:none; transition:none; } .cl > span { transform:none; clip-path:none; } .over { opacity:1; transition:none; } }
 
 /* mail */
 .mail .wrap { padding-top:26px; padding-bottom:60px; }
@@ -237,7 +236,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const VIS = Object.keys(D).filter(k => !D[k].hidden);
 const pad2 = n => String(n).padStart(2, '0');
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce = false;   // animations always play (even if the phone has 'reduce motion' on)
 
 /* ---------- home ---------- */
 $('#wall').src = S.bg; $('#icAbout').src = S.icons.about; $('#icCv').src = S.icons.cv; $('#icWork').src = S.icons.work;
