@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<!-- build: mobile-anim-4 -->
+<!-- build: mobile-anim-6 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141313">
 <title>Portfolio Fran Somoza</title>
@@ -56,7 +56,7 @@ html.is-intro:not(.intro-out) .top { opacity:0; transition:none; }
 .icon span { font-size:14px; font-weight:600; color:#fff; text-shadow:0 1px 8px rgba(0,0,0,.35); letter-spacing:-.005em; white-space:nowrap; }
 
 /* ---------- sheets (the floating windows) ---------- */
-.sheet { position:fixed; left:0; right:0; bottom:0; top:calc(env(safe-area-inset-top) + 34px); background:var(--bg); border-radius:18px 18px 0 0; transform:translate3d(0,105%,0); visibility:hidden; transition:transform .85s cubic-bezier(.16,.84,.24,1), visibility 0s linear .85s; z-index:10; display:flex; flex-direction:column; box-shadow:0 -10px 50px rgba(0,0,0,.35); overflow:hidden; }
+.sheet { position:fixed; left:0; right:0; bottom:0; top:calc(max(env(safe-area-inset-top),14px) + 74px); background:var(--bg); border-radius:18px 18px 0 0; transform:translate3d(0,105%,0); visibility:hidden; transition:transform .85s cubic-bezier(.16,.84,.24,1), visibility 0s linear .85s; z-index:10; display:flex; flex-direction:column; box-shadow:0 -10px 50px rgba(0,0,0,.35); overflow:hidden; }
 .sheet.open { transform:none; visibility:visible; transition:transform .85s cubic-bezier(.16,.84,.24,1), visibility 0s; }
 .sheet.front { z-index:20; }
 .bar { flex:none; display:flex; align-items:center; gap:14px; height:54px; padding:0 var(--pad); border-bottom:1px solid var(--line); font-size:14px; letter-spacing:-.005em; background:var(--bg); z-index:3; }
@@ -110,10 +110,10 @@ html.is-intro:not(.intro-out) .top { opacity:0; transition:none; }
 .card .s { color:var(--muted); font-size:13.5px; margin-top:3px; line-height:1.35; }
 
 /* project */
-.proj .head { padding-top:26px; padding-bottom:34px; }
-.proj .hero { width:100%; aspect-ratio:4/5; overflow:hidden; background:#1d1c1c; position:relative; margin-top:6px; }
+.proj .head { padding-top:0; padding-bottom:34px; }
+.proj .hero { width:100vw; margin-left:calc(50% - 50vw); aspect-ratio:4/5; overflow:hidden; background:#1d1c1c; position:relative; }   /* full bleed, right under the bar line */
 .proj .hero img, .proj .hero video { width:100%; height:100%; object-fit:cover; }
-.proj .alogo { width:100%; margin:6px 0 22px; }
+.proj .alogo { width:100%; margin:26px 0 22px; }
 .proj h1 { font-size:clamp(40px,12vw,84px); line-height:.95; font-weight:500; letter-spacing:-.045em; margin:26px 0 18px; word-break:break-word; }
 .proj .meta { display:grid; grid-template-columns:auto 1fr; gap:6px 22px; font-size:13.5px; color:var(--muted); margin-bottom:22px; }
 .proj .meta b { font-weight:400; color:var(--fg); }
@@ -141,6 +141,11 @@ html.is-intro:not(.intro-out) .top { opacity:0; transition:none; }
 .fl .ff, .fl .fb { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; background:#1a1919; }
 .fl .fb { transform:rotateY(180deg); }
 .fl img { width:100%; height:100%; object-fit:cover; }
+.fl { margin-bottom:26px; }
+.fl .fsw { position:absolute; inset:0; z-index:3; display:flex; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; }
+.fl .fsw::-webkit-scrollbar { display:none; }
+.fl .fsw > i { flex:none; width:100%; height:100%; scroll-snap-align:start; scroll-snap-stop:always; }
+.fl .dots { position:absolute; left:0; right:0; bottom:-22px; margin:0; }
 .mk.rv > img { clip-path:inset(0 var(--ci,33%) 0 var(--ci,33%)); transition:clip-path 1.8s var(--ease) .3s; }
 .mk.rv.in > img { clip-path:inset(0 0 0 0); }
 .rv > * { clip-path:inset(0 0 100% 0); transform:translate3d(0,9%,0); transition:clip-path 1.45s cubic-bezier(.65,0,.35,1), transform 1.5s cubic-bezier(.25,.05,.12,1); }
@@ -180,7 +185,7 @@ html.is-intro:not(.intro-out) .top { opacity:0; transition:none; }
 /* ---------- tablet ---------- */
 @media (min-width:700px) {
   :root { --pad:32px; --maxw:1000px; --g:22px; }
-  .sheet { top:calc(env(safe-area-inset-top) + 28px); border-radius:26px 26px 0 0; }
+  .sheet { top:calc(max(env(safe-area-inset-top),14px) + 86px); border-radius:26px 26px 0 0; }
   .top { font-size:17px; height:74px; }
   .icon span { font-size:16px; }
   .cards { grid-template-columns:repeat(2,1fr); gap:44px 26px; }
@@ -192,8 +197,8 @@ html.is-intro:not(.intro-out) .top { opacity:0; transition:none; }
   .about .face { width:100%; margin:6px 0 0; }
   .about h2 { font-size:48px; }
   .about p { font-size:19px; }
-  .proj .hero { aspect-ratio:16/11; }
-  .proj .head { display:grid; grid-template-columns:1fr 1fr; column-gap:48px; padding-top:44px; }
+  .proj .hero { aspect-ratio:16/10; }
+  .proj .head { display:grid; grid-template-columns:1fr 1fr; column-gap:48px; padding-top:0; }
   .proj .head .hero, .proj .head .alogo { grid-column:1 / -1; }
   .proj .head h1 { grid-column:1; margin:36px 0 0; }
   .proj .head .tcol { grid-column:2; margin-top:46px; }
@@ -284,7 +289,7 @@ function imgBlock(src, alt, w, h, over) {
   return '<figure class="im rv" style="' + ratio(w, h) + ';--w:' + Math.round(w || 1) + '"><img src="' + esc(src) + '" alt="' + esc(alt || '') + '" loading="lazy" decoding="async">' + (over ? '<img class="over" src="' + esc(over) + '" alt="" loading="lazy" decoding="async">' : '') + '</figure>';
 }
 function flipBlock(faces, w, h) {
-  return '<figure class="fl rv" data-faces="' + esc(JSON.stringify(faces)) + '" style="' + ratio(w, h) + ';--w:' + Math.round(w || 1) + '"><div class="fi"><div class="ff"><img src="' + esc(faces[0]) + '" alt="" loading="lazy" decoding="async"></div><div class="fb"><img src="' + esc(faces[1]) + '" alt="" loading="lazy" decoding="async"></div></div></figure>';
+  return '<figure class="fl rv" data-faces="' + esc(JSON.stringify(faces)) + '" style="' + ratio(w, h) + ';--w:' + Math.round(w || 1) + '"><div class="fi"><div class="ff"><img src="' + esc(faces[0]) + '" alt="" loading="lazy" decoding="async"></div><div class="fb"><img src="' + esc(faces[1]) + '" alt="" loading="lazy" decoding="async"></div></div><div class="fsw">' + faces.map(() => '<i></i>').join('') + '</div><div class="dots">' + faces.map((f, k) => '<i' + (k ? '' : ' class="on"') + '></i>').join('') + '</div></figure>';
 }
 function carousel(slides) {
   return '<div class="carw"><div class="car hv">' + slides.map(s => '<figure style="' + ratio(s.w, s.h) + '"><img src="' + esc(s.src) + '" alt="' + esc(s.alt || '') + '" loading="lazy" decoding="async"></figure>').join('') + '</div><div class="dots">' + slides.map((s, i) => '<i' + (i ? '' : ' class="on"') + '></i>').join('') + '</div></div>';
@@ -411,7 +416,6 @@ function wire(root, scroller) {
     if (!e.isIntersecting) return; const el = e.target; io.unobserve(el);
     el.classList.add('in');
     if (el.classList.contains('rv')) setTimeout(() => el.classList.add('done'), 1500);
-    if (el.classList.contains('fl')) flipAuto(el);
   }), { root: scroller, threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
   $$('.rv, .hv', root).forEach(el => { if (reduce) el.classList.add('in'); else io.observe(el); });
   vio = new IntersectionObserver(es => es.forEach(e => {
@@ -425,20 +429,17 @@ function wire(root, scroller) {
     const car = $('.car', cw), dots = $$('.dots i', cw);
     car.addEventListener('scroll', () => { const c = car.scrollLeft + car.clientWidth / 2; let best = 0, bd = 1e9; [...car.children].forEach((s, i) => { const d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - c); if (d < bd) { bd = d; best = i; } }); dots.forEach((d, i) => d.classList.toggle('on', i === best)); }, { passive: true });
   });
-  $$('.fl', root).forEach(f => f.addEventListener('click', () => flipStep(f)));
+  $$('.fl', root).forEach(f => {   // horizontal swipe flips the card; dots show where you are
+    const faces = JSON.parse(f.dataset.faces), sw = $('.fsw', f), fi = $('.fi', f), ff = $('.ff img', f), fb = $('.fb img', f), dots = $$('.dots i', f); let seg = 0;
+    const upd = () => {
+      const W = sw.clientWidth || 1, p = Math.max(0, Math.min(faces.length - 1, sw.scrollLeft / W)), i = Math.min(Math.floor(p), faces.length - 2), fr = p - i;
+      if (i !== seg) { ff.src = faces[i]; fb.src = faces[i + 1]; seg = i; }
+      fi.style.transform = 'rotateY(' + (fr * 180).toFixed(1) + 'deg)';
+      dots.forEach((d, k) => d.classList.toggle('on', k === Math.round(p)));
+    };
+    sw.addEventListener('scroll', upd, { passive: true });
+  });
 }
-function flipStep(f) {
-  const faces = JSON.parse(f.dataset.faces), i = +(f.dataset.i || 0); if (i >= faces.length - 1 || f.__busy) return;
-  f.__busy = true; const fi = $('.fi', f), ff = $('.ff img', f), fb = $('.fb img', f);
-  fb.src = faces[i + 1]; fi.style.transition = 'transform 1.1s cubic-bezier(.65,0,.35,1)'; fi.style.transform = 'rotateY(180deg)';
-  setTimeout(() => { ff.src = faces[i + 1]; fi.style.transition = 'none'; fi.style.transform = 'none'; f.dataset.i = i + 1; f.__busy = false; }, 1150);
-}
-function flipAuto(f) {
-  const faces = JSON.parse(f.dataset.faces); let n = 0;
-  const go = () => { if (n >= faces.length - 1) return; n++; flipStep(f); setTimeout(go, 2100); };
-  if (!reduce) setTimeout(go, 1700);
-}
-
 /* ---------- navigation ---------- */
 const sheets = { about: $('#sh-about'), cv: $('#sh-cv'), work: $('#sh-work'), mail: $('#sh-mail'), proj: $('#sh-proj') };
 let appHistory = 0, wio = null;
