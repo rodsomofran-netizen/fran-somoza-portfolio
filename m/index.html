@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<!-- build: mobile-anim-6 -->
+<!-- build: mobile-anim-9 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141313">
 <title>Portfolio Fran Somoza</title>
@@ -56,10 +56,10 @@ html.is-intro:not(.intro-out) .top { opacity:0; transition:none; }
 .icon span { font-size:14px; font-weight:600; color:#fff; text-shadow:0 1px 8px rgba(0,0,0,.35); letter-spacing:-.005em; white-space:nowrap; }
 
 /* ---------- sheets (the floating windows) ---------- */
-.sheet { position:fixed; left:0; right:0; bottom:0; top:calc(max(env(safe-area-inset-top),14px) + 74px); background:var(--bg); border-radius:18px 18px 0 0; transform:translate3d(0,105%,0); visibility:hidden; transition:transform .85s cubic-bezier(.16,.84,.24,1), visibility 0s linear .85s; z-index:10; display:flex; flex-direction:column; box-shadow:0 -10px 50px rgba(0,0,0,.35); overflow:hidden; }
+.sheet { position:fixed; left:0; right:0; bottom:0; top:0; background:var(--bg); border-radius:18px 18px 0 0; transform:translate3d(0,105%,0); visibility:hidden; transition:transform .85s cubic-bezier(.16,.84,.24,1), visibility 0s linear .85s; z-index:10; display:flex; flex-direction:column; box-shadow:0 -10px 50px rgba(0,0,0,.35); overflow:hidden; }
 .sheet.open { transform:none; visibility:visible; transition:transform .85s cubic-bezier(.16,.84,.24,1), visibility 0s; }
 .sheet.front { z-index:20; }
-.bar { flex:none; display:flex; align-items:center; gap:14px; height:54px; padding:0 var(--pad); border-bottom:1px solid var(--line); font-size:14px; letter-spacing:-.005em; background:var(--bg); z-index:3; }
+.bar { flex:none; display:flex; align-items:center; gap:14px; height:calc(54px + env(safe-area-inset-top)); padding:env(safe-area-inset-top) var(--pad) 0; border-bottom:1px solid var(--line); font-size:14px; letter-spacing:-.005em; background:var(--bg); z-index:3; }
 .bar .rule { flex:1; height:1px; background:transparent; }
 .bar .ttl { color:var(--muted); }
 .bar .back { display:flex; align-items:center; gap:6px; white-space:nowrap; padding:10px 6px 10px 0; }
@@ -185,7 +185,7 @@ html.is-intro:not(.intro-out) .top { opacity:0; transition:none; }
 /* ---------- tablet ---------- */
 @media (min-width:700px) {
   :root { --pad:32px; --maxw:1000px; --g:22px; }
-  .sheet { top:calc(max(env(safe-area-inset-top),14px) + 86px); border-radius:26px 26px 0 0; }
+  .sheet { border-radius:26px 26px 0 0; }
   .top { font-size:17px; height:74px; }
   .icon span { font-size:16px; }
   .cards { grid-template-columns:repeat(2,1fr); gap:44px 26px; }
@@ -451,13 +451,15 @@ function parse() {
 let pendingMode = null, flyCtx = null;
 function show(state, mode) {
   mode = mode || pendingMode; pendingMode = null;
+  if (flyCtx && mode !== 'fly') return;   // never re-render while the cover is flying
   const open = [], wasOpen = sheets.proj.classList.contains('open');
   let projOk = false;
   if (state.v === 'proj') { projOk = renderProject(state.id); if (projOk) { if (VIS.includes(state.id)) open.push('work'); open.push('proj'); } }
   else if (sheets[state.v]) open.push(state.v);
   if (mode === 'fly' && flyCtx && !projOk) flyAbort();
   if (mode === 'fly' && flyCtx && projOk) sheets.proj.classList.add('pre', 'noanim');
-  Object.entries(sheets).forEach(([k, el]) => { const on = open.includes(k); el.classList.toggle('open', on); el.classList.toggle('front', on && k === open[open.length - 1]); el.setAttribute('aria-hidden', on ? 'false' : 'true'); if ('inert' in el) el.inert = !on; });
+  Object.entries(sheets).forEach(([k, el]) => { const on = open.includes(k); if (!on && el.classList.contains('open')) setTimeout(() => { if (!el.classList.contains('open')) { const sc = $('.scroll', el); if (sc) sc.scrollTop = 0; } }, 950);   // leaving a window resets it to the top (the mail text is kept)
+     el.classList.toggle('open', on); el.classList.toggle('front', on && k === open[open.length - 1]); el.setAttribute('aria-hidden', on ? 'false' : 'true'); if ('inert' in el) el.inert = !on; });
   if (open.includes('work')) wireWork();
   if (projOk) {
     if (mode === 'fly' && flyCtx) { sheets.proj.getBoundingClientRect(); flyLand(); }
@@ -472,25 +474,42 @@ async function flyIn(card, id) {
   $('#sh-work').classList.add('leaving'); card.classList.add('sel');
   const clone = document.createElement('div'); clone.className = 'fly';
   clone.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
-  clone.appendChild(media.cloneNode(true)); document.body.appendChild(clone);
+  let cm;
+  if (media.tagName === 'VIDEO') {
+    cm = document.createElement('video'); cm.src = media.currentSrc || media.src || media.dataset.src || ''; cm.muted = true; cm.loop = true; cm.playsInline = true; cm.setAttribute('playsinline', '');
+    try { cm.currentTime = media.currentTime || 0; } catch (e) {}
+    cm.play().catch(() => {});
+  } else { cm = media.cloneNode(true); cm.loading = 'eager'; cm.decoding = 'sync'; }
+  clone.appendChild(cm); document.body.appendChild(clone);
   ph.style.visibility = 'hidden';
   flyCtx = { clone, r, card, ph };
   await sleep(420);
   pendingMode = 'fly'; appHistory++; location.hash = 'project/' + id;
 }
 function flyAbort() { if (!flyCtx) return; const c = flyCtx; flyCtx = null; c.clone.remove(); c.ph.style.visibility = ''; c.card.classList.remove('sel'); $('#sh-work').classList.remove('leaving'); sheets.proj.classList.remove('pre', 'noanim'); }
-function flyLand() {
+async function flyLand() {
   const c = flyCtx, r = c.r, hero = $('#projBody .hero'), t = hero.getBoundingClientRect();
+  const hi = $('img', hero); if (hi) { hi.loading = 'eager'; hi.decoding = 'sync'; try { await Promise.race([hi.decode(), sleep(1500)]); } catch (e) {} }
+  if (flyCtx !== c) return;
   const px = o => ({ left: o.left + 'px', top: o.top + 'px', width: o.width + 'px', height: o.height + 'px' });
   const a = c.clone.animate([
     Object.assign(px(r), { transform: 'scale(1)', offset: 0 }),
     { transform: 'scale(1.045)', offset: .35 },
     Object.assign(px(t), { transform: 'scale(1)', offset: 1 })], { duration: 1000, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
-  const end = () => {
+  const end = async () => {
+    if (flyCtx !== c) return;
+    const hv = $('#projBody .hero video'), cv = $('video', c.clone);
+    if (hv && cv) {   // hand the playing video over to the real hero before the clone disappears
+      if (!hv.src) hv.src = cv.currentSrc || cv.src; try { hv.currentTime = cv.currentTime; } catch (e) {}
+      hv.play().catch(() => {});
+      await Promise.race([new Promise(r => hv.addEventListener('playing', r, { once: true })), sleep(900)]);
+    }
+    if (hi && !hi.complete) { try { await Promise.race([hi.decode(), sleep(800)]); } catch (e) {} }
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
     if (flyCtx !== c) return; flyCtx = null;
     sheets.proj.classList.remove('pre'); c.clone.remove(); c.ph.style.visibility = ''; c.card.classList.remove('sel');
     sheets.proj.classList.remove('noanim'); $('#sh-work').classList.remove('leaving');
-    setTimeout(playCurtains, 420);
+    setTimeout(playCurtains, 650);   // bar fades in first, the texts (title included) curtain in last
   };
   a.finished.then(end, end);
 }
@@ -528,7 +547,6 @@ function back() {
   show(parse());
 }
 window.addEventListener('hashchange', () => show(parse()));
-window.addEventListener('popstate', () => show(parse()));
 document.addEventListener('click', e => {
   const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); return; }
   if (e.target.closest('[data-back]')) { back(); return; }
