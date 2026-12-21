@@ -1013,9 +1013,9 @@ html.is-intro.intro-out .desk-top { transition: opacity .9s ease 1.45s; }
   .cv-canvas .cx-e.fold .d, .cv-canvas .cx-e.fold .t, .cv-canvas .cx-e.fold .sub { cursor: pointer; }
   .cv-canvas .cx-e.fold .b.cx { clip-path: inset(0 0 100% 0); transition: clip-path .4s cubic-bezier(.65,0,.35,1); }
   .cv-canvas .cx-e.fold.is-open .b.cx { clip-path: inset(-.3em 0 -.3em 0); transition: clip-path .75s cubic-bezier(.65,0,.35,1) calc(.12s + var(--bi, 0) * .07s); }
-  .cv-canvas .cx-plus { display: block; width: calc(1.5 * var(--cu)); height: calc(1.5 * var(--cu)); padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; cursor: pointer; opacity: 0; transition: color .25s ease, background-color .25s ease, opacity .6s ease .9s; }
+  .cv-canvas .cx-plus { display: block; width: calc(1.5 * var(--cu)); height: calc(1.5 * var(--cu)); padding: 0; border: 0; border-radius: 50%; background: transparent; color: #b28baa; cursor: pointer; opacity: 0; transition: color .25s ease, background-color .25s ease, opacity .6s ease .9s; }
   .desk-window.is-open .cv-canvas .cx-plus { opacity: 1; }
-  .cv-canvas .cx-plus:hover, .cv-canvas .cx-plus:focus-visible { color: #ffc1ec; outline: 0; }
+  .cv-canvas .cx-plus:hover, .cv-canvas .cx-plus:focus-visible, .cv-canvas .cx-e.is-open .cx-plus { color: #ffc1ec; outline: 0; }
   .cv-canvas .cx-plus i { position: absolute; left: 26%; right: 26%; top: calc(50% - .75px); height: 1.5px; background: currentColor; transition: transform .5s cubic-bezier(.65,0,.35,1); }
   .cv-canvas .cx-plus i + i { transform: rotate(90deg); }
   .cv-canvas .cx-e.is-open .cx-plus i + i { transform: rotate(0deg); }
@@ -1036,8 +1036,8 @@ html.is-intro.intro-out .desk-top { transition: opacity .9s ease 1.45s; }
 .cv-canvas .li { font-weight: 300; font-size: calc(0.71 * var(--cu)); line-height: calc(0.92 * var(--cu)); }
 .cv-canvas .sw { font-weight: 700; font-size: calc(0.898 * var(--cu)); line-height: calc(1.139 * var(--cu)); letter-spacing: -.005em; }
 .cv-canvas .fd { font-weight: 300; color: #919191; font-size: calc(0.648 * var(--cu)); line-height: calc(0.745 * var(--cu)); }
-.cv-canvas .ft { font-weight: 700; font-size: calc(1.078 * var(--cu)); line-height: calc(1.402 * var(--cu)); letter-spacing: -.01em; }
-.cv-canvas .fsc { font-weight: 300; color: #858585; font-size: calc(1.078 * var(--cu)); line-height: calc(1.402 * var(--cu)); }
+.cv-canvas .ft { color: #fff; font-weight: 700; font-size: calc(1.078 * var(--cu)); line-height: calc(1.402 * var(--cu)); letter-spacing: -.01em; }
+.cv-canvas .fsc { font-weight: 300; color: #8a8a8a; font-size: calc(1.078 * var(--cu)); line-height: calc(1.402 * var(--cu)); }
 .cv-canvas .ln { font-weight: 700; font-size: calc(1.051 * var(--cu)); line-height: calc(1.314 * var(--cu)); letter-spacing: -.01em; }
 .cv-canvas .ln.val { font-weight: 300; color: #8a8a8a; }
 /* pink pill buttons: the shape curtains in after the text, then the label curtains in */
@@ -2009,7 +2009,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           const y0 = num(vr, '--y'), x0 = num(vr, '--x'), H = num(vr, '--h'), Hc = (num(sub, '--y') - y0) + 1.183 + .12;
           bs.forEach((b, i) => b.style.setProperty('--bi', i));
           const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'cx cx-plus'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Show details'); btn.innerHTML = '<i></i><i></i>';
-          btn.style.setProperty('--x', (x0 + 20.1).toFixed(3)); btn.style.setProperty('--y', (num(d, '--y') - .38).toFixed(3)); a.appendChild(btn);
+          btn.style.setProperty('--x', (x0 + 20.1).toFixed(3)); btn.style.setProperty('--y', ((num(a.querySelector('.t'), '--y') + num(sub, '--y') + 1.183) / 2 - .75).toFixed(3)); a.appendChild(btn);
           a.classList.add('fold');
           return { a, vr, H, Hc, delta: H - Hc, y0, col: Math.round(num(vr, '--x') / 10), open: false, els: [...a.querySelectorAll('.cx')] };
         });
@@ -2039,6 +2039,18 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           ['.d', '.t', '.sub'].forEach(s => e.a.querySelector(s).addEventListener('click', toggle));
         });
         layout(false);
+        // Every time the CV window opens: start folded, then the last position unfolds by itself as a hint.
+        const cvw = document.getElementById('cvWindow'), last = E.slice().sort((p, q) => (p.y0 - q.y0) || (p.col - q.col)).pop();
+        let hint = 0, touched = false;
+        E.forEach(e => e.a.addEventListener('click', () => { touched = true; clearTimeout(hint); }));
+        const reset = () => { clearTimeout(hint); hint = 0; E.forEach(e => { if (!e.open) return; e.open = false; e.a.classList.remove('is-open'); const b = e.a.querySelector('.cx-plus'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', 'Show details'); }); layout(false); };
+        if (cvw) new MutationObserver(() => {
+          if (cvw.classList.contains('is-open')) {
+            if (!cvw.classList.contains('rv-done') && hint) return;
+            if (!hint) touched = false; clearTimeout(hint);
+            hint = setTimeout(() => { if (touched || !cvw.classList.contains('is-open') || last.open || innerWidth <= 800) return; last.a.querySelector('.cx-plus').click(); touched = false; hint = 0; }, cvw.classList.contains('rv-done') ? 900 : 6000);
+          } else reset();
+        }).observe(cvw, { attributes: true, attributeFilter: ['class'] });
       })();
       // CV: "Get in touch" copies the e-mail, shows it in the button and fades an "Email copied" note in and out.
       (() => {
@@ -2620,6 +2632,11 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         track('view_project', { project: id });
         const p = projects[id];
         if (!p) return;
+        if (!rail.classList.contains('is-transitioning')) {   // direct link / forward navigation: no click prepared the rail
+          rail.classList.add('is-transitioning', 'is-clicking');
+          const dc = rail.querySelector('.project-card[data-project="' + id + '"]');
+          if (dc) { dc.classList.add('is-selected', 'is-moving'); }
+        }
         activeId = id;
         windowEl.classList.add('bar-out');
         if (p.keepVideoFromCard) {
