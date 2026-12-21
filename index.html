@@ -1,4 +1,4 @@
-º<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -1057,6 +1057,16 @@ html.is-intro.intro-out .desk-top { transition: opacity .9s ease 1.45s; }
 .desk-window .rvl { clip-path: inset(0 100% 0 0); }
 .desk-window .rvl.vr { clip-path: inset(0 0 100% 0); }
 .desk-window.is-open .rvl { clip-path: inset(0 0 0 0); transition: clip-path .9s cubic-bezier(.65,0,.35,1) var(--rd, 0s); }
+@media (min-width: 801px) {
+  .cv-window { --cu: min(.9178cqw, 1.87vh); }   /* the mockup is 108.95 cu wide: scale down with the window so the left block never reaches the right column */
+  .cv-canvas .para { font-size: calc(1.18 * var(--cu)); line-height: calc(1.542 * var(--cu)); }
+  .cv-canvas .pill { width: calc(12.484 * var(--cu)); height: calc(2.44 * var(--cu)); font-size: calc(1.268 * var(--cu)); }
+  .cv-canvas .cv-note { width: calc(12.484 * var(--cu)); }
+  .cv-canvas .cx-exp .d { font-size: calc(.703 * var(--cu)); line-height: calc(.8 * var(--cu)); }
+  .cv-canvas .cx-exp .t { font-size: calc(1.183 * var(--cu)); line-height: calc(1.44 * var(--cu)); }
+  .cv-canvas .cx-exp .sub { font-size: calc(1.083 * var(--cu)); line-height: calc(1.32 * var(--cu)); }
+  .cv-canvas .cx-plus { width: calc(1.72 * var(--cu)); height: calc(1.72 * var(--cu)); }
+}
 @media (max-width: 800px) {
   .win-canvas > * { position: static; }
   .desk-window .rv { overflow: visible; }
@@ -1466,83 +1476,83 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
     <div class="win-body"><div class="win-canvas cv-canvas">
 <section class="cx-s cx-intro">
 <p class="cx-para">
-<span class="cx cx-t para" style="--x:5.664;--y:5.054;--w:27.989">Diseñador visual con experiencia en identidad de marca, </span>
-<span class="cx cx-t para" style="--x:5.664;--y:6.419;--w:27.989">comunicación gráfica y desarrollo de piezas para </span>
-<span class="cx cx-t para" style="--x:5.664;--y:7.784;--w:27.989">entornos digitales e impresos. Combino pensamiento </span>
-<span class="cx cx-t para" style="--x:5.664;--y:9.15;--w:27.989">visual, dirección creativa y producción multidisciplinar, </span>
-<span class="cx cx-t para" style="--x:5.664;--y:10.515;--w:27.989">incorporando herramientas de inteligencia artificial para </span>
-<span class="cx cx-t para" style="--x:5.664;--y:11.88;--w:27.989">optimizar procesos, explorar nuevas posibilidades </span>
-<span class="cx cx-t para last" style="--x:5.664;--y:13.246;--w:27.989">visuales y enriquecer los flujos de trabajo creativos.</span>
+<span class="cx cx-t para" style="--x:6.356;--y:6.718;--w:31.6">Diseñador visual con experiencia en identidad de marca, </span>
+<span class="cx cx-t para" style="--x:6.356;--y:8.260;--w:31.6">comunicación gráfica y desarrollo de piezas para </span>
+<span class="cx cx-t para" style="--x:6.356;--y:9.803;--w:31.6">entornos digitales e impresos. Combino pensamiento </span>
+<span class="cx cx-t para" style="--x:6.356;--y:11.345;--w:31.6">visual, dirección creativa y producción multidisciplinar, </span>
+<span class="cx cx-t para" style="--x:6.356;--y:12.887;--w:31.6">incorporando herramientas de inteligencia artificial para </span>
+<span class="cx cx-t para" style="--x:6.356;--y:14.430;--w:31.6">optimizar procesos, explorar nuevas posibilidades </span>
+<span class="cx cx-t para last" style="--x:6.356;--y:15.972;--w:31.6">visuales y enriquecer los flujos de trabajo creativos.</span>
 </p>
-<a class="cx cx-t pill" style="--x:37.276;--y:5.519" href="./assets/FRAN_SOMOZA_CV_26_ES.pdf" download="FRAN_SOMOZA_CV_26_ES.pdf" data-cv-download><span class="lb">Download CV <svg class="ar" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 1v15M1.6 10.6 7 16l5.4-5.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></a>
-<a class="cx cx-t pill" style="--x:37.276;--y:8.717" href="https://www.linkedin.com/in/fransomoza/" target="_blank" rel="noopener"><span class="lb">LinkedIn <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></a>
-<button class="cx cx-t pill" style="--x:37.276;--y:11.914" type="button" data-cv-copy aria-label="Email: copy address"><span class="lb">Email <svg class="ar" viewBox="0 0 18 14" aria-hidden="true"><path d="M17 7H2M7.4 1.6 2 7l5.4 5.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span><span class="em">Fran.somo.rod@gmail.com</span></button>
-<span class="cx cv-note" aria-live="polite" style="--x:37.276;--y:14.366">Email copied</span>
+<a class="cx cx-t pill" style="--x:41.96;--y:7.197" href="./assets/FRAN_SOMOZA_CV_26_ES.pdf" download="FRAN_SOMOZA_CV_26_ES.pdf" data-cv-download><span class="lb">Download CV <svg class="ar" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 1v15M1.6 10.6 7 16l5.4-5.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></a>
+<a class="cx cx-t pill" style="--x:41.96;--y:10.798" href="https://www.linkedin.com/in/fransomoza/" target="_blank" rel="noopener"><span class="lb">LinkedIn <svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span></a>
+<button class="cx cx-t pill" style="--x:41.96;--y:14.399" type="button" data-cv-copy aria-label="Email: copy address"><span class="lb">Email <svg class="ar" viewBox="0 0 18 14" aria-hidden="true"><path d="M17 7H2M7.4 1.6 2 7l5.4 5.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span><span class="em">Fran.somo.rod@gmail.com</span></button>
+<span class="cx cv-note" aria-live="polite" style="--x:41.96;--y:17.2">Email copied</span>
 </section>
 <section class="cx-s cx-exp">
-<span class="cx h cx-t" style="--x:5.769;--y:17.74">Experiencia</span>
-<i class="cx cx-r hr" style="--x:5.694;--y:20.105;--w:42.663"></i>
+<span class="cx h cx-t" style="--x:5.633;--y:21.552">Experiencia</span>
+<i class="cx cx-r hr" style="--x:5.602;--y:23.917;--w:39.5"></i>
 <article class="cx-e">
-<i class="cx cx-r vr" style="--x:5.256;--y:21.857;--h:7.622"></i>
-<span class="cx d cx-t" style="--x:5.88;--y:21.877">MARZO 2026 – ACTUALIDAD</span>
-<span class="cx t cx-t" style="--x:5.878;--y:22.6">Fashion Graphic Designer</span>
-<span class="cx sub cx-t" style="--x:5.89;--y:23.746">Hangzhou Baijia Fashion (Zara Circular)</span>
-<span class="cx cx-t b" style="--x:5.616;--y:25.162"><span class="bl1">· Desarrollo creativo y moodboards para moda femenina</span></span>
-<span class="cx cx-t b" style="--x:5.616;--y:25.994"><span class="bl1">· Diseño gráfico, estampados y propuestas de diseño de prendas</span></span>
-<span class="cx cx-t b" style="--x:5.616;--y:26.87"><span class="bl1">· Participación en el desarrollo de muestras y prototipos</span></span>
-<span class="cx cx-t b" style="--x:5.616;--y:27.702"><span class="bl1">· Coordinación con los equipos de merchandising y producción</span><span class="bl2">para trasladar las propuestas creativas al producto final</span></span>
+<i class="cx cx-r vr" style="--x:5.855;--y:26.994;--h:9.172"></i>
+<span class="cx d cx-t" style="--x:6.846;--y:26.928">MARZO 2026 – ACTUALIDAD</span>
+<span class="cx t cx-t" style="--x:6.803;--y:29.033">Fashion Graphic Designer</span>
+<span class="cx sub cx-t" style="--x:6.846;--y:30.311">Hangzhou Baijia Fashion (Zara Circular)</span>
+<span class="cx cx-t b" style="--x:6.626;--y:31.849"><span class="bl1">· Desarrollo creativo y moodboards para moda femenina</span></span>
+<span class="cx cx-t b" style="--x:6.626;--y:32.681"><span class="bl1">· Diseño gráfico, estampados y propuestas de diseño de prendas</span></span>
+<span class="cx cx-t b" style="--x:6.626;--y:33.557"><span class="bl1">· Participación en el desarrollo de muestras y prototipos</span></span>
+<span class="cx cx-t b" style="--x:6.626;--y:34.389"><span class="bl1">· Coordinación con los equipos de merchandising y producción</span><span class="bl2">para trasladar las propuestas creativas al producto final</span></span>
 </article>
 <article class="cx-e">
-<i class="cx cx-r vr" style="--x:27.464;--y:21.857;--h:7.271"></i>
-<span class="cx d cx-t" style="--x:28.044;--y:21.877">SEPTIEMBRE 2022 – SEPTIEMBRE 2023</span>
-<span class="cx t cx-t" style="--x:28.086;--y:22.6">Diseñador Gráfico</span>
-<span class="cx sub cx-t" style="--x:28.053;--y:23.746">Joyería Suarez</span>
-<span class="cx cx-t b" style="--x:27.824;--y:25.118"><span class="bl1">· Diseño y comunicación online/offline</span></span>
-<span class="cx cx-t b" style="--x:27.824;--y:25.95"><span class="bl1">· RRSS, web, campañas y newsletters</span></span>
-<span class="cx cx-t b" style="--x:27.824;--y:26.87"><span class="bl1">· Ilustración creativa</span></span>
-<span class="cx cx-t b" style="--x:27.824;--y:27.658"><span class="bl1">· Colaboración con equipo de UX/UI para diseño web</span></span>
-<span class="cx cx-t b" style="--x:27.824;--y:28.534"><span class="bl1">· Animación 3D</span></span>
+<i class="cx cx-r vr" style="--x:30.70;--y:26.994;--h:8.821"></i>
+<span class="cx d cx-t" style="--x:31.816;--y:26.928">SEPTIEMBRE 2022 – SEPTIEMBRE 2023</span>
+<span class="cx t cx-t" style="--x:31.773;--y:29.033">Diseñador Gráfico</span>
+<span class="cx sub cx-t" style="--x:31.816;--y:30.311">Joyería Suarez</span>
+<span class="cx cx-t b" style="--x:31.640;--y:31.805"><span class="bl1">· Diseño y comunicación online/offline</span></span>
+<span class="cx cx-t b" style="--x:31.640;--y:32.637"><span class="bl1">· RRSS, web, campañas y newsletters</span></span>
+<span class="cx cx-t b" style="--x:31.640;--y:33.557"><span class="bl1">· Ilustración creativa</span></span>
+<span class="cx cx-t b" style="--x:31.640;--y:34.345"><span class="bl1">· Colaboración con equipo de UX/UI para diseño web</span></span>
+<span class="cx cx-t b" style="--x:31.640;--y:35.221"><span class="bl1">· Animación 3D</span></span>
 </article>
 <article class="cx-e">
-<i class="cx cx-r vr" style="--x:5.256;--y:31.625;--h:7.403"></i>
-<span class="cx d cx-t" style="--x:5.88;--y:31.644">OCTUBRE 2020 – ACTUALIDAD</span>
-<span class="cx t cx-t" style="--x:5.878;--y:32.368">Diseñador Visual Freelance</span>
-<span class="cx sub cx-t" style="--x:5.89;--y:33.514">Fran Somoza Studio</span>
-<span class="cx cx-t b" style="--x:5.616;--y:34.93"><span class="bl1">· Identidad de marca, diseño gráfico y comunicación visual</span></span>
-<span class="cx cx-t b" style="--x:5.616;--y:35.762"><span class="bl1">· Branding, packaging, sistemas gráficos y campañas visuales</span></span>
-<span class="cx cx-t b" style="--x:5.616;--y:36.638"><span class="bl1">· Diseño editorial y contenido digital</span></span>
-<span class="cx cx-t b" style="--x:5.616;--y:37.47"><span class="bl1">· Conceptualización, dirección de arte y producción gráfica</span></span>
-<span class="cx cx-t b" style="--x:5.616;--y:38.346"><span class="bl1">· Diseño 3D y visualización de producto</span></span>
+<i class="cx cx-r vr" style="--x:5.855;--y:34.765;--h:8.953"></i>
+<span class="cx d cx-t" style="--x:6.846;--y:34.699">OCTUBRE 2020 – ACTUALIDAD</span>
+<span class="cx t cx-t" style="--x:6.803;--y:36.804">Diseñador Visual Freelance</span>
+<span class="cx sub cx-t" style="--x:6.846;--y:38.082">Fran Somoza Studio</span>
+<span class="cx cx-t b" style="--x:6.626;--y:39.620"><span class="bl1">· Identidad de marca, diseño gráfico y comunicación visual</span></span>
+<span class="cx cx-t b" style="--x:6.626;--y:40.452"><span class="bl1">· Branding, packaging, sistemas gráficos y campañas visuales</span></span>
+<span class="cx cx-t b" style="--x:6.626;--y:41.328"><span class="bl1">· Diseño editorial y contenido digital</span></span>
+<span class="cx cx-t b" style="--x:6.626;--y:42.160"><span class="bl1">· Conceptualización, dirección de arte y producción gráfica</span></span>
+<span class="cx cx-t b" style="--x:6.626;--y:43.036"><span class="bl1">· Diseño 3D y visualización de producto</span></span>
 </article>
 <article class="cx-e">
-<i class="cx cx-r vr" style="--x:27.464;--y:31.625;--h:7.315"></i>
-<span class="cx d cx-t" style="--x:28.044;--y:31.644">OCTUBRE 2019 – SEPTIEMBRE 2022</span>
-<span class="cx t cx-t" style="--x:28.086;--y:32.368">Director Creativo + Diseñador Gráfico</span>
-<span class="cx sub cx-t" style="--x:28.053;--y:33.514">Nwstore / Native</span>
-<span class="cx cx-t b" style="--x:27.824;--y:34.973"><span class="bl1">· Dirección de estrategia visual y comunicación online/offline</span></span>
-<span class="cx cx-t b" style="--x:27.824;--y:35.806"><span class="bl1">· Identidad y aplicaciones gráficas</span></span>
-<span class="cx cx-t b" style="--x:27.824;--y:36.682"><span class="bl1">· RRSS, web, campañas y newsletters</span></span>
-<span class="cx cx-t b" style="--x:27.824;--y:37.514"><span class="bl1">· Diseño, artes finales y fichas técnicas producción textil</span></span>
-<span class="cx cx-t b" style="--x:27.824;--y:38.39"><span class="bl1">· Fotografía de producto</span></span>
+<i class="cx cx-r vr" style="--x:30.70;--y:34.765;--h:8.865"></i>
+<span class="cx d cx-t" style="--x:31.816;--y:34.699">OCTUBRE 2019 – SEPTIEMBRE 2022</span>
+<span class="cx t cx-t" style="--x:31.773;--y:36.804">Director Creativo + Diseñador Gráfico</span>
+<span class="cx sub cx-t" style="--x:31.816;--y:38.082">Nwstore / Native</span>
+<span class="cx cx-t b" style="--x:31.640;--y:39.663"><span class="bl1">· Dirección de estrategia visual y comunicación online/offline</span></span>
+<span class="cx cx-t b" style="--x:31.640;--y:40.496"><span class="bl1">· Identidad y aplicaciones gráficas</span></span>
+<span class="cx cx-t b" style="--x:31.640;--y:41.372"><span class="bl1">· RRSS, web, campañas y newsletters</span></span>
+<span class="cx cx-t b" style="--x:31.640;--y:42.204"><span class="bl1">· Diseño, artes finales y fichas técnicas producción textil</span></span>
+<span class="cx cx-t b" style="--x:31.640;--y:43.080"><span class="bl1">· Fotografía de producto</span></span>
 </article>
 <article class="cx-e">
-<i class="cx cx-r vr" style="--x:5.256;--y:41.174;--h:6.439"></i>
-<span class="cx d cx-t" style="--x:5.88;--y:41.193">DICIEMBRE 2024 – MAYO 2026</span>
-<span class="cx t cx-t" style="--x:5.878;--y:41.917">Senior Graphic Designer</span>
-<span class="cx sub cx-t" style="--x:5.89;--y:43.063">Cove Brands (NY, remoto)</span>
-<span class="cx cx-t b" style="--x:5.616;--y:44.435"><span class="bl1">· Comunicación y diseño online/offline</span></span>
-<span class="cx cx-t b" style="--x:5.616;--y:45.311"><span class="bl1">· Diseño web y redes sociales</span></span>
-<span class="cx cx-t b" style="--x:5.616;--y:46.187"><span class="bl1">· Packaging</span></span>
-<span class="cx cx-t b" style="--x:5.616;--y:47.019"><span class="bl1">· Asistencia en dirección creativa</span></span>
+<i class="cx cx-r vr" style="--x:5.855;--y:42.535;--h:7.989"></i>
+<span class="cx d cx-t" style="--x:6.846;--y:42.469">DICIEMBRE 2024 – MAYO 2026</span>
+<span class="cx t cx-t" style="--x:6.803;--y:44.574">Senior Graphic Designer</span>
+<span class="cx sub cx-t" style="--x:6.846;--y:45.852">Cove Brands (NY, remoto)</span>
+<span class="cx cx-t b" style="--x:6.626;--y:47.346"><span class="bl1">· Comunicación y diseño online/offline</span></span>
+<span class="cx cx-t b" style="--x:6.626;--y:48.222"><span class="bl1">· Diseño web y redes sociales</span></span>
+<span class="cx cx-t b" style="--x:6.626;--y:49.098"><span class="bl1">· Packaging</span></span>
+<span class="cx cx-t b" style="--x:6.626;--y:49.930"><span class="bl1">· Asistencia en dirección creativa</span></span>
 </article>
 <article class="cx-e">
-<i class="cx cx-r vr" style="--x:27.464;--y:41.174;--h:5.563"></i>
-<span class="cx d cx-t" style="--x:28.044;--y:41.193">ENERO 2018 – ENERO 2020</span>
-<span class="cx t cx-t" style="--x:28.086;--y:41.917">Co-fundador -&nbsp; Director visual</span>
-<span class="cx sub cx-t" style="--x:28.053;--y:43.063">Album 1819–1823</span>
-<span class="cx cx-t b" style="--x:27.824;--y:44.478"><span class="bl1">· Dirección creativa y visual</span></span>
-<span class="cx cx-t b" style="--x:27.824;--y:45.267"><span class="bl1">· Diseño gráfico online/offline</span></span>
-<span class="cx cx-t b" style="--x:27.824;--y:46.143"><span class="bl1">· Asistencia de fotografía en shootings</span></span>
+<i class="cx cx-r vr" style="--x:30.70;--y:42.535;--h:7.113"></i>
+<span class="cx d cx-t" style="--x:31.816;--y:42.469">ENERO 2018 – ENERO 2020</span>
+<span class="cx t cx-t" style="--x:31.773;--y:44.574">Co-fundador -&nbsp; Director visual</span>
+<span class="cx sub cx-t" style="--x:31.816;--y:45.852">Album 1819–1823</span>
+<span class="cx cx-t b" style="--x:31.640;--y:47.389"><span class="bl1">· Dirección creativa y visual</span></span>
+<span class="cx cx-t b" style="--x:31.640;--y:48.178"><span class="bl1">· Diseño gráfico online/offline</span></span>
+<span class="cx cx-t b" style="--x:31.640;--y:49.054"><span class="bl1">· Asistencia de fotografía en shootings</span></span>
 </article>
 </section>
 <section class="cx-s cx-comp">
@@ -2006,10 +2016,10 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         const num = (el, k) => parseFloat(el.style.getPropertyValue(k));
         const E = arts.map(a => {
           const vr = a.querySelector('.vr'), sub = a.querySelector('.sub'), d = a.querySelector('.d'), bs = [...a.querySelectorAll('.b')];
-          const y0 = num(vr, '--y'), x0 = num(vr, '--x'), H = num(vr, '--h'), Hc = (num(sub, '--y') - y0) + 1.183 + .12;
+          const y0 = num(vr, '--y'), x0 = num(vr, '--x'), H = num(vr, '--h'), Hc = 4.627;
           bs.forEach((b, i) => b.style.setProperty('--bi', i));
           const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'cx cx-plus'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Show details'); btn.innerHTML = '<i></i><i></i>';
-          btn.style.setProperty('--x', (x0 + 20.1).toFixed(3)); btn.style.setProperty('--y', ((num(a.querySelector('.t'), '--y') + num(sub, '--y') + 1.183) / 2 - .75).toFixed(3)); a.appendChild(btn);
+          btn.style.setProperty('--x', (num(d, '--x') + 20.2).toFixed(3)); btn.style.setProperty('--y', (y0 + 2.894).toFixed(3)); a.appendChild(btn);
           a.classList.add('fold');
           return { a, vr, H, Hc, delta: H - Hc, y0, col: Math.round(num(vr, '--x') / 10), open: false, els: [...a.querySelectorAll('.cx')] };
         });
@@ -2020,7 +2030,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           Object.values(cols).forEach(list => {
             let acc = 0;
             list.forEach(e => {
-              const sh = -acc, h = e.open ? e.H : e.Hc;
+              const sh = acc, h = e.open ? e.H : e.Hc;
               e.els.forEach(el => {
                 const from = el.__sh == null ? 0 : el.__sh; el.__sh = sh; el.style.translate = '0 ' + U(sh);
                 if (animate && from !== sh && el.animate) el.animate([{ translate: '0 ' + U(from) }, { translate: '0 ' + U(sh) }], { duration: 650, easing: ease });
@@ -2028,19 +2038,19 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
               const hf = e.__h == null ? h : e.__h; e.__h = h; e.vr.style.setProperty('--h', h);
               if (animate && hf !== h && e.vr.animate) e.vr.animate([{ height: U(hf) }, { height: U(h) }], { duration: 650, easing: ease });
               bottom = Math.max(bottom, e.y0 + h + sh);
-              if (!e.open) acc += e.delta;
+              if (e.open) acc += e.delta;
             });
           });
-          canvas.style.setProperty('--cvh', (bottom + 5).toFixed(2));
+          canvas.style.setProperty('--cvh', (bottom + 2.4).toFixed(2));
         }
         E.forEach(e => {
-          const toggle = () => { e.open = !e.open; e.a.classList.toggle('is-open', e.open); const b = e.a.querySelector('.cx-plus'); b.setAttribute('aria-expanded', e.open); b.setAttribute('aria-label', e.open ? 'Hide details' : 'Show details'); layout(true); };
+          const toggle = () => { if (!e.open) E.forEach(o => { if (o !== e && o.open) { o.open = false; o.a.classList.remove('is-open'); const ob = o.a.querySelector('.cx-plus'); ob.setAttribute('aria-expanded', 'false'); ob.setAttribute('aria-label', 'Show details'); } }); e.open = !e.open; e.a.classList.toggle('is-open', e.open); const b = e.a.querySelector('.cx-plus'); b.setAttribute('aria-expanded', e.open); b.setAttribute('aria-label', e.open ? 'Hide details' : 'Show details'); layout(true); };
           e.a.querySelector('.cx-plus').addEventListener('click', toggle);
           ['.d', '.t', '.sub'].forEach(s => e.a.querySelector(s).addEventListener('click', toggle));
         });
         layout(false);
         // Every time the CV window opens: start folded, then the last position unfolds by itself as a hint.
-        const cvw = document.getElementById('cvWindow'), last = E.slice().sort((p, q) => (p.y0 - q.y0) || (p.col - q.col)).pop();
+        const cvw = document.getElementById('cvWindow'), last = E.slice().sort((p, q) => (p.y0 - q.y0) || (p.col - q.col))[0];
         let hint = 0, touched = false;
         E.forEach(e => e.a.addEventListener('click', () => { touched = true; clearTimeout(hint); }));
         const reset = () => { clearTimeout(hint); hint = 0; E.forEach(e => { if (!e.open) return; e.open = false; e.a.classList.remove('is-open'); const b = e.a.querySelector('.cx-plus'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', 'Show details'); }); layout(false); };
@@ -2048,7 +2058,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           if (cvw.classList.contains('is-open')) {
             if (!cvw.classList.contains('rv-done') && hint) return;
             if (!hint) touched = false; clearTimeout(hint);
-            hint = setTimeout(() => { if (touched || !cvw.classList.contains('is-open') || last.open || innerWidth <= 800) return; last.a.querySelector('.cx-plus').click(); touched = false; hint = 0; }, cvw.classList.contains('rv-done') ? 900 : 6000);
+            hint = setTimeout(() => { if (touched || !cvw.classList.contains('is-open') || last.open || innerWidth <= 800) return; last.a.querySelector('.cx-plus').click(); touched = false; hint = 0; }, cvw.classList.contains('rv-done') ? 350 : 6000);
           } else reset();
         }).observe(cvw, { attributes: true, attributeFilter: ['class'] });
       })();
