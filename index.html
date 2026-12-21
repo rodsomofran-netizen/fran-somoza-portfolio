@@ -1007,13 +1007,27 @@ html.is-intro.intro-out .desk-top { transition: opacity .9s ease 1.45s; }
 .cx-s, .cx-e, .cx-f, .cx-col, .cx-row, .cx-para { display: contents; }
 .cv-canvas .cx { position: absolute; left: calc(var(--x) * var(--cu)); top: calc(var(--y) * var(--cu)); white-space: nowrap; margin: 0; }
 .cv-canvas .cx.r { left: calc(100% - var(--x) * var(--cu)); }
+@media (min-width: 801px) {
+  .cv-window .win-body { overflow-y: auto; overflow-x: hidden; }
+  .cv-canvas { min-height: calc(var(--cvh, 0) * var(--cu)); }
+  .cv-canvas .cx-e.fold .d, .cv-canvas .cx-e.fold .t, .cv-canvas .cx-e.fold .sub { cursor: pointer; }
+  .cv-canvas .cx-e.fold .b.cx { clip-path: inset(0 0 100% 0); transition: clip-path .4s cubic-bezier(.65,0,.35,1); }
+  .cv-canvas .cx-e.fold.is-open .b.cx { clip-path: inset(-.3em 0 -.3em 0); transition: clip-path .75s cubic-bezier(.65,0,.35,1) calc(.12s + var(--bi, 0) * .07s); }
+  .cv-canvas .cx-plus { display: block; width: calc(1.5 * var(--cu)); height: calc(1.5 * var(--cu)); padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; cursor: pointer; opacity: 0; transition: color .25s ease, background-color .25s ease, opacity .6s ease .9s; }
+  .desk-window.is-open .cv-canvas .cx-plus { opacity: 1; }
+  .cv-canvas .cx-plus:hover, .cv-canvas .cx-plus:focus-visible { color: #ffc1ec; outline: 0; }
+  .cv-canvas .cx-plus i { position: absolute; left: 26%; right: 26%; top: calc(50% - .75px); height: 1.5px; background: currentColor; transition: transform .5s cubic-bezier(.65,0,.35,1); }
+  .cv-canvas .cx-plus i + i { transform: rotate(90deg); }
+  .cv-canvas .cx-e.is-open .cx-plus i + i { transform: rotate(0deg); }
+}
+@media (max-width: 800px) { .cv-canvas .cx-plus { display: none; } }
 .cv-canvas .para { width: calc(var(--w) * var(--cu)); text-align: justify; text-align-last: justify; font-weight: 300; font-size: calc(1.051 * var(--cu)); line-height: calc(1.365 * var(--cu)); }
 .cv-canvas .para.last { text-align-last: left; }
 .cv-canvas .h { font-weight: 300; text-transform: uppercase; color: #8a8a8a; font-size: calc(2.059 * var(--cu)); line-height: calc(2.059 * var(--cu)); letter-spacing: -.005em; }
 .cv-canvas .hr { width: calc(var(--w) * var(--cu)); height: calc(0.068 * var(--cu)); background: #fff; }
 .cv-canvas .vr { width: 1px; height: calc(var(--h) * var(--cu)); background: #818181; }
-.cv-canvas .d { font-weight: 400; color: #8a8a8a; font-size: calc(0.469 * var(--cu)); line-height: calc(0.526 * var(--cu)); letter-spacing: .01em; }
-.cv-canvas .t { font-weight: 700; font-size: calc(1.126 * var(--cu)); line-height: calc(1.314 * var(--cu)); letter-spacing: -.01em; }
+.cv-canvas .d { font-weight: 400; color: #8a8a8a; font-size: calc(0.648 * var(--cu)); line-height: calc(0.745 * var(--cu)); letter-spacing: .01em; }
+.cv-canvas .t { font-weight: 700; font-size: calc(1.078 * var(--cu)); line-height: calc(1.314 * var(--cu)); letter-spacing: -.01em; }
 .cv-canvas .sub { font-weight: 300; font-size: calc(0.964 * var(--cu)); line-height: calc(1.183 * var(--cu)); }
 .cv-canvas .b { font-weight: 300; color: #8c8c8c; font-size: calc(0.648 * var(--cu)); line-height: calc(0.85 * var(--cu)); }
 .cv-canvas .b span { display: block; }
@@ -1985,6 +1999,47 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
       }
       ['aboutWindow', 'cvWindow'].forEach(id => { const w = document.getElementById(id); if (w) prepareReveal(w); });   // tag the lines now so they start hidden
       document.addEventListener('click', ev => { const a = ev.target.closest && ev.target.closest('[data-cv-download]'); if (a) track('download_cv'); const so = ev.target.closest && ev.target.closest('.cx-s a[target="_blank"]'); if (so) track('click_social'); });
+      // CV: each experience folds its bullets under a "+"; opening one pushes down only what sits below it in the same column.
+      (() => {
+        const cv = document.getElementById('cvWindow'); if (!cv || !matchMedia('(min-width: 801px)').matches) return;
+        const canvas = cv.querySelector('.cv-canvas'), arts = [...cv.querySelectorAll('.cx-exp .cx-e')]; if (!arts.length) return;
+        const num = (el, k) => parseFloat(el.style.getPropertyValue(k));
+        const E = arts.map(a => {
+          const vr = a.querySelector('.vr'), sub = a.querySelector('.sub'), d = a.querySelector('.d'), bs = [...a.querySelectorAll('.b')];
+          const y0 = num(vr, '--y'), x0 = num(vr, '--x'), H = num(vr, '--h'), Hc = (num(sub, '--y') - y0) + 1.183 + .12;
+          bs.forEach((b, i) => b.style.setProperty('--bi', i));
+          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'cx cx-plus'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Show details'); btn.innerHTML = '<i></i><i></i>';
+          btn.style.setProperty('--x', (x0 + 20.1).toFixed(3)); btn.style.setProperty('--y', (num(d, '--y') - .38).toFixed(3)); a.appendChild(btn);
+          a.classList.add('fold');
+          return { a, vr, H, Hc, delta: H - Hc, y0, col: Math.round(num(vr, '--x') / 10), open: false, els: [...a.querySelectorAll('.cx')] };
+        });
+        const cols = {}; E.forEach(e => (cols[e.col] = cols[e.col] || []).push(e)); Object.values(cols).forEach(c => c.sort((p, q) => p.y0 - q.y0));
+        const ease = 'cubic-bezier(.65,0,.35,1)', U = v => 'calc(' + v + ' * var(--cu))';
+        function layout(animate) {
+          let bottom = 0;
+          Object.values(cols).forEach(list => {
+            let acc = 0;
+            list.forEach(e => {
+              const sh = -acc, h = e.open ? e.H : e.Hc;
+              e.els.forEach(el => {
+                const from = el.__sh == null ? 0 : el.__sh; el.__sh = sh; el.style.translate = '0 ' + U(sh);
+                if (animate && from !== sh && el.animate) el.animate([{ translate: '0 ' + U(from) }, { translate: '0 ' + U(sh) }], { duration: 650, easing: ease });
+              });
+              const hf = e.__h == null ? h : e.__h; e.__h = h; e.vr.style.setProperty('--h', h);
+              if (animate && hf !== h && e.vr.animate) e.vr.animate([{ height: U(hf) }, { height: U(h) }], { duration: 650, easing: ease });
+              bottom = Math.max(bottom, e.y0 + h + sh);
+              if (!e.open) acc += e.delta;
+            });
+          });
+          canvas.style.setProperty('--cvh', (bottom + 5).toFixed(2));
+        }
+        E.forEach(e => {
+          const toggle = () => { e.open = !e.open; e.a.classList.toggle('is-open', e.open); const b = e.a.querySelector('.cx-plus'); b.setAttribute('aria-expanded', e.open); b.setAttribute('aria-label', e.open ? 'Hide details' : 'Show details'); layout(true); };
+          e.a.querySelector('.cx-plus').addEventListener('click', toggle);
+          ['.d', '.t', '.sub'].forEach(s => e.a.querySelector(s).addEventListener('click', toggle));
+        });
+        layout(false);
+      })();
       // CV: "Get in touch" copies the e-mail, shows it in the button and fades an "Email copied" note in and out.
       (() => {
         const btn = document.querySelector('[data-cv-copy]'); if (!btn) return;
