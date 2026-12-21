@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<!-- build: mobile-mail-1 -->
+<!-- build: mobile-r7 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141313">
 <title>Portfolio Fran Somoza</title>
@@ -26,6 +26,7 @@
 @font-face { font-family: "PP Mori"; src: url("../fonts/PPMori-Semibold.otf") format("opentype"), url("../assets/fonts/PPMori-Semibold.otf") format("opentype"), url("../Fonts/PPMori-Semibold.otf") format("opentype"); font-weight: 600 800; font-display: swap; }
 :root { --bg:#141313; --fg:rgba(255,255,255,.94); --muted:rgba(255,255,255,.5); --line:rgba(255,255,255,.17); --font:"PP Mori","Helvetica Neue",Helvetica,Arial,sans-serif; --pad:18px; --maxw:760px; --ease:cubic-bezier(.65,0,.35,1); }
 * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+a, button { touch-action:manipulation; -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; }
 html, body { margin:0; height:100%; background:var(--bg); color:var(--fg); font-family:var(--font); -webkit-text-size-adjust:100%; overscroll-behavior:none; }
 body { overflow:hidden; }
 button { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
@@ -56,7 +57,7 @@ html.is-intro:not(.intro-out) .top { opacity:0; transition:none; }
 .icon span { font-size:14px; font-weight:600; color:#fff; text-shadow:0 1px 8px rgba(0,0,0,.35); letter-spacing:-.005em; white-space:nowrap; }
 
 /* ---------- sheets (the floating windows) ---------- */
-.sheet { position:fixed; left:0; right:0; bottom:0; top:0; background:var(--bg); border-radius:18px 18px 0 0; transform:translate3d(0,105%,0); visibility:hidden; transition:transform .85s cubic-bezier(.16,.84,.24,1), visibility 0s linear .85s; z-index:10; display:flex; flex-direction:column; box-shadow:0 -10px 50px rgba(0,0,0,.35); overflow:hidden; }
+.sheet { position:fixed; left:0; right:0; bottom:0; top:0; background:var(--bg); border-radius:18px 18px 0 0; transform:translate3d(0,105%,0); visibility:hidden; transition:transform 1.15s cubic-bezier(.3,.72,.28,1), visibility 0s linear 1.15s; z-index:10; display:flex; flex-direction:column; box-shadow:0 -10px 50px rgba(0,0,0,.35); overflow:hidden; }
 .sheet.open { transform:none; visibility:visible; transition:transform .85s cubic-bezier(.16,.84,.24,1), visibility 0s; }
 .sheet.front { z-index:20; }
 .bar { flex:none; display:flex; align-items:center; gap:14px; height:calc(54px + env(safe-area-inset-top)); padding:env(safe-area-inset-top) var(--pad) 0; border-bottom:1px solid var(--line); font-size:14px; letter-spacing:-.005em; background:var(--bg); z-index:3; }
@@ -71,10 +72,9 @@ html.is-intro:not(.intro-out) .top { opacity:0; transition:none; }
 
 /* about (light window, photo on top, text under it) */
 .sheet.about { background:#e0e0e0; color:#141313; --bg:#e0e0e0; }
-.about .bar { position:absolute; left:0; right:0; top:0; border:0; background:transparent; color:rgba(20,19,19,.82); font-size:12.5px; height:calc(40px + env(safe-area-inset-top)); z-index:5; transition:background .3s ease; }
-.about .bar .ttl { color:inherit; }
-.about .bar .rule { background:currentColor; opacity:.82; }
-.sheet.about.scrolled .bar { background:linear-gradient(#e0e0e0 72%, rgba(224,224,224,0)); }
+.about .bar { border-bottom-color:rgba(20,19,19,.2); color:rgba(20,19,19,.85); background:#e0e0e0; }
+.about .bar .ttl { color:rgba(20,19,19,.5); }
+.about .bar .rule { background:transparent; }
 .about .wrap { padding:0; max-width:none; min-height:100%; position:relative; }
 .about .photo { display:block; width:88%; margin:0 6px 0 auto; aspect-ratio:343/356; height:auto; object-fit:cover; object-position:50% 100%; border-radius:0 0 18px 0; -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 12%); mask-image:linear-gradient(90deg, transparent 0, #000 12%); }
 .about .atx { padding:33px 21px 70px; }
@@ -86,13 +86,13 @@ html.is-intro:not(.intro-out) .top { opacity:0; transition:none; }
 .cvtabs { position:sticky; top:0; z-index:4; background:var(--bg); display:grid; grid-template-columns:repeat(3,1fr); gap:5px; padding:8px 15px; margin-top:22px; }
 .cvtabs button { height:34px; border-radius:99px; background:#262626; color:#fff; font-size:11.5px; font-weight:600; letter-spacing:0; text-transform:uppercase; transition:background-color .3s ease, color .3s ease; }
 .cvtabs button.on { background:#ffc1ec; color:#141313; }
-.cvintro { padding:26px 29px 0; font-size:20px; line-height:32px; font-weight:400; letter-spacing:-.012em; margin:0; }
-.cvrow { display:flex; align-items:center; justify-content:space-between; padding:44px 48px 6px 40px; }
+.cvintro { padding:24px 29px 0; font-size:20px; line-height:26px; font-weight:400; letter-spacing:-.012em; margin:0; }
+.cvrow { display:flex; align-items:center; justify-content:space-between; padding:30px 48px 6px 40px; }
 .cvbtns { display:flex; flex-direction:column; gap:12px; }
 .pill { display:flex; align-items:center; justify-content:center; gap:6px; width:121px; height:35px; border-radius:99px; background:#b28baa; color:#fff; font-size:14px; font-weight:600; letter-spacing:-.005em; transition:background-color .25s ease, color .25s ease; white-space:nowrap; position:relative; }
 .pill:active, .pill.is-on { background:#ffc1ec; color:#141313; }
 .pill svg { height:.74em; width:auto; flex:none; }
-.pill .em { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:8.6px; opacity:0; transition:opacity .3s ease; }
+.pill .em { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:14px; opacity:0; transition:opacity .3s ease; }
 .pill.is-copied .lb { opacity:0; } .pill.is-copied .em { opacity:1; }
 .cvlogo { height:76px; width:auto; opacity:.96; }
 .cvsec { padding:58px 29px 0; }
@@ -117,8 +117,8 @@ html.is-intro:not(.intro-out) .top { opacity:0; transition:none; }
 .cvg { margin-top:24px; }
 .cvg b { font-size:16px; font-weight:700; letter-spacing:-.01em; display:block; margin-bottom:4px; }
 .cvg p { margin:0; font-size:13.5px; line-height:1.6; font-weight:300; color:#cfcfcf; }
-.swl { columns:2; margin-top:22px; }
-.swl p { margin:0 0 6px; font-size:15px; font-weight:700; letter-spacing:-.005em; break-inside:avoid; }
+.swl { columns:2; margin-top:4px; }
+.swl p { margin:0 0 4px; font-size:14.5px; font-weight:300; color:#e8e8e8; letter-spacing:-.005em; break-inside:avoid; }
 .fm { margin-top:24px; }
 .fm .fd { font-size:11px; color:#919191; letter-spacing:.01em; }
 .fm .ft { font-size:16px; font-weight:700; letter-spacing:-.01em; margin-top:3px; line-height:1.3; }
@@ -194,6 +194,10 @@ html.is-intro:not(.intro-out) .top { opacity:0; transition:none; }
 .album-logo { position:fixed; z-index:160; display:block; max-width:none; visibility:hidden; pointer-events:none; will-change:transform; }
 .sheet.noanim, .sheet.noanim.open { transition:none; }
 .work.leaving .card:not(.sel), .work.leaving .card .n, .work.leaving .card .s, .work.leaving .bar { opacity:0; transition:opacity .4s ease; }
+.work.returning .card .ph, .work.returning .card .n, .work.returning .card .s { animation:fadein .8s ease both; }
+.work.returning .bar > * { animation:barup .9s cubic-bezier(.22,.7,.2,1) .75s both; }
+@keyframes fadein { from { opacity:0; } to { opacity:1; } }
+@keyframes barup { from { opacity:0; transform:translateY(70%); } to { opacity:1; transform:none; } }
 .fly { position:fixed; z-index:60; overflow:hidden; background:#1d1c1c; will-change:left,top,width,height,transform; }
 .fly img, .fly video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 .hv { opacity:0; transform:translateY(14px); transition:opacity .9s ease, transform .9s ease; }
@@ -245,14 +249,13 @@ html.is-intro:not(.intro-out) .top { opacity:0; transition:none; }
   .proj .head .tcol { grid-column:2; margin-top:46px; }
 }
 @media (min-width:700px) {
-  .about .bar { font-size:15px; height:calc(54px + env(safe-area-inset-top)); }
   .about .photo { position:absolute; right:0; top:0; width:46%; height:100%; margin:0; aspect-ratio:auto; border-radius:0; }
   .about .atx { width:50%; padding:96px 0 90px 7%; }
   .about h2 { font-size:40px; } .about p { font-size:18px; line-height:25px; margin-bottom:25px; }
   .cvtabs { max-width:760px; margin-left:auto; margin-right:auto; grid-template-columns:repeat(3,1fr); }
   .cvtabs button { height:42px; font-size:13px; }
   .cvintro, .cvsec, .cvrow { max-width:760px; margin-left:auto; margin-right:auto; }
-  .cvintro { font-size:26px; line-height:41px; } .cvrow { padding-left:40px; } .pill { width:160px; height:46px; font-size:17px; } .pill .em { font-size:11px; } .cvlogo { height:100px; }
+  .cvintro { font-size:26px; line-height:34px; } .cvrow { padding-left:40px; } .pill { width:160px; height:46px; font-size:17px; } .pill .em { font-size:17px; } .cvlogo { height:100px; }
   .cvsec h3 { font-size:28px; } .xp .t { font-size:20px; } .xp .sub { font-size:16px; } .xp .bul p { font-size:15px; } .xp .d { font-size:12px; }
   .cvg b, .fm .ft { font-size:18px; } .cvg p { font-size:15px; } .swl p { font-size:17px; } .fm .fsc { font-size:16px; } .lg { font-size:18px; }
 }
@@ -272,7 +275,7 @@ html.is-intro:not(.intro-out) .top { opacity:0; transition:none; }
   </nav>
 </main>
 
-<section class="sheet about" id="sh-about" aria-label="About me"><header class="bar"><span class="ttl">About me</span><span class="rule"></span><button class="back" data-back><span aria-hidden="true">←</span> Back home</button></header><div class="scroll"><div class="wrap" id="aboutBody"></div></div></section>
+<section class="sheet about" id="sh-about" aria-label="About me"><header class="bar"><button class="back" data-back><span aria-hidden="true">←</span> Back home</button><span class="rule"></span><span class="ttl">About me</span></header><div class="scroll"><div class="wrap" id="aboutBody"></div></div></section>
 <section class="sheet cv" id="sh-cv" aria-label="CV"><header class="bar"><button class="back" data-back><span aria-hidden="true">←</span> Back home</button><span class="rule"></span><span class="ttl">CV</span></header><div class="scroll"><div class="wrap" id="cvBody"></div></div></section>
 <section class="sheet work" id="sh-work" aria-label="Selected work"><header class="bar"><button class="back" data-back><span aria-hidden="true">←</span> Back home</button><span class="rule"></span><span class="ttl">Selected work</span></header><div class="scroll"><div class="wrap"><div class="cards" id="cards"></div></div></div></section>
 <section class="sheet mail" id="sh-mail" aria-label="Email"><div class="mctl"><button type="button" data-back aria-label="Close"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 2l6 6M8 2L2 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><button type="button" data-back aria-label="Minimise"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.8 5h6.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><button type="button" id="mMax" aria-label="Resize"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M8 2 2.4 7.6M2 3.6V8h4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
@@ -301,23 +304,29 @@ $('#wall').src = S.bg; $('#icAbout').src = S.icons.about; $('#icCv').src = S.ico
 
 /* ---------- about / cv ---------- */
 $('#aboutBody').innerHTML = '<img class="photo" src="' + esc(S.about.face) + '" alt="Fran Somoza" decoding="async"><div class="atx"><h2>' + esc(S.about.h || 'Hola!') + '</h2>' + S.about.ps.map(p => '<p>' + esc(p.t) + '</p>').join('') + '</div>';
-$('#sh-about .scroll').addEventListener('scroll', e => $('#sh-about').classList.toggle('scrolled', e.target.scrollTop > 24), { passive: true });
 
 (function buildCv() {
   const sec = S.cv, has = (x, c) => x.c.split(/\s+/).includes(c), get = (i, c) => sec[i].items.filter(x => has(x, c));
   const ar = { dl: '<svg viewBox="0 0 14 18" aria-hidden="true"><path d="M7 1v15M1.6 10.6 7 16l5.4-5.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>', ln: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>', em: '<svg viewBox="0 0 18 14" aria-hidden="true"><path d="M17 7H2M7.4 1.6 2 7l5.4 5.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>' };
   const intro = get(0, 'para').map(x => x.t).join(' ').replace(/\s+/g, ' ').trim();
   let h = '<nav class="cvtabs" id="cvTabs"><button data-s="cvExp">Experiencia</button><button data-s="cvApt">Aptitudes</button><button data-s="cvFor">Formación</button></nav>';
-  h += '<p class="cvintro">' + esc(intro) + '</p><div class="cvrow"><div class="cvbtns"><a class="pill" href="../assets/FRAN_SOMOZA_CV_26_ES.pdf" download="FRAN_SOMOZA_CV_26_ES.pdf"><span class="lb">Download CV ' + ar.dl + '</span></a><a class="pill" href="https://www.linkedin.com/in/fransomoza/" target="_blank" rel="noopener"><span class="lb">LinkedIn ' + ar.ln + '</span></a><button class="pill" type="button" id="cvCopy" aria-label="Email: copy address"><span class="lb">Email ' + ar.em + '</span><span class="em">' + esc(S.email) + '</span></button></div><img class="cvlogo" src="' + esc(S.icons.cv) + '" alt=""></div>';
+  h += '<p class="cvintro">' + esc(intro) + '</p><div class="cvrow"><div class="cvbtns"><a class="pill" href="../assets/FRAN_SOMOZA_CV_26_ES.pdf" download="FRAN_SOMOZA_CV_26_ES.pdf"><span class="lb">Download CV ' + ar.dl + '</span></a><a class="pill" href="https://www.linkedin.com/in/fransomoza/" target="_blank" rel="noopener"><span class="lb">LinkedIn ' + ar.ln + '</span></a><button class="pill" type="button" id="cvCopy" aria-label="Email: copy address"><span class="lb">Email ' + ar.em + '</span><span class="em">Copied</span></button></div><img class="cvlogo" src="../favicon1.png" alt="" onerror="this.style.display=\'none\'"></div>';
   // experience
   let cur = null; const ex = [];
   sec[1].items.forEach(x => { if (has(x, 'd')) { cur = { d: x.t, b: [] }; ex.push(cur); } else if (cur && has(x, 't')) cur.t = x.t; else if (cur && has(x, 'sub')) cur.s = x.t; else if (cur && has(x, 'b')) cur.b.push(x.t.replace(/^·\s*/, '')); });
+  const MS = { ENERO: 1, FEBRERO: 2, MARZO: 3, ABRIL: 4, MAYO: 5, JUNIO: 6, JULIO: 7, AGOSTO: 8, SEPTIEMBRE: 9, OCTUBRE: 10, NOVIEMBRE: 11, DICIEMBRE: 12 };
+  const key = e => { const m = e.d.toUpperCase().match(/([A-ZÁÉÍÓÚ]+)\s+(\d{4})/); return m ? +m[2] * 12 + (MS[m[1]] || 0) : 0; };
+  ex.sort((a, b) => key(a) - key(b));   // oldest first, the current job (Baijia) last
   h += '<section class="cvsec" id="cvExp"><h3>' + esc(get(1, 'h')[0].t) + '</h3>' + ex.map(e => '<article class="xp"><button class="eh" type="button" aria-expanded="false"><span><div class="d">' + esc(e.d) + '</div><div class="t">' + esc(e.t) + '</div><div class="sub">' + esc(e.s) + '</div></span><i class="pl" aria-hidden="true"></i></button><div class="bul"><div>' + e.b.map(b => '<p>· ' + esc(b.replace(/(producción)(para)/, '$1 $2')) + '</p>').join('') + '</div></div></article>').join('') + '</section>';
   // aptitudes = competencias + software
   let g = null; const groups = [];
   sec[2].items.forEach(x => { if (has(x, 'ch')) { g = { t: x.t, l: [] }; groups.push(g); } else if (g && has(x, 'li')) g.l.push(x.t.replace(/^·\s*/, '')); });
   h += '<section class="cvsec" id="cvApt"><h3>' + esc(get(2, 'h')[0].t) + '</h3>' + groups.map(x => '<div class="cvg"><b>' + esc(x.t) + '</b><p>' + x.l.map(l => '· ' + esc(l)).join('<br>') + '</p></div>').join('') +
-    '<h3 class="sub2" style="margin-top:46px">' + esc(get(3, 'h')[0].t) + '</h3><div class="swl">' + get(3, 'sw').map(x => '<p>' + esc(x.t) + '</p>').join('') + '</div></section>';
+    '<h3 class="sub2" style="margin-top:46px">' + esc(get(3, 'h')[0].t) + '</h3>' + (() => {
+      const G3 = ['3ds max', 'blender', 'comfy ui'], GW = ['figma', 'prestashop', 'wordpress', 'shopify', 'html', 'css'], g = { 'Gráfico': [], '3D': [], 'Web': [] };
+      get(3, 'sw').forEach(x => { const n = x.t.replace(/^·\s*/, '').trim(), k = n.toLowerCase(); g[G3.includes(k) ? '3D' : GW.includes(k) ? 'Web' : 'Gráfico'].push(n); });
+      return Object.keys(g).filter(k => g[k].length).map(k => '<div class="cvg"><b>' + k + '</b><div class="swl">' + g[k].map(n => '<p>· ' + esc(n) + '</p>').join('') + '</div></div>').join('');
+    })() + '</section>';
   // formacion + idiomas
   let f = null; const fm = [];
   sec[4].items.forEach(x => { if (has(x, 'fd')) { f = { d: x.t, t: [], s: '' }; fm.push(f); } else if (f && has(x, 'ft')) f.t.push(x.t); else if (f && has(x, 'fsc')) f.s = x.t; });
@@ -343,8 +352,8 @@ $('#sh-about .scroll').addEventListener('scroll', e => $('#sh-about').classList.
   $$('.pill', $('#cvBody')).forEach(p => p.addEventListener('click', () => { p.classList.add('is-on'); setTimeout(() => p.classList.remove('is-on'), 1400); }));
   $('#cvCopy').addEventListener('click', function () {
     const b = this, done = () => { b.classList.add('is-copied'); setTimeout(() => b.classList.remove('is-copied'), 2200); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(S.email).then(done, () => { location.href = 'mailto:' + S.email; });
-    else { const ta = document.createElement('textarea'); ta.value = S.email; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { location.href = 'mailto:' + S.email; } ta.remove(); }
+    const legacy = () => { const ta = document.createElement('textarea'); ta.value = S.email; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { location.href = 'mailto:' + S.email; } ta.remove(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(S.email).then(done, legacy); else legacy();
   });
 })();
 
@@ -539,9 +548,10 @@ function show(state, mode) {
   if (mode === 'fly' && flyCtx && !projOk) flyAbort();
   if (mode === 'fly' && flyCtx && projOk) sheets.proj.classList.add('pre', 'noanim');
   if (mode === 'album' && projOk) sheets.proj.classList.add('pre', 'noanim');
-  Object.entries(sheets).forEach(([k, el]) => { const on = open.includes(k); if (!on && el.classList.contains('open')) setTimeout(() => { if (!el.classList.contains('open')) { const sc = $('.scroll', el); if (sc) sc.scrollTop = 0; } }, 950);   // leaving a window resets it to the top (the mail text is kept)
+  Object.entries(sheets).forEach(([k, el]) => { const on = open.includes(k); if (!on && el.classList.contains('open')) setTimeout(() => { if (!el.classList.contains('open')) { const sc = $('.scroll', el); if (sc) sc.scrollTop = 0; } }, 1250);   // leaving a window resets it to the top (the mail text is kept)
      el.classList.toggle('open', on); el.classList.toggle('front', on && k === open[open.length - 1]); el.setAttribute('aria-hidden', on ? 'false' : 'true'); if ('inert' in el) el.inert = !on; });
   if (open.includes('work')) wireWork();
+  if (wasOpen && !projOk && state.v === 'work') { const w = sheets.work; w.classList.remove('returning'); void w.offsetWidth; w.classList.add('returning'); setTimeout(() => w.classList.remove('returning'), 2100); }
   if (projOk) {
     if (mode === 'album') { sheets.proj.getBoundingClientRect(); }
     else if (mode === 'fly' && flyCtx) { sheets.proj.getBoundingClientRect(); flyLand(); }
@@ -588,7 +598,9 @@ async function flyIn(card, id) {
     try { cm.currentTime = media.currentTime || 0; } catch (e) {}
     cm.play().catch(() => {});
   } else { cm = media.cloneNode(true); cm.loading = 'eager'; cm.decoding = 'sync'; }
-  clone.appendChild(cm); document.body.appendChild(clone);
+  clone.appendChild(cm);
+  if (cm.decode) { try { await Promise.race([cm.decode(), sleep(600)]); } catch (e) {} }
+  document.body.appendChild(clone); await new Promise(r => requestAnimationFrame(r));
   ph.style.visibility = 'hidden';
   flyCtx = { clone, r, card, ph };
   await sleep(420);
