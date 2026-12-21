@@ -1417,6 +1417,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
     var ua = navigator.userAgent || '', touch = navigator.maxTouchPoints > 1;
     var mobileUA = /Android|iPhone|iPad|iPod|Mobile|Silk|Kindle|Tablet|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua) || (/Macintosh/.test(ua) && touch);
     var coarse = window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches;
+    if ((mobileUA || coarse || Math.min(screen.width, innerWidth) < 760) && !/[?&]desktop\b/.test(location.search)) { location.replace('m/' + location.hash); }
     if (mobileUA || coarse || Math.min(screen.width, innerWidth) < 760) document.documentElement.classList.add('device-blocked');
   })();
 </script>
@@ -1900,6 +1901,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
       };
       ['nws', 'mossroom', 'hay', 'jacquemus', 'acne'].forEach((id, n) => { if (projects[id]) { const p = projects[id]; p.hidden = true; delete projects[id]; projects[String(n + 1)] = p; } });   // unlisted: open only by number (#project/1 ...)
       Object.values(projects).forEach(p => { if (!p.displayTitle) p.displayTitle = p.title.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase()); });   // 'ACNE STUDIOS MUNICH' -> 'Acne Studios Munich'
+      window.__projects = projects;
       const visibleIds = Object.keys(projects).filter(id => !projects[id].hidden);
       const pad2 = n => String(n).padStart(2, '0');
       visibleIds.forEach((id, i) => { projects[id].index = pad2(i + 1) + ' / ' + pad2(visibleIds.length); projects[id].id = id; });
