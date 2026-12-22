@@ -2085,7 +2085,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
             hint = setTimeout(() => { if (touched || !cvw.classList.contains('is-open') || last.open || innerWidth <= 800) return; last.a.querySelector('.cx-plus').click(); touched = false; hint = 0; }, cvw.classList.contains('rv-done') ? 350 : 3300);
           } else reset();
         }).observe(cvw, { attributes: true, attributeFilter: ['class'] });
-        if (cvw) cvw.addEventListener('transitionend', ev => { if (!hint || touched || last.open || !cvw.classList.contains('is-open') || !/clip-path/.test(ev.propertyName) || !ev.target.closest || !ev.target.closest('.rvl')) return; clearTimeout(hint); hint = setTimeout(() => { if (touched || !cvw.classList.contains('is-open') || last.open || innerWidth <= 800) return; last.a.querySelector('.cx-plus').click(); touched = false; hint = 0; }, 1500); }, true);
+        if (cvw) cvw.addEventListener('transitionend', ev => { if (!hint || touched || last.open || !cvw.classList.contains('is-open') || !/clip-path/.test(ev.propertyName) || !ev.target.matches || !ev.target.matches('[data-cv-copy]')) return; clearTimeout(hint); hint = setTimeout(() => { if (touched || !cvw.classList.contains('is-open') || last.open || innerWidth <= 800) return; last.a.querySelector('.cx-plus').click(); touched = false; hint = 0; }, 0); }, true);
       })();
       // CV: "Get in touch" copies the e-mail, shows it in the button and fades an "Email copied" note in and out.
       (() => {
