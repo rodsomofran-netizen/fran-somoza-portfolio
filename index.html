@@ -1011,8 +1011,8 @@ html.is-intro.intro-out .desk-top { transition: opacity .9s ease 1.45s; }
   .cv-window .win-body { overflow-y: auto; overflow-x: hidden; }
   .cv-canvas { min-height: calc(var(--cvh, 0) * var(--cu)); }
   .cv-canvas .cx-e.fold .d, .cv-canvas .cx-e.fold .t, .cv-canvas .cx-e.fold .sub { cursor: pointer; }
-  .cv-canvas .cx-e.fold .b.cx { clip-path: inset(0 0 100% 0); transition: clip-path .4s cubic-bezier(.65,0,.35,1); }
-  .cv-canvas .cx-e.fold.is-open .b.cx { clip-path: inset(-.3em 0 -.3em 0); transition: clip-path .75s cubic-bezier(.65,0,.35,1) calc(.12s + var(--bi, 0) * .07s); }
+  .cv-canvas .cx-e.fold .b.cx { clip-path: inset(0 0 100% 0); transition: clip-path .28s cubic-bezier(.65,0,.35,1); }
+  .cv-canvas .cx-e.fold.is-open .b.cx { clip-path: inset(-.3em 0 -.3em 0); transition: clip-path .45s cubic-bezier(.65,0,.35,1) calc(.05s + var(--bi, 0) * .04s); }
   .cv-canvas .cx-plus { display: block; width: calc(1.5 * var(--cu)); height: calc(1.5 * var(--cu)); padding: 0; border: 0; border-radius: 50%; background: transparent; color: #b28baa; cursor: pointer; opacity: 0; transition: color .25s ease, background-color .25s ease, opacity .6s ease .9s; }
   .desk-window.is-open .cv-canvas .cx-plus { opacity: 1; }
   .cv-canvas .cx-plus:hover, .cv-canvas .cx-plus:focus-visible, .cv-canvas .cx-e.is-open .cx-plus { color: #ffc1ec; outline: 0; }
@@ -2055,10 +2055,10 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
               const s = sh[i], h = hh[i];
               e.els.forEach(el => {
                 const from = el.__sh == null ? 0 : el.__sh; el.__sh = s; el.style.translate = '0 ' + U(s);
-                if (animate && from !== s && el.animate) el.animate([{ translate: '0 ' + U(from) }, { translate: '0 ' + U(s) }], { duration: 650, easing: ease });
+                if (animate && from !== s && el.animate) el.animate([{ translate: '0 ' + U(from) }, { translate: '0 ' + U(s) }], { duration: 400, easing: ease });
               });
               const hf = e.__h == null ? h : e.__h; e.__h = h; e.vr.style.setProperty('--h', h);
-              if (animate && hf !== h && e.vr.animate) e.vr.animate([{ height: U(hf) }, { height: U(h) }], { duration: 650, easing: ease });
+              if (animate && hf !== h && e.vr.animate) e.vr.animate([{ height: U(hf) }, { height: U(h) }], { duration: 400, easing: ease });
             });
           });
           canvas.style.setProperty('--cvh', (base0 + growth).toFixed(2));
