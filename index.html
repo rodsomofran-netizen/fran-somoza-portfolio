@@ -2948,9 +2948,9 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         try {
           await Promise.race([logo.decode().catch(() => {}), wait(2500)]);
           // 1) the clicked image melts to the colour of the floating window (slow)
+          await cover.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1150, easing: 'ease-in-out', fill: 'forwards' }).finished;
           logo.style.visibility = 'visible';
-          logo.animate([{ transform: 'translateY(' + Math.round(innerHeight * .7) + 'px)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }], { duration: 1200, delay: 250, easing: 'cubic-bezier(.22,.9,.3,1)', fill: 'backwards' });
-          await cover.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, easing: 'ease-in-out', fill: 'forwards' }).finished;
+          await logo.animate([{ transform: 'translateY(' + Math.round(innerHeight * .7) + 'px)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }], { duration: 1100, easing: 'cubic-bezier(.22,.9,.3,1)', fill: 'backwards' }).finished;
           if (card) card.classList.add('is-moving');            // the clicked image stays until the screen is fully dark
           // 2) the logo rises from below the screen to its final place (slower, long ease-out)
           // 3) with the logo already in place, the world outside the floating window fades in
