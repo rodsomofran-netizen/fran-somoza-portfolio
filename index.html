@@ -1880,7 +1880,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           description: 'A personal project showcasing the complete visual identity for a hypothetical Montana Colors contemporary graffiti exhibition at Ca2m. The illustrations were created and rendered in Blender and painted in Photoshop.\n\nThe Mockup images are from a stock library.',
           free: { x0: 31, y0: 1380, W: 1978, H: 3126, endPin: true },
           gallery: [
-            {'type': 'wf', 'kind': 'scene', 'pos': [31, 1408, 1978, 1030], 'rowH': 1030, 'shift': 460, 'y': 1408, 'layers': [{'t': 'img', 'x': 134, 'y': 0, 'w': 727, 'h': 1030, 'k': 'static', 'rise': true, 'z': 1, 'delay': 0, 'src': 'https://freight.cargo.site/t/original/i/Y3269673681277754047186933994346/FS_CARTEL_BOUNDLESS_WEB_1-1.jpg'}, {'t': 'img', 'x': 1199, 'y': 190, 'w': 507, 'h': 718, 'k': 'static', 'rise': true, 'z': 1, 'delay': 480, 'flip': 1, 'fs': 90, 'fdist': 300, 'src': 'https://freight.cargo.site/t/original/i/T3269673681259307303113224442730/FS_CARTEL_BOUNDLESS_WEB_2.jpg', 'src2': 'https://freight.cargo.site/t/original/i/U3284398992428348934709670663018/CARTEL_BOUUNDLESS_HORIZONS_2-copia-2---copia.png'}], 'fit': true},
+            {'type': 'wf', 'kind': 'scene', 'pos': [31, 1408, 1978, 1030], 'rowH': 1030, 'shift': 460, 'y': 1408, 'layers': [{'t': 'img', 'x': 134, 'y': 0, 'w': 727, 'h': 1030, 'k': 'static', 'rise': true, 'z': 1, 'delay': 0, 'src': 'https://freight.cargo.site/t/original/i/Y3269673681277754047186933994346/FS_CARTEL_BOUNDLESS_WEB_1-1.jpg'}, {'t': 'img', 'x': 1199, 'y': 104, 'w': 507, 'h': 718, 'k': 'static', 'rise': true, 'z': 1, 'delay': 480, 'flip': 1, 'fs': 90, 'fdist': 300, 'src': 'https://freight.cargo.site/t/original/i/T3269673681259307303113224442730/FS_CARTEL_BOUNDLESS_WEB_2.jpg', 'src2': 'https://freight.cargo.site/t/original/i/U3284398992428348934709670663018/CARTEL_BOUUNDLESS_HORIZONS_2-copia-2---copia.png'}]},
             // bottom row: pinned while it scrolls sideways; the page ends when the row has finished moving
             { type: 'hrow', pos: [31, 3081, 1978, 680], rowH: 680, shift: 665, trackW: 2352, y: 3081, panels: [
               { src: 'https://freight.cargo.site/t/original/i/S3269673681240860559039514891114/sxCapa-1-5.png', x: 260, w: 465, alt: 'Boundless Horizons illustration' },
@@ -2530,7 +2530,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
               w.__draw = () => { const p = w.__p || 0, uu = gal.getBoundingClientRect().width / 1978; let sh = 0;
                 im.forEach((el, i) => { sh += (S[i] - (i ? S[i - 1] : 0)) * Math.max(0, Math.min(1, p - i)); });
                 im.forEach((el, i) => { const e = ez(p - i * (LT ? .5 : 1)), VF = !!w.dataset.vf, x = X[i] - sh + (VF ? 0 : (1 - e)) * (LT ? -(X[i] + el.offsetWidth / uu + 24 + i * (X[0] - X[1])) : (w.dataset.fit ? 2600 : 1990) - X[i] + S[i]);
-                  el.style.transform = `translate3d(${(x * uu).toFixed(1)}px,${VF ? (-(1 - e) * (el.offsetHeight + ovH() * .55)).toFixed(1) : 0}px,0)`; el.style.visibility = e > 0 ? 'visible' : 'hidden'; }); w.querySelectorAll('.wf-static:not(.on)').forEach(e2 => { if (vis) e2.classList.add('on'); }); const tx = w.querySelector('.st-text'); if (tx) { const on = p >= im.length - .02; if (on !== tx.classList.contains('on')) tx.classList.toggle('on', on); } };
+                  el.style.transform = `translate3d(${(x * uu).toFixed(1)}px,${VF ? (-(1 - e) * (el.offsetHeight + ovH() * .55)).toFixed(1) : 0}px,0)`; el.style.visibility = e > 0 ? 'visible' : 'hidden'; }); w.querySelectorAll('.wf-static:not(.on)').forEach(e2 => { if (vis) { e2.classList.add('on'); if (!w.__onT) w.__onT = performance.now(); } }); const tx = w.querySelector('.st-text'); if (tx) { const on = p >= im.length - .02; if (on !== tx.classList.contains('on')) tx.classList.toggle('on', on); } };
               if (!w.__init) { w.__init = 1; w.__p = 0; w.__t = 0;
                 const K = 420, FREE = LT ? N : X.filter((x, i) => S[i] === 0).length; w.__rel = () => { if (!w.querySelector('.st-text')) { overlay._lockY = null; return; } clearTimeout(w.__relT); w.__relT = setTimeout(() => { if (w.__t >= N) overlay._lockY = null; }, 1800); };
                 const loop = ts => { const dt = Math.min(50, ts - (w.__ts || ts)); w.__ts = ts; const d = w.__t - w.__p;
@@ -2538,7 +2538,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
                   if (w.__t <= FREE + 1e-6) w.__p += Math.sign(d) * Math.min(Math.abs(d), dt / (LT ? 1100 : 700)); else w.__p += d * (1 - Math.exp(-dt / 95)); w.__draw(); if (w.__t >= N && w.__p >= N - .1) w.__rel(); w.__raf = requestAnimationFrame(loop); };
                 w.__kick = () => { if (!w.__raf) { w.__ts = 0; w.__raf = requestAnimationFrame(loop); } };
                 w.__acc = 0;
-                const move = dpx => { if (overlay._toTop || (w.__t < 1 && !(w.dataset.pre && dpx > 0 && w.__pz)) || (dpx > 0 && !w.__pz)) return false;
+                const move = dpx => { if (w.dataset.pre && dpx > 0 && w.__pz && (!w.__onT && (w.__onT = performance.now()), performance.now() - w.__onT < 1650)) return true; if (overlay._toTop || (w.__t < 1 && !(w.dataset.pre && dpx > 0 && w.__pz)) || (dpx > 0 && !w.__pz)) return false;
                   if (dpx > 0 && w.__arrive) { if ((w.__gap || 0) < 240) return true; w.__arrive = false; }   // the scroll that brought the stage into place never also plays its first step
                   if (dpx > 0 && w.__t < 1 && w.dataset.pre) { w.__t = LT ? N : 1; w.__kick(); return true; }
                   if (dpx > 0) { if (w.__t >= N) return false;
@@ -2651,10 +2651,10 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         if (e.deltaMode === 0 && Math.abs(e.deltaY) >= 40 && (e.wheelDeltaY === undefined || e.wheelDeltaY % 120 === 0)) return;
         const dyp = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * ovH() : e.deltaY, y0 = overlay.scrollTop, g = overlay._guard(y0, y0 + dyp);
         if (g < y0 + dyp - .01) { e.preventDefault(); overlay.scrollTop = g; hrowStep(); } }, { passive: false, capture: true });
-      window.__toTop = () => { if (overlay._toTop) return; overlay._toTop = true; overlay._lockY = null; overlay._ttLive = true;
+      window.__toTop = () => { if (overlay._toTop) return; overlay._toTop = true; overlay._lockY = null; overlay._ttLive = true; overlay.classList.add('is-fast');
         body.querySelectorAll('.media-hrow').forEach(w => { w.__holdY = null; clearTimeout(w.__hT); });
-        const s0 = overlay.scrollTop, t0 = performance.now(), D = Math.max(1800, Math.min(5200, s0 / 4)), ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-        const f = now => { const x = Math.min(1, (now - t0) / D); overlay.scrollTop = s0 * (1 - ease(x)); hrowStep(); if (x < 1) requestAnimationFrame(f); else { overlay.scrollTop = 0; overlay._toTop = false; overlay._ttLive = false; body.querySelectorAll('.media-hrow').forEach(w => { w.__holdY = null; }); overlay._lockY = null; hrowStep(); } };
+        const s0 = overlay.scrollTop, t0 = performance.now(), D = Math.max(700, Math.min(1900, s0 / 9)), ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+        const f = now => { const x = Math.min(1, (now - t0) / D); overlay.scrollTop = s0 * (1 - ease(x)); hrowStep(); if (x < 1) requestAnimationFrame(f); else { overlay.scrollTop = 0; overlay._toTop = false; overlay._ttLive = false; body.querySelectorAll('.media-hrow').forEach(w => { w.__holdY = null; }); overlay._lockY = null; hrowStep(); setTimeout(() => overlay.classList.remove('is-fast'), 120); } };
         requestAnimationFrame(f); };
       overlay.addEventListener('scroll', () => requestAnimationFrame(hrowStep), { passive: true });
       addEventListener('resize', hrowStep);
