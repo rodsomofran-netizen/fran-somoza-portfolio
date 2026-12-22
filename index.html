@@ -1455,7 +1455,8 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
     var ua = navigator.userAgent || '', touch = navigator.maxTouchPoints > 1;
     var mobileUA = /Android|iPhone|iPad|iPod|Mobile|Silk|Kindle|Tablet|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua) || (/Macintosh/.test(ua) && touch);
     var coarse = window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches;
-    if ((mobileUA || coarse || Math.min(screen.width, innerWidth) < 760) && !/[?&]desktop\b/.test(location.search)) { location.replace('m/index.html' + location.hash); }
+    var isProd = /(^|\.)fransomoza\.com$/i.test(location.hostname);
+    if (!isProd && (mobileUA || coarse || Math.min(screen.width, innerWidth) < 760) && !/[?&]desktop\b/.test(location.search)) { location.replace('m/index.html' + location.hash); }
     if (mobileUA || coarse || Math.min(screen.width, innerWidth) < 760) document.documentElement.classList.add('device-blocked');
   })();
 </script>
