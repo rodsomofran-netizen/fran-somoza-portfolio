@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/portfolio_es(/.*)?",
+      "destination": "https://portfolio.fransomoza.com/",
+      "permanent": true
+    }
+  ]
+}
