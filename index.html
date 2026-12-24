@@ -3253,9 +3253,9 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           if (amount < 0.002 && target < 0.0005) { reset(); return; }
           const cards = rail.querySelectorAll('.project-card');
           const mid = rail.scrollLeft + rail.clientWidth / 2;
-          const xs = [];
-          cards.forEach(c => xs.push((c.offsetLeft + c.offsetWidth / 2 - mid) * SPREAD * amount));
-          cards.forEach((c, i) => { c.style.translate = xs[i].toFixed(2) + 'px 0'; });
+          const xs = [], near = rail.clientWidth;                  // cards far outside the window are left alone: nobody sees them
+          cards.forEach(c => { const d = c.offsetLeft + c.offsetWidth / 2 - mid; xs.push(Math.abs(d) < near ? d * SPREAD * amount : null); });
+          cards.forEach((c, i) => { const t = xs[i] === null ? '' : xs[i].toFixed(2) + 'px 0'; if (c.style.translate !== t) c.style.translate = t; });
           raf = requestAnimationFrame(frame);
         };
         rail.addEventListener('scroll', () => {
@@ -3289,8 +3289,22 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         const cv = document.createElement('canvas');
         cv.className = 'desk-warp'; cv.setAttribute('aria-hidden', 'true'); v.after(cv);
         Object.assign(cv.style, { inset: 'auto', left: '0px', top: '0px', width: LENS_D + 'px', height: LENS_D + 'px', transform: 'translate3d(-999px,-999px,0)', opacity: '0', transition: 'none', willChange: 'transform, opacity' });
-        let tx = 0, ty = 0, px = 0, py = 0, mx = -999, my = -999, cx = -999, cy = -999, g = 0, gt = 0, last = 0, raf = 0, seen = false;
-        let draw = () => false;
+        let tx = 0, ty = 0, px = 0, py = 0, mx = -999, my = -999, cx = -999, cy = -999, g = 0, gt = 0, last = 0, raf = 0, seen = false, first = true;
+        let draw = () => false, resize = null;
+        // Slow computers: if the lens cannot keep up, it is drawn with fewer pixels (it is soft, so it hardly shows) until it is smooth.
+        let quality = 1, slow = 0, frames = 0, sum = 0, base = 0, settled = false;
+        const adapt = ms => {
+          if (!resize || settled || ms > 1000) return;
+          frames++; sum += ms; if (ms > 26) slow++;
+          if (frames < 20 && slow < 8) return;
+          const avg = sum / frames, bad = slow >= 8;
+          frames = slow = sum = 0;
+          if (!bad) return;
+          if (quality === 1) base = avg;
+          else if (quality < .5 && avg > base * .85) { quality = 1; settled = true; resize(1); return; }   // fewer pixels did not help (e.g. battery saver at 30 fps): back to full sharpness
+          if (quality <= .35) { settled = true; return; }
+          quality = Math.max(.35, quality * .7); resize(quality);
+        };
         const startGL = img => {
           const gl = cv.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true });
           if (!gl) return false;
@@ -3299,14 +3313,14 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p; varying vec2 vuv; void main(){ vuv = vec2(p.x*.5+.5, .5-p.y*.5); gl_Position = vec4(p,0.,1.); }'));
           gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision highp float; varying vec2 vuv; uniform sampler2D tex;
             uniform vec2 boxPos, vp, T, mL, ts, s; uniform float boxSize, sc, Z, grow, blurPx;
-            vec4 crw(float f){ return vec4(-.5*f*f*f+f*f-.5*f, 1.5*f*f*f-2.5*f*f+1., -1.5*f*f*f+2.*f*f+.5*f, .5*f*f*f-.5*f*f); }
             vec3 bicubic(vec2 uv){
-              vec2 p = uv*ts - .5, f = fract(p), i = floor(p) - 1.;
-              vec4 wx = crw(f.x), wy = crw(f.y); vec3 acc = vec3(0.);
-              for (int j = 0; j < 4; j++) for (int k = 0; k < 4; k++) {
-                float w = wx[k] * wy[j];
-                acc += w * texture2D(tex, (i + vec2(float(k), float(j)) + .5) / ts).rgb;
-              }
+              // Catmull-Rom, the two middle reads merged into one bilinear read: 9 texture reads instead of 16, same result
+              vec2 p = uv*ts - .5, f = fract(p), i = floor(p) + .5;
+              vec2 w0 = f*(-.5+f*(1.-.5*f)), w1 = 1.+f*f*(1.5*f-2.5), w2 = f*(.5+f*(2.-1.5*f)), w3 = f*f*(.5*f-.5), wm = w1+w2;
+              vec2 t0 = (i-1.)/ts, tm = (i+w2/wm)/ts, t3 = (i+2.)/ts;
+              vec3 acc = (texture2D(tex, vec2(t0.x,t0.y)).rgb*w0.x + texture2D(tex, vec2(tm.x,t0.y)).rgb*wm.x + texture2D(tex, vec2(t3.x,t0.y)).rgb*w3.x)*w0.y;
+              acc += (texture2D(tex, vec2(t0.x,tm.y)).rgb*w0.x + texture2D(tex, tm).rgb*wm.x + texture2D(tex, vec2(t3.x,tm.y)).rgb*w3.x)*wm.y;
+              acc += (texture2D(tex, vec2(t0.x,t3.y)).rgb*w0.x + texture2D(tex, vec2(tm.x,t3.y)).rgb*wm.x + texture2D(tex, t3).rgb*w3.x)*w3.y;
               return acc;
             }
             void main(){
@@ -3338,12 +3352,19 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
           const U = n => gl.getUniformLocation(pr, n);
           const u = { boxPos: U('boxPos'), vp: U('vp'), T: U('T'), mL: U('mL'), ts: U('ts'), s: U('s'), boxSize: U('boxSize'), sc: U('sc'), Z: U('Z'), grow: U('grow'), blurPx: U('blurPx') };
-          const k = Math.min(devicePixelRatio || 1, 2, 2000 / LENS_D), N = Math.round(LENS_D * k);
-          cv.width = N; cv.height = N; gl.viewport(0, 0, N, N);
+          const k = Math.min(devicePixelRatio || 1, 2, 2000 / LENS_D);
+          let N = 0;
+          resize = q => { N = Math.round(LENS_D * k * q); cv.width = N; cv.height = N; gl.viewport(0, 0, N, N); };
+          resize(quality);
+          gl.enable(gl.SCISSOR_TEST);
           gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
           draw = (T, sc, Z) => {
             const ca = innerWidth / innerHeight, ia = img.naturalWidth / img.naturalHeight;
-            gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+            // only the part of the lens that is inside the screen is computed
+            const x0 = cx - LENS_D / 2, y0 = cy - LENS_D / 2, q = N / LENS_D, cl = n => Math.max(0, Math.min(N, n));
+            const sl = cl(Math.floor(-x0 * q) - 2), sr = cl(Math.ceil((innerWidth - x0) * q) + 2), st = cl(Math.floor(-y0 * q) - 2), sb = cl(Math.ceil((innerHeight - y0) * q) + 2);
+            gl.disable(gl.SCISSOR_TEST); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+            gl.enable(gl.SCISSOR_TEST); gl.scissor(sl, N - sb, Math.max(0, sr - sl), Math.max(0, sb - st));
             gl.uniform2f(u.boxPos, cx - LENS_D / 2, cy - LENS_D / 2); gl.uniform2f(u.vp, innerWidth, innerHeight); gl.uniform2f(u.T, T[0], T[1]);
             gl.uniform2f(u.mL, cx, cy); gl.uniform2f(u.ts, img.naturalWidth, img.naturalHeight);
             gl.uniform2f(u.s, ca > ia ? 1 : ca / ia, ca > ia ? ia / ca : 1);
@@ -3372,13 +3393,14 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         };
         (() => {
           const im = new Image(); im.crossOrigin = 'anonymous';
-          im.onload = () => { try { if (!startGL(im)) start2D(); } catch (err) { start2D(); } };
-          im.onerror = () => start2D();
+          im.onload = () => { try { if (!startGL(im)) start2D(); } catch (err) { start2D(); } kick(); };
+          im.onerror = () => { start2D(); kick(); };
           im.src = v.currentSrc || v.src;
         })();
         const ease = t => t * t * (3 - 2 * t);
         const tick = now => {
-          raf = 0; const dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
+          raf = 0; const gap = now - last, dt = Math.min(.05, gap / 1000 || .016); last = now;
+          if (g > .01 && !first) adapt(gap); first = false;
           px += (tx - px) * .05; py += (ty - py) * .05;
           const blocked = rootEl.classList.contains('window-open') || rootEl.classList.contains('is-intro') || rootEl.classList.contains('mail-open') || !seen;
           gt = blocked ? 0 : 1;
@@ -3393,15 +3415,17 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
               cv.style.transform = 'translate3d(' + (cx - LENS_D / 2).toFixed(1) + 'px,' + (cy - LENS_D / 2).toFixed(1) + 'px,0)'; cv.style.opacity = '1';
             } else cv.style.opacity = '0';
           } else cv.style.opacity = '0';
-          if (g > .01 || gt > 0 || Math.abs(tx - px) > .001 || Math.abs(ty - py) > .001 || Math.hypot(mx - cx, my - cy) > .3) raf = requestAnimationFrame(tick);
+          // once the lens is open and has reached the pointer nothing changes any more: stop drawing until the mouse moves again
+          if (Math.abs(gt - g) > .001 || Math.abs(tx - px) > .001 || Math.abs(ty - py) > .001 || Math.hypot(mx - cx, my - cy) > .3) raf = requestAnimationFrame(tick);
         };
-        const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+        const kick = () => { if (!raf) { last = performance.now(); first = true; raf = requestAnimationFrame(tick); } };
         addEventListener('pointermove', ev => {
           if (!seen) { seen = true; cx = ev.clientX; cy = ev.clientY; }
           mx = ev.clientX; my = ev.clientY; tx = ev.clientX / innerWidth - .5; ty = ev.clientY / innerHeight - .5;
           kick();
         }, { passive: true });
         document.documentElement.addEventListener('pointerleave', () => { seen = false; kick(); });
+        addEventListener('resize', kick);
         new MutationObserver(kick).observe(rootEl, { attributes: true, attributeFilter: ['class'] });
       })();
 
