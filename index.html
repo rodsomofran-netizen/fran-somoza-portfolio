@@ -1921,7 +1921,22 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           { type: 'image', src: 'assets/img/img-5130-1.webp', alt: 'Album look 1', pos: [802, 20799, 558, 836], gap: 420, order: 0 },
           { type: 'image', src: 'assets/img/img-5083-1.webp', alt: 'Album look 2', pos: [1395, 20799, 556, 836], gap: 420, order: 1 }
         ] }),
-        nws: std('NWS', 'assets/img/nws-fs.webp', 'Art direction / Branding', 'Art direction / Branding', '2025', { displayTitle: 'NWS' }),
+        nws: std('NWS', 'assets/img/nws-fs.webp', 'Art direction / Branding', 'Art direction / Branding', '2019 - 2022', { displayTitle: 'NWS', cardText: ["Creative Director + Graphic Designer", "In-house project"],
+          lines: ["NWStore is a high-end streetwear boutique", "based in A Coruña, Spain. From 2019 to", "2022, I had the opportunity to collaborate", "with them as a Creative Director and", "Graphic Designer, developing their entire", "visual identity."],
+          description: "NWStore is a high-end streetwear boutique based in A Coruña, Spain. From 2019 to 2022, I had the opportunity to collaborate with them as a Creative Director and Graphic Designer, developing their entire visual identity.",
+          free: { x0: 31, y0: 1380, W: 1978, H: 10910 },
+          gallery: [
+            {"type": "image", "src": "assets/img/nws-logos.webp", "alt": "NWStore logos", "natural": true, "pos": [640, 1408, 1262, 789]},
+            {"type": "image", "src": "assets/img/nws-patron.webp", "alt": "NWStore lettering pattern", "natural": true, "pos": [167, 2340, 640, 800]},
+            {"type": "text", "lines": ["My responsibilities ranged from creating", "both online and offline communications", "to textile design, product shootings, logo", "design, advertising campaigns, and more."], "pos": [1023, 2850, 850, 200]},
+            {"type": "wf", "kind": "scene", "pos": [31, 3340, 1978, 860], "rowH": 860, "shift": 780, "y": 3340, "layers": [{"t": "img", "x": 150, "y": 0, "w": 688, "h": 860, "k": "static", "rise": true, "z": 1, "delay": 0, "src": "assets/img/nws-camiseta-calle.webp"}, {"t": "img", "x": 1010, "y": 60, "w": 740, "h": 740, "k": "drop", "start": 60, "dist": 500, "z": 2, "src": "assets/img/nws-camiseta-orzan.webp"}]},
+            {"type": "image", "src": "assets/img/nws-producto.webp", "alt": "NWStore product photography", "natural": true, "pos": [300, 5180, 1450, 867]},
+            {"type": "hrow", "pos": [31, 6250, 1978, 720], "rowH": 720, "shift": 677, "trackW": 2655, "y": 6250, "panels": [{"src": "assets/img/nws-headers.webp", "x": 110, "w": 2435, "alt": "NWStore brand headers"}]},
+            {"type": "wf", "kind": "scene", "pos": [31, 7850, 1978, 820], "rowH": 820, "shift": 560, "y": 7850, "layers": [{"t": "img", "x": 148, "y": 0, "w": 820, "h": 820, "k": "static", "rise": true, "z": 1, "delay": 0, "flip": 1, "fs": 120, "fdist": 320, "src2": "assets/img/nws-concurso-2.webp", "src": "assets/img/nws-concurso-1.webp"}, {"t": "img", "x": 1010, "y": 0, "w": 820, "h": 820, "k": "static", "rise": true, "z": 1, "delay": 480, "src": "assets/img/nws-skate-collage.webp"}], "fit": true},
+            {"type": "wf", "kind": "slide", "pos": [31, 9410, 1978, 800], "rowH": 800, "shift": 120, "y": 9410, "layers": [{"t": "img", "x": 117, "y": 0, "w": 640, "h": 800, "k": "static", "rise": true, "z": 1, "delay": 0, "src": "assets/img/nws-black-friday.webp"}, {"t": "img", "x": 817, "y": 161, "w": 1057, "h": 478, "k": "slide", "src": "assets/img/nws-finest-goods.webp"}], "dir": "rtl", "pin": true, "vf": true, "pre": true},
+            {"type": "wf", "kind": "scene", "pos": [31, 10520, 1978, 981], "rowH": 981, "shift": 700, "y": 10520, "layers": [{"t": "img", "x": 289, "y": 0, "w": 1400, "h": 981, "k": "mask", "start": 0, "dist": 600, "c": 33.17, "z": 1, "src": "assets/img/nws-cartel-10-anos.webp"}], "fit": true, "pin": true}
+          ]
+        }),
         mossroom: std('MOSS ROOM', 'assets/img/moss-room-tickets.webp', 'Visual identity / Graphic design', 'Visual identity / Graphic design', '2025'),
         hay: std('HAY CANDLES', 'assets/img/hay.webp', '3D visualization / Product', '3D visualization / Product', '2024'),
         jacquemus: std('JACQUEMUS LE BISOU', 'assets/img/m-viz-2324-fran-somoza-producto-5.webp', '3D visualization / Product', '3D visualization / Product', '2024'),
@@ -2648,7 +2663,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           if (w.__pinDone) return;
           const top = parseFloat(w.querySelector('.hrow-stick').style.getPropertyValue('--hr-top')); if (!(top >= 0)) return;
           const pinY = overlay.scrollTop + (w.getBoundingClientRect().top - ovT - top);
-          if (pinY > y0 + .5 && pinY <= y1 + .5 && pinY < best) best = pinY; });
+          if (pinY > y0 + 1.5 && pinY <= y1 + .5 && pinY < best) best = pinY; });   // 1.5: the browser rounds scrollTop, so "already on the pin" can read up to 1px short
         return best; };
       overlay.addEventListener('wheel', e => {            // events the smooth scroller does not take (trackpads): clamp each one
         if (e.ctrlKey || e.deltaY <= 0 || overlay._toTop || overlay._lockY != null) return;
