@@ -1938,7 +1938,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           ]
         }),
       };
-      ['nws', 'mossroom', 'hay', 'jacquemus', 'acne'].forEach((id, n) => { if (projects[id]) { const p = projects[id]; p.hidden = true; delete projects[id]; projects[String(n + 1)] = p; } });   // unlisted: open only by number (#project/1 ...)
+      ['mossroom', 'hay', 'jacquemus', 'acne'].forEach((id, n) => { if (projects[id]) { const p = projects[id]; p.hidden = true; delete projects[id]; projects[String(n + 2)] = p; } });   // unlisted: open only by number (#project/2 ...)
       Object.values(projects).forEach(p => { if (!p.displayTitle) p.displayTitle = p.title.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase()); });   // 'ACNE STUDIOS MUNICH' -> 'Acne Studios Munich'
       window.__projects = projects;
       const visibleIds = Object.keys(projects).filter(id => !projects[id].hidden);
