@@ -940,10 +940,13 @@ html.is-intro:not(.intro-out) .desk-top { opacity: 0; transition: none; }
 .desk-icons { position: absolute; inset: 0; z-index: 1; }
 .desk-icon { position: absolute; left: calc(var(--x) - 7vw); top: calc(51.5% - 5.6vw); width: 14vw; height: 11.6vw; padding: 0; border: 0; background: none; cursor: pointer; color: #fff; font-family: inherit; border-radius: 1vw; -webkit-tap-highlight-color: transparent; }
 .desk-icon:focus-visible { outline: 2px solid rgba(255,255,255,.8); outline-offset: 2px; }
-.desk-icon img, .desk-icon canvas { position: absolute; left: 50%; top: calc(var(--iy) + 5.6vw); width: var(--iw); height: auto; transform: translateX(-50%); transition: transform .35s cubic-bezier(.2,.7,.2,1); user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.desk-icon img, .desk-icon canvas, .desk-icon .fold-clip { position: absolute; left: 50%; top: calc(var(--iy) + 5.6vw); width: var(--iw); height: auto; transform: translateX(-50%); transition: transform .35s cubic-bezier(.2,.7,.2,1); user-select: none; -webkit-user-drag: none; pointer-events: none; }
 .desk-icon span { position: absolute; left: 50%; top: calc(3.88vw + 5.6vw); transform: translateX(-50%); white-space: nowrap; font-size: .94vw; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; text-shadow: 0 1px 8px rgba(0,0,0,.28); pointer-events: none; }
-.desk-icon:hover img, .desk-icon:hover canvas { transform: translateX(-50%) translateY(-.25vw) scale(1.045) translateY(var(--up, 0%)); }
-.desk-icon .fold-sheet { --up: -7%; transition-duration: .45s; }   /* the sheet inside the folder slides up a little on hover */
+.desk-icon:hover img, .desk-icon:hover canvas, .desk-icon:hover .fold-clip { transform: translateX(-50%) translateY(-.25vw) scale(1.045); }
+/* the white sheet inside the folder slides up a little on hover; it is cut at the folder's bottom edge, so it always reaches it */
+.desk-icon .fold-clip { pointer-events: none; -webkit-clip-path: inset(-30% -5% 13.8% -5%); clip-path: inset(-30% -5% 13.8% -5%); }
+.desk-icon .fold-clip .fold-sheet { position: static; display: block; width: 100%; transform: none; transition-duration: .45s; }
+.desk-icon:hover .fold-clip .fold-sheet { transform: translateY(-11%); }
 html.window-open .desk-icons { pointer-events: none; }
 
 /* shared window body (About / CV are absolutely laid out in window-width units: 1cqw = 1% of the window) */
@@ -977,7 +980,7 @@ html.window-open .desk-icons { pointer-events: none; }
   .desk-icon:nth-child(1) { --x: 20vw; --iw: 12vw !important; --iy: -14vw !important; }
   .desk-icon:nth-child(2) { --x: 50vw; --iw: 14vw !important; --iy: -15.5vw !important; }
   .desk-icon:nth-child(3) { --x: 80vw; --iw: 18vw !important; --iy: -12.5vw !important; }
-  .desk-icon img, .desk-icon canvas { top: calc(var(--iy) + 20vw); }
+  .desk-icon img, .desk-icon canvas, .desk-icon .fold-clip { top: calc(var(--iy) + 20vw); }
   .desk-icon span { top: calc(6vw + 20vw); font-size: 3.2vw; }
   .window-bar { font-size: 15px; }
   .win-body { padding: 18vw 0 8vw; overflow-y: auto; }
@@ -999,8 +1002,8 @@ html .desk-top { transition: opacity .5s ease; }
 html.is-intro.intro-out .desk-top { transition: opacity .9s ease 1.45s; }
 .desk-icons { transition: transform 1.2s cubic-bezier(.2,.8,.25,1) .3s; }
 @media (min-width: 801px) {
-  .desk-icon img, .desk-icon canvas { --r: 1; width: calc(5.247vw * var(--r)); height: auto; top: calc(5.6vw - .8vw); transform: translate(-50%, -50%); }
-  .desk-icon:hover img, .desk-icon:hover canvas { transform: translate(-50%, -50%) translateY(-.25vw) scale(1.045) translateY(var(--up, 0%)); }
+  .desk-icon img, .desk-icon canvas, .desk-icon .fold-clip { --r: 1; width: calc(5.247vw * var(--r)); height: auto; top: calc(5.6vw - .8vw); transform: translate(-50%, -50%); }
+  .desk-icon:hover img, .desk-icon:hover canvas, .desk-icon:hover .fold-clip { transform: translate(-50%, -50%) translateY(-.25vw) scale(1.045); }
   .desk-icon span { top: calc(5.6vw + 3.5vw); font-size: .846vw; }
 }
 
@@ -1499,7 +1502,7 @@ html.mail-open .lang { opacity: 0; pointer-events: none; }
   <nav class="desk-icons" aria-label="Desktop">
     <button class="desk-icon" type="button" data-window="aboutWindow" style="--x:36.02vw; --iw:4.97vw; --iy:-4.11vw"><img data-slot="about" src="assets/img/group-8.webp" alt=""><span>About me</span></button>
     <button class="desk-icon" type="button" data-window="cvWindow" style="--x:49.67vw; --iw:5.83vw; --iy:-4.93vw"><img data-slot="cv" data-w="233" src="assets/img/icono-cv-rosa.webp" alt=""><span>CV.pdf</span></button>
-    <button class="desk-icon" type="button" data-window="projectsWindow" style="--x:63.83vw; --iw:7.43vw; --iy:-3.72vw"><img data-slot="projects" data-w="207" src="assets/img/carpeta-atras.webp" alt=""><img class="fold-sheet" data-w="207" src="assets/img/carpeta-folio.webp" alt=""><img data-w="207" src="assets/img/carpeta-tapa.webp" alt=""><span>Selected work</span></button>
+    <button class="desk-icon" type="button" data-window="projectsWindow" style="--x:63.83vw; --iw:7.43vw; --iy:-3.72vw"><img data-slot="projects" data-w="207" src="assets/img/carpeta-atras.webp" alt=""><i class="fold-clip" style="--r:.8884"><img class="fold-sheet" data-w="207" src="assets/img/carpeta-folio-2.webp" alt=""></i><img data-w="207" src="assets/img/carpeta-tapa.webp" alt=""><span>Selected work</span></button>
   </nav>
 
   <div class="projects-window desk-window about-window" id="aboutWindow" inert aria-label="About me">
