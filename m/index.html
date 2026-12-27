@@ -514,13 +514,17 @@ function playCurtains() {
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 /* ---------- reveal, video, carousel, flip ---------- */
-let io = null, vio = null, vmo = null;
+let io = null, vio = null, vmo = null, pio = null;
 function wire(root, scroller) {
-  [io, vio, vmo].forEach(o => o && o.disconnect());
+  [io, vio, vmo, pio].forEach(o => o && o.disconnect());
+  // pictures download 1.5 screens ahead: a closed curtain hides them from the browser, which only fetched them once the curtain was already opening
+  pio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; pio.unobserve(e.target); $$('img[loading="lazy"]', e.target).forEach(i => { i.loading = 'eager'; }); }), { root: scroller, rootMargin: '150% 0px 150% 0px' });
+  $$('.rv, .carw', root).forEach(el => pio.observe(el));
   io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; const el = e.target; io.unobserve(el);
-    el.classList.add('in');
-    if (el.classList.contains('rv')) setTimeout(() => el.classList.add('done'), 1500);
+    const open = () => { el.classList.add('in'); if (el.classList.contains('rv')) setTimeout(() => el.classList.add('done'), 1500); };
+    const pic = el.classList.contains('rv') && $('img', el);   // the curtain opens on a picture that is ready (it waits 1.5 s at most)
+    if (pic && !(pic.complete && pic.naturalWidth)) { pic.loading = 'eager'; Promise.race([pic.decode().catch(() => {}), sleep(1500)]).then(open); } else open();
   }), { root: scroller, threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
   $$('.rv, .hv', root).forEach(el => { if (el.dataset.hold) return; if (reduce) el.classList.add('in'); else io.observe(el); });
   vio = new IntersectionObserver(es => es.forEach(e => {
