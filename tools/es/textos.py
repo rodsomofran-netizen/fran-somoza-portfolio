@@ -130,8 +130,8 @@ PARRAFOS = {
         "frasco, el packaging, el etiquetado",
         "y los entornos visuales."],
     # Boundless Horizons (this one is cut into lines by the page itself)
-    "A personal project showcasing the complete visual identity for a Montana Colors graffiti exhibition at CA2M. I created and rendered the illustrations in Blender and painted them in Photoshop.\n\nThe mockup images are from a stock library.": [
-        "Un proyecto personal que presenta la identidad visual completa de una exposición de graffiti de Montana Colors en el CA2M. Creé y rendericé las ilustraciones en Blender y las pinté en Photoshop.\n\nLas imágenes de los mockups son de un banco de imágenes."],
+    "A freelance project showcasing the complete visual identity for a Montana Colors graffiti exhibition at CA2M. I created and rendered the illustrations in Blender and painted them in Photoshop.\n\nThe mockup images are from a stock library.": [
+        "Un proyecto freelance que presenta la identidad visual completa de una exposición de graffiti de Montana Colors en el CA2M. Creé y rendericé las ilustraciones en Blender y las pinté en Photoshop.\n\nLas imágenes de los mockups son de un banco de imágenes."],
     # Album
     "Album 1819-1823 is a prêt-à-porter streetwear brand that I co-developed with Marta Aranda from 2017 to 2019.": [
         "Album 1819-1823 es una marca de",
