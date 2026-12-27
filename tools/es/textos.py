@@ -169,8 +169,7 @@ PARRAFOS = {
         "modelado hasta la dirección creativa, el",
         "storyboard y la posproducción."],
     "*To fully understand the project, it is important to watch with the volume on*": [
-        "*Para entender bien el proyecto, es",
-        "importante verlo con el sonido activado*"],
+        "*Para entender bien el proyecto, es importante verlo con el sonido activado*"],
     # About me
     "I’m Fran, a visual designer specializing in art direction, graphic design and 3D visualization.": [
         "Soy Fran, diseñador visual especializado en dirección de arte, diseño gráfico y visualización 3D."],
