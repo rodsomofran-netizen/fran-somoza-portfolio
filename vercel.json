@@ -5,6 +5,17 @@
       "source": "/portfolio_(es|en)(/.*)?",
       "destination": "https://portfolio.fransomoza.com/",
       "permanent": true
+    },
+    {
+      "source": "/en/",
+      "destination": "/en",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/en",
+      "destination": "/index.html"
     }
   ],
   "headers": [

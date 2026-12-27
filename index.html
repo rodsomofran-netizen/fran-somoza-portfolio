@@ -18,6 +18,18 @@
   <meta name="twitter:title" content="Portfolio Fran Somoza">
   <meta name="twitter:description" content="Visual Designer 2027 ©">
   <meta name="twitter:image" content="https://portfolio.fransomoza.com/assets/img/1fsfs.jpg">
+<script id="lang-auto">
+/* Language: Spanish devices go to /es, the rest stay in English. /en (or ?lang=en) always stays in English, /es always in Spanish. */
+(function () {
+  try {
+    var en = window.__langEn = /^\/en\/?$/.test(location.pathname) || /[?&]lang=en\b/.test(location.search);
+    var lang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+    if (!en && /^http/.test(location.protocol) && /^(es|gl|ca|eu)\b/i.test(lang)) { document.documentElement.style.visibility = 'hidden'; location.replace('/es' + location.search + location.hash); }
+  } catch (e) {}
+})();
+</script>
+<script>/* the ES / EN switch skips the logo intro (?nointro); this cleans the address afterwards */
+addEventListener('load', function () { try { var q = location.search.replace(/([?&])nointro\b&?/, '$1').replace(/[?&]$/, ''); if (q !== location.search) history.replaceState(history.state, '', location.pathname + q + location.hash); } catch (e) {} });</script>
   <style>
     /* PP Mori: each weight used on the site snaps to the closest file (200 / 400 / 600 / 900) */
     @font-face { font-family: "PP Mori"; src: url("./fonts/PPMori-Extralight.otf") format("opentype"), url("./assets/fonts/PPMori-Extralight.otf") format("opentype"), url("./Fonts/PPMori-Extralight.otf") format("opentype"), url("./assets/PPMori-Extralight.otf") format("opentype"); font-style: normal; font-weight: 100 200; font-display: swap; }
@@ -1416,6 +1428,13 @@ html.proj-up .desk-top { opacity: 0 !important; pointer-events: none; transition
 /* V42 — Get in touch fades out while the mail window is open and fades back in when it is minimised, closed or sent */
 .desk-contact { transition: opacity .6s cubic-bezier(.65,0,.35,1) .0s; }
 html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
+/* ES / EN switch, left of "Get in touch" */
+.desk-right { position: absolute; right: 3.396vw; top: 0; transform: translateY(-50%); display: flex; align-items: center; gap: 2.2em; white-space: nowrap; }
+.desk-right .desk-contact { position: static; transform: none; }
+.lang { transition: opacity .6s cubic-bezier(.65,0,.35,1); }
+.lang b { font-weight: inherit; } .lang a { color: inherit; text-decoration: none; opacity: .6; padding: .5em .3em; margin: -.5em -.3em; transition: opacity .3s ease; } .lang a:hover { opacity: 1; }
+html.mail-open .lang { opacity: 0; pointer-events: none; }
+@media (max-width: 800px) { .desk-right { right: 5vw; } }
 
 .album-cover { position: fixed; inset: 0; z-index: 99998; opacity: 0; pointer-events: all; }
 .album-logo { position: fixed; z-index: 99999; display: block; max-width: none; visibility: hidden; pointer-events: none; will-change: transform; }
@@ -1460,7 +1479,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
     var mobileUA = /Android|iPhone|iPad|iPod|Mobile|Silk|Kindle|Tablet|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua) || (/Macintosh/.test(ua) && touch);
     var coarse = window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches;
     var isProd = /(^|\.)fransomoza\.com$/i.test(location.hostname);
-    if (!isProd && (mobileUA || coarse || Math.min(screen.width, innerWidth) < 760) && !/[?&]desktop\b/.test(location.search)) { location.replace('m/index.html' + location.hash); }
+    if (!isProd && (mobileUA || coarse || Math.min(screen.width, innerWidth) < 760) && !/[?&]desktop\b/.test(location.search)) { location.replace('m/index.html' + (window.__langEn ? '?lang=en' : '') + location.hash); }
     if (mobileUA || coarse || Math.min(screen.width, innerWidth) < 760) document.documentElement.classList.add('device-blocked');
   })();
 </script>
@@ -1474,7 +1493,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
   <img class="desk-video" id="deskVideo" src="assets/img/fs-v1-1080p-00-00-00-00-imagen-fija001.webp" alt="" decoding="async" fetchpriority="high" aria-hidden="true" draggable="false">
   <header class="desk-top">
     <span class="desk-name">Fran Somoza <span class="subtle">2027</span></span>
-    <a class="desk-contact" href="mailto:fran.somo.rod@gmail.com">Get in touch <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 8.5 8.5 1.5M3 1.5h5.5V7" fill="none" stroke="currentColor" stroke-width=".9"/></svg></a>
+    <div class="desk-right"><nav class="lang" aria-label="Language"><a href="/es?nointro" hreflang="es" lang="es">ES</a> / <b aria-current="true">EN</b></nav><a class="desk-contact" href="mailto:fran.somo.rod@gmail.com">Get in touch <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 8.5 8.5 1.5M3 1.5h5.5V7" fill="none" stroke="currentColor" stroke-width=".9"/></svg></a></div>
   </header>
   <nav class="desk-icons" aria-label="Desktop">
     <button class="desk-icon" type="button" data-window="aboutWindow" style="--x:36.02vw; --iw:4.97vw; --iy:-4.11vw"><img data-slot="about" src="assets/img/group-8.webp" alt=""><span>About me</span></button>
