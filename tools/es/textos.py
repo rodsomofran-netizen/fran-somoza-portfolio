@@ -206,7 +206,7 @@ HTML = {
     "Visual Designer 2027 ©": "Diseñador Visual 2027 ©",
     "This portfolio is best viewed": "Este portfolio se ve mejor",
     "on a desktop or laptop.": "en un ordenador.",
-    "Mobile devices are not supported.": "No está disponible en dispositivos móviles.",
+    "Mobile devices are not supported.": "No está disponible en móviles.",
     "Fran Somoza logo": "Logo de Fran Somoza",
     "Get in touch": "Contacto",
     "Desktop": "Escritorio",

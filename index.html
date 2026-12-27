@@ -1321,6 +1321,7 @@ html.device-blocked #deviceBlock { font-family: var(--font); justify-content: ce
 #deviceBlock .db-url { margin-top: 3.1em; text-transform: lowercase; opacity: .55; font-size: clamp(14px, 4.35vw, 24px); }
 #deviceBlock img { position: static; transform: none; height: clamp(54px, 16.3vw, 96px); width: auto; margin-top: 3.2em; }
 html.device-blocked #deviceBlock { padding-top: 19.5vh; }
+@media (max-height: 500px) { html.device-blocked #deviceBlock { padding-top: 0; } #deviceBlock p, #deviceBlock .db-url { font-size: 15px; } #deviceBlock .db-url { margin-top: 1.6em; } #deviceBlock img { height: 54px; margin-top: 1.6em; } }   /* phone held sideways */
 /* V56 — the veils sit exactly on the two lines under the rule: line 2 appears after line 1, never half-shown */
 .card-text .veil:nth-child(1) { top: 0; height: 1.3em; }
 .card-text .veil:nth-child(2) { top: 1.3em; height: 1.5em; }
