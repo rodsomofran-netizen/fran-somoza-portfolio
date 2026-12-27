@@ -19,16 +19,8 @@
   <meta name="twitter:description" content="Diseñador Visual 2027 ©">
   <meta name="twitter:image" content="https://portfolio.fransomoza.com/assets/img/1fsfs.jpg">
 <script>
-/* ES / EN switch: the other language opens in its own address, but it looks like one page. window.__langIn holds what was on screen
-   (open window, place of the background...) when this page is reached from the switch. No logo intro then, nor when going back with the browser. */
-(function () {
-  var L = null, back = false;
-  try { L = JSON.parse(sessionStorage.getItem('lang-switch')); sessionStorage.removeItem('lang-switch'); if (!L || Date.now() - L.t > 15000) L = null; } catch (e) { L = null; }
-  try { back = performance.getEntriesByType('navigation')[0].type === 'back_forward' && !!(history.state && history.state.lang); } catch (e) {}
-  window.__langIn = L; window.__skipIntro = !!L || back;
-  if (L) document.documentElement.classList.add('lang-in');
-  addEventListener('load', function () { try { var q = location.search.replace(/([?&])nointro\b&?/, '$1').replace(/[?&]$/, ''); if (q !== location.search) history.replaceState(history.state, '', location.pathname + q + location.hash); } catch (e) {} });
-})();
+// ?nointro only skips the logo; it does not stay in the address.
+addEventListener('load', function () { try { var q = location.search.replace(/([?&])nointro\b&?/, '$1').replace(/[?&]$/, ''); if (q !== location.search) history.replaceState(history.state, '', location.pathname + q + location.hash); } catch (e) {} });
 </script>
   <style>
     /* PP Mori: each weight used on the site snaps to the closest file (200 / 400 / 600 / 900) */
@@ -1462,8 +1454,6 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
 .lang b { font-weight: inherit; } .lang a { color: rgba(255,255,255,.5); text-decoration: none; padding: .5em .3em; margin: -.5em -.3em; transition: color .3s ease; } .lang a:hover { color: #fff; }
 html.mail-open .lang { opacity: 0; pointer-events: none; }
 @media (max-width: 800px) { .desk-top { padding: 0 5vw; } }
-html.lang-in .desk-top, html.lang-in .desk-icons, html.lang-in .desk-window, html.lang-in .mail-tab { translate: 100vw 0; }
-html.lang-in .desk-window, html.lang-in .mail-tab { transition: none !important; }
 html.lang-out .scene { pointer-events: none; }
 /* a tiny copy of the wallpaper, seen for an instant until the real one is ready: the background never blinks */
 .desk-video { background: #2f2f2f url("data:image/webp;base64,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") center / cover no-repeat; }
@@ -1502,7 +1492,7 @@ html.lang-out .scene { pointer-events: none; }
 #projectOverlay.is-open { clip-path: inset(2px 0 0 0); }
 </style>
 <script>
-  try { if (!window.__skipIntro && !/nointro/.test(location.search) && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-intro'); } catch (e) {}
+  try { if (!/nointro/.test(location.search) && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-intro'); } catch (e) {}
 </script>
   <script>window.va = window.va || function () { (window.va.q = window.va.q || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -1776,6 +1766,8 @@ html.lang-out .scene { pointer-events: none; }
       // To publish / hide a project just set  hidden:true / false  (hidden ones stay in the file but are not shown,
       // not counted and cannot be opened by URL). Edit tags / category / year / description / gallery per project.
       // ------------------------------------------------------------------
+      // The texts between the two "language" marks are read again from the other page (/ or /es) when the visitor changes language.
+      /* language: start */
       const LOREM = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam vel libero risus. Sed laoreet arcu ut magna luctus condimentum. Phasellus accumsan, leo sit amet semper tincidunt, nibh eros efficitur turpis.';
       const std = (title, src, tags, category, year, extra = {}) => Object.assign({
         title, tags, category, year, art: 'art-generic', heroSrc: src, description: LOREM,
@@ -1984,6 +1976,14 @@ html.lang-out .scene { pointer-events: none; }
       };
       ['mossroom', 'hay', 'jacquemus', 'acne'].forEach((id, n) => { if (projects[id]) { const p = projects[id]; p.hidden = true; delete projects[id]; projects[String(n + 2)] = p; } });   // unlisted: open only by number (#project/2 ...)
       Object.values(projects).forEach(p => { if (!p.displayTitle) p.displayTitle = p.title.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase()); });   // 'ACNE STUDIOS MUNICH' -> 'Acne Studios Munich'
+      const UI = ['Ver detalles', 'Ocultar detalles', 'Enviar email', 'Enviado ✓', 'Enviando…', 'No se pudo enviar. Prueba otra vez'];   // same order in both languages
+      const LABEL = {
+        card: p => `Abrir el proyecto ${p.title}`, image: p => `Proyecto ${p.title}, imagen`, video: p => `Proyecto ${p.title}, vídeo`, detail: p => `Proyecto ${p.title}, detalle`,
+        end: () => `<button class="back-button end-btn" type="button" onclick="window.__toTop()">Fin del proyecto — Volver arriba ↑</button><button class="back-button end-btn" type="button" onclick="document.getElementById('nextProject').click()">Proyecto siguiente →</button>`
+      };
+      /* language: end */
+      let uiNow = UI;
+      window.__T = t => uiNow[UI.indexOf(t)] || t;
       window.__projects = projects;
       const visibleIds = Object.keys(projects).filter(id => !projects[id].hidden);
       const pad2 = n => String(n).padStart(2, '0');
@@ -1991,12 +1991,13 @@ html.lang-out .scene { pointer-events: none; }
       Object.values(projects).forEach(p => { if (p.hidden && !p.index) p.index = ''; });
       const isOpenable = id => !!projects[id];
       // The rail is built from the data above (same card markup as before).
+      const cardText = p => { const ct = p.cardText || p.description; return Array.isArray(ct) ? ct[0] + '<span class="card-sub">' + (ct[1] || '') + '</span>' : ct; };
       rail.innerHTML = visibleIds.map(id => {
-        const p = projects[id], n = p.index.split(' / ')[0], ct = p.cardText || p.description, txt = Array.isArray(ct) ? ct[0] + '<span class="card-sub">' + (ct[1] || '') + '</span>' : ct;
+        const p = projects[id], n = p.index.split(' / ')[0], txt = cardText(p);
         const art = p.heroVideo
-          ? `<div class="project-art ${p.art} art-with-video"><video class="art-video" src="${p.heroVideo}" autoplay muted loop playsinline preload="metadata" aria-label="Proyecto ${p.title}, vídeo"></video></div>`
-          : `<div class="project-art ${p.art} art-with-photo"><img class="art-photo portrait-photo" src="${p.cardSrc || p.heroSrc}" alt="Proyecto ${p.title}, imagen" loading="lazy"></div>`;
-        return `<button class="project-card" data-project="${id}" aria-label="Abrir el proyecto ${p.title}"><span class="card-tags">${p.tags}</span>${art}<div class="card-info"><div class="card-name">${p.title}<span class="card-index">${n}</span></div><div class="card-rule"></div><p class="card-text"><i class="veil"></i><i class="veil"></i><i class="veil"></i><span>${txt}</span></p></div></button>`;
+          ? `<div class="project-art ${p.art} art-with-video"><video class="art-video" src="${p.heroVideo}" autoplay muted loop playsinline preload="metadata" aria-label="${LABEL.video(p)}"></video></div>`
+          : `<div class="project-art ${p.art} art-with-photo"><img class="art-photo portrait-photo" src="${p.cardSrc || p.heroSrc}" alt="${LABEL.image(p)}" loading="lazy"></div>`;
+        return `<button class="project-card" data-project="${id}" aria-label="${LABEL.card(p)}"><span class="card-tags">${p.tags}</span>${art}<div class="card-info"><div class="card-name">${p.title}<span class="card-index">${n}</span></div><div class="card-rule"></div><p class="card-text"><i class="veil"></i><i class="veil"></i><i class="veil"></i><span>${txt}</span></p></div></button>`;
       }).join('');
 
       // Infinite project rail: duplicate the existing cards on both sides.
@@ -2042,14 +2043,10 @@ html.lang-out .scene { pointer-events: none; }
       const windowBusy = () => activeId || closingSequence || isAnimating;
       const setWindowTarget = v => { if (!v) closeDeskWindow(); };
       // About / CV: every line is tagged once, then given a delay by its position (top to bottom, left to right).
-      const rvPrepared = new Set();
       function prepareReveal(w) {
         if (w.id !== 'aboutWindow' && w.id !== 'cvWindow') return;
-        if (!rvPrepared.has(w.id)) {
-          rvPrepared.add(w.id);
-          w.querySelectorAll(w.id === 'aboutWindow' ? '.about-text .ln' : '.cx-t').forEach(el => { el.classList.add('rv'); el.innerHTML = '<span class="cm">' + el.innerHTML + '</span>'; });
-          w.querySelectorAll('.cx-r').forEach(el => el.classList.add('rvl'));
-        }
+        w.querySelectorAll(w.id === 'aboutWindow' ? '.about-text .ln:not(.rv)' : '.cx-t:not(.rv)').forEach(el => { el.classList.add('rv'); el.innerHTML = '<span class="cm">' + el.innerHTML + '</span>'; });
+        w.querySelectorAll('.cx-r').forEach(el => el.classList.add('rvl'));
         const all = [...w.querySelectorAll('.rv, .rvl')].map(el => { const r = el.getBoundingClientRect(); return { el, y: r.top, x: r.left, pill: el.classList.contains('pill') }; });
         const items = all.filter(it => !it.pill), pills = all.filter(it => it.pill);
         items.sort((a, b) => a.y - b.y || a.x - b.x);
@@ -2077,7 +2074,7 @@ html.lang-out .scene { pointer-events: none; }
           const vr = a.querySelector('.vr'), sub = a.querySelector('.sub'), d = a.querySelector('.d'), bs = [...a.querySelectorAll('.b')];
           const y0 = num(vr, '--y'), x0 = num(vr, '--x'), H = num(vr, '--h'), Hc = 4.950;
           bs.forEach((b, i) => b.style.setProperty('--bi', i));
-          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'cx cx-plus'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Ver detalles'); btn.innerHTML = '<i></i><i></i>';
+          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'cx cx-plus'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', __T('Ver detalles')); btn.innerHTML = '<i></i><i></i>';
           btn.style.setProperty('--x', (num(d, '--x') + 20.2).toFixed(3)); btn.style.setProperty('--y', (num(d, '--y') - .5).toFixed(3)); a.appendChild(btn);
           a.classList.add('fold');
           return { a, vr, H, Hc, delta: H - Hc, y0, col: Math.round(num(vr, '--x') / 10), open: false, els: [...a.querySelectorAll('.cx')] };
@@ -2112,20 +2109,20 @@ html.lang-out .scene { pointer-events: none; }
           canvas.style.setProperty('--cvh', (base0 + growth).toFixed(2));
         }
         E.forEach(e => {
-          const toggle = () => { if (!e.open) E.forEach(o => { if (o !== e && o.open) { o.open = false; o.a.classList.remove('is-open'); const ob = o.a.querySelector('.cx-plus'); ob.setAttribute('aria-expanded', 'false'); ob.setAttribute('aria-label', 'Ver detalles'); } }); e.open = !e.open; e.a.classList.toggle('is-open', e.open); const b = e.a.querySelector('.cx-plus'); b.setAttribute('aria-expanded', e.open); b.setAttribute('aria-label', e.open ? 'Ocultar detalles' : 'Ver detalles'); layout(true); };
+          const toggle = () => { if (!e.open) E.forEach(o => { if (o !== e && o.open) { o.open = false; o.a.classList.remove('is-open'); const ob = o.a.querySelector('.cx-plus'); ob.setAttribute('aria-expanded', 'false'); ob.setAttribute('aria-label', __T('Ver detalles')); } }); e.open = !e.open; e.a.classList.toggle('is-open', e.open); const b = e.a.querySelector('.cx-plus'); b.setAttribute('aria-expanded', e.open); b.setAttribute('aria-label', e.open ? __T('Ocultar detalles') : __T('Ver detalles')); layout(true); };
           e.a.querySelector('.cx-plus').addEventListener('click', toggle);
           ['.d', '.t', '.sub'].forEach(s => e.a.querySelector(s).addEventListener('click', toggle));
         });
         const probe = document.createElement('i'); probe.style.cssText = 'position:absolute;visibility:hidden;width:calc(1 * var(--cu));height:0'; canvas.appendChild(probe);
         const placePlus = () => { const cuPx = probe.getBoundingClientRect().width; if (!cuPx) return; E.forEach(e => { const dd = e.a.querySelector('.d'), bt = e.a.querySelector('.cx-plus'); if (!dd.offsetWidth) return; bt.style.setProperty('--x', (num(dd, '--x') + dd.offsetWidth / cuPx + .45).toFixed(3)); }); };
-        placePlus(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(placePlus); if (window.ResizeObserver) new ResizeObserver(placePlus).observe(canvas); addEventListener('resize', placePlus);
+        window.__placePlus = placePlus; placePlus(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(placePlus); if (window.ResizeObserver) new ResizeObserver(placePlus).observe(canvas); addEventListener('resize', placePlus);
         const cvw0 = document.getElementById('cvWindow'); if (cvw0) new MutationObserver(placePlus).observe(cvw0, { attributes: true, attributeFilter: ['class'] });
         layout(false);
         // Every time the CV window opens: start folded, then the last position unfolds by itself as a hint.
         const cvw = document.getElementById('cvWindow'), last = E.slice().sort((p, q) => (p.y0 - q.y0) || (p.col - q.col))[0];
         let hint = 0, touched = false;
         E.forEach(e => e.a.addEventListener('click', () => { touched = true; clearTimeout(hint); }));
-        const reset = () => { clearTimeout(hint); hint = 0; E.forEach(e => { if (!e.open) return; e.open = false; e.a.classList.remove('is-open'); const b = e.a.querySelector('.cx-plus'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', 'Ver detalles'); }); layout(false); };
+        const reset = () => { clearTimeout(hint); hint = 0; E.forEach(e => { if (!e.open) return; e.open = false; e.a.classList.remove('is-open'); const b = e.a.querySelector('.cx-plus'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', __T('Ver detalles')); }); layout(false); };
         if (cvw) new MutationObserver(() => {
           if (cvw.classList.contains('is-open')) {
             if (!cvw.classList.contains('rv-done') && hint) return;
@@ -2232,7 +2229,7 @@ html.lang-out .scene { pointer-events: none; }
               </div>
               ${p.free ? '' : `<p class="project-description text-curtain"><span>${p.description}</span></p>`}
             </div>${p.free ? '</div>' : ''}
-            ${p.albumHead ? `<img class="al-logo" src="${p.albumHead.logo}" alt="${p.title}" decoding="async">` : ''}<div class="project-hero"><div class="project-art ${p.art} ${(p.heroVideo || p.pageVideo) ? 'art-with-video' : 'art-with-photo'}">${(p.heroVideo || p.pageVideo) && !p.keepVideoFromCard ? `<video class="art-video" src="${p.heroVideo || p.pageVideo}" autoplay muted loop playsinline preload="metadata" aria-label="Proyecto ${p.title}, vídeo"></video>` : (!(p.heroVideo || p.pageVideo) ? `<img class="art-photo landscape-photo" src="${p.pageImage || p.heroSrc || ''}" alt="Proyecto ${p.title}, imagen" loading="lazy">` : '')}</div></div>
+            ${p.albumHead ? `<img class="al-logo" src="${p.albumHead.logo}" alt="${p.title}" decoding="async">` : ''}<div class="project-hero"><div class="project-art ${p.art} ${(p.heroVideo || p.pageVideo) ? 'art-with-video' : 'art-with-photo'}">${(p.heroVideo || p.pageVideo) && !p.keepVideoFromCard ? `<video class="art-video" src="${p.heroVideo || p.pageVideo}" autoplay muted loop playsinline preload="metadata" aria-label="${LABEL.video(p)}"></video>` : (!(p.heroVideo || p.pageVideo) ? `<img class="art-photo landscape-photo" src="${p.pageImage || p.heroSrc || ''}" alt="${LABEL.image(p)}" loading="lazy">` : '')}</div></div>
             ${p.free ? `<p class="project-desc">${p.lines ? p.lines.map(l => `<span class="dl"><span>${l}</span></span>`).join('') + (p.note ? '<span class="dl"><span>&nbsp;</span></span>' + p.note.map(l => `<span class="dl dl-note"><span>${l}</span></span>`).join('') : '') + (p.albumHead ? `<span class="dl dl-year"><span>${p.year}</span></span>` : '') : `<span class="dl-src">${p.description}</span>`}</p>` : ''}
           </div>
           <div class="project-gallery${p.free ? ' is-free' : ''}"${p.free ? ` style="aspect-ratio:${p.free.W} / ${p.free.H - 0}"` : ''}>
@@ -2284,11 +2281,11 @@ html.lang-out .scene { pointer-events: none; }
               if (item.type === 'video') return `<div class="project-art media-art media-video${cls}"${st}><video src="${item.src}" data-lazy="1" muted loop playsinline preload="${item.eager ? 'auto' : 'none'}" aria-label="${item.title}"></video></div>`;
               return `<div class="project-art media-art media-image${cls}"${st}><img src="${item.src}" alt="${item.alt}" loading="lazy" decoding="async">${item.over ? `<img class="al-over${item.ofast ? ' al-fast' : ''}" src="${item.over}" alt="" loading="lazy" decoding="async">` : ''}${item.logo ? `<img class="al-over al-ologo" src="${item.logo.src}" alt="" loading="lazy" decoding="async" style="width:${item.logo.w}%">` : ''}</div>`;
             }).join('') : `
-              <div class="project-art ${p.art} ${p.heroSrc ? 'art-with-photo' : ''}">${p.heroSrc ? `<img class="art-photo landscape-photo" src="${p.heroSrc}" alt="Proyecto ${p.title}, detalle">` : ''}</div>
-              <div class="project-art ${p.art} ${p.heroSrc ? 'art-with-photo' : ''}">${p.heroSrc ? `<img class="art-photo landscape-photo" src="${p.heroSrc}" alt="Proyecto ${p.title}, detalle">` : ''}</div>
+              <div class="project-art ${p.art} ${p.heroSrc ? 'art-with-photo' : ''}">${p.heroSrc ? `<img class="art-photo landscape-photo" src="${p.heroSrc}" alt="${LABEL.detail(p)}">` : ''}</div>
+              <div class="project-art ${p.art} ${p.heroSrc ? 'art-with-photo' : ''}">${p.heroSrc ? `<img class="art-photo landscape-photo" src="${p.heroSrc}" alt="${LABEL.detail(p)}">` : ''}</div>
             `}
           </div>
-          <div class="project-end"><button class="back-button end-btn" type="button" onclick="window.__toTop()">Fin del proyecto — Volver arriba ↑</button><button class="back-button end-btn" type="button" onclick="document.getElementById('nextProject').click()">Proyecto siguiente →</button></div>
+          <div class="project-end">${LABEL.end()}</div>
         `;
         const _bc = body.querySelector('[data-close]'); if (_bc) _bc.addEventListener('click', closeProject);
         // Projects without hand-set line breaks: split the description into its real visual lines (same look as Native).
@@ -2821,7 +2818,7 @@ html.lang-out .scene { pointer-events: none; }
           fallbackVideo.loop = true;
           fallbackVideo.playsInline = true;
           fallbackVideo.preload = 'metadata';
-          fallbackVideo.setAttribute('aria-label', p.title + ' project video');
+          fallbackVideo.setAttribute('aria-label', LABEL.video(p));
           targetArt.appendChild(fallbackVideo);
           fallbackVideo.play().catch(() => {});
         }
@@ -3401,8 +3398,6 @@ html.lang-out .scene { pointer-events: none; }
         cv.className = 'desk-warp'; cv.setAttribute('aria-hidden', 'true'); v.after(cv);
         Object.assign(cv.style, { inset: 'auto', left: '0px', top: '0px', width: LENS_D + 'px', height: LENS_D + 'px', transform: 'translate3d(-999px,-999px,0)', opacity: '0', transition: 'none', willChange: 'transform, opacity' });
         let tx = 0, ty = 0, px = 0, py = 0, mx = -999, my = -999, cx = -999, cy = -999, g = 0, gt = 0, last = 0, raf = 0, seen = false, first = true;
-        if (window.__langIn && window.__langIn.bg) { [px, py] = window.__langIn.bg; tx = px; ty = py; v.style.transform = 'translate3d(' + (-px * 40).toFixed(1) + 'px,' + (-py * 26).toFixed(1) + 'px,0) scale(1.1)'; }   // same place it had in the other language
-        window.__bgPos = () => { tx = px; ty = py; return [px, py]; };
         let draw = () => false, resize = null;
         // the lens opens when the last piece of the intro ("2027") has come in, not while it does
         let introOver = !rootEl.classList.contains('is-intro');
@@ -3514,7 +3509,7 @@ html.lang-out .scene { pointer-events: none; }
           const calm = () => { const iv = document.getElementById('introVideo'); return introOver || (iv && !rootEl.classList.contains('intro-out') && iv.currentTime < .5); };
           const prepare = () => {
             if (!calm()) { setTimeout(prepare, 60); return; }
-            try { if (startGL(im)) { const at = [cx, cy]; cx = innerWidth / 2; cy = innerHeight / 2; g = 1; draw([0, 0], 1.1, LENS_ZOOM); g = 0; [cx, cy] = at; } else start2D(); } catch (err) { g = 0; start2D(); }   // one hidden drawing, so the first real one is ready
+            try { if (!startGL(im)) start2D(); } catch (err) { start2D(); }
             kick();
           };
           im.onload = prepare;
@@ -3620,9 +3615,52 @@ html.lang-out .scene { pointer-events: none; }
         new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) scan(n); }))).observe(document.body, { childList: true, subtree: true });
       })();
 
-      // ES / EN switch: what the other language needs to know to show the same thing.
-      window.__langState = () => Object.assign({ win: openWin && openWin.id, bg: window.__bgPos ? window.__bgPos() : null }, window.__mailState ? window.__mailState() : {});
-      window.__langRestore = L => { if (L.win && !openWin && !location.hash.startsWith('#project/')) openDeskWindow(document.getElementById(L.win), true); if (window.__mailRestore) window.__mailRestore(L); };
+      // ES / EN switch: puts the texts of the other page (already downloaded) in this one. Called while everything is off screen.
+      const langBusy = () => isAnimating || closingSequence || switching || overlay._toTop || overlay.classList.contains('is-restarting');
+      const langSwap = doc => {
+        const src = [...doc.scripts].map(x => x.textContent.split('/* language: start */')[1]).find(Boolean).split('/* language: end */')[0];
+        const other = new Function(src + '; return { projects, UI, LABEL };')(), lines = '.cx-t:not(.para)';
+        // Same markup in both pages: texts and labels are copied one by one, so every button keeps working.
+        const pairs = [];
+        const copy = (a, b) => {
+          if (!a || !b || a.children.length !== b.children.length || a.tagName !== b.tagName) throw new Error('language: different markup');
+          if (/^(counter|overlayIndex|overlayMeta)$/.test(a.id)) return;
+          const ta = [...a.childNodes].filter(n => n.nodeType === 3 && n.data.trim()), tb = [...b.childNodes].filter(n => n.nodeType === 3 && n.data.trim());
+          if (ta.length !== tb.length) throw new Error('language: different texts');
+          ta.forEach((n, i) => pairs.push(() => { n.data = tb[i].data; }));
+          ['aria-label', 'alt', 'placeholder', 'title', 'href', 'download'].forEach(k => { if (b.hasAttribute(k)) { const v = b.getAttribute(k); pairs.push(() => a.setAttribute(k, v)); } });
+          [...a.children].forEach((c, i) => copy(c, b.children[i]));
+        };
+        const all = q => { const a = [...document.querySelectorAll(q)], b = [...doc.querySelectorAll(q)]; if (a.length !== b.length) throw new Error('language: ' + q); a.forEach((e, i) => copy(e, b[i])); };
+        ['.desk-top > .desk-contact', '.desk-icons', '.window-bar', '.about-photo', '.cv-note', '.intro-line', '.rail-footer', '.project-header', '#mailPop', '#mailTab', '#deviceBlock'].forEach(all);
+        const cvA = [...document.querySelectorAll('#cvWindow ' + lines)], cvB = [...doc.querySelectorAll('#cvWindow ' + lines)];
+        if (cvA.length !== cvB.length) throw new Error('language: CV');
+        cvA.forEach((e, i) => { const a = e.querySelector(':scope > .cm') || e; pairs.push(() => { a.innerHTML = cvB[i].innerHTML; }); ['href', 'download', 'aria-label'].forEach(k => { if (e.hasAttribute(k) && cvB[i].hasAttribute(k)) { const v = cvB[i].getAttribute(k); pairs.push(() => e.setAttribute(k, v)); } }); });
+        ['.lang', '.about-text', '.cx-para'].forEach(q => { const a = document.querySelector(q), b = doc.querySelector(q); pairs.push(() => { a.innerHTML = b.innerHTML; }); });
+        ['.lang', '#aboutWindow', '#rail', '.desk-icons'].forEach(q => { const a = document.querySelector(q), v = doc.querySelector(q).getAttribute('aria-label'); pairs.push(() => a.setAttribute('aria-label', v)); });
+        // from here on nothing can fail half way
+        pairs.forEach(f => f());
+        document.documentElement.lang = doc.documentElement.lang; document.title = doc.title;
+        Object.keys(projects).forEach(id => { if (other.projects[id]) Object.assign(projects[id], other.projects[id]); });
+        uiNow = other.UI; Object.assign(LABEL, other.LABEL);
+        document.querySelectorAll('.cx-plus').forEach(b => b.setAttribute('aria-label', __T(b.getAttribute('aria-expanded') === 'true' ? 'Ocultar detalles' : 'Ver detalles')));
+        rail.querySelectorAll('.project-card').forEach(c => { const p = projects[c.dataset.project], m = c.querySelector('.project-art img, .project-art video');
+          c.setAttribute('aria-label', LABEL.card(p)); c.querySelector('.card-tags').textContent = p.tags; c.querySelector('.card-text > span').innerHTML = cardText(p);
+          if (m && m.tagName === 'IMG') m.alt = LABEL.image(p); else if (m) m.setAttribute('aria-label', LABEL.video(p)); });
+        ['aboutWindow', 'cvWindow'].forEach(id => prepareReveal(document.getElementById(id)));
+        if (window.__placePlus) window.__placePlus();
+        if (!activeId) return null;
+        // a project is open: it is built again and enters like with the arrows
+        const id = activeId; releaseHeroVideo();
+        overlay.classList.add('is-switching'); if (projects[id].albumHead) overlay.classList.add('al-hold', 'al-hold-img');
+        switching = true; showOverlay(id, false, null);
+        return () => {
+          switching = false; overlay.classList.add('switch-in'); overlay.classList.remove('is-switching');
+          setTimeout(() => { if (!switching) overlay.classList.remove('switch-in'); }, 2600);
+          if (projects[id].albumHead) setTimeout(() => { if (activeId === id) albumReveal(); }, 250);
+        };
+      };
+      window.__lang = { busy: langBusy, swap: langSwap };
       // Direct project links also work when loaded or refreshed.
       const initial = location.hash.match(/^#project\/([^/]+)$/);
       if (initial && isOpenable(initial[1])) {
@@ -3695,8 +3733,6 @@ html.lang-out .scene { pointer-events: none; }
   pop.querySelectorAll('[data-mail]').forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.mail; if (k === 'close') close(); else if (k === 'min') minimise(); else pop.classList.toggle('is-max');
   }));
-  window.__mailState = () => state === 'min' ? { mail: [from.value, msg.value] } : {};   // a draft put aside survives a change of language
-  window.__mailRestore = L => { if (L.mail && state === 'closed') { from.value = L.mail[0]; msg.value = L.mail[1]; state = 'min'; pop.classList.add('is-min'); tab.classList.add('is-on'); } };
   tab.addEventListener('click', open);
   // a click anywhere outside the e-mail window tucks it away (the page behind is locked, so the click is only used for this)
   document.addEventListener('pointerdown', ev => { if (state === 'open' && !pop.classList.contains('is-max') && !pop.contains(ev.target) && !tab.contains(ev.target)) minimise(); }, true);
@@ -3709,17 +3745,17 @@ html.lang-out .scene { pointer-events: none; }
     fromRow.classList.toggle('is-bad', !okMail); msg.classList.toggle('is-bad', !okMsg);
     if (!okMail) { from.focus(); return; } if (!okMsg) { msg.focus(); return; }
     track('send_mail');
-    const label = 'Enviar email', reset = () => { send.disabled = false; send.classList.remove('is-sent'); send.textContent = label; };
+    const label = __T('Enviar email'), reset = () => { send.disabled = false; send.classList.remove('is-sent'); send.textContent = label; };
     const done = () => {
-      send.classList.add('is-sent'); send.textContent = 'Enviado ✓';
+      send.classList.add('is-sent'); send.textContent = __T('Enviado ✓');
       setTimeout(() => { close(); setTimeout(() => { form.reset(); reset(); }, 1500); }, 900);   // the window leaves by itself
     };
-    const fail = () => { send.disabled = false; send.textContent = 'No se pudo enviar. Prueba otra vez'; clearTimeout(sentTimer); sentTimer = setTimeout(reset, 3500); };
+    const fail = () => { send.disabled = false; send.textContent = __T('No se pudo enviar. Prueba otra vez'); clearTimeout(sentTimer); sentTimer = setTimeout(reset, 3500); };
     if (!MAIL_ENDPOINT) {   // no endpoint configured yet: fall back to the visitor's mail app
       location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent('Mensaje de ' + from.value.trim()) + '&body=' + encodeURIComponent(msg.value.trim() + '\n\n— ' + from.value.trim());
       done(); return;
     }
-    send.disabled = true; send.textContent = 'Enviando…';
+    send.disabled = true; send.textContent = __T('Enviando…');
     fetch(MAIL_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({ email: from.value.trim(), message: msg.value.trim(), _subject: 'Mensaje de ' + from.value.trim() + ' (fransomoza.com)', _gotcha: honey ? honey.value : '' }) })
       .then(r => { if (r.ok) done(); else fail(); }).catch(fail);
@@ -3755,43 +3791,42 @@ html.lang-out .scene { pointer-events: none; }
 </script>
 <script>
 /* ES / EN switch: same movement, times and curves as the arrows between projects. Spanish comes in from the left and English from
-   the right, the side each one has in the switch; the background stays where it is. */
+   the right, the side each one has in the switch; the background stays where it is. The page is never loaded again: the other
+   one (/ or /es) is downloaded in the background and only its texts are used. */
 (() => {
-  const root = document.documentElement, a = document.querySelector('.lang a'), wall = document.querySelector('#deskVideo'), OUT = 700, IN = 1100;
+  const root = document.documentElement, nav = document.querySelector('.lang'), OUT = 700, IN = 1100;
+  if (!nav) return;
   const SIDE = { es: -1, en: 1 };   // side each language comes in from: -1 left, 1 right (swap the signs to turn the movement around)
   const parts = () => [...document.querySelectorAll('.desk-top, .desk-icons, .desk-window.is-open, .mail-tab.is-on')];
-  const stop = () => parts().forEach(el => el.getAnimations().forEach(x => { if (x.id === 'lang') x.cancel(); }));
-  const move = (from, to, ms, easing) => Promise.all(parts().map(el => { const x = el.animate({ translate: [from + 'px 0px', to + 'px 0px'] }, { duration: ms, easing, fill: 'both' }); x.id = 'lang'; return x.finished; }));
+  const move = (els, from, to, ms, easing) => els.map(el => el.animate({ translate: [from + 'px 0px', to + 'px 0px'] }, { duration: ms, easing, fill: 'both' }));
+  const done = list => Promise.all(list.map(x => x.finished)).catch(() => {});
   const wait = ms => new Promise(r => setTimeout(r, ms));
-  let busy = false;
-  if (a) {
-    const url = () => a.getAttribute('href').replace(/([?&])nointro\b/, '$1').replace(/[?&]$/, '');
-    let warmed = false;
-    const warm = () => { if (warmed) return; warmed = true; const l = document.createElement('link'); l.rel = 'prefetch'; l.href = url(); document.head.appendChild(l); };   // the other page is on its way before the click
-    ['pointerenter', 'touchstart', 'focus'].forEach(k => a.addEventListener(k, warm, { passive: true }));
-    a.addEventListener('click', async ev => {
-      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button) return;   // opened in another tab: normal link
-      ev.preventDefault(); if (busy) return; busy = true; warm();
-      root.classList.add('lang-out');
-      await move(0, -SIDE[a.hreflang] * innerWidth, OUT, 'cubic-bezier(.5,0,.75,0)').catch(() => {});
-      let to = url();
-      try { sessionStorage.setItem('lang-switch', JSON.stringify(Object.assign({ t: Date.now() }, window.__langState ? window.__langState() : {}))); } catch (e) { to = a.getAttribute('href'); }
-      try { history.replaceState(Object.assign({}, history.state, { lang: 1 }), ''); } catch (e) {}
-      location.assign(to + location.hash);
-      setTimeout(reset, 8000);   // the other page never came (no connection): bring this one back
-    });
-  }
-  function reset() { stop(); root.classList.remove('lang-out'); busy = false; }
-  addEventListener('pageshow', e => { if (e.persisted) reset(); });   // Back to a page kept in memory
-  if (window.__langIn) (async () => {
-    busy = true;
-    if (window.__langRestore) window.__langRestore(window.__langIn);
-    await Promise.race([Promise.all([wall && wall.decode ? wall.decode().catch(() => {}) : 0, document.fonts.ready]), wait(1500)]);
-    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-    const run = move(SIDE[root.lang] * innerWidth, 0, IN, 'cubic-bezier(.22,.72,.28,1)');
-    root.classList.remove('lang-in');
-    await run.catch(() => {}); stop(); busy = false;
-  })();
+  const url = a => a.getAttribute('href').replace(/([?&])nointro\b/, '$1').replace(/[?&]$/, '');
+  const docs = {};
+  const load = a => docs[a.hreflang] || (docs[a.hreflang] = fetch(url(a)).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(t => new DOMParser().parseFromString(t, 'text/html')).catch(() => { delete docs[a.hreflang]; return null; }));
+  let busy = false, path = '';
+  addEventListener('popstate', () => { if (path && location.pathname !== path) history.replaceState(history.state, '', path + location.hash); });   // going back to a step made in the other language: the address follows the one on screen
+  ['pointerover', 'touchstart', 'focusin'].forEach(k => nav.addEventListener(k, ev => { const a = ev.target.closest('a'); if (a) load(a); }, { passive: true }));   // on its way before the click
+  nav.addEventListener('click', async ev => {
+    const a = ev.target.closest('a');
+    if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button) return;   // opened in another tab: normal link
+    ev.preventDefault(); if (busy || !window.__lang || window.__lang.busy()) return; busy = true;
+    const L = a.hreflang, to = url(a), plain = a.getAttribute('href'), focus = document.activeElement === a, els = parts(), ready = load(a);
+    root.classList.add('lang-out');            // the lens over the background rests until everything has come in
+    const out = move(els, 0, -SIDE[L] * innerWidth, OUT, 'cubic-bezier(.5,0,.75,0)');
+    await done(out);
+    const doc = await Promise.race([ready, wait(6000)]);
+    let after = null;
+    try { after = window.__lang.swap(doc); } catch (e) { location.assign(plain + location.hash); return; }   // it could not be read: normal page change
+    path = to; try { history.replaceState(history.state, '', to + location.hash); } catch (e) {}
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));   // the new texts are laid out before anything moves
+    const run = move(els, SIDE[L] * innerWidth, 0, IN, 'cubic-bezier(.22,.72,.28,1)');
+    out.forEach(x => x.cancel());
+    await done(run); run.forEach(x => x.cancel());
+    root.classList.remove('lang-out'); if (after) after();
+    if (focus) { const n = nav.querySelector('a'); if (n) n.focus({ preventScroll: true }); }
+    busy = false;
+  });
 })();
 </script>
 </body>
