@@ -737,10 +737,11 @@ $('#prev').addEventListener('click', () => switchProject(-1)); $('#next').addEve
 })();
 </script>
 <script>
-/* ES / EN switch: same movement, times and curves as the arrows between projects. Everything leaves to the left, the other language comes in
-   from the right and the background stays where it is. */
+/* ES / EN switch: same movement, times and curves as the arrows between projects. Spanish comes in from the left and English from
+   the right, the side each one has in the switch; the background stays where it is. */
 (() => {
   const root = document.documentElement, a = document.querySelector('.lang a'), wall = document.querySelector('#wall'), OUT = 700, IN = 1100;
+  const SIDE = { es: -1, en: 1 };   // side each language comes in from: -1 left, 1 right (swap the signs to turn the movement around)
   const parts = () => [...document.querySelectorAll('.top, .icons')];
   const stop = () => parts().forEach(el => el.getAnimations().forEach(x => { if (x.id === 'lang') x.cancel(); }));
   const move = (from, to, ms, easing) => Promise.all(parts().map(el => { const x = el.animate({ translate: [from + 'px 0px', to + 'px 0px'] }, { duration: ms, easing, fill: 'both' }); x.id = 'lang'; return x.finished; }));
@@ -755,7 +756,7 @@ $('#prev').addEventListener('click', () => switchProject(-1)); $('#next').addEve
       if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button) return;   // opened in another tab: normal link
       ev.preventDefault(); if (busy) return; busy = true; warm();
       root.classList.add('lang-out');
-      await move(0, -innerWidth, OUT, 'cubic-bezier(.5,0,.75,0)').catch(() => {});
+      await move(0, -SIDE[a.hreflang] * innerWidth, OUT, 'cubic-bezier(.5,0,.75,0)').catch(() => {});
       let to = url();
       try { sessionStorage.setItem('lang-switch', JSON.stringify(Object.assign({ t: Date.now() }, window.__langState ? window.__langState() : {}))); } catch (e) { to = a.getAttribute('href'); }
       try { history.replaceState(Object.assign({}, history.state, { lang: 1 }), ''); } catch (e) {}
@@ -770,7 +771,7 @@ $('#prev').addEventListener('click', () => switchProject(-1)); $('#next').addEve
     if (window.__langRestore) window.__langRestore(window.__langIn);
     await Promise.race([Promise.all([wall && wall.decode ? wall.decode().catch(() => {}) : 0, document.fonts.ready]), wait(1500)]);
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-    const run = move(innerWidth, 0, IN, 'cubic-bezier(.22,.72,.28,1)');
+    const run = move(SIDE[root.lang] * innerWidth, 0, IN, 'cubic-bezier(.22,.72,.28,1)');
     root.classList.remove('lang-in');
     await run.catch(() => {}); stop(); busy = false;
   })();
