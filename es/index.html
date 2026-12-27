@@ -1254,10 +1254,15 @@ html.deep-instant .desk-icons { visibility: hidden !important; }
 @media (min-width: 761px) {
   #projectOverlay.free-layout .copy-rail { position:absolute; left:5.056cqw; top:29.980cqw; width:44cqw; height:var(--rail-h, auto); }
   #projectOverlay.free-layout .copy-rail > .project-copy { position:sticky; left:auto; top:var(--stick-top, 0px); width:auto; will-change:auto; }
+  /* the year stands on the title's baseline, whatever size the title is given */
+  #projectOverlay.free-layout .project-heading { display:grid; grid-template-columns:37.867cqw max-content; gap:0; align-items:baseline; }
+  #projectOverlay.free-layout .project-year { position:static; grid-area:1 / 2; }
+  #projectOverlay.free-layout .project-title { grid-area:1 / 1; min-width:0; }
+  #projectOverlay.free-layout .project-details { grid-area:2 / 1; }
 }
 @media (max-width: 760px) { #projectOverlay.free-layout .copy-rail { position:static; } .project-desc .dl > span { transform:none !important; clip-path:none !important; } }
 #projectOverlay.free-layout .project-desc .dl { display:block; overflow:hidden; }
-#projectOverlay.free-layout .project-desc .dl-note { font-family:"PP Mori Italic", "PP Mori", sans-serif; font-weight:400; color:rgba(255,255,255,.42); }
+#projectOverlay.free-layout .project-desc .dl-note { font-family:"PP Mori Italic", "PP Mori", sans-serif; font-size:1.1cqw; line-height:1.45; font-weight:400; color:rgba(255,255,255,.42); }
 #projectOverlay.free-layout .project-desc .dl > span { display:block; transform:translate3d(0, calc((1 - var(--p, 1)) * 108%), 0); clip-path:inset(0 0 calc((1 - var(--p, 1)) * 100%) 0); }
 
 /* V47 — direct project link: logo stage stays behind the rising window; the picture fades in afterwards */
@@ -1380,6 +1385,11 @@ html.device-blocked #deviceBlock { padding-top: 19.5vh; }
 #projectsWindow.is-open { will-change: transform; }
 #projectOverlay.is-fast *, #projectOverlay.is-fast *::before, #projectOverlay.is-fast *::after { transition: none !important; }
 #projectOverlay.is-fast .project-gallery { pointer-events: none; }
+/* back to top: the finished page left on top for a moment while the restarted one waits underneath */
+#projectOverlay .tt-ghost { position: absolute; left: 0; top: 0; width: 100%; overflow: hidden; pointer-events: none; }
+#projectOverlay .tt-ghost > .project-body { position: absolute; left: 0; width: 100%; box-sizing: border-box; }
+#projectOverlay .tt-ghost *, #projectOverlay .tt-ghost *::before, #projectOverlay .tt-ghost *::after { transition: none !important; }
+#projectOverlay.is-restarting #projectBody .curtain-line > span, #projectOverlay.is-restarting #projectBody .text-curtain > span { transform: translateY(108%) !important; clip-path: inset(0 0 100% 0) !important; transition: none !important; }
 .media-stage .st-img { position: absolute; left: 0; top: 0; overflow: hidden; will-change: transform; visibility: hidden; }
 .media-stage .tr-img { overflow: hidden; clip-path: inset(0 0 100% 0); transition: clip-path 1.3s cubic-bezier(.4,0,.15,1); }
 .media-stage .tr-img { position: absolute; top: 0; }
@@ -2323,7 +2333,7 @@ html.lang-out .scene { pointer-events: none; }
           let i = 0;
           const timer = setInterval(() => {
             if (!box.isConnected) return clearInterval(timer);
-            if (document.hidden || !box.classList.contains('is-revealed')) return;
+            if (document.hidden || overlay._toTop || !box.classList.contains('is-revealed')) return;
             imgs[i].classList.remove('on'); i = (i + 1) % imgs.length; imgs[i].classList.add('on');
           }, 1150);
         });
@@ -2505,7 +2515,7 @@ html.lang-out .scene { pointer-events: none; }
       addEventListener('resize', layoutRail);
       const easeP = p => 1 - Math.pow(1 - p, 3);
       const updateDesc = () => {
-        const lines = body.querySelectorAll('.project-desc .dl'); if (!lines.length) return;
+        const lines = body.querySelectorAll('.project-desc .dl'); if (!lines.length || overlay._toTop) return;
         if (overlay.classList.contains('al-proj')) return;
         const free = overlay.classList.contains('free-layout') && innerWidth > 760 && overlay._stick;
         const t = free ? overlay.scrollTop / stickPxNow() : 1;
@@ -2525,7 +2535,7 @@ html.lang-out .scene { pointer-events: none; }
       };
       const ovH = () => { const pw = document.getElementById('projectsWindow'); const h = overlay.clientHeight; if (!(pw && /\bproj-(up|ret)\b/.test(pw.className)) || !overlay.__h0 || overlay.__hw !== innerHeight) { if (!(pw && /\bproj-(up|ret)\b/.test(pw.className)) || !overlay.__h0) { overlay.__h0 = h; overlay.__hw = innerHeight; } } return overlay.__h0; };
       const hrowStep = () => {
-        if (overlay._toTop && !overlay._ttLive) return;
+        if (overlay._toTop) return;
         letterStep(); overStep();
         const rows = body.querySelectorAll('.media-hrow'); if (!rows.length) { overlay.classList.remove('pin-end'); return; }
         rows.forEach(r0 => { if (r0.__holdY != null && Math.abs(overlay.scrollTop - r0.__holdY) > 1) overlay.scrollTop = r0.__holdY; });
@@ -2678,11 +2688,75 @@ html.lang-out .scene { pointer-events: none; }
         if (e.deltaMode === 0 && Math.abs(e.deltaY) >= 40 && (e.wheelDeltaY === undefined || e.wheelDeltaY % 120 === 0)) return;
         const dyp = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * ovH() : e.deltaY, y0 = overlay.scrollTop, g = overlay._guard(y0, y0 + dyp);
         if (g < y0 + dyp - .01) { e.preventDefault(); overlay.scrollTop = g; hrowStep(); } }, { passive: false, capture: true });
-      window.__toTop = () => { if (overlay._toTop) return; overlay._toTop = true; overlay._lockY = null; overlay._ttLive = true; overlay.classList.add('is-fast');
-        body.querySelectorAll('.media-hrow').forEach(w => { w.__holdY = null; clearTimeout(w.__hT); });
-        const s0 = overlay.scrollTop, t0 = performance.now(), D = Math.max(700, Math.min(1900, s0 / 9)), ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-        const f = now => { const x = Math.min(1, (now - t0) / D); overlay.scrollTop = s0 * (1 - ease(x)); hrowStep(); if (x < 1) requestAnimationFrame(f); else { overlay.scrollTop = 0; overlay._toTop = false; overlay._ttLive = false; body.querySelectorAll('.media-hrow').forEach(w => { w.__holdY = null; }); overlay._lockY = null; hrowStep(); setTimeout(() => overlay.classList.remove('is-fast'), 120); } };
-        requestAnimationFrame(f); };
+      // Back to top: the page goes up as one still picture of how it was left. Nothing pins, flips, plays or slides on the way;
+      // once at the top the project is built again, so every entrance is waiting for the next way down.
+      const freezePage = () => {
+        const layout = body.querySelector('.project-layout'), gal = body.querySelector('.project-gallery'), rows = [...body.querySelectorAll('.media-hrow')];
+        overlay.classList.add('is-fast');                                    // no transitions
+        rows.forEach(w => { w.__holdY = null; clearTimeout(w.__hT); clearTimeout(w.__relT); if (w.__raf) { cancelAnimationFrame(w.__raf); w.__raf = 0; }
+          if (w.__draw) { w.__t = w.__p = w.querySelectorAll('.st-img').length; w.__draw(); } });
+        body.querySelectorAll('.project-gallery > .project-art').forEach(e => e.classList.add('is-revealed'));
+        body.querySelectorAll('.media-letter').forEach(e => e.classList.add('is-on'));
+        body.querySelectorAll('.al-over, .wf-static').forEach(e => e.classList.add('on'));
+        body.querySelectorAll('video').forEach(v => v.pause());
+        body.querySelectorAll('.media-vimeo iframe').forEach(f => { try { f.contentWindow.postMessage('{"method":"pause"}', 'https://player.vimeo.com'); } catch (e) {} });
+        // sticky blocks stay where they are now. All reads first, then all writes.
+        const pins = [...rows.map(w => [w.querySelector('.hrow-stick'), w]), [body.querySelector('.project-copy'), body.querySelector('.copy-rail')]]
+          .filter(([el, box]) => el && box).map(([el, box]) => { const y = el.getBoundingClientRect().top; return { el, box, y, d: y - box.getBoundingClientRect().top }; });
+        // what each block really shows (a pinned section is mostly empty paper: the scroll it used up)
+        const shown = el => { let t = Infinity, b = -Infinity;
+          el.querySelectorAll('img, video, iframe, p, .dl, .project-title').forEach(m => {
+            if (m.checkVisibility && !m.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return;
+            const r = m.getBoundingClientRect(), c = m.closest('.vf, .st-img, .tr-img, .wf-l:not(.flipping), .media-art'), q = c && c !== m ? c.getBoundingClientRect() : r;
+            const t1 = Math.max(r.top, q.top), b1 = Math.min(r.bottom, q.bottom); if (r.width && b1 > t1) { t = Math.min(t, t1); b = Math.max(b, b1); } });
+          return { el, t, b, up: 0 }; };
+        const blocks = [layout, ...gal.children].map(shown), seen = blocks.filter(b => b.b > b.t).sort((a, b) => a.t - b.t);
+        pins.forEach(q => { q.el.style.position = 'relative'; q.el.style.top = q.d.toFixed(1) + 'px'; });
+        // close the empty stretches: everything above one moves down by the scroll its section used up, or until a normal gap is left
+        let total = 0, end = seen.length ? seen[0].b : 0; const GAP = overlay.clientHeight * .4;
+        seen.forEach((b, i) => { const q = pins.find(q => q.box === b.el), room = b.t - end, extra = Math.max(room - GAP, q && b.t > q.y - 5 ? Math.min(q.d, room) : 0); if (i && extra > 1) { total += extra; for (let k = 0; k < i; k++) seen[k].up += extra; } end = Math.max(end, b.b); });
+        blocks.forEach(b => { if (b.b <= b.t && total) b.el.style.visibility = 'hidden'; else if (b.up) b.el.style.translate = '0 ' + b.up.toFixed(1) + 'px'; });
+        return total;
+      };
+      const restartPage = shift => {
+        const p = projects[activeId], hero = body.querySelector('.project-hero'), logo = body.querySelector('.al-logo'), video = hero && hero.querySelector('video');
+        const ghost = document.createElement('div'), old = document.createElement('div');
+        ghost.className = 'tt-ghost'; ghost.setAttribute('aria-hidden', 'true'); ghost.inert = true; ghost.style.height = overlay.clientHeight + 'px';
+        old.className = body.className; old.style.top = (body.offsetTop - shift) + 'px';
+        old.append(...body.childNodes); ghost.appendChild(old);
+        overlay.classList.add('is-restarting'); if (p.albumHead) overlay.classList.add('al-hold');
+        makeProjectContent(p);
+        const h2 = body.querySelector('.project-hero'), l2 = body.querySelector('.al-logo');   // the opening picture never leaves the screen: the same element goes on
+        if (hero && h2) h2.replaceWith(hero); if (logo && l2) l2.replaceWith(logo);
+        if (p.albumHead) placeAlbum(p);
+        overlay.appendChild(ghost); overlay.scrollTop = 0;
+        overlay.classList.remove('is-fast'); overlay._toTop = false; overlay._lockY = null;
+        if (video) video.play().catch(() => {});
+        updateDesc(); layoutRail(); hrowStep();
+        const page = body.firstElementChild;
+        ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: 'ease-out', fill: 'forwards' }).finished.catch(() => {}).then(() => {
+          ghost.remove(); overlay.classList.remove('is-restarting');
+          if (!page.isConnected) return;
+          overlay.classList.add('switch-in'); setTimeout(() => { if (page.isConnected) overlay.classList.remove('switch-in'); }, 2600);
+          if (p.albumHead) albumReveal();
+        });
+      };
+      ['wheel', 'touchmove'].forEach(n => overlay.addEventListener(n, e => { if (overlay._toTop) { e.preventDefault(); e.stopImmediatePropagation(); } }, { passive: false, capture: true }));
+      window.__toTop = () => {
+        if (overlay._toTop || switching || closingSequence || !activeId || overlay.classList.contains('is-restarting')) return;
+        overlay._toTop = true; overlay._lockY = null;
+        const page = body.firstElementChild, shift = freezePage(), s0 = overlay.scrollTop, dist = Math.max(0, s0 - shift), D = Math.max(700, Math.min(1900, dist / 5));
+        const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+        let t0 = 0;
+        const f = now => {
+          if (!page.isConnected) { overlay.classList.remove('is-fast'); overlay._toTop = false; overlay._lockY = null; hrowStep(); return; }   // another project was opened, or this one closed
+          if (switching || closingSequence) { requestAnimationFrame(f); return; }   // leaving: the picture waits where it is
+          if (!t0) t0 = now;
+          const x = Math.min(1, (now - t0) / D); overlay.scrollTop = s0 - dist * ease(x);
+          if (x < 1) requestAnimationFrame(f); else restartPage(shift);
+        };
+        requestAnimationFrame(f);
+      };
       overlay.addEventListener('scroll', () => requestAnimationFrame(hrowStep), { passive: true });
       addEventListener('resize', hrowStep);
       overlay.addEventListener('scroll', updateDesc, { passive: true });
@@ -3508,6 +3582,7 @@ html.lang-out .scene { pointer-events: none; }
         const mkIo = (root, ahead) => new IntersectionObserver(es => es.forEach(e => {
           const v = e.target;
           if (e.isIntersecting) {
+            if (root && root._toTop) return;   // on the way back to the top everything stays still
             if (ahead && v.paused) { try { v.currentTime = 0; } catch (_) {} }
             if (document.body.classList.contains('project-active') && v.closest('#rail')) { v.pause(); return; }   // covered by the open project: never decode it
             if (v.dataset.lazy && !v.dataset.st) { v.dataset.st = '1'; try { v.currentTime = 0; } catch (_) {} }
