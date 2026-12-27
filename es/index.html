@@ -18,8 +18,18 @@
   <meta name="twitter:title" content="Portfolio Fran Somoza">
   <meta name="twitter:description" content="Diseñador Visual 2027 ©">
   <meta name="twitter:image" content="https://portfolio.fransomoza.com/assets/img/1fsfs.jpg">
-<script>/* the ES / EN switch skips the logo intro (?nointro); this cleans the address afterwards */
-addEventListener('load', function () { try { var q = location.search.replace(/([?&])nointro\b&?/, '$1').replace(/[?&]$/, ''); if (q !== location.search) history.replaceState(history.state, '', location.pathname + q + location.hash); } catch (e) {} });</script>
+<script>
+/* ES / EN switch: the other language opens in its own address, but it looks like one page. window.__langIn holds what was on screen
+   (open window, place of the background...) when this page is reached from the switch. No logo intro then, nor when going back with the browser. */
+(function () {
+  var L = null, back = false;
+  try { L = JSON.parse(sessionStorage.getItem('lang-switch')); sessionStorage.removeItem('lang-switch'); if (!L || Date.now() - L.t > 15000) L = null; } catch (e) { L = null; }
+  try { back = performance.getEntriesByType('navigation')[0].type === 'back_forward' && !!(history.state && history.state.lang); } catch (e) {}
+  window.__langIn = L; window.__skipIntro = !!L || back;
+  if (L) document.documentElement.classList.add('lang-in');
+  addEventListener('load', function () { try { var q = location.search.replace(/([?&])nointro\b&?/, '$1').replace(/[?&]$/, ''); if (q !== location.search) history.replaceState(history.state, '', location.pathname + q + location.hash); } catch (e) {} });
+})();
+</script>
   <style>
     /* PP Mori: each weight used on the site snaps to the closest file (200 / 400 / 600 / 900) */
     @font-face { font-family: "PP Mori"; src: url("/fonts/PPMori-Extralight.otf") format("opentype"), url("/assets/fonts/PPMori-Extralight.otf") format("opentype"), url("/Fonts/PPMori-Extralight.otf") format("opentype"), url("/assets/PPMori-Extralight.otf") format("opentype"); font-style: normal; font-weight: 100 200; font-display: swap; }
@@ -1427,13 +1437,21 @@ html.proj-up .desk-top { opacity: 0 !important; pointer-events: none; transition
 /* V42 — Get in touch fades out while the mail window is open and fades back in when it is minimised, closed or sent */
 .desk-contact { transition: opacity .6s cubic-bezier(.65,0,.35,1) .0s; }
 html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
-/* ES / EN switch, left of "Get in touch" */
-.desk-right { position: absolute; right: 3.396vw; top: 0; transform: translateY(-50%); display: flex; align-items: center; gap: 2.2em; white-space: nowrap; }
-.desk-right .desk-contact { position: static; transform: none; }
-.lang { transition: opacity .6s cubic-bezier(.65,0,.35,1); }
-.lang b { font-weight: inherit; } .lang a { color: inherit; text-decoration: none; opacity: .6; padding: .5em .3em; margin: -.5em -.3em; transition: opacity .3s ease; } .lang a:hover { opacity: 1; }
+/* Header: name, ES / EN and "Get in touch" stand on the same baseline, with the switch halfway between the other two */
+.desk-top { display: flex; justify-content: space-between; align-items: baseline; box-sizing: border-box; height: auto; padding: 0 3.396vw 0 3.054vw; transform: translateY(-50%); pointer-events: none; white-space: nowrap; }
+.desk-top > * { pointer-events: auto; }
+.desk-top .desk-name, .desk-top .desk-contact { position: static; transform: none; }
+.desk-top .desk-contact { align-items: baseline; }
+.desk-contact svg { margin-bottom: -.065em; }   /* the arrow has air under it: without this it floats over the line */
+.lang { color: rgba(255,255,255,.95); transition: opacity .6s cubic-bezier(.65,0,.35,1); }
+.lang b { font-weight: inherit; } .lang a { color: rgba(255,255,255,.5); text-decoration: none; padding: .5em .3em; margin: -.5em -.3em; transition: color .3s ease; } .lang a:hover { color: #fff; }
 html.mail-open .lang { opacity: 0; pointer-events: none; }
-@media (max-width: 800px) { .desk-right { right: 5vw; } }
+@media (max-width: 800px) { .desk-top { padding: 0 5vw; } }
+html.lang-in .desk-top, html.lang-in .desk-icons, html.lang-in .desk-window, html.lang-in .mail-tab { translate: 100vw 0; }
+html.lang-in .desk-window, html.lang-in .mail-tab { transition: none !important; }
+html.lang-out .scene { pointer-events: none; }
+/* a tiny copy of the wallpaper, seen for an instant until the real one is ready: the background never blinks */
+.desk-video { background: #2f2f2f url("data:image/webp;base64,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") center / cover no-repeat; }
 
 .album-cover { position: fixed; inset: 0; z-index: 99998; opacity: 0; pointer-events: all; }
 .album-logo { position: fixed; z-index: 99999; display: block; max-width: none; visibility: hidden; pointer-events: none; will-change: transform; }
@@ -1467,7 +1485,7 @@ html.mail-open .lang { opacity: 0; pointer-events: none; }
 #projectOverlay.is-open { clip-path: inset(2px 0 0 0); }
 </style>
 <script>
-  try { if (!/nointro/.test(location.search) && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-intro'); } catch (e) {}
+  try { if (!window.__skipIntro && !/nointro/.test(location.search) && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-intro'); } catch (e) {}
 </script>
   <script>window.va = window.va || function () { (window.va.q = window.va.q || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -1492,7 +1510,8 @@ html.mail-open .lang { opacity: 0; pointer-events: none; }
   <img class="desk-video" id="deskVideo" src="/assets/img/fs-v1-1080p-00-00-00-00-imagen-fija001.webp" alt="" decoding="async" fetchpriority="high" aria-hidden="true" draggable="false">
   <header class="desk-top">
     <span class="desk-name">Fran Somoza <span class="subtle">2027</span></span>
-    <div class="desk-right"><nav class="lang" aria-label="Idioma"><b aria-current="true">ES</b> / <a href="/en?nointro" hreflang="en" lang="en">EN</a></nav><a class="desk-contact" href="mailto:fran.somo.rod@gmail.com">Contacto <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 8.5 8.5 1.5M3 1.5h5.5V7" fill="none" stroke="currentColor" stroke-width=".9"/></svg></a></div>
+    <nav class="lang" aria-label="Idioma"><b aria-current="true">ES</b> / <a href="/en?nointro" hreflang="en" lang="en">EN</a></nav>
+    <a class="desk-contact" href="mailto:fran.somo.rod@gmail.com">Contacto <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 8.5 8.5 1.5M3 1.5h5.5V7" fill="none" stroke="currentColor" stroke-width=".9"/></svg></a>
   </header>
   <nav class="desk-icons" aria-label="Escritorio">
     <button class="desk-icon" type="button" data-window="aboutWindow" style="--x:36.02vw; --iw:4.97vw; --iy:-4.11vw"><img data-slot="about" src="/assets/img/group-8.webp" alt=""><span>Sobre mí</span></button>
@@ -3296,6 +3315,8 @@ html.mail-open .lang { opacity: 0; pointer-events: none; }
         cv.className = 'desk-warp'; cv.setAttribute('aria-hidden', 'true'); v.after(cv);
         Object.assign(cv.style, { inset: 'auto', left: '0px', top: '0px', width: LENS_D + 'px', height: LENS_D + 'px', transform: 'translate3d(-999px,-999px,0)', opacity: '0', transition: 'none', willChange: 'transform, opacity' });
         let tx = 0, ty = 0, px = 0, py = 0, mx = -999, my = -999, cx = -999, cy = -999, g = 0, gt = 0, last = 0, raf = 0, seen = false, first = true;
+        if (window.__langIn && window.__langIn.bg) { [px, py] = window.__langIn.bg; tx = px; ty = py; v.style.transform = 'translate3d(' + (-px * 40).toFixed(1) + 'px,' + (-py * 26).toFixed(1) + 'px,0) scale(1.1)'; }   // same place it had in the other language
+        window.__bgPos = () => { tx = px; ty = py; return [px, py]; };
         let draw = () => false, resize = null;
         // Slow computers: if the lens cannot keep up, it is drawn with fewer pixels (it is soft, so it hardly shows) until it is smooth.
         let quality = 1, slow = 0, frames = 0, sum = 0, base = 0, settled = false;
@@ -3408,7 +3429,7 @@ html.mail-open .lang { opacity: 0; pointer-events: none; }
           raf = 0; const gap = now - last, dt = Math.max(0, Math.min(.05, gap / 1000)); last = now;
           if (g > .01 && !first) adapt(gap); first = false;
           px += (tx - px) * .05; py += (ty - py) * .05;
-          const blocked = rootEl.classList.contains('window-open') || rootEl.classList.contains('is-intro') || rootEl.classList.contains('mail-open') || !seen;
+          const blocked = rootEl.classList.contains('window-open') || rootEl.classList.contains('is-intro') || rootEl.classList.contains('mail-open') || rootEl.classList.contains('lang-out') || !seen;
           gt = blocked ? 0 : 1;
           if (blocked && g > .01) { g = 0; cv.style.transition = 'opacity .35s ease'; cv.style.opacity = '0'; }   // a window is rising: stop all lens drawing at once
           else if (!blocked) cv.style.transition = 'none';
@@ -3501,6 +3522,9 @@ html.mail-open .lang { opacity: 0; pointer-events: none; }
         new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) scan(n); }))).observe(document.body, { childList: true, subtree: true });
       })();
 
+      // ES / EN switch: what the other language needs to know to show the same thing.
+      window.__langState = () => Object.assign({ win: openWin && openWin.id, bg: window.__bgPos ? window.__bgPos() : null }, window.__mailState ? window.__mailState() : {});
+      window.__langRestore = L => { if (L.win && !openWin && !location.hash.startsWith('#project/')) openDeskWindow(document.getElementById(L.win), true); if (window.__mailRestore) window.__mailRestore(L); };
       // Direct project links also work when loaded or refreshed.
       const initial = location.hash.match(/^#project\/([^/]+)$/);
       if (initial && isOpenable(initial[1])) {
@@ -3573,6 +3597,8 @@ html.mail-open .lang { opacity: 0; pointer-events: none; }
   pop.querySelectorAll('[data-mail]').forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.mail; if (k === 'close') close(); else if (k === 'min') minimise(); else pop.classList.toggle('is-max');
   }));
+  window.__mailState = () => state === 'min' ? { mail: [from.value, msg.value] } : {};   // a draft put aside survives a change of language
+  window.__mailRestore = L => { if (L.mail && state === 'closed') { from.value = L.mail[0]; msg.value = L.mail[1]; state = 'min'; pop.classList.add('is-min'); tab.classList.add('is-on'); } };
   tab.addEventListener('click', open);
   // a click anywhere outside the e-mail window tucks it away (the page behind is locked, so the click is only used for this)
   document.addEventListener('pointerdown', ev => { if (state === 'open' && !pop.classList.contains('is-max') && !pop.contains(ev.target) && !tab.contains(ev.target)) minimise(); }, true);
@@ -3627,6 +3653,46 @@ html.mail-open .lang { opacity: 0; pointer-events: none; }
     }, { passive: false });
   };
   document.querySelectorAll('.project-overlay, .win-body').forEach(smooth);
+})();
+</script>
+<script>
+/* ES / EN switch: same movement, times and curves as the arrows between projects. Everything leaves to the left, the other language comes in
+   from the right and the background stays where it is. */
+(() => {
+  const root = document.documentElement, a = document.querySelector('.lang a'), wall = document.querySelector('#deskVideo'), OUT = 700, IN = 1100;
+  const parts = () => [...document.querySelectorAll('.desk-top, .desk-icons, .desk-window.is-open, .mail-tab.is-on')];
+  const stop = () => parts().forEach(el => el.getAnimations().forEach(x => { if (x.id === 'lang') x.cancel(); }));
+  const move = (from, to, ms, easing) => Promise.all(parts().map(el => { const x = el.animate({ translate: [from + 'px 0px', to + 'px 0px'] }, { duration: ms, easing, fill: 'both' }); x.id = 'lang'; return x.finished; }));
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  let busy = false;
+  if (a) {
+    const url = () => a.getAttribute('href').replace(/([?&])nointro\b/, '$1').replace(/[?&]$/, '');
+    let warmed = false;
+    const warm = () => { if (warmed) return; warmed = true; const l = document.createElement('link'); l.rel = 'prefetch'; l.href = url(); document.head.appendChild(l); };   // the other page is on its way before the click
+    ['pointerenter', 'touchstart', 'focus'].forEach(k => a.addEventListener(k, warm, { passive: true }));
+    a.addEventListener('click', async ev => {
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button) return;   // opened in another tab: normal link
+      ev.preventDefault(); if (busy) return; busy = true; warm();
+      root.classList.add('lang-out');
+      await move(0, -innerWidth, OUT, 'cubic-bezier(.5,0,.75,0)').catch(() => {});
+      let to = url();
+      try { sessionStorage.setItem('lang-switch', JSON.stringify(Object.assign({ t: Date.now() }, window.__langState ? window.__langState() : {}))); } catch (e) { to = a.getAttribute('href'); }
+      try { history.replaceState(Object.assign({}, history.state, { lang: 1 }), ''); } catch (e) {}
+      location.assign(to + location.hash);
+      setTimeout(reset, 8000);   // the other page never came (no connection): bring this one back
+    });
+  }
+  function reset() { stop(); root.classList.remove('lang-out'); busy = false; }
+  addEventListener('pageshow', e => { if (e.persisted) reset(); });   // Back to a page kept in memory
+  if (window.__langIn) (async () => {
+    busy = true;
+    if (window.__langRestore) window.__langRestore(window.__langIn);
+    await Promise.race([Promise.all([wall && wall.decode ? wall.decode().catch(() => {}) : 0, document.fonts.ready]), wait(1500)]);
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const run = move(innerWidth, 0, IN, 'cubic-bezier(.22,.72,.28,1)');
+    root.classList.remove('lang-in');
+    await run.catch(() => {}); stop(); busy = false;
+  })();
 })();
 </script>
 </body>
