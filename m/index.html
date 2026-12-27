@@ -51,13 +51,15 @@ figure { margin:0; }
 /* ---------- intro (logo video, plays on every load) ---------- */
 #intro { position:fixed; inset:0; z-index:200; background:#131313; display:none; overflow:hidden; transition:opacity 1.2s ease; }
 html.is-intro #intro { display:block; }
-html.intro-out #intro { opacity:0; pointer-events:none; }
+html.intro-out #intro { opacity:0; pointer-events:none; background:#2e2e2e; }
+/* order of the reveal: the logo fades out completely (.5s), then the icons fall (or the project rises), then the header */
+html.intro-out #intro video { opacity:0; transition:opacity .5s ease; background:#2e2e2e; }
 #intro video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#131313; }
 html.is-intro:not(.intro-out) .icon { transform:translate3d(0,-115vh,0); transition:none; }
 html.is-intro:not(.intro-out) .top { opacity:0; transition:none; }
-.icon { transition:transform 1.2s cubic-bezier(.2,.8,.25,1) calc(.3s + var(--sd,0s)); }
+.icon { transition:transform 1.2s cubic-bezier(.2,.8,.25,1) calc(.65s + var(--sd,0s)); }
 .icon:nth-child(1) { --sd:0s; } .icon:nth-child(2) { --sd:.17s; } .icon:nth-child(3) { --sd:.34s; }
-.top { transition:opacity .9s ease 1.45s; }
+.top { transition:opacity .9s ease 1.8s; }
 /* ---------- home ---------- */
 #home { position:fixed; inset:0; background:#c9bda8 center/cover no-repeat; }
 html.lang-in .top, html.lang-in .icons { translate:100vw 0; } html.lang-out #home { pointer-events:none; }
@@ -728,14 +730,14 @@ $('#prev').addEventListener('click', () => switchProject(-1)); $('#next').addEve
   let done = false;
   const finish = () => {
     if (done) return; done = true;
-    wallReady.then(() => { root.classList.add('intro-out'); boot(); setTimeout(() => { root.classList.remove('is-intro', 'intro-out'); el.remove(); }, 2600); });
+    wallReady.then(() => { root.classList.add('intro-out'); setTimeout(boot, 500); setTimeout(() => { root.classList.remove('is-intro', 'intro-out'); el.remove(); }, 3000); });
   };
   /* portrait phones: ../assets/logo-animado-m.mp4 if it exists, else the horizontal ../assets/logo-animado.mp4 */
   const A = '../assets/logo-animado', srcs = innerHeight > innerWidth ? [A + '-m.mp4', A + '.mp4'] : [A + '.mp4']; let st = 0;
   const load = () => { v.src = srcs[st]; v.muted = true; const p = v.play(); if (p && p.catch) p.catch(e => { if (e && e.name === 'NotAllowedError') finish(); }); };
   v.addEventListener('error', () => { if (++st < srcs.length) load(); else finish(); });
   v.addEventListener('ended', finish);
-  load(); setTimeout(finish, 10000);
+  load(); setTimeout(() => { if (v.currentTime > 0 && !v.paused) setTimeout(finish, 3500); else finish(); }, 10000);   /* a logo that started late on a slow connection may still finish */
 })();
 </script>
 <script>
