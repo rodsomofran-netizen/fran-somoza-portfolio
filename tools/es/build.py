@@ -146,9 +146,7 @@ def do_script(s, where):
 
 def build(src, dst, mobile):
     s = (ROOT / src).read_text(encoding="utf-8")
-    s, n = re.subn(r'<script id="lang-auto">.*?</script>\n?', "", s, flags=re.S)   # the Spanish page never changes language by itself
-    assert n == 1, f"{src}: language script not found"
-    en = "/m/index.html?lang=en&nointro" if mobile else "/en?nointro"
+    en = "/m/index.html?nointro" if mobile else "/?nointro"
     s, n = re.subn(r'<a href="[^"]*" hreflang="es" lang="es">ES</a> / <b aria-current="true">EN</b>',
                    f'<b aria-current="true">ES</b> / <a href="{en}" hreflang="en" lang="en">EN</a>', s)
     assert n == 1, f"{src}: ES / EN switch not found"

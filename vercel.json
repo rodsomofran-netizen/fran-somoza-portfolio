@@ -7,15 +7,14 @@
       "permanent": true
     },
     {
-      "source": "/en/",
-      "destination": "/en",
-      "permanent": false
-    }
-  ],
-  "rewrites": [
-    {
       "source": "/en",
-      "destination": "/index.html"
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/en/",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "headers": [

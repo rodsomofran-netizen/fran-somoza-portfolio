@@ -7,16 +7,6 @@
 <meta name="theme-color" content="#141313">
 <title>Portfolio Fran Somoza</title>
 <meta name="description" content="Visual Designer 2027 ©">
-<script id="lang-auto">
-/* Language: Spanish devices go to /es, the rest stay in English. /en (or ?lang=en) always stays in English, /es always in Spanish. */
-(function () {
-  try {
-    var en = window.__langEn = /^\/en\/?$/.test(location.pathname) || /[?&]lang=en\b/.test(location.search);
-    var lang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
-    if (!en && /^http/.test(location.protocol) && /^(es|gl|ca|eu)\b/i.test(lang)) { document.documentElement.style.visibility = 'hidden'; location.replace('/es/m/index.html' + location.search + location.hash); }
-  } catch (e) {}
-})();
-</script>
 <script>
 /* ES / EN switch: the other language opens in its own address, but it looks like one page. window.__langIn holds what was on screen
    (open window, place of the background...) when this page is reached from the switch. No logo intro then, nor when going back with the browser. */
@@ -37,7 +27,7 @@
     var ua = navigator.userAgent || '', touch = navigator.maxTouchPoints > 1;
     var mobileUA = /Android|iPhone|iPad|iPod|Mobile|Silk|Kindle|Tablet|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua) || (/Macintosh/.test(ua) && touch);
     var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
-    if (!mobileUA && fine && innerWidth >= 820) location.replace((window.__langEn ? '../en' : '../') + location.hash);
+    if (!mobileUA && fine && innerWidth >= 820) location.replace('../' + location.hash);
   } catch (e) {}
 })();
 </script>

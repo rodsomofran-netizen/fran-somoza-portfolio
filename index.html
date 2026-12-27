@@ -18,16 +18,6 @@
   <meta name="twitter:title" content="Portfolio Fran Somoza">
   <meta name="twitter:description" content="Visual Designer 2027 ©">
   <meta name="twitter:image" content="https://portfolio.fransomoza.com/assets/img/1fsfs.jpg">
-<script id="lang-auto">
-/* Language: Spanish devices go to /es, the rest stay in English. /en (or ?lang=en) always stays in English, /es always in Spanish. */
-(function () {
-  try {
-    var en = window.__langEn = /^\/en\/?$/.test(location.pathname) || /[?&]lang=en\b/.test(location.search);
-    var lang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
-    if (!en && /^http/.test(location.protocol) && /^(es|gl|ca|eu)\b/i.test(lang)) { document.documentElement.style.visibility = 'hidden'; location.replace('/es' + location.search + location.hash); }
-  } catch (e) {}
-})();
-</script>
 <script>
 /* ES / EN switch: the other language opens in its own address, but it looks like one page. window.__langIn holds what was on screen
    (open window, place of the background...) when this page is reached from the switch. No logo intro then, nor when going back with the browser. */
@@ -1520,7 +1510,7 @@ html.lang-out .scene { pointer-events: none; }
     // phones, tablets and very narrow windows go to the mobile site (the notice stays only for ?desktop)
     if (mobileUA || coarse || Math.min(screen.width, innerWidth) < 760) {
       if (/[?&]desktop\b/.test(location.search)) document.documentElement.classList.add('device-blocked');
-      else { document.documentElement.style.visibility = 'hidden'; location.replace('m/index.html' + (window.__langEn ? '?lang=en' : '') + location.hash); }
+      else { document.documentElement.style.visibility = 'hidden'; location.replace('m/index.html' + location.hash); }
     }
   })();
 </script>

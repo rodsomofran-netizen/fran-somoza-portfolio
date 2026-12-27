@@ -4,5 +4,5 @@
 - `es/index.html` and `es/m/index.html` are GENERATED. After any change to the two pages above, run
   `python3 tools/es/build.py` and commit the result together with it. Spanish texts live in `tools/es/textos.py`;
   the script stops and lists any English text that has no Spanish yet.
-- `/` picks the language from the browser, `/en` is always English, `/es` is always Spanish.
+- `/` is always English and `/es` always Spanish, whatever the browser's language. `/en` (shared earlier) redirects to `/`.
 - Work goes to `dev`. `main` is production: only when Fran asks.
