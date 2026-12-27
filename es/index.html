@@ -3402,6 +3402,9 @@ html.lang-out .scene { pointer-events: none; }
         if (window.__langIn && window.__langIn.bg) { [px, py] = window.__langIn.bg; tx = px; ty = py; v.style.transform = 'translate3d(' + (-px * 40).toFixed(1) + 'px,' + (-py * 26).toFixed(1) + 'px,0) scale(1.1)'; }   // same place it had in the other language
         window.__bgPos = () => { tx = px; ty = py; return [px, py]; };
         let draw = () => false, resize = null;
+        // the lens opens when the last piece of the intro ("2027") has come in, not while it does
+        let introOver = !rootEl.classList.contains('is-intro');
+        if (!introOver) introDone.then(() => setTimeout(() => { introOver = true; kick(); }, 3750));
         // Slow computers: if the lens cannot keep up, it is drawn with fewer pixels (it is soft, so it hardly shows) until it is smooth.
         let quality = 1, slow = 0, frames = 0, sum = 0, base = 0, settled = false;
         const adapt = ms => {
@@ -3504,7 +3507,15 @@ html.lang-out .scene { pointer-events: none; }
         };
         (() => {
           const im = new Image(); im.crossOrigin = 'anonymous';
-          im.onload = () => { try { if (!startGL(im)) start2D(); } catch (err) { start2D(); } kick(); };
+          // Preparing the lens stops the browser for a moment, so it never happens while something moves: either while the logo
+          // stands still, or, if the picture comes later than that, once the whole intro is over.
+          const calm = () => { const iv = document.getElementById('introVideo'); return introOver || (iv && !rootEl.classList.contains('intro-out') && iv.currentTime > 1.45 && iv.currentTime < 1.9); };
+          const prepare = () => {
+            if (!calm()) { setTimeout(prepare, 60); return; }
+            try { if (startGL(im)) { const at = [cx, cy]; cx = innerWidth / 2; cy = innerHeight / 2; g = 1; draw([0, 0], 1.1, LENS_ZOOM); g = 0; [cx, cy] = at; } else start2D(); } catch (err) { g = 0; start2D(); }   // one hidden drawing, so the first real one is ready
+            kick();
+          };
+          im.onload = prepare;
           im.onerror = () => { start2D(); kick(); };
           im.src = v.currentSrc || v.src;
         })();
@@ -3513,7 +3524,7 @@ html.lang-out .scene { pointer-events: none; }
           raf = 0; const gap = now - last, dt = Math.max(0, Math.min(.05, gap / 1000)); last = now;
           if (g > .01 && !first) adapt(gap); first = false;
           px += (tx - px) * .05; py += (ty - py) * .05;
-          const blocked = rootEl.classList.contains('window-open') || rootEl.classList.contains('is-intro') || rootEl.classList.contains('mail-open') || rootEl.classList.contains('lang-out') || !seen;
+          const blocked = !introOver || rootEl.classList.contains('window-open') || rootEl.classList.contains('is-intro') || rootEl.classList.contains('mail-open') || rootEl.classList.contains('lang-out') || !seen;
           gt = blocked ? 0 : 1;
           if (blocked && g > .01) { g = 0; cv.style.transition = 'opacity .35s ease'; cv.style.opacity = '0'; }   // a window is rising: stop all lens drawing at once
           else if (!blocked) cv.style.transition = 'none';
