@@ -928,9 +928,18 @@ html.is-intro:not(.intro-out) .desk-top { opacity: 0; transition: none; }
 .desk-icons { position: absolute; inset: 0; z-index: 1; }
 .desk-icon { position: absolute; left: calc(var(--x) - 7vw); top: calc(51.5% - 5.6vw); width: 14vw; height: 11.6vw; padding: 0; border: 0; background: none; cursor: pointer; color: #fff; font-family: inherit; border-radius: 1vw; -webkit-tap-highlight-color: transparent; }
 .desk-icon:focus-visible { outline: 2px solid rgba(255,255,255,.8); outline-offset: 2px; }
-.desk-icon img, .desk-icon canvas { position: absolute; left: 50%; top: calc(var(--iy) + 5.6vw); width: var(--iw); height: auto; transform: translateX(-50%); transition: transform .35s cubic-bezier(.2,.7,.2,1); user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.desk-icon img, .desk-icon .plus { position: absolute; left: 50%; top: calc(var(--iy) + 5.6vw); width: var(--iw); height: auto; transform: translateX(-50%); transition: transform .35s cubic-bezier(.2,.7,.2,1); user-select: none; -webkit-user-drag: none; pointer-events: none; }
 .desk-icon span { position: absolute; left: 50%; top: calc(3.88vw + 5.6vw); transform: translateX(-50%); white-space: nowrap; font-size: .94vw; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; text-shadow: 0 1px 8px rgba(0,0,0,.28); pointer-events: none; }
-.desk-icon:hover img, .desk-icon:hover canvas { transform: translateX(-50%) translateY(-.25vw) scale(1.045); }
+.desk-icon:hover img, .desk-icon:hover .plus { transform: translateX(-50%) translateY(-.25vw) scale(1.045); }
+/* the + of "Selected work" lives in a box with the size and place of the FS logo, so both stand on the same line at any window size */
+.desk-icon .plus { filter: drop-shadow(0 .06vw .07vw rgba(0,0,0,.32)); }
+.desk-icon .plus svg { display: block; width: 100%; height: auto; overflow: visible; }
+/* six equal bars: at rest three lie upright and three lie flat, which makes the +; on hover four of them fan out, 30 degrees apart, into a 12-point asterisk */
+.desk-icon .plus rect { --a: 0deg; --open: 0deg; transform-origin: 68.5px 101.5px; transform: rotate(var(--a)) scale(1); transition: transform .7s cubic-bezier(.45,.05,.2,1); }
+.desk-icon .plus rect:nth-child(n+4) { --a: 90deg; }
+.desk-icon .plus rect:nth-child(2) { --open: 30deg; } .desk-icon .plus rect:nth-child(3) { --open: 60deg; }
+.desk-icon .plus rect:nth-child(4) { --open: 90deg; } .desk-icon .plus rect:nth-child(5) { --open: 120deg; } .desk-icon .plus rect:nth-child(6) { --open: 150deg; }
+.desk-icon:hover .plus rect { transform: rotate(var(--open)) scale(.54, 1.04); }   /* all six thin down together, little by little, so the 12 points stay apart */
 html.window-open .desk-icons { pointer-events: none; }
 
 /* shared window body (About / CV are absolutely laid out in window-width units: 1cqw = 1% of the window) */
@@ -963,8 +972,8 @@ html.window-open .desk-icons { pointer-events: none; }
   .desk-icon { left: calc(var(--x) - 15vw); top: calc(50% - 20vw); width: 30vw; height: 36vw; }
   .desk-icon:nth-child(1) { --x: 20vw; --iw: 12vw !important; --iy: -14vw !important; }
   .desk-icon:nth-child(2) { --x: 50vw; --iw: 14vw !important; --iy: -15.5vw !important; }
-  .desk-icon:nth-child(3) { --x: 80vw; --iw: 18vw !important; --iy: -12.5vw !important; }
-  .desk-icon img, .desk-icon canvas { top: calc(var(--iy) + 20vw); }
+  .desk-icon:nth-child(3) { --x: 80vw; --iw: 12vw !important; --iy: -14vw !important; }
+  .desk-icon img, .desk-icon .plus { top: calc(var(--iy) + 20vw); }
   .desk-icon span { top: calc(6vw + 20vw); font-size: 3.2vw; }
   .window-bar { font-size: 15px; }
   .win-body { padding: 18vw 0 8vw; overflow-y: auto; }
@@ -986,8 +995,8 @@ html .desk-top { transition: opacity .5s ease; }
 html.is-intro.intro-out .desk-top { transition: opacity .9s ease 1.45s; }
 .desk-icons { transition: transform 1.2s cubic-bezier(.2,.8,.25,1) .3s; }
 @media (min-width: 801px) {
-  .desk-icon img, .desk-icon canvas { --r: 1; width: calc(5.247vw * var(--r)); height: auto; top: calc(5.6vw - .8vw); transform: translate(-50%, -50%); }
-  .desk-icon:hover img, .desk-icon:hover canvas { transform: translate(-50%, -50%) translateY(-.25vw) scale(1.045); }
+  .desk-icon img, .desk-icon .plus { --r: 1; width: calc(5.247vw * var(--r)); height: auto; top: calc(5.6vw - .8vw); transform: translate(-50%, -50%); }
+  .desk-icon:hover img, .desk-icon:hover .plus { transform: translate(-50%, -50%) translateY(-.25vw) scale(1.045); }
   .desk-icon span { top: calc(5.6vw + 3.5vw); font-size: .846vw; }
 }
 
@@ -1479,7 +1488,7 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
   <nav class="desk-icons" aria-label="Desktop">
     <button class="desk-icon" type="button" data-window="aboutWindow" style="--x:36.02vw; --iw:4.97vw; --iy:-4.11vw"><img data-slot="about" src="assets/img/group-8.webp" alt=""><span>About me</span></button>
     <button class="desk-icon" type="button" data-window="cvWindow" style="--x:49.67vw; --iw:5.83vw; --iy:-4.93vw"><img data-slot="cv" data-w="233" src="assets/img/icono-cv-rosa.webp" alt=""><span>CV.pdf</span></button>
-    <button class="desk-icon" type="button" data-window="projectsWindow" style="--x:63.83vw; --iw:7.43vw; --iy:-3.72vw"><img data-slot="projects" data-w="207" src="assets/img/icono-carpeta-cristal.webp" alt=""><span>Selected work</span></button>
+    <button class="desk-icon" type="button" data-window="projectsWindow" style="--x:63.83vw; --iw:4.97vw; --iy:-4.11vw"><i class="plus" style="--r:.588" aria-hidden="true"><svg viewBox="0 0 137 183" fill="#f5f5f5"><rect x="55.75" y="28.1" width="25.5" height="146.8"/><rect x="55.75" y="28.1" width="25.5" height="146.8"/><rect x="55.75" y="28.1" width="25.5" height="146.8"/><rect x="55.75" y="28.1" width="25.5" height="146.8"/><rect x="55.75" y="28.1" width="25.5" height="146.8"/><rect x="55.75" y="28.1" width="25.5" height="146.8"/></svg></i><span>Selected work</span></button>
   </nav>
 
   <div class="projects-window desk-window about-window" id="aboutWindow" inert aria-label="About me">
@@ -3280,72 +3289,6 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
         imgs.forEach(im => { im.addEventListener('load', apply); }); apply();
       })();
 
-      // Glass folder: a small WebGL canvas under the icon shows the wallpaper behind it magnified and bent at the edges, following the
-      // drift of the background and the big lens. It only redraws when those move. The highlights are in the icon image itself,
-      // so without WebGL the folder is still clear glass, just without the magnification.
-      const glass = { T: [0, 0], g: 0, x: -999, y: -999, z: 1, draw() {} };
-      (() => {
-        const icon = document.querySelector('.desk-icon img[data-slot="projects"]'), btn = icon && icon.closest('.desk-icon');
-        if (!btn) return;
-        const load = src => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
-        Promise.all([load('assets/img/cristal-fondo.webp'), load('assets/img/cristal-mapa.webp')]).then(([wall, map]) => {
-          const cv = document.createElement('canvas'), gl = cv.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true });
-          if (!gl) return;
-          const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); gl.attachShader(pr, o); };
-          const pr = gl.createProgram();
-          sh(gl.VERTEX_SHADER, 'attribute vec2 p; varying vec2 vuv; void main(){ vuv = vec2(p.x*.5+.5, .5-p.y*.5); gl_Position = vec4(p,0.,1.); }');
-          sh(gl.FRAGMENT_SHADER, `precision highp float; varying vec2 vuv; uniform sampler2D wall, map;
-            uniform vec2 C, vp, T, mL, s; uniform float w, Z, grow, lensD;
-            const float sc = 1.1;
-            void main(){
-              vec3 m = texture2D(map, vuv).rgb;                         // r,g: how much the edge bends the light; b: where there is glass
-              if (m.b <= 0.) { gl_FragColor = vec4(0.); return; }
-              vec2 pt = vuv * vec2(207., 206.), v = m.rg * 2. - 1.; v *= abs(v) * 610.;
-              vec2 q = abs(pt - vec2(103.5, 117.5)) - vec2(83.5, 50.5);
-              float front = smoothstep(.5, -.5, length(max(q, 0.)) + min(max(q.x, q.y), 0.) - 11.);
-              vec2 P = C + ((pt - vec2(103.5, 110.)) / mix(1.25, 1.6, front) + vec2(0., 7.) + v) * w / 207.;
-              vec2 k = s / (sc * vp), rel = P - mL;
-              vec3 col = texture2D(wall, (P - vp*.5 - T) * k + .5).rgb;
-              float a = (1. - smoothstep(.44, 1., length(rel) / (lensD * .5 * max(grow, .001)))) * smoothstep(0., .25, grow);
-              if (a > 0.) col = mix(col, texture2D(wall, (mL - vp*.5 - T) * k + .5 + rel * k / Z).rgb, a);
-              float tint = mix(.03, .015, front);
-              col = (col * (1. - tint) + tint) * 1.12 + (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 255.;
-              gl_FragColor = vec4(clamp(col, 0., 1.) * m.b, m.b);
-            }`);
-          gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
-          gl.useProgram(pr);
-          gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
-          const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-          gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
-          [wall, map].forEach((im, i) => {
-            gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
-            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-          });
-          const u = {}; ['wall', 'map', 'C', 'vp', 'T', 'mL', 's', 'w', 'Z', 'grow', 'lensD'].forEach(n => { u[n] = gl.getUniformLocation(pr, n); });
-          gl.uniform1i(u.wall, 0); gl.uniform1i(u.map, 1); gl.uniform1f(u.lensD, 1440);
-          cv.width = 207; cv.height = 206; cv.setAttribute('aria-hidden', 'true'); cv.style.setProperty('--r', (207 / 233).toFixed(4));
-          icon.before(cv);
-          glass.draw = () => {
-            gl.uniform2f(u.T, glass.T[0], glass.T[1]); gl.uniform2f(u.mL, glass.x, glass.y); gl.uniform1f(u.Z, glass.z); gl.uniform1f(u.grow, glass.g);
-            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-          };
-          const place = () => {
-            const w = cv.offsetWidth, h = cv.offsetHeight; if (!w) return;
-            const N = Math.round(w * Math.min(devicePixelRatio || 1, 2)), M = Math.round(N * 206 / 207);
-            if (cv.width !== N || cv.height !== M) { cv.width = N; cv.height = M; gl.viewport(0, 0, N, M); }
-            const ca = innerWidth / innerHeight, ia = wall.naturalWidth / wall.naturalHeight;
-            gl.uniform2f(u.C, btn.offsetLeft + cv.offsetLeft, btn.offsetTop + cv.offsetTop + (innerWidth > 800 ? 0 : h / 2));
-            gl.uniform1f(u.w, w); gl.uniform2f(u.vp, innerWidth, innerHeight); gl.uniform2f(u.s, ca > ia ? 1 : ca / ia, ca > ia ? ia / ca : 1);
-            glass.draw();
-          };
-          cv.addEventListener('webglcontextlost', () => { cv.remove(); glass.draw = () => {}; removeEventListener('resize', place); });
-          addEventListener('resize', place); place();
-        }).catch(() => {});
-      })();
-
       // Living background: the picture drifts gently with the mouse and a big, soft-edged magnifying lens follows the pointer.
       // The lens is a small WebGL canvas (bicubic sampling of the full-resolution image, so the zoom stays sharp);
       // its rim fades out and blurs. Tune LENS_D (diameter, px) and LENS_ZOOM below.
@@ -3476,13 +3419,12 @@ html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
           g += (gt - g) * (1 - Math.pow(.001, dt));           // the lens opens / closes smoothly
           const f = 1 - Math.pow(.0005, dt); cx += (mx - cx) * f; cy += (my - cy) * f;   // and glides after the pointer
           if (!blocked || g > .01) {
-            const T = glass.T = [-px * 40, -py * 26], sc = 1.1;
+            const T = [-px * 40, -py * 26], sc = 1.1;
             v.style.transform = 'translate3d(' + T[0].toFixed(1) + 'px,' + T[1].toFixed(1) + 'px,0) scale(1.1)';
             if (g > .01 && draw(T, sc, 1 + (LENS_ZOOM - 1) * ease(Math.min(1, g)))) {
               cv.style.transform = 'translate3d(' + (cx - LENS_D / 2).toFixed(1) + 'px,' + (cy - LENS_D / 2).toFixed(1) + 'px,0)'; cv.style.opacity = '1';
             } else cv.style.opacity = '0';
           } else cv.style.opacity = '0';
-          glass.g = g; glass.x = cx; glass.y = cy; glass.z = 1 + (LENS_ZOOM - 1) * ease(Math.min(1, g)); glass.draw();
           // once the lens is open and has reached the pointer nothing changes any more: stop drawing until the mouse moves again
           if (Math.abs(gt - g) > .001 || Math.abs(tx - px) > .001 || Math.abs(ty - py) > .001 || Math.hypot(mx - cx, my - cy) > .3) raf = requestAnimationFrame(tick);
         };
