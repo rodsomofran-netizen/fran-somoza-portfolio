@@ -18,16 +18,6 @@
   <meta name="twitter:title" content="Portfolio Fran Somoza">
   <meta name="twitter:description" content="Visual Designer 2027 ©">
   <meta name="twitter:image" content="https://portfolio.fransomoza.com/assets/img/1fsfs.jpg">
-<script id="lang-auto">
-/* Language: Spanish devices go to /es, the rest stay in English. /en (or ?lang=en) always stays in English, /es always in Spanish. */
-(function () {
-  try {
-    var en = window.__langEn = /^\/en\/?$/.test(location.pathname) || /[?&]lang=en\b/.test(location.search);
-    var lang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
-    if (!en && /^http/.test(location.protocol) && /^(es|gl|ca|eu)\b/i.test(lang)) { document.documentElement.style.visibility = 'hidden'; location.replace('/es' + location.search + location.hash); }
-  } catch (e) {}
-})();
-</script>
 <script>
 /* ES / EN switch: the other language opens in its own address, but it looks like one page. window.__langIn holds what was on screen
    (open window, place of the background...) when this page is reached from the switch. No logo intro then, nor when going back with the browser. */
@@ -916,6 +906,8 @@ html, body { height: 100%; overflow: hidden; background: #2f2f2f; }
 /* V37 — intro: logo video plays once per load/refresh; the whole site (grey desk + window) then slides down OVER the video and covers it */
 .intro { position: fixed; inset: 0; z-index: 0; background: #131313; display: none; overflow: hidden; }
 html.is-intro .intro { display: block; }
+/* order of the reveal: the logo fades out completely (.5s), then the icons fall, then the header; the desk picture comes up meanwhile */
+html.intro-out .intro { background: #2e2e2e; } html.intro-out .intro video { opacity: 0; transition: opacity .5s ease; }
 .intro video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; background: #131313; }
 .scene { z-index: 1; transition: background-color 1.2s ease; }
 html.is-intro:not(.intro-out) .scene { background-color: transparent; }
@@ -1014,7 +1006,7 @@ html.window-open .desk-icons { pointer-events: none; }
 /* V41: icons 10% smaller, centred on one line, same relative scale; faster curtain with ease-out landing */
 .desk-video { will-change: transform; transform: scale(1.08); }
 html .desk-top { transition: opacity .5s ease; }
-html.is-intro.intro-out .desk-top { transition: opacity .9s ease 1.45s; }
+html.is-intro.intro-out .desk-top { transition: opacity .9s ease 1.8s; }
 .desk-icons { transition: transform 1.2s cubic-bezier(.2,.8,.25,1) .3s; }
 @media (min-width: 801px) {
   .desk-icon img, .desk-icon .plus { --r: 1; width: calc(5.247vw * var(--r)); height: auto; top: calc(5.6vw - .8vw); transform: translate(-50%, -50%); }
@@ -1137,7 +1129,7 @@ html.is-intro.intro-out .desk-top { transition: opacity .9s ease 1.45s; }
 .desk-top, html.is-intro:not(.intro-out) .desk-top { top: 3.25vh; }
 @media (max-width: 800px) { .desk-top { top: 3.25vh; } }
 html .desk-icons, html.is-intro:not(.intro-out) .desk-icons { transform: none !important; transition: none !important; }
-.desk-icon { transition: transform 1.2s cubic-bezier(.2,.8,.25,1) calc(.3s + var(--sd, 0s)); }
+.desk-icon { transition: transform 1.2s cubic-bezier(.2,.8,.25,1) calc(.65s + var(--sd, 0s)); }
 html.is-intro:not(.intro-out) .desk-icon { transform: translate3d(0,-105vh,0); transition: none; }
 .desk-icon:nth-child(1) { --sd: 0s; } .desk-icon:nth-child(2) { --sd: .17s; } .desk-icon:nth-child(3) { --sd: .34s; }
 :root { --mail-w: clamp(300px, 19.5vw, 440px); --mail-ease: cubic-bezier(.65,0,.35,1); }
@@ -1329,6 +1321,7 @@ html.device-blocked #deviceBlock { font-family: var(--font); justify-content: ce
 #deviceBlock .db-url { margin-top: 3.1em; text-transform: lowercase; opacity: .55; font-size: clamp(14px, 4.35vw, 24px); }
 #deviceBlock img { position: static; transform: none; height: clamp(54px, 16.3vw, 96px); width: auto; margin-top: 3.2em; }
 html.device-blocked #deviceBlock { padding-top: 19.5vh; }
+@media (max-height: 500px) { html.device-blocked #deviceBlock { padding-top: 0; } #deviceBlock p, #deviceBlock .db-url { font-size: 15px; } #deviceBlock .db-url { margin-top: 1.6em; } #deviceBlock img { height: 54px; margin-top: 1.6em; } }   /* phone held sideways */
 /* V56 — the veils sit exactly on the two lines under the rule: line 2 appears after line 1, never half-shown */
 .card-text .veil:nth-child(1) { top: 0; height: 1.3em; }
 .card-text .veil:nth-child(2) { top: 1.3em; height: 1.5em; }
@@ -1411,7 +1404,7 @@ html.device-blocked #deviceBlock { padding-top: 19.5vh; }
 .media-stage .nl-col img:last-child { margin-bottom: 0; }
 /* V88 — header: "2027" comes in after "Fran Somoza" / "Get in touch" */
 html.is-intro:not(.intro-out) .desk-name .subtle { opacity: 0; transition: none; }
-html.is-intro.intro-out .desk-name .subtle { opacity: 1; transition: opacity .8s ease 2.5s; }
+html.is-intro.intro-out .desk-name .subtle { opacity: 1; transition: opacity .8s ease 2.85s; }
 .desk-name .subtle { transition: opacity .5s ease; }
 .media-vrow .vf { position: absolute; top: 0; height: 100%; overflow: hidden; border-radius: 1.25cqw; background: #fff; }
 .media-vrow .hrow-track .vf img { position: static; display: block; width: calc(100% + 3px); max-width: none; margin-left: -1.5px; height: auto; object-fit: initial; will-change: transform; }
@@ -1517,10 +1510,12 @@ html.lang-out .scene { pointer-events: none; }
     var ua = navigator.userAgent || '', touch = navigator.maxTouchPoints > 1;
     var mobileUA = /Android|iPhone|iPad|iPod|Mobile|Silk|Kindle|Tablet|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua) || (/Macintosh/.test(ua) && touch);
     var coarse = window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches;
-    // phones, tablets and very narrow windows go to the mobile site (the notice stays only for ?desktop)
+    // Phones, tablets and very narrow windows see the "best viewed on a desktop" notice.
+    // To give them the mobile site again: MOBILE_BLOCKED = false here and in m/index.html. ?mobile opens it meanwhile.
+    var MOBILE_BLOCKED = true;
     if (mobileUA || coarse || Math.min(screen.width, innerWidth) < 760) {
-      if (/[?&]desktop\b/.test(location.search)) document.documentElement.classList.add('device-blocked');
-      else { document.documentElement.style.visibility = 'hidden'; location.replace('m/index.html' + (window.__langEn ? '?lang=en' : '') + location.hash); }
+      if (/[?&]desktop\b/.test(location.search) || (MOBILE_BLOCKED && !/[?&]mobile\b/.test(location.search))) document.documentElement.classList.add('device-blocked');
+      else { document.documentElement.style.visibility = 'hidden'; location.replace('m/index.html' + (MOBILE_BLOCKED ? '?mobile' : '') + location.hash); }
     }
   })();
 </script>
@@ -2230,7 +2225,7 @@ html.lang-out .scene { pointer-events: none; }
         const finish = () => {
           if (finished) return; finished = true;
           root.classList.add('intro-out');           // overlay fades, window + header fall in
-          setTimeout(() => { if (root.classList.contains('deep-link')) return; root.classList.remove('is-intro', 'intro-out'); introEl.remove(); }, 2600);
+          setTimeout(() => { if (root.classList.contains('deep-link')) return; root.classList.remove('is-intro', 'intro-out'); introEl.remove(); }, 3000);
           resolve();
         };
         // the desktop video downloads while the logo plays; once the logo ends we wait (max 3 s) until it can play, so the reveal never shows an empty background
@@ -2242,7 +2237,8 @@ html.lang-out .scene { pointer-events: none; }
         introVideo.addEventListener('error', finish, { once: true });
         introVideo.addEventListener('playing', startDesk, { once: true });
         setTimeout(startDesk, 1200);
-        setTimeout(finish, 10000);                   // safety net: never leave the visitor on the intro
+        // safety net: never leave the visitor on the intro (a logo that started late on a slow connection may still finish)
+        setTimeout(() => { if (introVideo.currentTime > 0 && !introVideo.paused) setTimeout(finish, 3500); else finish(); }, 10000);
         const go = () => { const pr = introVideo.play(); if (pr && pr.catch) pr.catch(finish); };
         if (introVideo.readyState >= 3) go(); else introVideo.addEventListener('canplay', go, { once: true });
       });
@@ -3436,6 +3432,9 @@ html.lang-out .scene { pointer-events: none; }
         if (window.__langIn && window.__langIn.bg) { [px, py] = window.__langIn.bg; tx = px; ty = py; v.style.transform = 'translate3d(' + (-px * 40).toFixed(1) + 'px,' + (-py * 26).toFixed(1) + 'px,0) scale(1.1)'; }   // same place it had in the other language
         window.__bgPos = () => { tx = px; ty = py; return [px, py]; };
         let draw = () => false, resize = null;
+        // the lens opens when the last piece of the intro ("2027") has come in, not while it does
+        let introOver = !rootEl.classList.contains('is-intro');
+        if (!introOver) introDone.then(() => setTimeout(() => { introOver = true; kick(); }, 3750));
         // Slow computers: if the lens cannot keep up, it is drawn with fewer pixels (it is soft, so it hardly shows) until it is smooth.
         let quality = 1, slow = 0, frames = 0, sum = 0, base = 0, settled = false;
         const adapt = ms => {
@@ -3538,7 +3537,15 @@ html.lang-out .scene { pointer-events: none; }
         };
         (() => {
           const im = new Image(); im.crossOrigin = 'anonymous';
-          im.onload = () => { try { if (!startGL(im)) start2D(); } catch (err) { start2D(); } kick(); };
+          // Preparing the lens stops the browser for a moment, so it never happens while something moves: either while the logo
+          // stands still, or, if the picture comes later than that, once the whole intro is over.
+          const calm = () => { const iv = document.getElementById('introVideo'); return introOver || (iv && !rootEl.classList.contains('intro-out') && iv.currentTime > 1.45 && iv.currentTime < 1.9); };
+          const prepare = () => {
+            if (!calm()) { setTimeout(prepare, 60); return; }
+            try { if (startGL(im)) { const at = [cx, cy]; cx = innerWidth / 2; cy = innerHeight / 2; g = 1; draw([0, 0], 1.1, LENS_ZOOM); g = 0; [cx, cy] = at; } else start2D(); } catch (err) { g = 0; start2D(); }   // one hidden drawing, so the first real one is ready
+            kick();
+          };
+          im.onload = prepare;
           im.onerror = () => { start2D(); kick(); };
           im.src = v.currentSrc || v.src;
         })();
@@ -3547,7 +3554,7 @@ html.lang-out .scene { pointer-events: none; }
           raf = 0; const gap = now - last, dt = Math.max(0, Math.min(.05, gap / 1000)); last = now;
           if (g > .01 && !first) adapt(gap); first = false;
           px += (tx - px) * .05; py += (ty - py) * .05;
-          const blocked = rootEl.classList.contains('window-open') || rootEl.classList.contains('is-intro') || rootEl.classList.contains('mail-open') || rootEl.classList.contains('lang-out') || !seen;
+          const blocked = !introOver || rootEl.classList.contains('window-open') || rootEl.classList.contains('is-intro') || rootEl.classList.contains('mail-open') || rootEl.classList.contains('lang-out') || !seen;
           gt = blocked ? 0 : 1;
           if (blocked && g > .01) { g = 0; cv.style.transition = 'opacity .35s ease'; cv.style.opacity = '0'; }   // a window is rising: stop all lens drawing at once
           else if (!blocked) cv.style.transition = 'none';
@@ -3651,7 +3658,7 @@ html.lang-out .scene { pointer-events: none; }
         rootEl.classList.add('deep-instant');
         const hasIntro = rootEl.classList.contains('is-intro');
         if (hasIntro) rootEl.classList.add('deep-link', 'deep-hold');   // keep the logo stage; the desk picture stays hidden for now
-        introDone.then(() => {
+        introDone.then(() => hasIntro && new Promise(r => setTimeout(r, 500))).then(() => {   // the logo is gone before the window rises
           openDeskWindow(windowEl);
           showOverlay(initial[1], false, null);
           rootEl.classList.add('deep-live');          // scrolling works at once, even while the background is still loading

@@ -2,20 +2,24 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
-      "source": "/portfolio_(es|en)(/.*)?",
+      "source": "/portfolio_es(/.*)?",
+      "destination": "https://portfolio.fransomoza.com/es",
+      "permanent": false
+    },
+    {
+      "source": "/portfolio_en(/.*)?",
       "destination": "https://portfolio.fransomoza.com/",
       "permanent": true
     },
     {
-      "source": "/en/",
-      "destination": "/en",
-      "permanent": false
-    }
-  ],
-  "rewrites": [
-    {
       "source": "/en",
-      "destination": "/index.html"
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/en/",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "headers": [

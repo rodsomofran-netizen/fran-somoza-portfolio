@@ -4,5 +4,7 @@
 - `es/index.html` and `es/m/index.html` are GENERATED. After any change to the two pages above, run
   `python3 tools/es/build.py` and commit the result together with it. Spanish texts live in `tools/es/textos.py`;
   the script stops and lists any English text that has no Spanish yet.
-- `/` picks the language from the browser, `/en` is always English, `/es` is always Spanish.
+- `/` is always English and `/es` always Spanish, whatever the browser's language. `/en` (shared earlier) redirects to `/`.
+- Phones see a "best viewed on a desktop" notice for now; the mobile site is kept. Switch: `MOBILE_BLOCKED` in both English pages
+  (then run the build). `?mobile` opens the mobile site meanwhile.
 - Work goes to `dev`. `main` is production: only when Fran asks.

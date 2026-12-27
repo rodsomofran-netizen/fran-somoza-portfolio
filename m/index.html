@@ -7,16 +7,6 @@
 <meta name="theme-color" content="#141313">
 <title>Portfolio Fran Somoza</title>
 <meta name="description" content="Visual Designer 2027 ©">
-<script id="lang-auto">
-/* Language: Spanish devices go to /es, the rest stay in English. /en (or ?lang=en) always stays in English, /es always in Spanish. */
-(function () {
-  try {
-    var en = window.__langEn = /^\/en\/?$/.test(location.pathname) || /[?&]lang=en\b/.test(location.search);
-    var lang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
-    if (!en && /^http/.test(location.protocol) && /^(es|gl|ca|eu)\b/i.test(lang)) { document.documentElement.style.visibility = 'hidden'; location.replace('/es/m/index.html' + location.search + location.hash); }
-  } catch (e) {}
-})();
-</script>
 <script>
 /* ES / EN switch: the other language opens in its own address, but it looks like one page. window.__langIn holds what was on screen
    (open window, place of the background...) when this page is reached from the switch. No logo intro then, nor when going back with the browser. */
@@ -30,14 +20,16 @@
 })();
 </script>
 <script>
-/* desktop / laptop with mouse: go to the desktop site (add ?mobile to force this page) */
+/* desktop / laptop with mouse: go to the desktop site (add ?mobile to force this page).
+   While MOBILE_BLOCKED is true (same switch in index.html) phones go there too, and see the notice. */
 (function () {
   try {
     if (/[?&]mobile\b/.test(location.search)) return;
+    var MOBILE_BLOCKED = true;
     var ua = navigator.userAgent || '', touch = navigator.maxTouchPoints > 1;
     var mobileUA = /Android|iPhone|iPad|iPod|Mobile|Silk|Kindle|Tablet|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua) || (/Macintosh/.test(ua) && touch);
     var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
-    if (!mobileUA && fine && innerWidth >= 820) location.replace((window.__langEn ? '../en' : '../') + location.hash);
+    if (MOBILE_BLOCKED || (!mobileUA && fine && innerWidth >= 820)) location.replace('../' + location.hash);
   } catch (e) {}
 })();
 </script>
@@ -61,13 +53,15 @@ figure { margin:0; }
 /* ---------- intro (logo video, plays on every load) ---------- */
 #intro { position:fixed; inset:0; z-index:200; background:#131313; display:none; overflow:hidden; transition:opacity 1.2s ease; }
 html.is-intro #intro { display:block; }
-html.intro-out #intro { opacity:0; pointer-events:none; }
+html.intro-out #intro { opacity:0; pointer-events:none; background:#2e2e2e; }
+/* order of the reveal: the logo fades out completely (.5s), then the icons fall (or the project rises), then the header */
+html.intro-out #intro video { opacity:0; transition:opacity .5s ease; background:#2e2e2e; }
 #intro video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#131313; }
 html.is-intro:not(.intro-out) .icon { transform:translate3d(0,-115vh,0); transition:none; }
 html.is-intro:not(.intro-out) .top { opacity:0; transition:none; }
-.icon { transition:transform 1.2s cubic-bezier(.2,.8,.25,1) calc(.3s + var(--sd,0s)); }
+.icon { transition:transform 1.2s cubic-bezier(.2,.8,.25,1) calc(.65s + var(--sd,0s)); }
 .icon:nth-child(1) { --sd:0s; } .icon:nth-child(2) { --sd:.17s; } .icon:nth-child(3) { --sd:.34s; }
-.top { transition:opacity .9s ease 1.45s; }
+.top { transition:opacity .9s ease 1.8s; }
 /* ---------- home ---------- */
 #home { position:fixed; inset:0; background:#c9bda8 center/cover no-repeat; }
 html.lang-in .top, html.lang-in .icons { translate:100vw 0; } html.lang-out #home { pointer-events:none; }
@@ -739,14 +733,14 @@ $('#prev').addEventListener('click', () => switchProject(-1)); $('#next').addEve
   let done = false;
   const finish = () => {
     if (done) return; done = true;
-    wallReady.then(() => { root.classList.add('intro-out'); boot(); setTimeout(() => { root.classList.remove('is-intro', 'intro-out'); el.remove(); }, 2600); });
+    wallReady.then(() => { root.classList.add('intro-out'); setTimeout(boot, 500); setTimeout(() => { root.classList.remove('is-intro', 'intro-out'); el.remove(); }, 3000); });
   };
   /* portrait phones: ../assets/logo-animado-m.mp4 if it exists, else the horizontal ../assets/logo-animado.mp4 */
   const A = '../assets/logo-animado', srcs = innerHeight > innerWidth ? [A + '-m.mp4', A + '.mp4'] : [A + '.mp4']; let st = 0;
   const load = () => { v.src = srcs[st]; v.muted = true; const p = v.play(); if (p && p.catch) p.catch(e => { if (e && e.name === 'NotAllowedError') finish(); }); };
   v.addEventListener('error', () => { if (++st < srcs.length) load(); else finish(); });
   v.addEventListener('ended', finish);
-  load(); setTimeout(finish, 10000);
+  load(); setTimeout(() => { if (v.currentTime > 0 && !v.paused) setTimeout(finish, 3500); else finish(); }, 10000);   /* a logo that started late on a slow connection may still finish */
 })();
 </script>
 <script>
