@@ -1975,6 +1975,7 @@ html.lang-out .scene { pointer-events: none; }
           ]
         }),
       };
+      delete projects.nws;   // not finished: it only exists in dev
       ['mossroom', 'hay', 'jacquemus', 'acne'].forEach((id, n) => { if (projects[id]) { const p = projects[id]; p.hidden = true; delete projects[id]; projects[String(n + 2)] = p; } });   // unlisted: open only by number (#project/2 ...)
       Object.values(projects).forEach(p => { if (!p.displayTitle) p.displayTitle = p.title.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase()); });   // 'ACNE STUDIOS MUNICH' -> 'Acne Studios Munich'
       window.__projects = projects;
