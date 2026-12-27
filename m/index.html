@@ -325,6 +325,7 @@ const S = {"bg":"../assets/img/fs-v1-1080p-00-00-00-00-imagen-fija001.webp","ico
 const MAIL_ENDPOINT = 'https://formspree.io/f/xoewakzd';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+delete D.nws;   // not finished: it only exists in dev
 const VIS = Object.keys(D).filter(k => !D[k].hidden);
 const pad2 = n => String(n).padStart(2, '0');
 const reduce = false;   // animations always play (even if the phone has 'reduce motion' on)
