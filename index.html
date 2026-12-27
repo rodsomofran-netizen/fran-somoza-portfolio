@@ -906,14 +906,16 @@ html, body { height: 100%; overflow: hidden; background: #2f2f2f; }
 /* V37 — intro: logo video plays once per load/refresh; the whole site (grey desk + window) then slides down OVER the video and covers it */
 .intro { position: fixed; inset: 0; z-index: 0; background: #131313; display: none; overflow: hidden; }
 html.is-intro .intro { display: block; }
-/* order of the reveal: the logo fades out completely (.5s), then the icons fall, then the header; the desk picture comes up meanwhile */
-html.intro-out .intro { background: #2e2e2e; } html.intro-out .intro video { opacity: 0; transition: opacity .5s ease; }
+/* order of the reveal, one after another: the logo fades out (.6s), the desk picture fades in (1.2s), the icons fall, the header, "2027" */
+html.intro-out .intro { background: #2e2e2e; } html.intro-out .intro video { opacity: 0; transition: opacity .6s ease; }
 .intro video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; background: #131313; }
 .scene { z-index: 1; transition: background-color 1.2s ease; }
 html.is-intro:not(.intro-out) .scene { background-color: transparent; }
-html.is-intro .scene { pointer-events: none; }
+html.is-intro:not(.intro-out) .scene { pointer-events: none; }
+html.is-intro.intro-out:not(.deep-link) .scene { transition: background-color 1.2s ease .55s; }
 .desk-video { transition: opacity 1.2s ease; }
 html.is-intro:not(.intro-out) .desk-video { opacity: 0; }
+html.is-intro.intro-out:not(.deep-link) .desk-video { transition: opacity 1.2s ease .55s; }
 /* icons + header drop in together like a curtain, once the video is up */
 html .desk-top { transition: opacity .5s ease, transform 1.5s cubic-bezier(.76,0,.24,1) 1.15s; }
 .desk-icons { transition: transform 1.5s cubic-bezier(.76,0,.24,1) 1.15s; }
@@ -1006,7 +1008,7 @@ html.window-open .desk-icons { pointer-events: none; }
 /* V41: icons 10% smaller, centred on one line, same relative scale; faster curtain with ease-out landing */
 .desk-video { will-change: transform; transform: scale(1.08); }
 html .desk-top { transition: opacity .5s ease; }
-html.is-intro.intro-out .desk-top { transition: opacity .9s ease 1.8s; }
+html.is-intro.intro-out .desk-top { transition: opacity .9s ease 2.5s; }
 .desk-icons { transition: transform 1.2s cubic-bezier(.2,.8,.25,1) .3s; }
 @media (min-width: 801px) {
   .desk-icon img, .desk-icon .plus { --r: 1; width: calc(5.247vw * var(--r)); height: auto; top: calc(5.6vw - .8vw); transform: translate(-50%, -50%); }
@@ -1129,7 +1131,7 @@ html.is-intro.intro-out .desk-top { transition: opacity .9s ease 1.8s; }
 .desk-top, html.is-intro:not(.intro-out) .desk-top { top: 3.25vh; }
 @media (max-width: 800px) { .desk-top { top: 3.25vh; } }
 html .desk-icons, html.is-intro:not(.intro-out) .desk-icons { transform: none !important; transition: none !important; }
-.desk-icon { transition: transform 1.2s cubic-bezier(.2,.8,.25,1) calc(.65s + var(--sd, 0s)); }
+.desk-icon { transition: transform 1.2s cubic-bezier(.2,.8,.25,1) calc(1.4s + var(--sd, 0s)); }
 html.is-intro:not(.intro-out) .desk-icon { transform: translate3d(0,-105vh,0); transition: none; }
 .desk-icon:nth-child(1) { --sd: 0s; } .desk-icon:nth-child(2) { --sd: .17s; } .desk-icon:nth-child(3) { --sd: .34s; }
 :root { --mail-w: clamp(300px, 19.5vw, 440px); --mail-ease: cubic-bezier(.65,0,.35,1); }
@@ -1404,7 +1406,7 @@ html.device-blocked #deviceBlock { padding-top: 19.5vh; }
 .media-stage .nl-col img:last-child { margin-bottom: 0; }
 /* V88 — header: "2027" comes in after "Fran Somoza" / "Get in touch" */
 html.is-intro:not(.intro-out) .desk-name .subtle { opacity: 0; transition: none; }
-html.is-intro.intro-out .desk-name .subtle { opacity: 1; transition: opacity .8s ease 2.85s; }
+html.is-intro.intro-out .desk-name .subtle { opacity: 1; transition: opacity .8s ease 3.55s; }
 .desk-name .subtle { transition: opacity .5s ease; }
 .media-vrow .vf { position: absolute; top: 0; height: 100%; overflow: hidden; border-radius: 1.25cqw; background: #fff; }
 .media-vrow .hrow-track .vf img { position: static; display: block; width: calc(100% + 3px); max-width: none; margin-left: -1.5px; height: auto; object-fit: initial; will-change: transform; }
@@ -2225,7 +2227,7 @@ html.lang-out .scene { pointer-events: none; }
         const finish = () => {
           if (finished) return; finished = true;
           root.classList.add('intro-out');           // overlay fades, window + header fall in
-          setTimeout(() => { if (root.classList.contains('deep-link')) return; root.classList.remove('is-intro', 'intro-out'); introEl.remove(); }, 3000);
+          setTimeout(() => { if (root.classList.contains('deep-link')) return; root.classList.remove('is-intro', 'intro-out'); introEl.remove(); }, 3700);
           resolve();
         };
         // the desktop video downloads while the logo plays; once the logo ends we wait (max 3 s) until it can play, so the reveal never shows an empty background
@@ -3434,7 +3436,7 @@ html.lang-out .scene { pointer-events: none; }
         let draw = () => false, resize = null;
         // the lens opens when the last piece of the intro ("2027") has come in, not while it does
         let introOver = !rootEl.classList.contains('is-intro');
-        if (!introOver) introDone.then(() => setTimeout(() => { introOver = true; kick(); }, 3750));
+        if (!introOver) introDone.then(() => setTimeout(() => { introOver = true; kick(); }, 4450));
         // Slow computers: if the lens cannot keep up, it is drawn with fewer pixels (it is soft, so it hardly shows) until it is smooth.
         let quality = 1, slow = 0, frames = 0, sum = 0, base = 0, settled = false;
         const adapt = ms => {
@@ -3537,9 +3539,9 @@ html.lang-out .scene { pointer-events: none; }
         };
         (() => {
           const im = new Image(); im.crossOrigin = 'anonymous';
-          // Preparing the lens stops the browser for a moment, so it never happens while something moves: either while the logo
-          // stands still, or, if the picture comes later than that, once the whole intro is over.
-          const calm = () => { const iv = document.getElementById('introVideo'); return introOver || (iv && !rootEl.classList.contains('intro-out') && iv.currentTime > 1.45 && iv.currentTime < 1.9); };
+          // Preparing the lens stops the browser for a moment, so it never happens close to the fades: either at the very
+          // start, before the logo draws itself, or, if the picture comes later than that, once the whole intro is over.
+          const calm = () => { const iv = document.getElementById('introVideo'); return introOver || (iv && !rootEl.classList.contains('intro-out') && iv.currentTime < .5); };
           const prepare = () => {
             if (!calm()) { setTimeout(prepare, 60); return; }
             try { if (startGL(im)) { const at = [cx, cy]; cx = innerWidth / 2; cy = innerHeight / 2; g = 1; draw([0, 0], 1.1, LENS_ZOOM); g = 0; [cx, cy] = at; } else start2D(); } catch (err) { g = 0; start2D(); }   // one hidden drawing, so the first real one is ready
@@ -3658,7 +3660,7 @@ html.lang-out .scene { pointer-events: none; }
         rootEl.classList.add('deep-instant');
         const hasIntro = rootEl.classList.contains('is-intro');
         if (hasIntro) rootEl.classList.add('deep-link', 'deep-hold');   // keep the logo stage; the desk picture stays hidden for now
-        introDone.then(() => hasIntro && new Promise(r => setTimeout(r, 500))).then(() => {   // the logo is gone before the window rises
+        introDone.then(() => hasIntro && new Promise(r => setTimeout(r, 600))).then(() => {   // the logo is gone before the window rises
           openDeskWindow(windowEl);
           showOverlay(initial[1], false, null);
           rootEl.classList.add('deep-live');          // scrolling works at once, even while the background is still loading
