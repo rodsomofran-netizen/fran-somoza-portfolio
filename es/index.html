@@ -1469,6 +1469,8 @@ html.lang-out .scene { pointer-events: none; }
 #projectOverlay.al-proj .al-logo { position: absolute; display: block; max-width: none; height: auto; z-index: 1; pointer-events: none; }
 #projectOverlay:not(.al-proj) .al-logo { display: none; }
 #projectOverlay.al-proj .project-desc { font-size: 2.112cqw; line-height: 2.467cqw; }
+/* the ALBUM logo fills its whole line, so the year closes the text next to the photo (same type as the other years) */
+#projectOverlay.al-proj .project-desc .dl-year { margin-top: 1.1cqw; font-size: 1.02cqw; line-height: 1.3; font-weight: 400; letter-spacing: 0; color: rgba(255,255,255,.5); }
 #projectOverlay.al-proj .copy-rail { visibility: hidden; pointer-events: none; }
 #projectOverlay.al-proj .project-hero { transition: clip-path 1.485s cubic-bezier(.65,0,.35,1); clip-path: inset(0 0 0 0); }
 #projectOverlay.al-proj.al-hold-img .project-hero { clip-path: inset(0 0 100% 0); }
@@ -1505,9 +1507,11 @@ html.lang-out .scene { pointer-events: none; }
     var ua = navigator.userAgent || '', touch = navigator.maxTouchPoints > 1;
     var mobileUA = /Android|iPhone|iPad|iPod|Mobile|Silk|Kindle|Tablet|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua) || (/Macintosh/.test(ua) && touch);
     var coarse = window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches;
-    var isProd = /(^|\.)fransomoza\.com$/i.test(location.hostname);
-    if (!isProd && (mobileUA || coarse || Math.min(screen.width, innerWidth) < 760) && !/[?&]desktop\b/.test(location.search)) { location.replace('/es/m/index.html' + location.hash); }
-    if (mobileUA || coarse || Math.min(screen.width, innerWidth) < 760) document.documentElement.classList.add('device-blocked');
+    // phones, tablets and very narrow windows go to the mobile site (the notice stays only for ?desktop)
+    if (mobileUA || coarse || Math.min(screen.width, innerWidth) < 760) {
+      if (/[?&]desktop\b/.test(location.search)) document.documentElement.classList.add('device-blocked');
+      else { document.documentElement.style.visibility = 'hidden'; location.replace('/es/m/index.html' + location.hash); }
+    }
   })();
 </script>
 </head>
@@ -2221,7 +2225,7 @@ html.lang-out .scene { pointer-events: none; }
               ${p.free ? '' : `<p class="project-description text-curtain"><span>${p.description}</span></p>`}
             </div>${p.free ? '</div>' : ''}
             ${p.albumHead ? `<img class="al-logo" src="${p.albumHead.logo}" alt="${p.title}" decoding="async">` : ''}<div class="project-hero"><div class="project-art ${p.art} ${(p.heroVideo || p.pageVideo) ? 'art-with-video' : 'art-with-photo'}">${(p.heroVideo || p.pageVideo) && !p.keepVideoFromCard ? `<video class="art-video" src="${p.heroVideo || p.pageVideo}" autoplay muted loop playsinline preload="metadata" aria-label="Proyecto ${p.title}, vídeo"></video>` : (!(p.heroVideo || p.pageVideo) ? `<img class="art-photo landscape-photo" src="${p.pageImage || p.heroSrc || ''}" alt="Proyecto ${p.title}, imagen" loading="lazy">` : '')}</div></div>
-            ${p.free ? `<p class="project-desc">${p.lines ? p.lines.map(l => `<span class="dl"><span>${l}</span></span>`).join('') + (p.note ? '<span class="dl"><span>&nbsp;</span></span>' + p.note.map(l => `<span class="dl dl-note"><span>${l}</span></span>`).join('') : '') : `<span class="dl-src">${p.description}</span>`}</p>` : ''}
+            ${p.free ? `<p class="project-desc">${p.lines ? p.lines.map(l => `<span class="dl"><span>${l}</span></span>`).join('') + (p.note ? '<span class="dl"><span>&nbsp;</span></span>' + p.note.map(l => `<span class="dl dl-note"><span>${l}</span></span>`).join('') : '') + (p.albumHead ? `<span class="dl dl-year"><span>${p.year}</span></span>` : '') : `<span class="dl-src">${p.description}</span>`}</p>` : ''}
           </div>
           <div class="project-gallery${p.free ? ' is-free' : ''}"${p.free ? ` style="aspect-ratio:${p.free.W} / ${p.free.H - 0}"` : ''}>
             ${p.gallery ? p.gallery.map((item, i) => {
