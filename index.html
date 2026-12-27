@@ -1037,7 +1037,7 @@ html.is-intro.intro-out .desk-top { transition: opacity .9s ease 1.45s; }
   .cv-canvas .cx-e.fold.is-open .b.cx { clip-path: inset(-.3em 0 -.3em 0); transition: clip-path .45s cubic-bezier(.65,0,.35,1) calc(.05s + var(--bi, 0) * .04s); }
   .cv-canvas .cx-plus { display: block; width: calc(1.5 * var(--cu)); height: calc(1.5 * var(--cu)); padding: 0; border: 0; border-radius: 50%; background: transparent; color: #b28baa; cursor: pointer; opacity: 0; transition: color .25s ease, background-color .25s ease, opacity .6s ease .9s; }
   .desk-window.is-open .cv-canvas .cx-plus { opacity: 1; }
-  .cv-canvas .cx-plus:hover, .cv-canvas .cx-plus:focus-visible, .cv-canvas .cx-e.is-open .cx-plus { color: #ffc1ec; outline: 0; }
+  .cv-canvas .cx-plus:hover, .cv-canvas .cx-plus:focus-visible, .cv-canvas .cx-e.is-open .cx-plus { color: #ffbae9; outline: 0; }
   .cv-canvas .cx-plus i { position: absolute; left: 26%; right: 26%; top: calc(50% - 1px); height: 2px; background: currentColor; transition: transform .5s cubic-bezier(.65,0,.35,1); }
   .cv-canvas .cx-plus i + i { transform: rotate(90deg); }
   .cv-canvas .cx-e.is-open .cx-plus i + i { transform: rotate(0deg); }
@@ -1065,16 +1065,16 @@ html.is-intro.intro-out .desk-top { transition: opacity .9s ease 1.45s; }
 /* pink pill buttons: the shape curtains in after the text, then the label curtains in */
 .cv-canvas .pill { display: flex; align-items: center; justify-content: center; width: calc(11.082 * var(--cu)); height: calc(2.19 * var(--cu)); border: 0; border-radius: 999px; background: #b28baa; color: #fff; font: inherit; font-weight: 700; font-size: calc(1.126 * var(--cu)); line-height: 1; letter-spacing: -.005em; cursor: pointer; padding: 0; transition: background-color .25s ease, color .25s ease; clip-path: inset(0 100% 0 0); }
 .desk-window.is-open .cv-canvas .pill { clip-path: inset(0 0 0 0); transition: clip-path var(--pdur, .85s) cubic-bezier(.65,0,.35,1) var(--pd, 0s), background-color .25s ease, color .25s ease; }
-.cv-canvas .pill:hover, .cv-canvas .pill:focus-visible { background: #ffc1ec; color: #141313; }
+.cv-canvas .pill:hover, .cv-canvas .pill:focus-visible { background: #ffbae9; color: #141313; }
 .cv-canvas .pill > .cm { position: relative; width: 100%; height: 100%; }
 .cv-canvas .pill .lb, .cv-canvas .pill .em { position: absolute; inset: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: center; transition: opacity .4s ease; }
 .cv-canvas .pill .lb { padding-left: calc(.4 * var(--cu)); }
 .cv-canvas .pill .ar { height: .74em; width: auto; flex: none; margin-left: .3em; }
 .cv-canvas .pill .em { opacity: 0; font-size: .615em; letter-spacing: -.005em; }
-.cv-canvas .pill.is-copied { background: #feb9e9; color: #141313; }
+.cv-canvas .pill.is-copied { background: #ffbae9; color: #141313; }
 .cv-canvas .pill.is-copied .lb { opacity: 0; }
 .cv-canvas .pill.is-copied .em { opacity: 1; }
-.cv-canvas .cv-note { width: calc(11.082 * var(--cu)); box-sizing: border-box; padding-right: calc(0.876 * var(--cu)); text-align: right; text-transform: uppercase; font-weight: 300; font-size: calc(0.526 * var(--cu)); line-height: 1; letter-spacing: .02em; color: #feb9e9; opacity: 0; transition: opacity .8s ease; pointer-events: none; }
+.cv-canvas .cv-note { width: calc(11.082 * var(--cu)); box-sizing: border-box; padding-right: calc(0.876 * var(--cu)); text-align: right; text-transform: uppercase; font-weight: 300; font-size: calc(0.526 * var(--cu)); line-height: 1; letter-spacing: .02em; color: #ffbae9; opacity: 0; transition: opacity .8s ease; pointer-events: none; }
 .cv-canvas .cv-note.is-on { opacity: 1; transition: opacity .45s ease; }
 .desk-window .rvl { clip-path: inset(0 100% 0 0); }
 .desk-window .rvl.vr { clip-path: inset(0 0 100% 0); }
@@ -1108,7 +1108,7 @@ html.is-intro.intro-out .desk-top { transition: opacity .9s ease 1.45s; }
   .cv-canvas .cx-e { margin: 0 0 22px; padding-left: 12px; border-left: 1px solid #818181; }
   .cv-canvas .d { font-size: 11px; line-height: 1.3; display: block; }
   .cv-canvas .t { font-size: 18px; line-height: 1.25; display: block; }
-  .cv-canvas .sub { font-size: 15px; line-height: 1.3; display: block; }
+  .cv-canvas .sub { font-size: 15px; line-height: 1.3; display: block; margin-top: 4px; }
   .cv-canvas .b { font-size: 12.5px; line-height: 1.4; display: block; margin-top: 5px; }
   .cv-canvas .b span { display: inline; } .cv-canvas .b .bl2 { padding: 0; } .cv-canvas .b .bl2::before { content: " "; }
   .cv-canvas .ch { font-size: 18px; line-height: 1.3; display: block; margin-top: 12px; }
@@ -1139,22 +1139,22 @@ html.is-intro:not(.intro-out) .desk-icon { transform: translate3d(0,-105vh,0); t
 .mail-pop.is-max { top: 0; right: 0; bottom: 0; width: 100vw; border-radius: 0; font-size: 18px; }
 .mail-ctl { display: flex; gap: 7px; padding: 18px 20px 6px; flex: none; }
 .mail-ctl button { width: 1.2em; height: 1.2em; padding: 0; border: 0; border-radius: 50%; background: #dcdcdc; color: #1b1b1b; display: grid; place-items: center; cursor: pointer; transition: background-color .25s ease; }
-.mail-ctl button:hover, .mail-ctl button:focus-visible { background: #ffc1ec; }
+.mail-ctl button:hover, .mail-ctl button:focus-visible { background: #ffbae9; }
 .mail-ctl svg { width: .62em; height: .62em; }
 .mail-form { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .mail-row { display: flex; align-items: baseline; gap: .45em; padding: .8em 20px; border-bottom: 1px solid rgba(255,255,255,.13); cursor: text; }
 .mail-row .k { color: #9d9d9d; flex: none; }
 .mail-row .v { text-transform: uppercase; }
-.mail-form input, .mail-form textarea { font: inherit; letter-spacing: inherit; color: #fff; background: none; border: 0; outline: 0; padding: 0; width: 100%; min-width: 0; caret-color: #ffc1ec; }
+.mail-form input, .mail-form textarea { font: inherit; letter-spacing: inherit; color: #fff; background: none; border: 0; outline: 0; padding: 0; width: 100%; min-width: 0; caret-color: #ffbae9; }
 .mail-form input::placeholder, .mail-form textarea::placeholder { color: #9d9d9d; opacity: 1; }
 .mail-form textarea { flex: 1; resize: none; padding: .8em 20px; }
-.mail-form .is-bad::placeholder { color: #ffc1ec; }
-.mail-row.is-bad { border-bottom-color: #ffc1ec; }
+.mail-form .is-bad::placeholder { color: #ffbae9; }
+.mail-row.is-bad { border-bottom-color: #ffbae9; }
 .mail-bar { display: flex; flex: none; height: 3.2em; }
 .mail-bar button { border: 0; font: inherit; font-weight: 700; cursor: pointer; transition: background-color .25s ease, color .25s ease; letter-spacing: -.005em; }
 .mail-send { flex: 2; background: #b28baa; color: #fff; text-align: left; padding: 0 20px; }
-.mail-send:hover, .mail-send:focus-visible, .mail-send:active, .mail-send.is-sent { background: #ffc1ec; color: #141313; }
-.mail-send.is-sent { background: #feb9e9; }
+.mail-send:hover, .mail-send:focus-visible, .mail-send:active, .mail-send.is-sent { background: #ffbae9; color: #141313; }
+.mail-send.is-sent { background: #ffbae9; }
 .mail-cancel { flex: 1; background: #6b6b6b; color: #1b1b1b; font-weight: 400 !important; }
 .mail-cancel:hover, .mail-cancel:focus-visible { background: #8a8a8a; }
 .mail-tab { position: fixed; z-index: 119; bottom: 0; right: 1.2vw; border: 0; padding: .9em 1.5em; background: #1b1b1b; color: #fff; font: inherit; font-size: 13px; border-radius: 14px 14px 0 0; cursor: pointer; display: flex; align-items: center; gap: .7em; transform: translateY(105%); visibility: hidden; transition: transform .7s var(--mail-ease) .25s, visibility 0s linear .95s, background-color .25s ease; }
@@ -1539,66 +1539,66 @@ html.mail-open .lang { opacity: 0; pointer-events: none; }
 <span class="cx h cx-t" style="--x:5.633;--y:21.552">Experience</span>
 <i class="cx cx-r hr" style="--x:5.602;--y:23.917;--w:39.5"></i>
 <article class="cx-e">
-<i class="cx cx-r vr" style="--x:5.855;--y:26.994;--h:9.172"></i>
+<i class="cx cx-r vr" style="--x:5.855;--y:26.994;--h:9.527"></i>
 <span class="cx d cx-t" style="--x:6.846;--y:27.594">MARCH 2026 – PRESENT</span>
 <span class="cx t cx-t" style="--x:6.803;--y:29.033">Fashion Graphic Designer</span>
-<span class="cx sub cx-t" style="--x:6.846;--y:30.311">Joy In Fashion (Client: Zara Woman)</span>
-<span class="cx cx-t b" style="--x:6.626;--y:31.849"><span class="bl1">· Creative development and moodboards for womenswear</span></span>
-<span class="cx cx-t b" style="--x:6.626;--y:32.681"><span class="bl1">· Graphic design, prints and garment design proposals</span></span>
-<span class="cx cx-t b" style="--x:6.626;--y:33.557"><span class="bl1">· Involvement in the development of samples and prototypes</span></span>
-<span class="cx cx-t b" style="--x:6.626;--y:34.389"><span class="bl1">· Coordination with the merchandising and production teams</span><span class="bl2">to carry the creative proposals through to the final product</span></span>
+<span class="cx sub cx-t" style="--x:6.846;--y:30.634">Joy In Fashion (Client: Zara Woman)</span>
+<span class="cx cx-t b" style="--x:6.626;--y:32.204"><span class="bl1">· Creative development and moodboards for womenswear</span></span>
+<span class="cx cx-t b" style="--x:6.626;--y:33.036"><span class="bl1">· Graphic design, prints and garment design proposals</span></span>
+<span class="cx cx-t b" style="--x:6.626;--y:33.912"><span class="bl1">· Involvement in the development of samples and prototypes</span></span>
+<span class="cx cx-t b" style="--x:6.626;--y:34.744"><span class="bl1">· Coordination with the merchandising and production teams</span><span class="bl2">to carry the creative proposals through to the final product</span></span>
 </article>
 <article class="cx-e">
-<i class="cx cx-r vr" style="--x:30.70;--y:26.994;--h:8.821"></i>
+<i class="cx cx-r vr" style="--x:30.70;--y:26.994;--h:9.220"></i>
 <span class="cx d cx-t" style="--x:31.816;--y:27.594">SEPTEMBER 2022 – SEPTEMBER 2023</span>
 <span class="cx t cx-t" style="--x:31.773;--y:29.033">Graphic Designer</span>
-<span class="cx sub cx-t" style="--x:31.816;--y:30.311">Suarez Jewelry</span>
-<span class="cx cx-t b" style="--x:31.640;--y:31.805"><span class="bl1">· Online/offline design and communication</span></span>
-<span class="cx cx-t b" style="--x:31.640;--y:32.637"><span class="bl1">· Social media, web, campaigns and newsletters</span></span>
-<span class="cx cx-t b" style="--x:31.640;--y:33.557"><span class="bl1">· Creative illustration</span></span>
-<span class="cx cx-t b" style="--x:31.640;--y:34.345"><span class="bl1">· Collaboration with the UX/UI team on web design</span></span>
-<span class="cx cx-t b" style="--x:31.640;--y:35.221"><span class="bl1">· 3D animation</span></span>
+<span class="cx sub cx-t" style="--x:31.816;--y:30.634">Suarez Jewelry</span>
+<span class="cx cx-t b" style="--x:31.640;--y:32.204"><span class="bl1">· Online/offline design and communication</span></span>
+<span class="cx cx-t b" style="--x:31.640;--y:33.036"><span class="bl1">· Social media, web, campaigns and newsletters</span></span>
+<span class="cx cx-t b" style="--x:31.640;--y:33.956"><span class="bl1">· Creative illustration</span></span>
+<span class="cx cx-t b" style="--x:31.640;--y:34.744"><span class="bl1">· Collaboration with the UX/UI team on web design</span></span>
+<span class="cx cx-t b" style="--x:31.640;--y:35.620"><span class="bl1">· 3D animation</span></span>
 </article>
 <article class="cx-e">
-<i class="cx cx-r vr" style="--x:5.855;--y:34.765;--h:8.953"></i>
+<i class="cx cx-r vr" style="--x:5.855;--y:34.765;--h:9.308"></i>
 <span class="cx d cx-t" style="--x:6.846;--y:35.365">OCTOBER 2020 – PRESENT</span>
 <span class="cx t cx-t" style="--x:6.803;--y:36.804">Freelance Visual Designer</span>
-<span class="cx sub cx-t" style="--x:6.846;--y:38.082">Fran Somoza Studio</span>
-<span class="cx cx-t b" style="--x:6.626;--y:39.620"><span class="bl1">· Brand identity, graphic design and visual communication</span></span>
-<span class="cx cx-t b" style="--x:6.626;--y:40.452"><span class="bl1">· Branding, packaging, graphic systems and visual campaigns</span></span>
-<span class="cx cx-t b" style="--x:6.626;--y:41.328"><span class="bl1">· Editorial design and digital content</span></span>
-<span class="cx cx-t b" style="--x:6.626;--y:42.160"><span class="bl1">· Concept development, art direction and graphic production</span></span>
-<span class="cx cx-t b" style="--x:6.626;--y:43.036"><span class="bl1">· 3D design and product visualization</span></span>
+<span class="cx sub cx-t" style="--x:6.846;--y:38.405">Fran Somoza Studio</span>
+<span class="cx cx-t b" style="--x:6.626;--y:39.975"><span class="bl1">· Brand identity, graphic design and visual communication</span></span>
+<span class="cx cx-t b" style="--x:6.626;--y:40.807"><span class="bl1">· Branding, packaging, graphic systems and visual campaigns</span></span>
+<span class="cx cx-t b" style="--x:6.626;--y:41.683"><span class="bl1">· Editorial design and digital content</span></span>
+<span class="cx cx-t b" style="--x:6.626;--y:42.515"><span class="bl1">· Concept development, art direction and graphic production</span></span>
+<span class="cx cx-t b" style="--x:6.626;--y:43.391"><span class="bl1">· 3D design and product visualization</span></span>
 </article>
 <article class="cx-e">
-<i class="cx cx-r vr" style="--x:30.70;--y:34.765;--h:8.865"></i>
+<i class="cx cx-r vr" style="--x:30.70;--y:34.765;--h:9.177"></i>
 <span class="cx d cx-t" style="--x:31.816;--y:35.365">OCTOBER 2019 – SEPTEMBER 2022</span>
 <span class="cx t cx-t" style="--x:31.773;--y:36.804">Creative Director + Graphic Designer</span>
-<span class="cx sub cx-t" style="--x:31.816;--y:38.082">Nwstore / Native</span>
-<span class="cx cx-t b" style="--x:31.640;--y:39.663"><span class="bl1">· Direction of visual strategy and online/offline communication</span></span>
-<span class="cx cx-t b" style="--x:31.640;--y:40.496"><span class="bl1">· Identity and graphic applications</span></span>
-<span class="cx cx-t b" style="--x:31.640;--y:41.372"><span class="bl1">· Social media, web, campaigns and newsletters</span></span>
-<span class="cx cx-t b" style="--x:31.640;--y:42.204"><span class="bl1">· Design, final artwork and tech packs for textile production</span></span>
-<span class="cx cx-t b" style="--x:31.640;--y:43.080"><span class="bl1">· Product photography</span></span>
+<span class="cx sub cx-t" style="--x:31.816;--y:38.405">Nwstore / Native</span>
+<span class="cx cx-t b" style="--x:31.640;--y:39.975"><span class="bl1">· Direction of visual strategy and online/offline communication</span></span>
+<span class="cx cx-t b" style="--x:31.640;--y:40.808"><span class="bl1">· Identity and graphic applications</span></span>
+<span class="cx cx-t b" style="--x:31.640;--y:41.684"><span class="bl1">· Social media, web, campaigns and newsletters</span></span>
+<span class="cx cx-t b" style="--x:31.640;--y:42.516"><span class="bl1">· Design, final artwork and tech packs for textile production</span></span>
+<span class="cx cx-t b" style="--x:31.640;--y:43.392"><span class="bl1">· Product photography</span></span>
 </article>
 <article class="cx-e">
-<i class="cx cx-r vr" style="--x:5.855;--y:42.535;--h:7.989"></i>
+<i class="cx cx-r vr" style="--x:5.855;--y:42.535;--h:8.388"></i>
 <span class="cx d cx-t" style="--x:6.846;--y:43.135">DECEMBER 2024 – MAY 2026</span>
 <span class="cx t cx-t" style="--x:6.803;--y:44.574">Senior Graphic Designer</span>
-<span class="cx sub cx-t" style="--x:6.846;--y:45.852">Cove Brands (NY, remote)</span>
-<span class="cx cx-t b" style="--x:6.626;--y:47.346"><span class="bl1">· Online/offline communication and design</span></span>
-<span class="cx cx-t b" style="--x:6.626;--y:48.222"><span class="bl1">· Web design and social media</span></span>
-<span class="cx cx-t b" style="--x:6.626;--y:49.098"><span class="bl1">· Packaging</span></span>
-<span class="cx cx-t b" style="--x:6.626;--y:49.930"><span class="bl1">· Creative direction assistance</span></span>
+<span class="cx sub cx-t" style="--x:6.846;--y:46.175">Cove Brands (NY, remote)</span>
+<span class="cx cx-t b" style="--x:6.626;--y:47.745"><span class="bl1">· Online/offline communication and design</span></span>
+<span class="cx cx-t b" style="--x:6.626;--y:48.621"><span class="bl1">· Web design and social media</span></span>
+<span class="cx cx-t b" style="--x:6.626;--y:49.497"><span class="bl1">· Packaging</span></span>
+<span class="cx cx-t b" style="--x:6.626;--y:50.329"><span class="bl1">· Creative direction assistance</span></span>
 </article>
 <article class="cx-e">
-<i class="cx cx-r vr" style="--x:30.70;--y:42.535;--h:7.113"></i>
+<i class="cx cx-r vr" style="--x:30.70;--y:42.535;--h:7.469"></i>
 <span class="cx d cx-t" style="--x:31.816;--y:43.135">2017 – 2019</span>
 <span class="cx t cx-t" style="--x:31.773;--y:44.574">Co-founder -&nbsp; Visual Director</span>
-<span class="cx sub cx-t" style="--x:31.816;--y:45.852">Album 1819–1823</span>
-<span class="cx cx-t b" style="--x:31.640;--y:47.389"><span class="bl1">· Creative and visual direction</span></span>
-<span class="cx cx-t b" style="--x:31.640;--y:48.178"><span class="bl1">· Online/offline graphic design</span></span>
-<span class="cx cx-t b" style="--x:31.640;--y:49.054"><span class="bl1">· Photography assistance on shoots</span></span>
+<span class="cx sub cx-t" style="--x:31.816;--y:46.175">Album 1819–1823</span>
+<span class="cx cx-t b" style="--x:31.640;--y:47.745"><span class="bl1">· Creative and visual direction</span></span>
+<span class="cx cx-t b" style="--x:31.640;--y:48.534"><span class="bl1">· Online/offline graphic design</span></span>
+<span class="cx cx-t b" style="--x:31.640;--y:49.410"><span class="bl1">· Photography assistance on shoots</span></span>
 </article>
 </section>
 <section class="cx-s cx-comp">
@@ -2074,7 +2074,7 @@ html.mail-open .lang { opacity: 0; pointer-events: none; }
         const num = (el, k) => parseFloat(el.style.getPropertyValue(k));
         const E = arts.map(a => {
           const vr = a.querySelector('.vr'), sub = a.querySelector('.sub'), d = a.querySelector('.d'), bs = [...a.querySelectorAll('.b')];
-          const y0 = num(vr, '--y'), x0 = num(vr, '--x'), H = num(vr, '--h'), Hc = 4.627;
+          const y0 = num(vr, '--y'), x0 = num(vr, '--x'), H = num(vr, '--h'), Hc = 4.950;
           bs.forEach((b, i) => b.style.setProperty('--bi', i));
           const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'cx cx-plus'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Show details'); btn.innerHTML = '<i></i><i></i>';
           btn.style.setProperty('--x', (num(d, '--x') + 20.2).toFixed(3)); btn.style.setProperty('--y', (num(d, '--y') - .5).toFixed(3)); a.appendChild(btn);
