@@ -20,14 +20,16 @@
 })();
 </script>
 <script>
-/* desktop / laptop with mouse: go to the desktop site (add ?mobile to force this page) */
+/* desktop / laptop with mouse: go to the desktop site (add ?mobile to force this page).
+   While MOBILE_BLOCKED is true (same switch in index.html) phones go there too, and see the notice. */
 (function () {
   try {
     if (/[?&]mobile\b/.test(location.search)) return;
+    var MOBILE_BLOCKED = true;
     var ua = navigator.userAgent || '', touch = navigator.maxTouchPoints > 1;
     var mobileUA = /Android|iPhone|iPad|iPod|Mobile|Silk|Kindle|Tablet|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua) || (/Macintosh/.test(ua) && touch);
     var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
-    if (!mobileUA && fine && innerWidth >= 820) location.replace('/es' + location.hash);
+    if (MOBILE_BLOCKED || (!mobileUA && fine && innerWidth >= 820)) location.replace('/es' + location.hash);
   } catch (e) {}
 })();
 </script>

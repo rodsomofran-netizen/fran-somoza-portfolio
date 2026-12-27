@@ -159,7 +159,7 @@ def build(src, dst, mobile):
         s, n = re.subn(r"location\.replace\([^;]*?'\.\./'[^;]*\);", "location.replace('/es' + location.hash);", s)
     else:
         s = re.sub(r"""(["'(=`])(?:\./)?(assets|fonts|Fonts|favicon1)(?=[/.])""", r"\1/\2", s)
-        s, n = re.subn(r"location\.replace\('m/index\.html'[^;]*\);", "location.replace('/es/m/index.html' + location.hash);", s)
+        s, n = re.subn(r"location\.replace\('m/index\.html'[^;]*\);", "location.replace('/es/m/index.html' + (MOBILE_BLOCKED ? '?mobile' : '') + location.hash);", s)
         s = s.replace('property="og:url" content="https://portfolio.fransomoza.com/"', 'property="og:url" content="https://portfolio.fransomoza.com/es"')
     assert n == 1, f"{src}: desktop/mobile jump not found"
     return ROOT / dst, s

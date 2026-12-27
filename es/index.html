@@ -1509,10 +1509,12 @@ html.lang-out .scene { pointer-events: none; }
     var ua = navigator.userAgent || '', touch = navigator.maxTouchPoints > 1;
     var mobileUA = /Android|iPhone|iPad|iPod|Mobile|Silk|Kindle|Tablet|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua) || (/Macintosh/.test(ua) && touch);
     var coarse = window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches;
-    // phones, tablets and very narrow windows go to the mobile site (the notice stays only for ?desktop)
+    // Phones, tablets and very narrow windows see the "best viewed on a desktop" notice.
+    // To give them the mobile site again: MOBILE_BLOCKED = false here and in m/index.html. ?mobile opens it meanwhile.
+    var MOBILE_BLOCKED = true;
     if (mobileUA || coarse || Math.min(screen.width, innerWidth) < 760) {
-      if (/[?&]desktop\b/.test(location.search)) document.documentElement.classList.add('device-blocked');
-      else { document.documentElement.style.visibility = 'hidden'; location.replace('/es/m/index.html' + location.hash); }
+      if (/[?&]desktop\b/.test(location.search) || (MOBILE_BLOCKED && !/[?&]mobile\b/.test(location.search))) document.documentElement.classList.add('device-blocked');
+      else { document.documentElement.style.visibility = 'hidden'; location.replace('/es/m/index.html' + (MOBILE_BLOCKED ? '?mobile' : '') + location.hash); }
     }
   })();
 </script>
