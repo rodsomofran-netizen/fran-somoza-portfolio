@@ -97,7 +97,7 @@ addEventListener('load', function () { try { var q = location.search.replace(/([
       opacity: 0;
       transition: opacity .55s ease;
     }
-    .rail.is-transitioning .project-card.is-selected.is-moving { opacity: 0; transition: opacity .12s ease; }
+    .rail.is-transitioning .project-card.is-selected.is-moving { opacity: 0; transition: none; }
     .project-card {
       position: relative; flex: 0 0 auto; height: auto; align-self: center; min-width: 250px;
       border: 0; padding: 0; background: var(--bg); text-align: left;
@@ -2781,7 +2781,7 @@ html.lang-out .scene { pointer-events: none; }
       // carries the left / top edge, the inner one the right / bottom edge, and the picture is moved back so it stays centred in both.
       // Everything is a transform with the same timing, so the edges and the picture cannot come apart. (The rectangle was an animated
       // clip-path: on Retina screens Chrome drew it out of step with the picture, which shrank to a thin strip as the project opened.)
-      function morphToHero(frame, media, C, T, scale, timing) {
+      function morphToHero(frame, media, C, T, scale, timing, start) {
         const mw = Math.max(C.w, T.w), mh = Math.max(C.h, T.h), dw = parseFloat(media.style.width), dh = parseFloat(media.style.height);
         const inner = document.createElement('div');
         Object.assign(frame.style, { left: T.x + 'px', top: T.y + 'px', width: mw + 'px', height: mh + 'px', overflow: 'hidden', background: 'transparent', willChange: 'transform' });
@@ -2789,10 +2789,20 @@ html.lang-out .scene { pointer-events: none; }
         Object.assign(media.style, { left: (mw - (T.w + dw) / 2) + 'px', top: (mh - (T.h + dh) / 2) + 'px' });
         inner.appendChild(media); frame.appendChild(inner); windowEl.appendChild(frame);
         const go = (el, x, y, k = '') => el.animate([{ transform: 'translate(' + x + 'px,' + y + 'px)' + (k && ' scale(' + k + ')') }, { transform: 'translate(0px,0px)' + (k && ' scale(1)') }], timing);
-        return [go(frame, C.x - T.x, C.y - T.y), go(inner, C.w - T.w, C.h - T.h), go(media, (T.w - C.w) / 2, (T.h - C.h) / 2, scale)];
+        const anims = [go(frame, C.x - T.x, C.y - T.y), go(inner, C.w - T.w, C.h - T.h), go(media, (T.w - C.w) / 2, (T.h - C.h) / 2, scale)];
+        // It waits, still, exactly over the card until it has been painted; only then the card is hidden and it sets off.
+        // (Hiding the card first left the window black for a moment in Safari.)
+        anims.forEach(a => a.pause());
+        requestAnimationFrame(() => requestAnimationFrame(() => { start(); anims.forEach(a => a.play()); }));
+        return anims;
       }
 
-      function showOverlay(id, animateFromCard = false, sourceCard = null) {
+      function travelVideo(id, card) {
+        const all = [...rail.querySelectorAll(`.project-card[data-project="${id}"] video.art-video`)];
+        return all.find(v => !card || !card.contains(v)) || all[0] || null;
+      }
+
+      function showOverlay(id, animateFromCard = false, sourceCard = null, still = null) {
         track('view_project', { project: id });
         const p = projects[id];
         if (!p) return;
@@ -2801,8 +2811,8 @@ html.lang-out .scene { pointer-events: none; }
           const dc = rail.querySelector('.project-card[data-project="' + id + '"]');
           if (dc) { dc.classList.add('is-selected', 'is-moving'); }
         }
-        // the video that travels is the one of the clicked card: its copies run at another moment, so the picture would jump
-        const cardVideo = () => (sourceCard && sourceCard.querySelector('video.art-video')) || rail.querySelector(`.project-card[data-project="${id}"] video.art-video`);
+        // the video that travels belongs to another copy of the card: Safari stops painting one that is moved while it is on screen
+        const cardVideo = () => travelVideo(id, sourceCard);
         activeId = id;
         lowerNow();
         windowEl.classList.add('bar-out');
@@ -2849,8 +2859,9 @@ html.lang-out .scene { pointer-events: none; }
         }
 
         requestAnimationFrame(() => {
-          overlay.classList.add('is-open');
-          if (!animateFromCard || !sourceArt || !startRect) return;
+          if (!animateFromCard || !sourceArt || !startRect) { overlay.classList.add('is-open'); return; }
+          // the card disappears and the page (its texts wait for the picture) opens in the same instant the picture sets off
+          const setOff = () => { if (activeId !== id) return; sourceCard.classList.add('is-moving'); overlay.classList.add('is-open'); };
 
           const hero = body.querySelector('.project-hero');
           const targetArt = body.querySelector('.project-hero .project-art');
@@ -2892,19 +2903,27 @@ html.lang-out .scene { pointer-events: none; }
             const C = { x: startRect.left - winRect.left, y: startRect.top - winRect.top, w: startRect.width, h: startRect.height };
             const T = { x: targetRect.left - winRect.left, y: targetRect.top - winRect.top, w: targetRect.width, h: targetRect.height };
             const sT = Math.max(T.w / vw, T.h / vh), sC = Math.max(C.w / vw, C.h / vh), dw = vw * sT, dh = vh * sT;
-            Object.assign(sourceVideo.style, { position: 'absolute', inset: 'auto', width: dw + 'px', height: dh + 'px', objectFit: 'fill', display: 'block', transformOrigin: '50% 50%' });
+            // A still of the current frame travels behind the video: a <video> can go blank for an instant when it changes place.
+            const shell = document.createElement('div'), snap = document.createElement('canvas');
+            const seen = sourceArt.querySelector('video.art-video') || sourceVideo;
+            try { if (seen.readyState > 1) { snap.width = vw; snap.height = vh; snap.getContext('2d').drawImage(seen, 0, 0, vw, vh); } } catch (e) {}
+            Object.assign(shell.style, { position: 'absolute', width: dw + 'px', height: dh + 'px', transformOrigin: '50% 50%' });
+            Object.assign(snap.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', display: 'block' });
+            sourceVideo.style.objectFit = 'fill';
+            shell.append(snap, sourceVideo);
             targetArt.classList.add('is-arriving');
             const timing = { duration: 1450, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' };
-            const anims = morphToHero(frame, sourceVideo, C, T, sC / sT, timing);
+            const anims = morphToHero(frame, shell, C, T, sC / sT, timing, setOff);
             if (sourceVideo.paused) sourceVideo.play().catch(() => {});
             const finishNativeTransition = () => {
+              if (!frame.isConnected) return;   // the project was closed on the way: the video is already back in its card
               targetArt.appendChild(sourceVideo);
-              anims[2].cancel();
               ['position', 'inset', 'left', 'top', 'width', 'height', 'objectFit', 'display', 'transformOrigin', 'transform'].forEach(k => { sourceVideo.style[k] = ''; });
               sourceVideo.muted = true; sourceVideo.loop = true; sourceVideo.playsInline = true;
               if (sourceVideo.paused) sourceVideo.play().catch(() => {});
               targetArt.classList.remove('is-arriving');
-              requestAnimationFrame(() => requestAnimationFrame(() => { frame.remove(); }));
+              snap.remove();   // it shows the first frame: it must not be seen now
+              requestAnimationFrame(() => requestAnimationFrame(() => frame.remove()));
             };
             Promise.all(anims.map(a => a.finished)).then(finishNativeTransition).catch(finishNativeTransition);
             return;
@@ -2913,8 +2932,8 @@ html.lang-out .scene { pointer-events: none; }
           // Photo projects: the same morph as the video one (transforms only, last frame identical to the hero).
           const heroImg = targetArt.querySelector('img'), cardImg = sourceArt.querySelector('img');
           if (heroImg && cardImg) {
-            const mimg = document.createElement('img');
-            mimg.src = cardImg.currentSrc || cardImg.src; mimg.alt = ''; mimg.decoding = 'async';
+            const mimg = still || document.createElement('img');
+            if (!still) mimg.src = cardImg.currentSrc || cardImg.src; mimg.alt = ''; mimg.decoding = 'sync';
             const iw = cardImg.naturalWidth || 1600, ih = cardImg.naturalHeight || 1200;
             const C = { x: startRect.left - winRect.left, y: startRect.top - winRect.top, w: startRect.width, h: startRect.height };
             const T = { x: targetRect.left - winRect.left, y: targetRect.top - winRect.top, w: targetRect.width, h: targetRect.height };
@@ -2922,10 +2941,10 @@ html.lang-out .scene { pointer-events: none; }
             Object.assign(mimg.style, { position: 'absolute', width: dw + 'px', height: dh + 'px', maxWidth: 'none', display: 'block', transformOrigin: '50% 50%' });
             targetArt.classList.add('is-arriving');
             const timing = { duration: 1450, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' };
-            const anims = morphToHero(frame, mimg, C, T, sC / sT, timing);
+            const anims = morphToHero(frame, mimg, C, T, sC / sT, timing, setOff);
             const done = () => { targetArt.classList.remove('is-arriving'); requestAnimationFrame(() => requestAnimationFrame(() => { frame.remove(); })); };
             Promise.all(anims.map(a => a.finished)).then(done).catch(() => { frame.remove(); targetArt.classList.remove('is-arriving'); });
-          } else { frame.remove(); }
+          } else { frame.remove(); setOff(); }
         });
       }
 
@@ -2981,8 +3000,17 @@ html.lang-out .scene { pointer-events: none; }
         rail.querySelectorAll('.project-card.is-selected, .project-card.is-moving')
           .forEach(c => c.classList.remove('is-selected', 'is-moving'));
 
+        // the picture that will travel is decoded meanwhile, so it is ready to be painted at once
+        const cardPic = card.querySelector('.project-art img');
+        let still = null, ready = null;
+        if (cardPic && !projects[id].albumHead) { still = new Image(); still.decoding = 'sync'; still.src = cardPic.currentSrc || cardPic.src; ready = still.decode ? still.decode().catch(() => {}) : null; }
+
         const heard = card._hoverT ? performance.now() - card._hoverT : 99999;
-        await new Promise(resolve => setTimeout(resolve, Math.max(450, 950 - heard + 250)));   // let the hover line + text finish appearing first
+        const hold = Math.max(450, 950 - heard + 250);
+        // Video covers: the copy that will travel is left ready on the frame the clicked one will be showing when it sets off.
+        const mine = projects[id].keepVideoFromCard ? card.querySelector('video.art-video') : null, twin = mine && travelVideo(id, card);
+        if (twin && twin !== mine && mine.duration) { try { twin.pause(); twin.currentTime = (mine.currentTime + (mine.paused ? 0 : (hold + 900) / 1000 + .03)) % mine.duration; } catch (e) {} }
+        await new Promise(resolve => setTimeout(resolve, hold));   // let the hover line + text finish appearing first
         rail.classList.add('is-transitioning');
         windowEl.classList.add('bar-out');
         card.classList.add('is-selected');
@@ -2990,11 +3018,11 @@ html.lang-out .scene { pointer-events: none; }
         // Let every surrounding card finish shrinking and fading before the
         // selected artwork begins its move toward the project-page hero.
         await new Promise(resolve => setTimeout(resolve, 900));
-        if (!projects[id].albumHead) card.classList.add('is-moving');
+        if (ready) await Promise.race([ready, new Promise(resolve => setTimeout(resolve, 1200))]);
         history.pushState({ project: id }, '', '#project/' + id);
         pushedProject = true;
         if (projects[id].albumHead) { albumEntry(id, card); return; }
-        showOverlay(id, true, card);
+        showOverlay(id, true, card, still);
 
         setTimeout(() => { isAnimating = false; }, 2450);
       }
