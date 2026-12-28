@@ -825,7 +825,7 @@ html, body { background: #2f2f2f; }
 .projects-window .intro-line { display: none; }
 .projects-window .rail-wrap { flex: 0 0 auto; height: auto; min-height: 0; overflow: visible; }
 .projects-window .rail { height: auto; padding: 0 0 0 1.93cqw; gap: 1.18cqw; align-items: flex-start;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent .85cqw, #000 .85cqw); mask-image: linear-gradient(90deg, transparent 0, transparent .85cqw, #000 .85cqw); }
+  clip-path: inset(0 0 0 .85cqw);   /* a mask here made every video frame redraw the whole list */ }
 .projects-window .project-card { width: 27.4cqw; max-width: none; min-width: 200px; }
 
 /* project pages live inside the window: same overlay, clipped and scrolled by it */
@@ -837,7 +837,7 @@ html, body { background: #2f2f2f; }
   .window-bar { padding: 5cqw 5cqw 0; font-size: 15px; }
   .window-rule { margin: 0 4cqw; }
   .projects-window .rail { padding-left: 5cqw; gap: 3cqw;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 2.1cqw, #000 2.1cqw); mask-image: linear-gradient(90deg, transparent 0, transparent 2.1cqw, #000 2.1cqw); }
+    clip-path: inset(0 0 0 2.1cqw);   /* a mask here made every video frame redraw the whole list */ }
   .projects-window .project-card { width: 72cqw; }
   .home-hero h1 { font-size: 18vw; }
 }
