@@ -1400,7 +1400,9 @@ html.device-blocked #deviceBlock { padding-top: 19.5vh; }
 html.is-intro:not(.intro-out) .desk-name .subtle { opacity: 0; transition: none; }
 html.is-intro.intro-out .desk-name .subtle { opacity: 1; transition: opacity .8s ease 3.55s; }
 .desk-name .subtle { transition: opacity .5s ease; }
-.media-vrow .vf { position: absolute; top: 0; height: 100%; overflow: hidden; border-radius: 1.25cqw; background: #fff; }
+/* the white paper is on the picture, and only once it can be painted: on the frame it flashed before the picture and drew a white hairline around the corners */
+.media-vrow .vf { position: absolute; top: 0; height: 100%; overflow: hidden; border-radius: 1.25cqw; }
+.media-vrow .vf img.is-ready { background: #fff; }
 .media-vrow .hrow-track .vf img { position: static; display: block; width: calc(100% + 3px); max-width: none; margin-left: -1.5px; height: auto; object-fit: initial; will-change: transform; }
 .media-hrow .hrow-track img, .media-hrow .hrow-track video { position: absolute; top: 0; height: 100%; object-fit: cover; display: block; }
 /* V52 — cards a bit larger and centred in the window; more air between the two lines under the rule */
@@ -1444,16 +1446,16 @@ html.proj-up .desk-top { opacity: 0 !important; pointer-events: none; transition
 /* V42 — Get in touch fades out while the mail window is open and fades back in when it is minimised, closed or sent */
 .desk-contact { transition: opacity .6s cubic-bezier(.65,0,.35,1) .0s; }
 html.mail-open .desk-contact { opacity: 0; pointer-events: none; }
-/* Header: name, ES / EN and "Get in touch" stand on the same baseline, with the switch halfway between the other two */
-.desk-top { display: flex; justify-content: space-between; align-items: baseline; box-sizing: border-box; height: auto; padding: 0 3.396vw 0 3.054vw; transform: translateY(-50%); pointer-events: none; white-space: nowrap; }
+/* Header: name, ES / EN and "Get in touch" stand on the same baseline, with the switch in the exact middle of the screen, over the project counter */
+.desk-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline; box-sizing: border-box; height: auto; padding: 0; transform: translateY(-50%); pointer-events: none; white-space: nowrap; }
 .desk-top > * { pointer-events: auto; }
 .desk-top .desk-name, .desk-top .desk-contact { position: static; transform: none; }
-.desk-top .desk-contact { align-items: baseline; }
+.desk-top .desk-name { justify-self: start; margin-left: 3.054vw; } .desk-top .desk-contact { justify-self: end; margin-right: 3.396vw; align-items: baseline; }
 .desk-contact svg { margin-bottom: -.065em; }   /* the arrow has air under it: without this it floats over the line */
 .lang { font-size: .85em; color: rgba(255,255,255,.95); transition: opacity .6s cubic-bezier(.65,0,.35,1); }
 .lang b { font-weight: inherit; } .lang a { color: rgba(255,255,255,.5); text-decoration: none; padding: .5em .3em; margin: -.5em -.3em; transition: color .3s ease; } .lang a:hover { color: #fff; }
 html.mail-open .lang { opacity: 0; pointer-events: none; }
-@media (max-width: 800px) { .desk-top { padding: 0 5vw; } }
+@media (max-width: 800px) { .desk-top .desk-name { margin-left: 5vw; } .desk-top .desk-contact { margin-right: 5vw; } }
 html.lang-out .scene { pointer-events: none; }
 /* a tiny copy of the wallpaper, seen for an instant until the real one is ready: the background never blinks */
 .desk-video { background: #2f2f2f url("data:image/webp;base64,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") center / cover no-repeat; }
@@ -1464,8 +1466,6 @@ html.lang-out .scene { pointer-events: none; }
 #projectOverlay.al-proj .al-logo { position: absolute; display: block; max-width: none; height: auto; z-index: 1; pointer-events: none; }
 #projectOverlay:not(.al-proj) .al-logo { display: none; }
 #projectOverlay.al-proj .project-desc { font-size: 2.112cqw; line-height: 2.467cqw; }
-/* the ALBUM logo fills its whole line, so the year closes the text next to the photo (same type as the other years) */
-#projectOverlay.al-proj .project-desc .dl-year { margin-top: 1.1cqw; font-size: 1.02cqw; line-height: 1.3; font-weight: 400; letter-spacing: 0; color: rgba(255,255,255,.5); }
 #projectOverlay.al-proj .copy-rail { visibility: hidden; pointer-events: none; }
 #projectOverlay.al-proj .project-hero { transition: clip-path 1.485s cubic-bezier(.65,0,.35,1); clip-path: inset(0 0 0 0); }
 #projectOverlay.al-proj.al-hold-img .project-hero { clip-path: inset(0 0 100% 0); }
@@ -2200,6 +2200,7 @@ html.lang-out .scene { pointer-events: none; }
         const w = openWin;
         if (!w || windowBusy()) return;
         openWin = null; clearTimeout(settleTimer);
+        if (/\bproj-(up|ret)\b/.test(w.className)) { lowerNow(); w.style.bottom = '-4.5vh'; setTimeout(() => { w.style.bottom = ''; }, 1200); }   // left before it had come down: no gap under it on the way out
         w.classList.remove('is-open', 'is-settled', 'proj-up', 'proj-ret'); document.documentElement.classList.remove('proj-up'); clearTimeout(w.__rvT); w.__rvT = setTimeout(() => w.classList.remove('rv-done'), 1400);   // content stays until the window has left
         rootEl.classList.remove('window-open');
         settleTimer = setTimeout(() => { if (!openWin) w.setAttribute('inert', ''); }, 1500);
@@ -2260,7 +2261,7 @@ html.lang-out .scene { pointer-events: none; }
               ${p.free ? '' : `<p class="project-description text-curtain"><span>${p.description}</span></p>`}
             </div>${p.free ? '</div>' : ''}
             ${p.albumHead ? `<img class="al-logo" src="${p.albumHead.logo}" alt="${p.title}" decoding="async">` : ''}<div class="project-hero"><div class="project-art ${p.art} ${(p.heroVideo || p.pageVideo) ? 'art-with-video' : 'art-with-photo'}">${(p.heroVideo || p.pageVideo) && !p.keepVideoFromCard ? `<video class="art-video" src="${p.heroVideo || p.pageVideo}" autoplay muted loop playsinline preload="metadata" aria-label="${LABEL.video(p)}"></video>` : (!(p.heroVideo || p.pageVideo) ? `<img class="art-photo landscape-photo" src="${p.pageImage || p.heroSrc || ''}" alt="${LABEL.image(p)}" loading="lazy">` : '')}</div></div>
-            ${p.free ? `<p class="project-desc">${p.lines ? p.lines.map(l => `<span class="dl"><span>${l}</span></span>`).join('') + (p.note ? '<span class="dl"><span>&nbsp;</span></span>' + p.note.map(l => `<span class="dl dl-note"><span>${l}</span></span>`).join('') : '') + (p.albumHead ? `<span class="dl dl-year"><span>${p.year}</span></span>` : '') : `<span class="dl-src">${p.description}</span>`}</p>` : ''}
+            ${p.free ? `<p class="project-desc">${p.lines ? p.lines.map(l => `<span class="dl"><span>${l}</span></span>`).join('') + (p.note ? '<span class="dl"><span>&nbsp;</span></span>' + p.note.map(l => `<span class="dl dl-note"><span>${l}</span></span>`).join('') : '') : `<span class="dl-src">${p.description}</span>`}</p>` : ''}
           </div>
           <div class="project-gallery${p.free ? ' is-free' : ''}"${p.free ? ` style="aspect-ratio:${p.free.W} / ${p.free.H - 0}"` : ''}>
             ${p.gallery ? p.gallery.map((item, i) => {
@@ -2300,7 +2301,7 @@ html.lang-out .scene { pointer-events: none; }
               }
               if (item.type === 'hrow' && item.vertical) {
                 const f = p.free, rh = item.rowH / f.W * 100;
-                return `<div class="project-art media-hrow media-vrow"${st} data-v="1" data-fixed="${item.fixed ? 1 : 0}" data-shift="${item.shift / f.W * 100}" data-rowh="${rh}" data-y="${(item.y - f.y0) / f.W}" data-endpin="0"><div class="hrow-stick" style="height:${rh}cqw"><div class="hrow-track" style="width:100%;height:${rh}cqw">${item.panels.map(pn => `<div class="vf" style="left:${(pn.x / item.trackW * 100).toFixed(3)}%;width:${(pn.w / item.trackW * 100).toFixed(3)}%"><img src="${pn.src}" alt="${pn.alt}" decoding="async" onload="window.__hrs && window.__hrs()"></div>`).join('')}</div></div></div>`;
+                return `<div class="project-art media-hrow media-vrow"${st} data-v="1" data-fixed="${item.fixed ? 1 : 0}" data-shift="${item.shift / f.W * 100}" data-rowh="${rh}" data-y="${(item.y - f.y0) / f.W}" data-endpin="0"><div class="hrow-stick" style="height:${rh}cqw"><div class="hrow-track" style="width:100%;height:${rh}cqw">${item.panels.map(pn => `<div class="vf" style="left:${(pn.x / item.trackW * 100).toFixed(3)}%;width:${(pn.w / item.trackW * 100).toFixed(3)}%"><img src="${pn.src}" alt="${pn.alt}" decoding="sync" onload="window.__hrs && window.__hrs()"></div>`).join('')}</div></div></div>`;
               }
               if (item.type === 'hrow') {
                 const f = p.free, tw = item.trackW / f.W * 100, rh = item.rowH / f.W * 100;
@@ -2466,9 +2467,14 @@ html.lang-out .scene { pointer-events: none; }
             let vel = 0, lastY = overlay.scrollTop, lastT = performance.now();
             const FAST0 = 2600;   // px/s: below this the page behaves exactly as before; only a really hard flick gets priority handling
             const fastNow = () => Math.max(0, Math.min(1, (Math.abs(vel) - FAST0) / 2500));
+            const screensReady = row => row.__wait || (row.__wait = Promise.race([
+              Promise.all([...row.querySelectorAll('.vf img')].map(im => im.decode().catch(() => {}).then(() => im.classList.add('is-ready')))),
+              new Promise(r => setTimeout(r, 2500))]));
             const trigger = (it, instant) => {
               if (it.classList.contains('is-revealed')) return;
               if (revealObserver) revealObserver.unobserve(it);
+              if (it.classList.contains('media-vrow') && !it.__ready) {   // long web pages: the curtain waits until the pictures can be painted
+                screensReady(it).then(() => { it.__ready = true; if (it.isConnected) trigger(it, instant); }); return; }
               const now = performance.now(), fast = fastNow();
               if (instant) {
                 it.style.transition = 'none'; it.style.transitionDelay = '0ms'; it.classList.add('is-revealed');
@@ -2512,6 +2518,7 @@ html.lang-out .scene { pointer-events: none; }
                 const now = performance.now(), y = overlay.scrollTop, dt = Math.max(8, now - lastT);
                 vel = vel * .55 + ((y - lastY) / dt * 1000) * .45; lastY = y; lastT = now;
                 const ob = overlay.getBoundingClientRect(), vh = overlay.clientHeight;
+                revealItems.forEach(it => { if (!it.__wait && it.classList.contains('media-vrow')) { const r = it.getBoundingClientRect(); if (r.top < ob.bottom + vh && r.bottom > ob.top) screensReady(it); } });   // ready before they arrive
                 const look = vel > FAST0 ? Math.min(vh * .6, (vel - FAST0) * .35) : 0;     // how far the scroll will travel while an entrance plays
                 revealItems.forEach(it => {
                   if (it.classList.contains('is-revealed')) return;
@@ -2810,6 +2817,7 @@ html.lang-out .scene { pointer-events: none; }
           if (dc) { dc.classList.add('is-selected', 'is-moving'); }
         }
         activeId = id;
+        lowerNow();
         windowEl.classList.add('bar-out');
         if (p.keepVideoFromCard) {
           const currentNativePlayer = rail.querySelector(`.project-card[data-project="${id}"] video.art-video`);
@@ -2985,6 +2993,7 @@ html.lang-out .scene { pointer-events: none; }
       async function openProject(id, card) {
         if (!isOpenable(id) || isAnimating) return;
         isAnimating = true;
+        lowerNow();
         rail.classList.add('is-clicking');
         lastScroll = rail.scrollLeft;
 
@@ -3144,7 +3153,7 @@ html.lang-out .scene { pointer-events: none; }
           if (revealObserver) { revealObserver.disconnect(); revealObserver = null; }
           body.replaceChildren();
           nativeVideoReturnCard = null;
-          overlay.classList.remove('is-returning', 'is-open', 'native-project-active', 'free-layout'); overlay._setProjUp && overlay._setProjUp(false);
+          overlay.classList.remove('is-returning', 'is-open', 'native-project-active', 'free-layout'); lowerLater();
           overlay.setAttribute('aria-hidden', 'true');
           document.body.classList.remove('project-active');
           rail.querySelectorAll('video').forEach(v => { const r = v.getBoundingClientRect(); if (v.paused && r.right > 0 && r.left < innerWidth) v.play().catch(() => {}); });
@@ -3259,9 +3268,12 @@ html.lang-out .scene { pointer-events: none; }
         windowEl.classList.toggle('proj-up', on); document.documentElement.classList.toggle('proj-up', on);
         if (!on) { windowEl.classList.add('proj-ret'); retT = setTimeout(() => windowEl.classList.remove('proj-ret'), 900); }
       };
-      overlay._setProjUp = setProjUp;
+      // back in the list: the raised window stays where it is until all the projects are in, then it comes down and the header shows
+      let lowerT = 0;
+      const lowerNow = () => { clearTimeout(lowerT); setProjUp(false); };
+      const lowerLater = () => { clearTimeout(lowerT); if (projUp) lowerT = setTimeout(lowerNow, 1150); };
       overlay.addEventListener('scroll', () => {
-        if (!overlay.classList.contains('is-open')) return;
+        if (!overlay.classList.contains('is-open') || closingSequence) return;
         const st = overlay.scrollTop, d = st - lastSt; lastSt = st;
         if (st <= 24) { upAcc = 0; setProjUp(false); return; }
         if (d > 0) { upAcc = 0; if (st > 24) setProjUp(true); }
