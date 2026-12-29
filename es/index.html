@@ -4,7 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#141313">
-  <link rel="icon" type="image/png" href="/favicon1.png?v=3">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-fs-black-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-fs-black-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-fs-black-48.png">
+  <script>
+  /* Tab icon: transparent PNG, black letters on a light browser and white on a dark one. The drawing must keep its empty margin: when it touched the edge, browsers drew a stray line on the other side. */
+  (function () {
+    var dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)');
+    if (!dark) return;
+    function paint() {
+      document.querySelectorAll('link[rel="icon"]').forEach(function (l) {
+        var to = l.getAttribute('href').replace(/fs-(black|white)/, dark.matches ? 'fs-white' : 'fs-black');
+        if (to !== l.getAttribute('href')) l.setAttribute('href', to);
+      });
+    }
+    paint();
+    if (dark.addEventListener) dark.addEventListener('change', paint);
+  })();
+  </script>
   <title>Portfolio Fran Somoza</title>
   <meta name="description" content="Diseñador Visual 2027 ©">
   <meta property="og:type" content="website">
