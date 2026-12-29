@@ -85,7 +85,7 @@ addEventListener('load', function () { try { var q = location.search.replace(/([
     .rail.dragging { cursor: grabbing; scroll-behavior: auto; }
     .rail.is-transitioning { pointer-events: none; overflow-x: auto; overflow-y: hidden; }
     .rail.is-transitioning .project-card:not(.is-selected) {
-      transform: scale(.12); opacity: 0; filter: blur(.5px);
+      transform: scale(.12); opacity: 0;
       transition: transform .85s cubic-bezier(.65,0,.35,1), opacity .85s cubic-bezier(.65,0,.35,1), filter .85s cubic-bezier(.65,0,.35,1);
     }
     /* Keep the selected artwork visible and fixed while the surrounding cards disappear. */
@@ -1490,6 +1490,10 @@ html.lang-out .scene { pointer-events: none; }
 .media-wf .wf-mask { overflow:hidden; clip-path:inset(0 var(--ci,33.2%) 0 var(--ci,33.2%)); will-change:clip-path; }
 
 #projectOverlay.is-open { clip-path: inset(2px 0 0 0); }
+/* Smoothness: once the intro is over the list is kept painted just below the screen, so nothing is drawn for the first time while the window rises. */
+#projectsWindow.is-painted:not(.is-open) { visibility: visible; will-change: transform; }
+/* The browser has already slid the page itself (two-finger swipe in Safari): no second animation. */
+#projectOverlay.is-instant, #projectOverlay.is-instant *, .rail.is-instant, .rail.is-instant * { transition: none !important; animation: none !important; }
 </style>
 <script>
   try { if (!/nointro/.test(location.search) && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-intro'); } catch (e) {}
@@ -2145,7 +2149,6 @@ html.lang-out .scene { pointer-events: none; }
         const probe = document.createElement('i'); probe.style.cssText = 'position:absolute;visibility:hidden;width:calc(1 * var(--cu));height:0'; canvas.appendChild(probe);
         const placePlus = () => { const cuPx = probe.getBoundingClientRect().width; if (!cuPx) return; E.forEach(e => { const dd = e.a.querySelector('.d'), bt = e.a.querySelector('.cx-plus'); if (!dd.offsetWidth) return; bt.style.setProperty('--x', (num(dd, '--x') + dd.offsetWidth / cuPx + .45).toFixed(3)); }); };
         window.__placePlus = placePlus; placePlus(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(placePlus); if (window.ResizeObserver) new ResizeObserver(placePlus).observe(canvas); addEventListener('resize', placePlus);
-        const cvw0 = document.getElementById('cvWindow'); if (cvw0) new MutationObserver(placePlus).observe(cvw0, { attributes: true, attributeFilter: ['class'] });
         layout(false);
         // Every time the CV window opens: start folded, then the last position unfolds by itself as a hint.
         const cvw = document.getElementById('cvWindow'), last = E.slice().sort((p, q) => (p.y0 - q.y0) || (p.col - q.col))[0];
@@ -2189,9 +2192,9 @@ html.lang-out .scene { pointer-events: none; }
           positionInfiniteRail();
           if (!instant) {
             const cw = originalCards[0].getBoundingClientRect().width || 400;
-            rail.querySelectorAll('.project-card').forEach(c => { const k = Math.round((c.offsetLeft - rail.scrollLeft) / cw); c.style.animationDelay = (k >= -1 && k < 5 ? .3 + Math.max(0, k) * .09 : 0) + 's'; });
+            rail.querySelectorAll('.project-card').forEach(c => { const k = Math.round((c.offsetLeft - rail.scrollLeft) / cw); const on = k >= -1 && k < 7; c.style.animationName = on ? '' : 'none'; c.style.animationDelay = (k >= -1 && k < 5 ? .3 + Math.max(0, k) * .09 : 0) + 's'; });
             rail.classList.remove('rail-enter'); void rail.offsetWidth; rail.classList.add('rail-enter');
-            clearTimeout(rail.__enterT); rail.__enterT = setTimeout(() => { rail.classList.remove('rail-enter'); rail.querySelectorAll('.project-card').forEach(c => { c.style.animationDelay = ''; }); }, 2200);
+            clearTimeout(rail.__enterT); rail.__enterT = setTimeout(() => { rail.classList.remove('rail-enter'); rail.querySelectorAll('.project-card').forEach(c => { c.style.animationDelay = ''; c.style.animationName = ''; }); }, 2200);
           }
         }
       }
@@ -2241,6 +2244,11 @@ html.lang-out .scene { pointer-events: none; }
         const go = () => { const pr = introVideo.play(); if (pr && pr.catch) pr.catch(finish); };
         if (introVideo.readyState >= 3) go(); else introVideo.addEventListener('canplay', go, { once: true });
       });
+
+      introDone.then(() => setTimeout(() => {
+        const paint = () => windowEl.classList.add('is-painted');
+        if (window.requestIdleCallback) requestIdleCallback(paint, { timeout: 3000 }); else paint();
+      }, rootEl.classList.contains('is-intro') ? 5200 : 1200));   // never during the intro
 
       let lastScroll = 0;
       let activeId = null;
@@ -3010,7 +3018,7 @@ html.lang-out .scene { pointer-events: none; }
       }
 
       async function openProject(id, card) {
-        if (!isOpenable(id) || isAnimating) return;
+        if (!isOpenable(id) || isAnimating || closingSequence) return;
         isAnimating = true;
         lowerNow();
         rail.classList.add('is-clicking');
@@ -3146,7 +3154,7 @@ html.lang-out .scene { pointer-events: none; }
         setTimeout(() => { isAnimating = false; }, 1400);
       }
 
-      function closeVisual() {
+      function closeVisual(instant = false) {
         if (closingSequence) return;
         closingSequence = true;
         cancelSwitch();
@@ -3157,10 +3165,24 @@ html.lang-out .scene { pointer-events: none; }
         const portfolio = document.getElementById('portfolio');
         portfolio.classList.remove('menu-returning');
         void overlay.offsetWidth;
-        overlay.classList.add('is-returning');
-        portfolio.classList.add('menu-returning');
+        if (instant) { overlay.classList.add('is-instant'); rail.classList.add('is-instant'); }
+        else { overlay.classList.add('is-returning'); portfolio.classList.add('menu-returning'); }
 
-        window.setTimeout(() => {
+        // The cards start to come in while the page is still leaving, so the window is never left empty.
+        const cardsIn = () => {
+          rail.classList.remove('is-transitioning', 'is-clicking');
+          document.querySelectorAll('.project-card').forEach(card => card.classList.remove('is-selected', 'is-moving'));
+          rail.style.paddingRight = rail.dataset.previousPaddingRight || '';
+          delete rail.dataset.previousPaddingRight;
+          rail.style.overflowAnchor = rail.dataset.previousOverflowAnchor || '';
+          delete rail.dataset.previousOverflowAnchor;
+          if (!lastScroll) { positionInfiniteRail(); lastScroll = centralRailStart; }
+          rail.scrollLeft = lastScroll;
+          wheelTarget = lastScroll;
+        };
+        if (!instant) window.setTimeout(cardsIn, 430);
+
+        const finish = () => {
           // Return the live Native video node to its original card without recreating it.
           const nativeHeroVideo = body.querySelector('.project-hero video.art-video')
             || document.querySelector('.project-transition-frame video.art-video');
@@ -3188,25 +3210,18 @@ html.lang-out .scene { pointer-events: none; }
           activeId = null;
           overlay.scrollTop = 0;
 
-          rail.classList.remove('is-transitioning', 'is-clicking');
-          document.querySelectorAll('.project-card').forEach(card => card.classList.remove('is-selected', 'is-moving'));
-          rail.style.paddingRight = rail.dataset.previousPaddingRight || '';
-          delete rail.dataset.previousPaddingRight;
-          rail.style.overflowAnchor = rail.dataset.previousOverflowAnchor || '';
-          delete rail.dataset.previousOverflowAnchor;
-          if (!lastScroll) { positionInfiniteRail(); lastScroll = centralRailStart; }
-          rail.scrollLeft = lastScroll;
-          wheelTarget = lastScroll;
+          if (instant) { cardsIn(); void rail.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(() => { overlay.classList.remove('is-instant'); rail.classList.remove('is-instant'); })); }
 
           // Clear animation transforms only after the two surfaces have crossed.
           portfolio.classList.remove('menu-returning');
           closingSequence = false;
-        }, 900);
+        };
+        if (instant) finish(); else window.setTimeout(finish, 900);
       }
 
       function closeProject() {
         if (location.hash.startsWith('#project/')) {
-          if (pushedProject) { pushedProject = false; history.back(); }
+          if (pushedProject) { pushedProject = false; ownBack = performance.now(); history.back(); }
           else {
             // Opened from a direct link: there is no previous entry to go back to.
             history.replaceState(null, '', location.pathname + location.search);
@@ -3269,6 +3284,7 @@ html.lang-out .scene { pointer-events: none; }
         if (heroImg && !heroImg.complete) await Promise.race([heroImg.decode().catch(() => {}), new Promise(r => setTimeout(r, 1800))]);
         if (!alive()) return;
         const W2 = windowEl.getBoundingClientRect().width;
+       
         const slide = body.animate([{ transform: 'translateX(' + (dir * W2) + 'px)' }, { transform: 'translateX(0px)' }], { duration: 1100, easing: 'cubic-bezier(.22,.72,.28,1)', fill: 'both' });
         wipe.cancel();
         try { await slide.finished; } catch (e) { return; }
@@ -3316,13 +3332,21 @@ html.lang-out .scene { pointer-events: none; }
         });
       });
 
-      window.addEventListener('popstate', () => {
+      // Safari slides the whole page by itself on a two-finger swipe; repeating our animation afterwards showed everything twice.
+      let ownBack = -1e9, swipeT = -1e9;
+      const isSafari = /^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
+      if (isSafari) window.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 2) swipeT = performance.now(); }, { passive: true, capture: true });
+      window.addEventListener('popstate', event => {
+        const now = performance.now();
+        const slid = now - ownBack > 1000 && (event.hasUAVisualTransition === true || (isSafari && event.hasUAVisualTransition === undefined && now - swipeT < 1500));
         const match = location.hash.match(/^#project\/([^/]+)$/);
         if (match && isOpenable(match[1])) {
+          if (slid) overlay.classList.add('is-instant');
           showOverlay(match[1]);
+          if (slid) requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(() => overlay.classList.remove('is-instant'))));
         } else {
           pushedProject = false;
-          closeVisual();
+          closeVisual(slid);
         }
       });
 
