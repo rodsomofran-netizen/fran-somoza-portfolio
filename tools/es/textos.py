@@ -203,6 +203,7 @@ PARRAFOS = {
 }
 
 HTML = {
+    "Back to top ↑": "Volver arriba ↑",
     "Visual Designer 2027 ©": "Diseñador Visual 2027 ©",
     "This portfolio is best viewed": "Este portfolio se ve mejor",
     "on a desktop or laptop.": "en un ordenador.",
@@ -245,10 +246,6 @@ HTML = {
     "Reopen e-mail draft": "Volver a abrir el borrador",
     "Email draft": "Borrador",
     "Open your mail app": "Abre tu app de correo",
-    "Year": "Año",
-    "Role": "Rol",
-    "Type": "Tipo",
-    "Tags": "Etiquetas",
     # CV
     "Experience": "Experiencia",
     "MARCH 2026 – PRESENT": "MARZO 2026 – ACTUALIDAD",
@@ -317,6 +314,11 @@ HTML = {
 }
 
 JS = {
+    # table of a project, mobile
+    "Year": "Año",
+    "Role": "Rol",
+    "Type": "Tipo",
+    "Tags": "Etiquetas",
     "Client project": "Proyecto de cliente",
     "In-house project": "Proyecto in-house",
     "Personal project": "Proyecto personal",
