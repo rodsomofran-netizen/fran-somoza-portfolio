@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<!-- build: mobile-r9 -->
+<!-- build: mobile-r10 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141313">
 <title>Portfolio Fran Somoza</title>
@@ -60,6 +60,7 @@ html.intro-out #intro { opacity:0; pointer-events:none; background:#2e2e2e; }
 html.intro-out #intro video { opacity:0; transition:opacity .6s ease; background:#2e2e2e; }
 #intro video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#131313; }
 html.is-intro:not(.intro-out) .icon { transform:translate3d(0,-115vh,0); transition:none; }
+html.deep .icons, html.deep .top, html.deep .lang { visibility:hidden; }   /* opened by its own address: only the wallpaper is seen before the project rises */
 html.is-intro:not(.intro-out) .top, html.is-intro:not(.intro-out) .lang { opacity:0; transition:none; }
 .icon { transition:transform 1.2s cubic-bezier(.2,.8,.25,1) calc(1.4s + var(--sd,0s)); }
 .icon:nth-child(1) { --sd:0s; } .icon:nth-child(2) { --sd:.17s; } .icon:nth-child(3) { --sd:.34s; }
@@ -77,13 +78,13 @@ html.lang-in .top, html.lang-in .lang, html.lang-in .icons { translate:100vw 0; 
 @media (max-width:350px) { .top { font-size:12.5px; } #cvTabs button { font-size:9.5px; } }
 .icons { position:absolute; left:0; right:0; top:50%; transform:translateY(-58%); display:flex; justify-content:center; align-items:flex-start; gap:clamp(14px,5vw,56px); padding:0 var(--pad); }
 .icon { width:clamp(78px,25vw,150px); display:flex; flex-direction:column; align-items:center; gap:12px; }
-.icon .ic { height:clamp(54px,17vw,100px); display:flex; align-items:flex-end; }
+.icon .ic { height:clamp(48.6px,15.3vw,90px); display:flex; align-items:flex-end; }
 .icon img { max-width:100%; max-height:100%; width:auto; height:100%; object-fit:contain; filter:drop-shadow(0 6px 14px rgba(0,0,0,.18)); }
-.icon span { font-size:14px; font-weight:600; color:#fff; text-shadow:0 1px 8px rgba(0,0,0,.35); letter-spacing:-.005em; white-space:nowrap; }
+.icon span { font-size:12.6px; font-weight:600; color:#fff; text-shadow:0 1px 8px rgba(0,0,0,.35); letter-spacing:-.005em; white-space:nowrap; }
 
 /* ---------- sheets (the floating windows) ---------- */
 .sheet { position:fixed; left:0; right:0; bottom:0; top:0; background:var(--bg); border-radius:18px 18px 0 0; transform:translate3d(0,105%,0); visibility:hidden; transition:transform 1.15s cubic-bezier(.3,.72,.28,1), visibility 0s linear 1.15s; z-index:10; display:flex; flex-direction:column; box-shadow:0 -10px 50px rgba(0,0,0,.35); overflow:hidden; }
-.sheet.open { transform:none; visibility:visible; transition:transform .85s cubic-bezier(.16,.84,.24,1), visibility 0s; }
+.sheet.open { transform:none; visibility:visible; transition:transform 1.15s cubic-bezier(.42,.05,.16,1), visibility 0s; }
 .sheet.front { z-index:20; }
 .bar { flex:none; display:flex; align-items:center; gap:14px; height:calc(54px + env(safe-area-inset-top)); padding:env(safe-area-inset-top) var(--pad) 0; border-bottom:1px solid var(--line); font-size:14px; letter-spacing:-.005em; background:var(--bg); z-index:3; }
 .bar .rule { flex:1; height:1px; background:transparent; }
@@ -156,21 +157,20 @@ html.lang-in .top, html.lang-in .lang, html.lang-in .icons { translate:100vw 0; 
 
 /* ---------- project: full screen, everything is driven by the scroll ---------- */
 .sheet.proj { --bg:#141414; background:var(--bg); --vh:100vh; --s:clamp(34px, 9.4vw, 76px); }
-.proj .bar { position:absolute; left:0; right:0; top:0; border-bottom-color:transparent; background:rgba(20,20,20,.94); z-index:30; transition:transform .5s cubic-bezier(.3,.7,.2,1), opacity .9s ease; }
-.proj .bar.up { transform:translate3d(0,-102%,0); }
+.proj .bar { transition:opacity .9s ease; }
 .pg { position:absolute; left:0; right:0; top:0; height:2px; z-index:31; background:#ffbae9; transform:scaleX(0); transform-origin:0 50%; pointer-events:none; }
 .proj .scroll { position:relative; scrollbar-width:none; } .proj .scroll::-webkit-scrollbar { display:none; }
 #projBody { overflow-x:clip; max-width:none; padding:0; position:relative; }
 #projBody img, #projBody video { -webkit-user-drag:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
 .near .w { will-change:transform; }
 .htop { position:relative; }
-.hx { position:sticky; top:0; height:calc(var(--vh) * .62); overflow:hidden; background:var(--bg); }
+.hx { position:sticky; top:0; height:var(--hh, calc(var(--vh) * .74)); overflow:hidden; background:var(--bg); }
 .hx .hero { position:absolute; inset:0; overflow:hidden; }
 .hx .hero img, .hx .hero video { width:100%; height:100%; object-fit:cover; }
 .hcon { position:relative; z-index:1; padding:22px var(--pad) 1px; margin-bottom:-1px; background:var(--bg); }
 .proj h1 { font-family:"PP Right Didone", "PP Mori", serif; font-weight:500; font-size:19vw; line-height:.93; letter-spacing:-.025em; margin:0; padding-bottom:26px; text-align:left; color:#fff; }
 .tag { font-size:13.5px; line-height:1.4; color:var(--fg); }
-.meta { margin:26px 0 0; padding:0; }
+.meta { margin:22px 0 0; padding:0; }
 .meta > div { position:relative; display:grid; grid-template-columns:86px 1fr; padding:12px 0 13px; font-size:14px; line-height:1.35; overflow:hidden; }
 .meta > div::before { content:""; position:absolute; left:0; right:0; top:0; height:1px; background:rgba(255,255,255,.22); transform:scaleX(0); transform-origin:0 50%; transition:transform 1.3s cubic-bezier(.65,0,.35,1) calc(.35s + var(--i) * .09s); }
 .meta dt { color:var(--muted); } .meta dd { margin:0; }
@@ -194,7 +194,6 @@ h1 .cl { padding:.06em .04em .2em; margin:-.06em -.04em -.2em; }
 .fg { position:relative; overflow:hidden; margin:0; background:transparent; }
 .fg .inn { position:absolute; inset:0; }
 .fg .inn > img, .fg .inn > video { width:100%; height:100%; object-fit:cover; }
-.fg.par .inn { inset:-4% 0; }
 .rv .ct { position:absolute; inset:-1px; background:var(--bg); transform-origin:50% 100%; transition:transform 1.35s cubic-bezier(.65,0,.35,1), visibility 0s linear 1.4s; z-index:4; }
 .rv.in .ct { transform:scaleY(0); visibility:hidden; }
 .rv:not(.in) .inn { visibility:hidden; }
@@ -225,7 +224,7 @@ h1 .cl { padding:.06em .04em .2em; margin:-.06em -.04em -.2em; }
 .flow .it img, .flow .it video, .pile .it img, .pile .it video { width:100%; height:100%; object-fit:cover; }
 .pile .it { position:absolute; --h:min(calc(var(--vh) * .74), calc(80vw / var(--r))); height:var(--h); width:calc(var(--h) * var(--r)); overflow:hidden; }
 .pile .it::after { content:""; position:absolute; inset:0; background:#000; opacity:var(--dim,0); }
-.pull .it { position:absolute; width:min(100%, calc(var(--vh) * .7)); aspect-ratio:4/5; overflow:hidden; } .pull .it img { width:100%; height:100%; object-fit:cover; }
+.fit > .pull, .fit > .drp { overflow:hidden; } .pull .it { position:absolute; width:min(100%, calc(var(--vh) * .7)); aspect-ratio:4/5; overflow:hidden; } .pull .it img { width:100%; height:100%; object-fit:cover; }
 .gr { transform-origin:50% 0; position:relative; overflow:hidden; --h:min(calc(var(--vh) * .84), calc((100vw - 20px) / var(--r))); height:var(--h); width:calc(var(--h) * var(--r)); } .gr img, .gr video { width:100%; height:100%; object-fit:cover; }
 .gr.bleed { width:100%; height:100%; }
 .dev { position:absolute; overflow:hidden; background:#fff; border-radius:16px; } .dev img { width:100%; height:auto; display:block; }
@@ -236,32 +235,36 @@ h1 .cl { padding:.06em .04em .2em; margin:-.06em -.04em -.2em; }
 .f3 { position:absolute; --h:min(calc(var(--vh) * .76), calc(86vw / var(--r))); height:var(--h); width:calc(var(--h) * var(--r)); transform-style:preserve-3d; }
 .f3 > div { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; } .f3 > div + div { transform:rotateY(180deg); } .f3 img { width:100%; height:100%; object-fit:cover; }
 .p3 { perspective:1500px; }
+.drp .bg { width:100%; } .drp img { width:100%; height:100%; object-fit:cover; } .drp .tp { position:absolute; left:20.7%; top:8.6%; width:58.3%; aspect-ratio:751/969; }   /* same place and size as on desktop */
 .env .st { position:absolute; inset:0; display:grid; place-items:center; } .env .ev { position:relative; --w:min(78vw, calc(var(--vh) * .46)); width:var(--w); margin-top:calc(var(--vh) * .3); } .env .ev > img { width:100%; height:auto; position:relative; z-index:2; } .env .cd { position:absolute; left:7.5%; top:7.4%; width:85%; } .env .cd img { width:100%; height:auto; }
 .ltr .ts { width:min(94vw, calc(var(--vh) * .6)); } .ltr .ts img, .blk > img { width:100%; height:auto; } .ltr .lt { position:absolute; width:min(33vw, 200px); z-index:2; cursor:pointer; } .ltr .lt img, .brd .bo img { width:100%; height:auto; }
 .brd .bo { position:absolute; --h:min(calc(var(--vh) * .7), 100vw); height:var(--h); width:calc(var(--h) * .265); cursor:pointer; } .brd .bo img { height:100%; }
 .brd, .ltr { perspective:900px; }
 .mq { margin-top:var(--s); overflow:hidden; display:grid; gap:16px; } .mq > div { display:flex; gap:22px; width:max-content; margin-left:-60vw; } .mq img { width:74vw; max-width:none; height:auto; flex:none; }
-.bk { perspective:2000px; } .bk .bi { position:absolute; --h:min(calc(var(--vh) * .7), 118vw); height:var(--h); width:calc(var(--h) * .71); left:50%; top:calc(50% - var(--h) / 2); transform-origin:0 50%; transform-style:preserve-3d; }
+.pin[data-fx="book"] { margin-top:calc(var(--s) + 44px); } .bk { perspective:2000px; } .bk .bi { position:absolute; --h:min(calc(var(--vh) * .7), 118vw); height:var(--h); width:calc(var(--h) * .71); left:50%; top:calc(50% - var(--h) / 2); transform-origin:0 50%; transform-style:preserve-3d; }
 .bk .lf { position:absolute; inset:0; transform-origin:0 50%; transform-style:preserve-3d; } .bk .lf > div { position:absolute; inset:0; overflow:hidden; backface-visibility:hidden; -webkit-backface-visibility:hidden; background:#f2f1ef; } .bk .lf > div + div { transform:rotateY(180deg); }
 .bk .lf img { width:100%; height:100%; object-fit:cover; } .bk .lf .hl img { width:200%; max-width:none; object-fit:cover; } .bk .lf .hr img { width:200%; max-width:none; margin-left:-100%; }
 .bk .lf .hl::after, .bk .lf .hr::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, transparent 82%, rgba(0,0,0,.16)); } .bk .lf .hr::after { background:linear-gradient(270deg, transparent 82%, rgba(0,0,0,.16)); }
+.fl { position:relative; overflow:hidden; } .fl img { width:100%; height:100%; object-fit:cover; } .fl i { position:absolute; top:-1px; bottom:-1px; left:-1px; width:calc(50% + 2px); background:var(--bg); } .fl i + i { left:auto; right:-1px; }
+.tnp { --L:min(calc(100vw * var(--r)), calc(var(--vh) * .94)); --sh:var(--L); margin-bottom:calc((min(calc(100vw / var(--r)), calc(var(--vh) * .94)) - var(--L)) / 2); } .tnp > .stage { overflow:visible; contain:none; } .tn { position:absolute; left:50%; top:50%; margin:calc(var(--L) / var(--r) / -2) 0 0 calc(var(--L) / -2); width:var(--L); aspect-ratio:var(--r); } .tn img { width:100%; height:100%; }
+.zf { width:100%; height:min(calc(100vw * var(--k)), calc(var(--vh) * .86)); position:relative; } .zi { position:absolute; left:50%; top:50%; height:100%; } .zi img { width:100%; height:100%; } .fit > .zo { overflow:hidden; }
+.zp { margin-bottom:calc((min(calc(100vw / var(--r)), calc(var(--vh) * .86)) - min(calc(100vw * var(--k)), calc(var(--vh) * .86))) / 2); }   /* the room it leaves when it gets small is not left empty */
 .stp { position:relative; } .stp .ov { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
 .frm img + img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 .dw { position:relative; overflow:hidden; } .dw img { width:100%; height:100%; object-fit:cover; } .dw .pp { position:absolute; left:0; right:0; top:0; height:150%; background:linear-gradient(rgba(253,252,249,0), #fdfcf9 26%); }
 .free { display:block; width:88vw; max-width:560px; margin:var(--s) auto 0; } .free img { width:100%; height:auto; }
 .ptl { position:absolute; inset:0; pointer-events:none; z-index:2; overflow:hidden; } .ptl span { position:absolute; pointer-events:auto; } .ptl img { width:100%; height:auto; }
 
-/* stories: they play by themselves, tap or swipe to move */
-.sto { margin:var(--s) auto 0; --h:min(calc(var(--vh) * .82), 150vw); height:var(--h); width:calc(var(--h) * .5625); position:relative; perspective:1200px; touch-action:pan-y; cursor:pointer; }
+/* stories: the page stays on them until every side of the cube has gone by */
+.sto { --h:min(calc(var(--vh) * .82), 150vw); height:var(--h); width:calc(var(--h) * .5625); position:relative; perspective:1200px; touch-action:pan-y; cursor:pointer; }
+.sto.cu { width:min(calc(100vw - var(--pad) * 2), calc(var(--vh) * .86 * var(--r))); height:auto; aspect-ratio:var(--r); } .sto.cu .fc { background:#000; border-radius:0; }
 .sto .fc { position:absolute; inset:0; overflow:hidden; border-radius:14px; background:#222; visibility:hidden; backface-visibility:hidden; -webkit-backface-visibility:hidden; } .sto .fc.on { visibility:visible; } .sto .fc img, .sto .fc video { width:100%; height:100%; object-fit:cover; }
 .sto .bs { position:absolute; left:10px; right:10px; top:10px; display:flex; gap:4px; z-index:5; pointer-events:none; } .sto .bs i { flex:1; height:2.5px; border-radius:2px; background:rgba(120,120,120,.45); overflow:hidden; } .sto .bs b { display:block; height:100%; background:#fff; box-shadow:0 0 2px rgba(0,0,0,.4); transform:scaleX(0); transform-origin:0 50%; }
 
 /* end of a project */
-.nx { display:block; width:100%; margin-top:calc(var(--s) * 1.3); position:relative; text-align:left; }
-.nx .lb { display:flex; justify-content:space-between; font-size:14px; color:var(--muted); padding:0 var(--pad) 12px; }
-.nx .nt { display:block; font-family:"PP Right Didone", "PP Mori", serif; font-weight:500; font-size:clamp(46px, 15vw, 110px); line-height:.95; letter-spacing:-.025em; color:#fff; padding:0 var(--pad) 22px; }
-.nx .np { position:relative; display:block; width:100%; height:calc(var(--vh) * .6); overflow:hidden; background:#1d1c1c; } .nx .np img, .nx .np video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-.btop { display:block; width:100%; padding:26px var(--pad) calc(30px + env(safe-area-inset-bottom)); font-size:14px; color:var(--muted); text-align:center; }
+.nx { display:flex; align-items:center; justify-content:flex-end; gap:9px; padding:22px 0 24px; font-size:14px; }
+.pend { display:flex; justify-content:space-between; align-items:center; margin:calc(var(--s) * 1.2) var(--pad) 0; border-top:1px solid rgba(255,255,255,.22); padding-bottom:env(safe-area-inset-bottom); }
+.btop { padding:22px 0 24px; font-size:14px; color:var(--muted); }
 .vimeo { position:relative; width:100%; aspect-ratio:16/9; background:#000; } .vimeo iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
 
 /* list of projects: a deck of cards that moves sideways, each one covers the one before */
@@ -269,13 +272,13 @@ h1 .cl { padding:.06em .04em .2em; margin:-.06em -.04em -.2em; }
 .work .wrap { flex:none; width:max-content; max-width:none; margin:0; padding:0 calc(100vw - 12px - var(--cw)) 0 12px; }
 .cards { position:relative; display:flex; gap:14px; }
 .cards .sn { position:absolute; top:0; width:1px; height:1px; left:calc(var(--st) * var(--i)); scroll-snap-align:start; scroll-snap-stop:always; pointer-events:none; }
-.card { flex:none; text-align:left; width:var(--cw); position:sticky; left:12px; transform-origin:50% 50%; background:#1f1e1e; border-radius:16px; overflow:hidden; box-shadow:-12px 0 34px rgba(0,0,0,.35); height:min(calc(var(--wh, 78vh) - 32px), calc(var(--cw) * 1.4 + 158px)); display:flex; flex-direction:column; }
+.card { flex:none; text-align:left; width:var(--cw); position:sticky; left:12px; transform-origin:50% 50%; background:#1f1e1e; border-radius:16px; overflow:hidden; box-shadow:-12px 0 34px rgba(0,0,0,.35); height:min(calc(var(--wh, 78vh) - 32px), calc(var(--cw) * 1.36 + 110px)); display:flex; flex-direction:column; }
 .card .ph { position:relative; width:100%; flex:1 1 0; min-height:0; background:#1d1c1c; overflow:hidden; }
 .card .ph img, .card .ph video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-.card .n { flex:none; display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:14px 16px 0; }
-.card .n b { font-family:"PP Right Didone", "PP Mori", serif; font-weight:500; font-size:clamp(31px, 9.6vw, 56px); line-height:1; letter-spacing:-.022em; }
-.card .n em { font-style:normal; color:var(--muted); font-size:12.5px; white-space:nowrap; }
-.card .s { flex:none; color:var(--muted); font-size:13.5px; padding:7px 16px 18px; line-height:1.35; }
+.card .n { flex:none; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; column-gap:12px; padding:14px 16px 17px; }
+.card .n b { justify-self:start; white-space:nowrap; font-family:"PP Right Didone", "PP Mori", serif; font-weight:500; font-size:var(--nf, 30px); line-height:1; letter-spacing:-.022em; margin-bottom:9px; }
+.card .n em { font-style:normal; color:var(--muted); font-size:13px; line-height:1.4; white-space:nowrap; text-align:right; }
+.card .s { color:var(--muted); font-size:13px; line-height:1.4; white-space:nowrap; } .card .s.jb { grid-column:1 / -1; }
 .card::after { content:""; position:absolute; inset:0; background:#141313; opacity:var(--dim,0); pointer-events:none; }
 
 /* home: the background is alive under the finger */
@@ -293,7 +296,7 @@ h1 .cl { padding:.06em .04em .2em; margin:-.06em -.04em -.2em; }
 .hv.in { opacity:1; transform:none; }
 .sheet.pre .bar { opacity:0; transition:none; }
 .sheet.pre .hero, .sheet.pre .alogo { visibility:hidden; }
-.alh { padding-top:calc(54px + env(safe-area-inset-top) + 14px); } .alh .alogo { display:block; width:calc(100% - var(--pad) * 2); margin:0 var(--pad) 18px; } .alh .hero { position:relative; width:100%; height:calc(var(--vh) * .56); overflow:hidden; } .alh .hero .inn { position:absolute; inset:0; } .alh .hero img { width:100%; height:100%; object-fit:cover; } .alh .hcon { margin-top:0; }
+.alh { padding-top:16px; } .alh .alogo { display:block; width:calc((100% - var(--pad) * 2) * .75); margin:0 var(--pad) 18px; } .alh .hero { position:relative; width:100%; height:var(--hh, calc(var(--vh) * .74)); overflow:hidden; } .alh .hero .inn { position:absolute; inset:0; } .alh .hero img { width:100%; height:100%; object-fit:cover; } .alh .hcon { margin-top:0; }
 .gal { position:relative; }
 .near.w { will-change:transform; }
 .album-cover { position:fixed; inset:0; z-index:150; opacity:0; background:#141414; pointer-events:all; }
@@ -311,7 +314,6 @@ h1 .cl { padding:.06em .04em .2em; margin:-.06em -.04em -.2em; }
 /* mail */
 .sheet.mail { background:#1c1c1c; --bg:#1c1c1c; border-radius:21px; height:var(--vvh, auto); bottom:auto; }
 .sheet.mail:not(.open) { height:100%; }
-.sheet.mail.compact { top:14vh; height:auto; bottom:0; }
 .mctl { flex:none; display:flex; gap:6.5px; padding:20px 19px 0; }
 .mctl button { width:19px; height:19px; border-radius:50%; background:#dcdcdc; color:#1b1b1b; display:grid; place-items:center; transition:background-color .25s ease; }
 .mctl button:active { background:#ffbae9; }
@@ -340,7 +342,7 @@ h1 .cl { padding:.06em .04em .2em; margin:-.06em -.04em -.2em; }
   :root { --pad:32px; --maxw:1000px; --g:22px; }
   .sheet { border-radius:26px 26px 0 0; }
   .top { font-size:17px; height:74px; } .lang { font-size:14.5px; }
-  .icon span { font-size:16px; }
+  .icon span { font-size:14.4px; }
 }
 @media (min-width:700px) {
   .about .photo { position:absolute; right:0; top:0; width:46%; height:100%; margin:0; aspect-ratio:auto; border-radius:0; }
@@ -372,7 +374,7 @@ h1 .cl { padding:.06em .04em .2em; margin:-.06em -.04em -.2em; }
 <section class="sheet about" id="sh-about" aria-label="Sobre mí"><header class="bar"><button class="back" data-back><span aria-hidden="true">←</span> Volver al inicio</button><span class="rule"></span><span class="ttl">Sobre mí</span></header><div class="scroll"><div class="wrap" id="aboutBody"></div></div></section>
 <section class="sheet cv" id="sh-cv" aria-label="CV"><header class="bar"><button class="back" data-back><span aria-hidden="true">←</span> Volver al inicio</button><span class="rule"></span><span class="ttl">CV</span></header><div class="scroll"><div class="wrap" id="cvBody"></div></div></section>
 <section class="sheet work" id="sh-work" aria-label="Proyectos"><header class="bar"><button class="back" data-back><span aria-hidden="true">←</span> Volver al inicio</button><span class="rule"></span><span class="ttl">Proyectos</span></header><div class="scroll"><div class="wrap"><div class="cards" id="cards"></div></div></div></section>
-<section class="sheet mail" id="sh-mail" aria-label="Email"><div class="mctl"><button type="button" data-back aria-label="Cerrar"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 2l6 6M8 2L2 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><button type="button" data-back aria-label="Minimizar"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.8 5h6.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><button type="button" id="mMax" aria-label="Cambiar tamaño"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M8 2 2.4 7.6M2 3.6V8h4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<section class="sheet mail" id="sh-mail" aria-label="Email"><div class="mctl"><button type="button" data-back aria-label="Cerrar"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 2l6 6M8 2L2 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
 <form id="mailForm" novalidate>
   <div class="mr"><span class="k">Para:</span><span class="v">Fran Somoza</span></div>
   <label class="mr" id="mFromRow"><span class="k">De:</span><input type="email" id="mFrom" placeholder="Escribe tu email" autocomplete="email" inputmode="email" enterkeyhint="next"></label>
@@ -389,6 +391,7 @@ const S = {"bg":"/assets/img/fs-v1-1080p-00-00-00-00-imagen-fija001.webp","icons
 const MAIL_ENDPOINT = 'https://formspree.io/f/xoewakzd';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+delete D.nws;   // hidden for now, still in progress: remove this line to show it again
 const VIS = Object.keys(D).filter(k => !D[k].hidden);
 const pad2 = n => String(n).padStart(2, '0');
 const reduce = false;   // animations always play (even if the phone has 'reduce motion' on)
@@ -466,15 +469,16 @@ const coverT = (p, now) => p.heroVideo && !(p.cardSrc || p.heroSrc) ? vidT(p.her
 
 /* ---------- work list ---------- */
 $('#cards').innerHTML = VIS.map((id, i) => {
-  const p = D[id], ct = p.cardText || [];
-  return '<i class="sn" style="--i:' + i + '"></i><a class="card" draggable="false" href="#project/' + id + '" data-p="' + id + '"><div class="ph">' + coverT(p) + '</div><div class="n"><b>' + esc(p.displayTitle || p.title) + '</b><em>' + pad2(i + 1) + ' / ' + pad2(VIS.length) + '</em></div><div class="s">' + esc(Array.isArray(ct) ? ct.join(' · ') : ct) + '</div></a>';
+  const p = D[id], ct = [].concat(p.cardText || []);
+  return '<i class="sn" style="--i:' + i + '"></i><a class="card" draggable="false" href="#project/' + id + '" data-p="' + id + '"><div class="ph">' + coverT(p) + '</div><div class="n"><b>' + esc(p.displayTitle || p.title) + '</b><em>' + pad2(i + 1) + ' / ' + pad2(VIS.length) + '</em><span class="s jb">' + esc(ct[0]) + '</span><span class="s">' + esc(ct[1]) + '</span><em>' + esc(p.year) + '</em></div></a>';
 }).join('');
 
 /* ---------- pieces a project is made of ---------- */
+const NR = { 'native-22': .8, 'native-1': .8, 'album-card': .831, 'album-snow-shooting-4-2': .662 };   // real shape of the pictures that the desktop layout trims a little: here they are shown whole
 let P0 = null, used = null;
 function media(p) {   // every picture, video and text of the project, by file name
   const m = {}, t = [];
-  const add = (src, alt, w, h, o) => { const k = base(src); if (!m[k]) m[k] = Object.assign({ k, src, alt: alt || '', r: w && h ? w / h : 1, v: /\.mp4$/.test(src) }, o); };
+  const add = (src, alt, w, h, o) => { const k = base(src); if (!m[k]) m[k] = Object.assign({ k, src, alt: alt || '', r: NR[k] || (w && h ? w / h : 1), v: /\.mp4$/.test(src) }, o); };
   [...(p.gallery || [])].sort((a, b) => a.pos[1] - b.pos[1] || a.pos[0] - b.pos[0]).forEach(g => {
     const w = g.pos[2], h = g.pos[3];
     if (g.type === 'text') t.push(g);
@@ -487,9 +491,8 @@ function media(p) {   // every picture, video and text of the project, by file n
 }
 const M = k => { const x = P0.m[k]; if (!x) { console.warn('missing picture', k); return { k, src: IM + k + '.webp', r: .8, alt: '' }; } used.add(k); return x; };
 const med = x => x.v ? vidT(x.src, x.alt, x.once) : imgT(x.src, x.alt);
-/* a picture with its curtain. o: r ratio, c classes, st style, par moves inside its frame while the page scrolls */
-const WHOLE = ['album-fs-1', 'kolormarc-wsshite-paper-texture-copia-2', 'nws-logos', 'nws-finest-goods'];   // these are never cropped
-const fig = (k, o = {}) => { const x = M(k); if (WHOLE.includes(k)) o = Object.assign({}, o, { nopar: 1 }); return '<figure class="fg rv ' + (x.v || o.nopar ? '' : 'par ') + (o.c || '') + '"' + (x.v || o.nopar ? '' : ' data-fx="par"') + ' style="aspect-ratio:' + (o.r || x.r).toFixed(4) + ';' + (o.st || '') + '"><div class="inn w">' + med(x) + '</div><i class="ct"></i></figure>'; };
+/* a picture with its curtain. o: r ratio, c classes, st style */
+const fig = (k, o = {}) => { const x = M(k); return '<figure class="fg rv ' + (o.c || '') + '" style="aspect-ratio:' + (o.r || x.r).toFixed(4) + ';' + (o.st || '') + '"><div class="inn w">' + med(x) + '</div><i class="ct"></i></figure>'; };
 const blk = (k, o = {}) => '<div class="blk ' + (o.w || 'pd') + '">' + fig(k, o) + '</div>';
 const T = i => { const g = P0.t[i]; if (!g) return ''; used.add('t' + i); const txt = g.br ? g.lines.join('\n') : g.lines.join(' '); return '<p class="tx" data-split' + (g.br ? ' data-br' : '') + ' data-t="' + esc(txt) + '">' + esc(txt) + '</p>'; };
 const say = txt => txt.split(/\n\n+/).map(q => q.replace(/\s+/g, ' ').trim()).filter(Boolean).map(q => '<p class="tx" data-split data-t="' + esc(q) + '">' + esc(q) + '</p>').join('');
@@ -498,16 +501,22 @@ const hud = n => '<div class="hud"><span class="hn">01</span><i><b></b></i><span
 const rail = (ks, o = {}) => pin('rail', 1, '<div class="trk w">' + ks.map(k => { const x = M(k); return '<figure class="fg ' + (o.c || '') + '" style="--r:' + (o.r || x.r).toFixed(4) + '"><div class="inn w">' + med(x) + '</div></figure>'; }).join('') + '</div>' + hud(ks.length), 'hz');
 const flow = (ks, o = {}) => pin('flow', ks.length * .62, ks.map(k => { const x = M(k); return '<div class="it w ' + (o.c || '') + '" style="--r:' + (o.r || x.r).toFixed(4) + '">' + med(x) + '</div>'; }).join('') + hud(ks.length), 'hz', null).replace('class="stage"', 'class="stage flow"');
 const pile = (ks, o = {}) => pin('pile', ks.length * .6, ks.map(k => { const x = M(k); return '<div class="it w ' + (o.c || '') + '" style="--r:' + (o.r || x.r).toFixed(4) + '">' + med(x) + '</div>'; }).join(''), '', { rot: o.rot || [-5, 4, -3, 5, -4, 3] }).replace('class="stage"', 'class="stage pile"');
-const pull = ks => pin('pull', ks.length * .75, ks.map(k => '<div class="it w">' + med(M(k)).replace('<img', '<img class="w"') + '</div>').join('')).replace('class="stage"', 'class="stage pull"');
+const pull = (ks, x) => pin('pull', ks.length * .75, ks.map(k => '<div class="it w">' + med(M(k)).replace('<img', '<img class="w"') + '</div>').join(''), '', { x: x || 0 }).replace('class="stage"', 'class="stage pull"');
 const grow = (k, o = {}) => { const x = M(k); return pin('grow', o.len || .7, '<div class="gr w ' + (o.c == null ? 'rd' : o.c) + '" style="--r:' + (o.r || x.r) + '">' + med(x) + '</div>', '', { s: o.s || .5 }); };
 const flip = (a, b, o = {}) => pin('flip', o.len || 1.1, '<div class="f3 w" style="--r:' + M(a).r.toFixed(4) + '"><div>' + med(M(a)) + '</div><div>' + med(M(b)) + '</div></div>').replace('class="stage"', 'class="stage p3"');
 const flips = prs => pin('flips', prs.length * 1.05, prs.map(q => '<div class="f3 w" style="--r:' + M(q[0]).r.toFixed(4) + '"><div>' + med(M(q[0])) + '</div><div>' + med(M(q[1])) + '</div></div>').join('') + hud(prs.length), 'hz').replace('class="stage"', 'class="stage p3"');
 /* wide pictures are shown whole, from side to side */
-const wide = (k, over) => { const x = M(k); return '<div class="blk full"><div class="wd1' + (over ? ' stp" data-fx="over' : '') + '" style="--r:' + x.r.toFixed(4) + '">' + fig(k, { nopar: 1 }) + (over ? imgT(M(over).src).replace('<img', '<img class="ov w"') : '') + '</div></div>'; };
+const wide = (k, over) => { const x = M(k); return '<div class="blk full"><div class="wd1' + (over ? ' stp" data-fx="over' : '') + '" style="--r:' + x.r.toFixed(4) + '">' + fig(k) + (over ? imgT(M(over).src).replace('<img', '<img class="ov w"') : '') + '</div></div>'; };
+/* starts close, on the centre of the picture, and moves away until all of it is seen. o: height of the first view, in widths */
+const zoomOut = (k, o) => { const x = M(k); return pin('zoomout', 1.15, '<div class="zf" style="--k:' + o + '"><div class="zi w" style="aspect-ratio:' + x.r.toFixed(4) + '">' + imgT(x.src, x.alt) + '</div></div>', 'zp').replace('style="--len', 'style="--k:' + o + ';--r:' + x.r.toFixed(4) + ';--len').replace('class="stage"', 'class="stage zo"'); };
+/* the scroll uncovers the picture with two flaps: from the centre to the sides, like a box that opens (1), or from the sides to the centre (-1) */
+const flaps = (k, d) => { const x = M(k); return '<div class="fl" data-fx="flaps" style="aspect-ratio:' + x.r.toFixed(4) + '">' + med(x).replace('<img', '<img class="w"') + '<i class="w" style="transform-origin:' + (d > 0 ? 0 : 100) + '% 50%"></i><i class="w" style="transform-origin:' + (d > 0 ? 100 : 0) + '% 50%"></i></div>'; };
+/* a wide picture that arrives standing up, as tall as the screen, and turns to the left until it lies across it */
+const turn = k => { const x = M(k); return pin('turn', 1.1, '<div class="tn w">' + imgT(x.src, x.alt) + '</div>', 'tnp').replace('style="--len', 'style="--r:' + x.r.toFixed(4) + ';--len'); };
 /* two pictures of a pair: same size, one under the other */
 const duo = (a, b) => '<div class="duo">' + fig(a) + fig(b, { c: 'ft' }) + '</div>';
 const cols = (l, r, o = {}) => '<div class="cols"><div>' + l.map(k => fig(k, o)).join('') + '</div><div class="c2 w" data-fx="sp" data-sp="36">' + r.map(k => fig(k, o)).join('') + '</div></div>';
-const story = ks => '<div class="sto" data-fx="story" role="group">' + ks.map((k, i) => '<div class="fc' + (i ? '' : ' on') + '">' + (M(k).v ? vidT(M(k).src, M(k).alt, 0, 'data-vsrc') : med(M(k))) + '</div>').join('') + '<div class="bs">' + ks.map(() => '<i><b></b></i>').join('') + '</div></div>';
+const story = (ks, r) => pin('story', (ks.length - 1) * .8 + .3, '<div class="sto' + (r ? ' cu" style="--r:' + r : '') + '" role="group">' + ks.map((k, i) => '<div class="fc' + (i ? '' : ' on') + '">' + (M(k).v ? vidT(M(k).src, M(k).alt, 0, 'data-vsrc') : med(M(k))) + '</div>').join('') + (r ? '' : '<div class="bs">') + (r ? [] : ks).map(() => '<i><b></b></i>').join('') + (r ? '' : '</div>') + '</div>', 'hz');
 const scrollers = (phone, web) => pin('scrollers', 2.6, '<div class="dev ph1 w"><div class="str w">' + imgT(M(phone).src, M(phone).alt) + '</div></div><div class="dev br w"><div class="str w">' + imgT(M(web).src, M(web).alt) + '</div></div>');
 const wall = ks => pin('wall', 2.2, '<div class="wl w">' + [ks[ks.length - 1], ...ks, ks[0]].map(k => '<div class="col w">' + med(M(k)).repeat(wallN(k)) + '</div>').join('') + '</div>');
 const wallN = k => { const n = NS[k]; return n && n[1] / n[0] < 1.8 ? 4 : 2; };
@@ -528,8 +537,8 @@ const PLAN = {
     blk('XC15_ULTA_DRAFT-1', { c: 'rd', r: 16 / 9 }),
     pile(['moodboard-1', 'moodboard-2', 'moodboard-3']),
     T(0), blk('Wildfleur_madera_v2_1080x1350_1', { c: 'rd' }),
-    T(1), duo('frame-2086', 'frame-2087'),
-    duo('fran-somoza-wildfleur-2024-1-7-copia', 'group-358'),
+    T(1), pull(['frame-2086', 'frame-2087'], 1),
+    pin('drop', 1, '<div class="bg" style="aspect-ratio:1080/1185">' + med(M('fran-somoza-wildfleur-2024-1-7-copia')) + '</div><div class="tp w">' + med(M('group-358')) + '</div>').replace('class="stage"', 'class="stage drp"'),
     T(2), flow(['wf_slide_v1-1080p-1', 'wf_slide_v1-1080p', 'wf_slide'], { c: 'rd' }),
     rail(['frame-73', 'frame-62', 'frame-71'], { c: 'rd' }),
     blk('liquid-4-2', { w: 'full' }), T(3),
@@ -545,22 +554,22 @@ const PLAN = {
     pin('boards', 1.3, ['native-board-1', 'native-board-3', 'native-board-2'].map(k => '<div class="bo w"><div>' + med(M(k)) + '</div></div>').join('')).replace('class="stage"', 'class="stage brd"'),
     '<div class="mq">' + [1, -1, 1].map(d => '<div class="w" data-fx="mq" data-d="' + d + '">' + med(M('n1-scopia')).repeat(4) + '</div>').join('') + '</div>',
     blk('comp-1-2', { w: 'full', r: 2.4 }),
-    flow(['3-2', 'native-1', 'native_animation_v1-1080p_2'])],
+    blk('3-2'), story(['native-1', 'native_animation_v1-1080p_2'], .8)],
   sunflower: p => [
-    wide('m-viz-2324-fran-somoza-bodegon-2-1-2-1'), T(0),
-    duo('zara-box-2-fs-low-2-1', 'm-viz-2324-fran-somoza-bodegon-1-1-1-2'),
-    wide('zara-fs-2-1'), T(1), grow('zara-box-1-fs-low-copia-1-1', { s: .5 }), petals()],
+    zoomOut('m-viz-2324-fran-somoza-bodegon-2-1-2-1', 1.25), T(0),
+    '<div class="duo">' + flaps('zara-box-2-fs-low-2-1', 1) + flaps('m-viz-2324-fran-somoza-bodegon-1-1-1-2', -1) + '</div>',
+    turn('zara-fs-2-1'), T(1), grow('zara-box-1-fs-low-copia-1-1', { s: .5 }), petals()],
   boundless: p => [
     grow('fs-cartel-boundless-web-1-1', { s: .55 }),
     flip('fs-cartel-boundless-web-2', 'cartel-bouundless-horizons-2-copia-2-copia'),
-    pin('book', 3, '<div class="bi w"><div class="lf w l2"><div class="hr">' + med(M('azcapa-1-2')) + '</div><div>' + med(M('sxcapa-1-4')) + '</div></div><div class="lf w l1"><div>' + med(M('sxcapa-1-5')) + '</div><div class="hl">' + med(M('azcapa-1-2')) + '</div></div></div>').replace('class="stage"', 'class="stage bk"')],
+    pin('book', 2.2, '<div class="bi w"><div class="lf w l2"><div class="hr">' + med(M('azcapa-1-2')) + '</div><div>' + med(M('sxcapa-1-4')) + '</div></div><div class="lf w l1"><div>' + med(M('sxcapa-1-5')) + '</div><div class="hl">' + med(M('azcapa-1-2')) + '</div></div></div>').replace('class="stage"', 'class="stage bk"')],
   album: p => [
     wide('album-fs-6-1'),
     '<div class="blk pd w" data-fx="sp" data-sp="16">' + med(M('xdwed')).replace('<img', '<img style="width:100%"') + '</div>',
     flip('pintor1-1', 'pintor2-3'),
-    '<div class="blk pd"><div class="stp" data-fx="stamp">' + fig('1111-1', { nopar: 1 }) + imgT(M('111-1-copia').src).replace('<img', '<img class="ov w"') + '</div></div>',
+    '<div class="blk pd"><div class="stp" data-fx="stamp">' + fig('1111-1') + imgT(M('111-1-copia').src).replace('<img', '<img class="ov w"') + '</div></div>',
     blk('grupo-bienrecortado-2', { w: 'full' }), duo('album-card', 'album-fs-1'),
-    '<div class="join">' + fig('4-2', { nopar: 1 }) + fig('12345a-2', { nopar: 1, c: 'ft' }) + '</div>',
+    '<div class="join">' + fig('4-2') + fig('12345a-2', { c: 'ft' }) + '</div>',
     blk('album-fs-1-1'),
     '<div class="blk full"><div class="frm" data-fx="frames" style="position:relative;aspect-ratio:' + M('planta2-1').r + '">' + med(M('planta2-1')).replace('<img', '<img style="width:100%;height:100%;object-fit:cover"') + med(M('planta1-1')) + '</div></div>',
     wide('image-61', 'zxzsd'),
@@ -603,14 +612,14 @@ function renderProject(id) {
   P0.t.forEach((t, i) => { if (!used.has('t' + i)) plan.push(T(i)); });
   Object.keys(P0.m).forEach(k => { if (!used.has(k)) { console.warn('not placed', id, k); plan.push(blk(k)); } });   // nothing of the project is ever left out
   const n = vis >= 0 && VIS.length > 1 ? VIS[(vis + 1) % VIS.length] : null, np = n && D[n];
-  const next = np ? '<button class="nx" type="button" data-next="' + n + '" aria-label="Proyecto siguiente"><span class="lb"><span>Proyecto siguiente</span><span>' + pad2(VIS.indexOf(n) + 1) + ' / ' + pad2(VIS.length) + '</span></span><span class="nt rvt" data-split data-t="' + esc(np.displayTitle || np.title) + '">' + esc(np.displayTitle || np.title) + '</span><span class="np ph">' + coverT(np) + '</span></button>' : '';
+  const next = np ? '<button class="nx" type="button" data-next="' + n + '"><span>Proyecto siguiente</span><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h14M10.5 1.5 15 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>' : '';
   const note = p.note ? '<p class="note rvt" data-split data-t="' + esc(p.note.join(' ')) + '">' + esc(p.note.join(' ')) + '</p>' : '';
   $('#projBody').innerHTML = (al
     ? '<div class="alh"><img class="alogo" src="' + esc(mi(p.albumHead.logo)) + '" alt="' + esc(p.title) + '" decoding="async"><div class="hero rv" data-hold><div class="inn">' + imgT(p.heroSrc || p.cardSrc, p.title, 1) + '</div><i class="ct"></i></div><div class="hcon">' + meta + '</div></div>' + say(desc)
     : '<div class="htop"><section class="hx" data-fx="hero"><div class="hero w">' + coverT(p, 1) + '</div></section><div class="hcon"><h1 data-split data-d="0">' + esc(p.displayTitle || p.title) + '</h1><div class="cover">' + meta + '</div></div></div>' + say(desc)) +
-    '<div class="gal">' + plan.join('') + note + '</div>' + next + '<button class="btop" type="button" id="toTop">Volver arriba ↑</button>';
+    '<div class="gal">' + plan.join('') + note + '</div><div class="pend"><button class="btop" type="button" id="toTop">Volver arriba ↑</button>' + next + '</div>';
   const sc = $('#projScroll'); sc.scrollTop = 0;
-  $('#projBody').classList.remove('go'); $('#sh-proj .bar').classList.remove('up');
+  $('#projBody').classList.remove('go');
   setVh();
   wire($('#projBody'), sc);
   splitDone = prepText().then(() => fxStart());
@@ -623,15 +632,21 @@ let splitDone = Promise.resolve();
 async function prepText() {
   try { await Promise.race([Promise.all([document.fonts.load('500 40px "PP Right Didone"'), document.fonts.load('500 20px "PP Mori"'), document.fonts.ready]), sleep(2500)]); } catch (e) {}
   await new Promise(r => requestAnimationFrame(r));
-  fitTitle(); $$('#projBody [data-split]').forEach(splitEl);
+  fitTitle(); $$('#projBody [data-split]').forEach(splitEl); const l = $('#projBody .alogo'); if (l && !l.complete) await Promise.race([l.decode().catch(() => {}), sleep(1500)]); fitHero();
 }
 function fitTitle() {   // the longest word of the title fills the width of the phone
   const h = $('#projBody h1'); if (!h) return;
   const txt = h.dataset.t || (h.dataset.t = h.textContent), W = h.parentNode.clientWidth - parseFloat(getComputedStyle(h.parentNode).paddingLeft) * 2, H = $('#projScroll').clientHeight;
-  h.style.fontSize = '100px';
+  h.style.fontSize = '100px'; h.style.width = '';
   h.innerHTML = txt.split(/\s+/).map(w => '<span style="display:inline-block">' + esc(w) + '</span>').join(' ');
   let fs = 97 * W / Math.max(...[...h.children].map(c => c.offsetWidth)); fs = Math.min(fs, 168); h.style.fontSize = fs + 'px';
   for (let i = 0; i < 12 && h.offsetHeight > H * .3 + 26; i++) { fs *= .92; h.style.fontSize = fs + 'px'; }
+  h.style.fontSize = fs * .75 + 'px'; h.style.width = '76%';   // the words break where they did at full size
+}
+function fitHero() {   // the first screen of a project is its picture and its name, nothing else
+  const H = $('#projScroll').clientHeight, h = $('#projBody h1'), l = $('#projBody .alogo'); if (!H) return;
+  const o = h ? h.offsetHeight + 22 : l ? l.offsetWidth * (l.naturalWidth ? l.naturalHeight / l.naturalWidth : .2) + 34 : 0;
+  $('#projBody').style.setProperty('--hh', Math.max(H * .5, H - o).toFixed(1) + 'px');
 }
 function splitEl(el) {
   const txt = el.dataset.t || el.textContent, d = parseFloat(el.dataset.d || 0); el.dataset.t = txt;
@@ -668,10 +683,10 @@ const cl01 = t => t < 0 ? 0 : t > 1 ? 1 : t, seg = (p, a, b) => cl01((p - a) / (
 const tf = (el, s) => { if (el && el.__t !== s) { el.__t = s; el.style.transform = s; } };
 const op = (el, v) => { v = Math.round(v * 1000) / 1000; if (el && el.__o !== v) { el.__o = v; el.style.opacity = v; } };
 const px = n => n.toFixed(2) + 'px';
+const ZOOM = 1.32;
 const FXF = {
   hero(el) { const m = $('.hero', el), v = $('video', el);
     return { mode: 'top', len: () => el.offsetHeight, up(p) { tf(m, 'scale(' + (1 + p * .14).toFixed(4) + ')'); if (v && v.src) { if (p >= 1) v.pause(); else if (v.paused && FX.on) v.play().catch(() => {}); } } }; },
-  par(el) { const i = $('.inn', el); return { mode: 'view', up(p) { tf(i, 'translate3d(0,' + ((p - .5) * 7).toFixed(2) + '%,0)'); } }; },
   sp(el) { const k = +el.dataset.sp; return { mode: 'view', up(p) { tf(el, 'translate3d(0,' + px((.5 - p) * k) + ',0)'); } }; },
   spin(el) { return { mode: 'view', up(p) { const q = eio(p); tf(el, 'translate3d(0,' + px((.5 - q) * 24) + ',0) rotate(' + mix(-13, 9, q).toFixed(2) + 'deg)'); } }; },
   petal(el) { const k = +el.dataset.sp, r = +el.dataset.ro; return { mode: 'view', up(p) { tf(el, 'translate3d(' + px(Math.sin(p * 5 + r) * 22) + ',' + px((p - .5) * k) + ',0) rotate(' + (r + p * 170).toFixed(1) + 'deg)'); } }; },
@@ -687,24 +702,30 @@ const FXF = {
       it.forEach((e, i) => { const d = i - f, a = Math.abs(d); tf(e, 'translate3d(' + (d * 82).toFixed(2) + '%,0,' + px(-a * 130) + ') rotateY(' + (Math.max(-1.4, Math.min(1.4, d)) * -34).toFixed(2) + 'deg)'); op(e, a > 1.9 ? 0 : 1); e.style.zIndex = 10 - Math.round(a * 2); }); hudUp(el, n > 1 ? f / (n - 1) : 1, n); } }; },
   pile(el) { const it = $$('.it', el), n = it.length, rot = JSON.parse(el.dataset.o).rot; return { mode: 'pin', up(p) { const g = p * (n - .75);
       it.forEach((e, i) => { const t = i ? eo(seg(g, i - 1 + .1, i)) : 1, a = Math.max(0, g - i), s = 1 - Math.min(.12, a * .05); tf(e, 'translate3d(0,' + px((1 - t) * FX.H * 1.05) + ',0) rotate(' + (rot[i % rot.length] + (1 - t) * 16).toFixed(2) + 'deg) scale(' + s.toFixed(4) + ')'); const dm = (i < n - 1 ? eio(cl01(g - i)) * .45 : 0).toFixed(3); if (e.__d !== dm) { e.__d = dm; e.style.setProperty('--dim', dm); } }); } }; },
-  pull(el) { const it = $$('.it', el), n = it.length; return { mode: 'pin', up(p) { const g = p * n; it.forEach((e, i) => { const l = g - i; tf(e.firstElementChild, 'scale(' + mix(1.5, 1, eo(cl01((l + .22) / 1.1))).toFixed(4) + ')'); op(e, i ? eio(seg(l, -.22, .06)) : 1); }); } }; },
+  pull(el) { const it = $$('.it', el), n = it.length, X = JSON.parse(el.dataset.o).x; return { mode: 'pin', up(p) { const g = p * n; it.forEach((e, i) => {
+      const l = g - i, q = i ? 1 - eio(seg(l, -.42, .1)) : 0, o = i < n - 1 ? eio(seg(l, .58, 1.1)) : 0, t = v => X ? 'translate3d(' + v.toFixed(3) + '%,0,0)' : 'translate3d(0,' + v.toFixed(3) + '%,0)';
+      tf(e, t(q * 100)); tf(e.firstElementChild, t(-q * 72 - o * 14) + ' scale(' + (X ? mix(1.12, 1, 1 - q) : mix(1.5, 1, eo(cl01((l + .3) / 1.15)))).toFixed(4) + ')'); }); } }; },
   grow(el) { const g = $('.gr', el), s = JSON.parse(el.dataset.o).s; return { mode: 'pre', up(p) { tf(g, 'scale(' + mix(s, 1, eio(p)).toFixed(4) + ')'); } }; },
   flip(el) { const c = $('.f3', el); return { mode: 'pin', up(p) { const q = eio(seg(p, .18, .82)); tf(c, 'translate3d(0,0,' + px(-Math.sin(q * Math.PI) * 160) + ') rotateY(' + (q * 180).toFixed(2) + 'deg)'); } }; },
   flips(el) { const it = $$('.f3', el), n = it.length; return { mode: 'pin', up(p) { const g = p * n, i0 = Math.min(n - 1, Math.floor(g)), m = i0 < n - 1 ? eio(seg(g - i0, .74, 1)) : 0, f = i0 + m;
       it.forEach((e, i) => { const q = eio(seg(g - i, .16, .58)), d = i - f; tf(e, 'translate3d(' + px(d * FX.W) + ',0,' + px(-Math.sin(q * Math.PI) * 140) + ') rotateY(' + (q * 180).toFixed(2) + 'deg)'); op(e, Math.abs(d) > .99 ? 0 : 1); }); hudUp(el, p, n); } }; },
+  flaps(el) { const m = $('img', el), f = $$('i', el); return { mode: 'view', soft: 1, up(p) { const q = eio(seg(p, .14, .5)), t = 'scaleX(' + (1 - q).toFixed(4) + ')'; tf(f[0], t); tf(f[1], t); tf(m, 'scale(' + mix(1.22, 1, q).toFixed(4) + ')'); } }; },
+  turn(el) { const t = $('.tn', el), r = parseFloat(el.style.getPropertyValue('--r')); let s1 = 1; return { mode: 'pin', size() { s1 = Math.min(FX.W, FX.H * .94 * r) / t.offsetWidth; }, up(p) { const q = eio(seg(p, .12, .88)); tf(t, 'rotate(' + (90 * (1 - q)).toFixed(2) + 'deg) scale(' + mix(1, s1, q).toFixed(4) + ')'); } }; },
+  zoomout(el) { const z = $('.zi', el); let s1 = 1; return { mode: 'pin', size() { s1 = Math.min(1, FX.W / z.offsetWidth); }, up(p) { const q = eio(seg(p, .04, .86)), s0 = ZOOM; tf(z, 'translate3d(-50%,-50%,0) scale(' + (s0 * Math.pow(s1 / s0, q)).toFixed(5) + ')'); } }; },
+  drop(el) { const t = $('.tp', el); return { mode: 'pin', early: .1, up(p) { tf(t, 'translate3d(0,' + (-(1 - eio(seg(p, .1, .8))) * 118).toFixed(2) + '%,0)'); } }; },
   env(el) { const s = $$('.st', el), c = $$('.cd', el); return { mode: 'pin', up(p) { const q = [eio(seg(p, .06, .38)), eio(seg(p, .62, .94))], m = eio(seg(p, .42, .6)); s.forEach((e, i) => tf(e, 'translate3d(' + px((i - m) * FX.W) + ',0,0)')); c.forEach((e, i) => tf(e, 'translate3d(0,' + (mix(-70, 0, q[i])).toFixed(2) + '%,0)')); } }; },
-  letters(el) { const l = $$('.lt', el), t = $('.ts', el); const at = [[-31, -34, -8, 1.5], [2, -37, 7, 1.05], [33, -30, -12, 1.8], [-33, 27, 14, 1.25], [4, 33, -6, 1.65], [34, 25, 10, 1.1]];
+  letters(el) { const l = $$('.lt', el), t = $('.ts', el); const at = [[-31, -34, -8, 1.5], [2, -41, 7, 1.05], [33, -30, -12, 1.8], [-29, 22, 14, 1.25], [4, 27, -6, 1.65], [30, 20, 10, 1.1]];
     let H = 0; return { mode: 'pin', early: .3, size() { H = $('.stage', el).offsetHeight; }, up(p) { tf(t, 'scale(' + mix(.86, 1, eo(seg(p, 0, .5))).toFixed(4) + ')'); l.forEach((e, i) => { const a = at[i], q = eo(seg(p, i * .07, i * .07 + .5)), dr = (p - .5) * 26 * a[3]; tf(e, 'translate3d(' + (a[0]).toFixed(2) + 'vw,' + px(a[1] / 100 * H + (1 - q) * a[3] * FX.H + dr) + ',0) rotate(' + (a[2] + (1 - q) * 150 * (i % 2 ? 1 : -1)).toFixed(2) + 'deg)'); }); } }; },
   boards(el) { const b = $$('.bo', el), x = [-31, 0, 31]; return { mode: 'pin', early: .55, up(p) { b.forEach((e, i) => { const q = eo(seg(p, i * .16, i * .16 + .55)); tf(e, 'translate3d(' + (x[i] * Math.min(1, FX.H * .7 / FX.W)).toFixed(2) + 'vw,' + px((1 - q) * FX.H * 1.1 + (i - 1) * FX.H * .045 - p * 14 * i) + ',0) rotate(' + ((1 - q) * (i % 2 ? -48 : 48)).toFixed(2) + 'deg)'); }); } }; },
-  scrollers(el) { const d = $$('.dev', el), s = $$('.str', el); let o = [0, 0]; return { mode: 'pin', size() { o = d.map((x, i) => Math.max(0, s[i].offsetHeight - x.offsetHeight)); }, up(p) { const m = eio(seg(p, .47, .6)); tf(s[0], 'translate3d(0,' + px(-o[0] * seg(p, .04, .5)) + ',0)'); tf(s[1], 'translate3d(0,' + px(-o[1] * seg(p, .58, .98)) + ',0)'); tf(d[0], 'translate3d(' + px(-m * FX.W * 1.05) + ',0,0) rotate(' + (-m * 7).toFixed(2) + 'deg)'); tf(d[1], 'translate3d(' + px((1 - m) * FX.W * 1.05) + ',0,0) rotate(' + ((1 - m) * 7).toFixed(2) + 'deg)'); } }; },
+  scrollers(el) { const d = $$('.dev', el), s = $$('.str', el); let o = [0, 0]; return { mode: 'pin', size() { o = d.map((x, i) => Math.max(0, s[i].offsetHeight - x.offsetHeight)); }, up(p) { const m = eio(seg(p, .47, .6)); tf(s[0], 'translate3d(0,' + px(-o[0] * seg(p, .04, .5)) + ',0)'); tf(s[1], 'translate3d(0,' + px(-o[1] * seg(p, .58, .98)) + ',0)'); tf(d[0], 'translate3d(' + px(-m * FX.W) + ',0,0)'); tf(d[1], 'translate3d(' + px((1 - m) * FX.W) + ',0,0)'); } }; },
   wall(el) { const w = $('.wl', el), c = $$('.col', el); let cw = 0, h = []; return { mode: 'pin', size() { cw = c[0].offsetWidth + 14; h = c.map(x => x.offsetHeight / x.children.length); }, up(p) { const n = c.length, q = eio(p); tf(w, 'translate3d(' + px(FX.W / 2 - cw / 2 - cw - q * cw * (n - 3)) + ',' + px(-FX.H * .05) + ',0) rotate(-5deg)'); c.forEach((e, i) => { const k = Math.max(0, Math.min(e.offsetHeight - FX.H * 1.2, FX.H * 1.1)), y = i % 2 ? -k + k * p : -k * p; tf(e, 'translate3d(0,' + px(y) + ',0)'); }); } }; },
-  book(el) { const b = $('.bi', el), l1 = $('.l1', el), l2 = $('.l2', el); let w = 0; return { mode: 'pin', size() { w = b.offsetWidth; }, up(p) { const o = eio(seg(p, .06, .28)), z = eio(seg(p, .38, .5)), pn = eio(seg(p, .56, .7)), c = eio(seg(p, .76, .96)), fit = Math.min(1, FX.W * .96 / (w * 2));
-      const s = p < .38 ? mix(1, fit, o) : mix(fit, 1, z), x = p < .38 ? mix(-w / 2, 0, o) : p < .56 ? mix(0, w / 2, z) : p < .76 ? mix(w / 2, -w / 2, pn) : mix(-w / 2, w / 2, c);
+  book(el) { const b = $('.bi', el), l1 = $('.l1', el), l2 = $('.l2', el); let w = 0; return { mode: 'pin', size() { w = b.offsetWidth; }, up(p) { const o = eio(seg(p, .08, .4)), c = eio(seg(p, .6, .94)), fit = Math.min(1, FX.W * .96 / (w * 2));   // opens, rests, closes: no zoom in between
+      const s = mix(1, fit, o - c), x = (c - 1 + o) * w / 2 * s;
       tf(b, 'translate3d(' + px(x) + ',0,0) scale(' + s.toFixed(4) + ')'); tf(l1, 'translateZ(' + px(2 - 4 * o * (c > 0 ? 1 : .5)) + ') rotateY(' + (-180 * o).toFixed(2) + 'deg)'); tf(l2, 'translateZ(' + px(2 * c) + ') rotateY(' + (-180 * c).toFixed(2) + 'deg)'); } }; },
   story(el) { return storyFx(el); }
 };
 function hudUp(el, p, n) { const h = el.__hud || (el.__hud = [$('.hn', el), $('.hud b', el)]); if (!h[0]) return; const t = pad2(Math.min(n, 1 + Math.round(p * (n - 1)))); if (h[0].textContent !== t) h[0].textContent = t; tf(h[1], 'scaleX(' + mix(1 / n, 1, p).toFixed(4) + ')'); }
-const FIT = { rail: ['.fg', 58], flow: ['.it', 58], flips: ['.f3', 58], pile: ['.it', 24], pull: ['.it', 0], grow: ['.gr', 0], flip: ['.f3', 0], boards: ['.bo', 56], scrollers: ['.dev', 0], book: ['.bi', 0], letters: ['.ts', 210] };
+const FIT = { rail: ['.fg', 58], flow: ['.it', 58], flips: ['.f3', 58], pile: ['.it', 24], pull: ['.it', 0], grow: ['.gr', 0], flip: ['.f3', 0], boards: ['.bo', 56], scrollers: ['.dev', 0], book: ['.bi', 0], letters: ['.ts', 210], story: ['.sto', 0], drop: ['.bg', 0], zoomout: ['.zf', 0] };
 const FX = { on: false, it: [], sc: null, W: 0, H: 0, raf: 0, last: 0, y0: 0 };
 function fxStart() {
   const sc = $('#projScroll'), root = $('#projBody'); fxStop();
@@ -724,7 +745,7 @@ function fxSize() {
   FX.it.forEach(x => {   // where each scene starts, without its own movement
     let y = 0, n = x.el; while (n && n !== sc) { y += n.offsetTop; n = n.offsetParent; }
     x.h = x.el.offsetHeight; x.y = y; const m = x.f.mode, H = FX.H;
-    const sh = x.sh || H, t = (H - sh) / 2;
+    const sh = x.sh || (x.f.mode === 'pin' ? $('.stage', x.el).offsetHeight : H), t = (H - sh) / 2;
     if (m === 'pin') { x.a = y - t - H * (x.f.early || 0); x.b = y - t + Math.max(1, x.h - sh); }
     else if (m === 'pre') { x.a = y - H * .75; x.b = y - t + Math.max(1, x.h - sh) * .72; }   // starts to grow before it is pinned
     else if (m === 'top') { x.a = 0; x.b = x.f.len(); }
@@ -750,19 +771,16 @@ function fxTick(now) {
   if (busy) FX.raf = requestAnimationFrame(fxTick);
 }
 $('#projScroll').addEventListener('scroll', () => {
-  const y = $('#projScroll').scrollTop, d = y - FX.y0;   // the bar hides on the way down and comes back on the way up
-  if (y < 60) $('#sh-proj .bar').classList.remove('up'); else if (Math.abs(d) > 8) $('#sh-proj .bar').classList.toggle('up', d > 0);
-  if (Math.abs(d) > 8 || y < 60) FX.y0 = y;
   fxKick();
 }, { passive: true });
 let rW = innerWidth, rT = 0;
-new ResizeObserver(() => { clearTimeout(rT); rT = setTimeout(() => { setVh(); workSize(); if (!FX.on) return; const sc = FX.sc, k = sc.scrollTop / Math.max(1, FX.max); if (sc.clientWidth !== FX.W) { fitTitle(); $$('#projBody [data-split]').forEach(splitEl); if ($('#projBody').classList.contains('go')) watchLines(); rW = innerWidth; } const old = FX.H; FX.it.forEach(x => { x.pr = null; }); fxSize(); if (old !== FX.H) sc.scrollTop = k * FX.max; fxKick(); }, 120); }).observe($('#projScroll'));
+new ResizeObserver(() => { clearTimeout(rT); rT = setTimeout(() => { setVh(); workSize(); if (!FX.on) return; const sc = FX.sc, k = sc.scrollTop / Math.max(1, FX.max); if (sc.clientWidth !== FX.W) { fitTitle(); $$('#projBody [data-split]').forEach(splitEl); if ($('#projBody').classList.contains('go')) watchLines(); rW = innerWidth; } const old = FX.H; fitHero(); FX.it.forEach(x => { x.pr = null; }); fxSize(); if (old !== FX.H) sc.scrollTop = k * FX.max; fxKick(); }, 120); }).observe($('#projScroll'));
 
 /* sideways drag on the scenes that move sideways: it moves the page, so finger and scroll always agree */
 (() => {
   const sc = $('#projScroll'); let s = null, fl = 0;
   const end = e => { if (!s) return; const v = s.on ? s.v : 0; s = null; cancelAnimationFrame(fl); let vv = v; const run = () => { vv *= .94; if (Math.abs(vv) < .3) return; sc.scrollTop += vv; fl = requestAnimationFrame(run); }; if (Math.abs(v) > 1) run(); };
-  sc.addEventListener('pointerdown', e => { cancelAnimationFrame(fl); const h = e.target.closest('.hz'); s = h ? { x: e.clientX, y: e.clientY, lx: e.clientX, v: 0, on: false, id: e.pointerId, k: h.dataset.fx === 'rail' || h.dataset.fx === 'pan' ? 1.15 : (h.offsetHeight - FX.H) / (FX.W * .9 * Math.max(1, $$('.it,.f3', h).length - 1)) } : null; });
+  sc.addEventListener('pointerdown', e => { cancelAnimationFrame(fl); const h = e.target.closest('.hz'); s = h ? { x: e.clientX, y: e.clientY, lx: e.clientX, v: 0, on: false, id: e.pointerId, k: h.dataset.fx === 'rail' || h.dataset.fx === 'pan' ? 1.15 : (h.offsetHeight - FX.H) / (FX.W * .9 * Math.max(1, $$('.it,.f3,.fc', h).length - 1)) } : null; });
   sc.addEventListener('pointermove', e => { if (!s || e.pointerId !== s.id) return; const dx = e.clientX - s.x, dy = e.clientY - s.y; if (!s.on) { if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return; s.on = true; s.lx = e.clientX; try { sc.setPointerCapture(s.id); } catch (x) {} } const m = (s.lx - e.clientX) * s.k; s.lx = e.clientX; s.v = s.v * .6 + m * .4; sc.scrollTop += m; });
   sc.addEventListener('pointerup', end); sc.addEventListener('pointercancel', () => { s = null; });
 })();
@@ -773,31 +791,22 @@ $('#projScroll').addEventListener('click', e => {
   if (l) { const i = l.firstElementChild, r = Math.random() < .5 ? -1 : 1; if (!i.getAnimations().length) i.animate([{ transform: 'none' }, { transform: 'translateY(-34%) rotate(' + r * 190 + 'deg) scale(1.18)', offset: .42 }, { transform: 'rotate(' + r * 360 + 'deg)' }], { duration: 950, easing: 'cubic-bezier(.3,.6,.3,1)' }); }
   if (b) { const i = b.firstElementChild; if (!i.getAnimations().length) i.animate([{ transform: 'none' }, { transform: 'translateY(6%) rotateX(14deg)', offset: .14 }, { transform: 'translateY(-15%) rotateY(400deg) rotateZ(9deg)', offset: .58 }, { transform: 'rotateY(720deg)' }], { duration: 1050, easing: 'cubic-bezier(.35,.5,.3,1)' }); }
   if (t) { const i = t.firstElementChild; if (!i.getAnimations().length) i.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + (t.offsetLeft > FX.W / 2 ? '' : '-') + '70vw,-46vh) rotate(420deg) scale(.6)', opacity: 0, offset: .7 }, { transform: 'none', opacity: 0, offset: .71 }, { transform: 'none', opacity: 1 }], { duration: 2600, easing: 'cubic-bezier(.3,.1,.3,1)' }); }
-  const n = e.target.closest('[data-next]'); if (n) flyNext(n);
+  const n = e.target.closest('[data-next]'); if (n) flyNext();
   if (e.target.closest('#toTop')) goTop();
 });
 
 function storyFx(el) {
-  const fc = $$('.fc', el), bs = $$('.bs b', el), n = fc.length; let i = 0, seen = false, run = null, busy = false;
-  const vid = k => $('video', fc[k]);
-  const play = () => { if (!seen) return; if (run) { run.play(); const v = vid(i); if (v) v.play().catch(() => {}); return; }
-    const v = vid(i); let ms = 3600; if (v) { if (!v.src) v.src = v.dataset.vsrc; v.currentTime = 0; v.play().catch(() => {}); ms = 5200; }
-    const nx = vid((i + 1) % n); if (nx && !nx.src) { nx.src = nx.dataset.vsrc; nx.preload = 'auto'; }
-    run = bs[i].animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: ms, easing: 'linear', fill: 'both' }); run.onfinish = () => go(1); };
-  const pause = () => { if (run && run.playState === 'running') run.pause(); const v = vid(i); if (v) v.pause(); };
-  const go = d => { if (busy || !el.isConnected) return; const j = (i + d + n) % n, W = el.offsetWidth / 2, a = fc[i], b = fc[j], o = i; busy = true;
-    if (run) { run.onfinish = null; run.cancel(); run = null; }
-    bs.forEach((x, k) => { x.style.transform = 'scaleX(' + (k < j ? 1 : 0) + ')'; });
-    b.classList.add('on'); i = j; const opt = { duration: 620, easing: 'cubic-bezier(.45,.05,.25,1)', fill: 'both' }, c = r => 'translateZ(' + -W + 'px) rotateY(' + r + 'deg) translateZ(' + W + 'px)';
-    const x = a.animate([{ transform: c(0) }, { transform: c(-90 * d) }], opt), y = b.animate([{ transform: c(90 * d) }, { transform: c(0) }], opt);
-    y.onfinish = () => { a.classList.remove('on'); x.cancel(); y.cancel(); const v = vid(o); if (v) v.pause(); busy = false; play(); }; };
-  let dn = null;
-  el.addEventListener('pointerdown', e => { dn = { x: e.clientX, y: e.clientY, t: performance.now() }; pause(); });
-  const up = e => { if (!dn) return; const dx = e.clientX - dn.x, dy = e.clientY - dn.y, t = performance.now() - dn.t, r = el.getBoundingClientRect(); dn = null;
-    if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1); else if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && t < 420) go(e.clientX - r.left < r.width * .32 ? -1 : 1); else play(); };
-  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', () => { dn = null; play(); });
-  const ob = new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; if (seen) play(); else pause(); }), { root: $('#projScroll'), threshold: .45 }); ob.observe(el);
-  return { mode: 'view', up(p) { tf(el, 'scale(' + mix(.86, 1, eo(seg(p, .08, .42))).toFixed(4) + ')'); }, stop() { ob.disconnect(); if (run) { run.onfinish = null; run.cancel(); } } };
+  const box = $('.sto', el), fc = $$('.fc', el), bs = $$('.bs b', el), n = fc.length; let cur = -1, seen = false, W = 0;
+  const vid = k => fc[k] && $('video', fc[k]), load = v => { if (v && !v.src) { v.src = v.dataset.vsrc; v.preload = 'auto'; } };
+  const play = () => fc.forEach((f, k) => { const v = vid(k); if (!v) return; if (seen && k === cur) { load(v); v.play().catch(() => {}); } else v.pause(); });
+  const G0 = .04, G1 = .95;   // a little rest on the first and on the last one
+  box.addEventListener('click', e => { const r = box.getBoundingClientRect(), j = Math.max(0, Math.min(n, cur + (e.clientX - r.left < r.width * .32 ? -1 : 1))), x = FX.it.find(q => q.el === el); if (!x) return;
+    FX.sc.scrollTo({ top: j === n ? x.b + FX.H * .5 : x.a + (x.b - x.a) * mix(G0, G1, j / (n - 1)), behavior: 'smooth' }); });
+  const ob = new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; play(); }), { root: $('#projScroll'), threshold: .3 }); ob.observe(box);
+  return { mode: 'pin', size() { W = box.offsetWidth / 2; }, up(p) { const g = seg(p, G0, G1) * (n - 1), i0 = Math.min(n - 2, Math.floor(g)), f = i0 + eio(seg(g - i0, .2, .8)), k = Math.round(f);
+      fc.forEach((e, i) => { const d = i - f, on = Math.abs(d) < .999; if (e.__on !== on) { e.__on = on; e.classList.toggle('on', on); } if (on) tf(e, 'translateZ(' + px(-W) + ') rotateY(' + (d * 90).toFixed(2) + 'deg) translateZ(' + px(W) + ')'); });
+      bs.forEach((b, i) => tf(b, 'scaleX(' + cl01(f - i + 1).toFixed(3) + ')'));
+      if (k !== cur) { cur = k; load(vid(k + 1)); play(); } }, stop() { ob.disconnect(); } };
 }
 
 /* ---------- reveals, videos ---------- */
@@ -806,7 +815,7 @@ function wire(root, scroller) {
   [io, vio, vmo, pio].forEach(o => o && o.disconnect());
   // pictures download 1.5 screens ahead
   pio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; pio.unobserve(e.target); $$('img[loading="lazy"]', e.target).forEach(i => { i.loading = 'eager'; if (i.decode) i.decode().catch(() => {}); }); $$('video[data-src]', e.target).forEach(v => { v.preload = 'auto'; if (!v.src) v.src = v.dataset.src; }); }), { root: scroller, rootMargin: '150% 0px 150% 0px' });
-  $$('.gal > *, .nx', root).forEach(el => { if (!el.classList.contains('ptl')) pio.observe(el); });
+  $$('.gal > *', root).forEach(el => { if (!el.classList.contains('ptl')) pio.observe(el); });
   io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; const el = e.target; io.unobserve(el);
     const open = () => el.classList.add('in');
@@ -823,7 +832,7 @@ function wire(root, scroller) {
   $$('.vimeo', root).forEach(v => vmo.observe(v));
 }
 /* ---- end of the project: the next cover flies up and becomes the next page; or everything goes back to the top in one move ---- */
-function flyNext(btn) { if (flyCtx || switching) return; const id = btn.dataset.next; flyIn(btn, id, true); }
+function flyNext() { switchProject(1); }
 async function goTop() {
   if (switching || flyCtx) return; switching = true;
   const id = curProj, body = $('#projBody'), H = $('#projScroll').clientHeight; fxStop();
@@ -864,7 +873,7 @@ function show(state, mode) {
   if (projOk) {
     if (mode === 'album') { sheets.proj.getBoundingClientRect(); }
     else if (mode === 'fly' && flyCtx) { sheets.proj.getBoundingClientRect(); flyLand(); }
-    else if (!wasOpen) setTimeout(playCurtains, reduce ? 0 : 650);
+    else if (!wasOpen) setTimeout(playCurtains, 900);
     else playCurtains();
   }
 }
@@ -924,6 +933,7 @@ async function flyIn(card, id, next) {
 }
 function flyAbort() { if (!flyCtx) return; const c = flyCtx; flyCtx = null; c.clone.remove(); c.ph.style.visibility = ''; c.card.classList.remove('sel'); $('#sh-work').classList.remove('leaving'); sheets.proj.classList.remove('pre', 'noanim'); }
 async function flyLand() {
+  await splitDone; if (!flyCtx) return;
   const c = flyCtx, r = c.r, hero = $('#projBody .hero'), t = hero.getBoundingClientRect();
   if (c.clone.style.backgroundImage) hero.style.background = c.clone.style.background;
   const hi = $('img', hero); if (hi) { hi.decoding = 'sync'; try { await Promise.race([hi.decode(), sleep(1500)]); } catch (e) {} }
@@ -931,7 +941,6 @@ async function flyLand() {
   const box = o => ({ left: o.left + 'px', top: o.top + 'px', width: o.width + 'px', height: o.height + 'px' });
   const a = c.clone.animate([
     Object.assign(box(r), { transform: 'scale(1)', borderRadius: c.card.classList.contains('nx') ? '0px' : '16px 16px 0 0', offset: 0 }),
-    { transform: 'scale(1.045)', offset: .35 },
     Object.assign(box(t), { transform: 'scale(1)', borderRadius: '0px 0px 0 0', offset: 1 })], { duration: 1000, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
   const end = async () => {
     if (flyCtx !== c) return;
@@ -979,7 +988,7 @@ function unfold(v) {
   if (unf[v]) return;
   if (v === 'cv') $$('.cvintro, .cvrow, .cvsec h3, .xp, .cvg, .fm, .lg', root).forEach(e => e.classList.add('hv'));
   const ob = unf[v] = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { ob.unobserve(e.target); e.target.classList.add('in'); } }), { root: sc, rootMargin: '0px 0px -6% 0px' });
-  setTimeout(() => $$('.hv, .rvt', root).forEach(e => ob.observe(e)), 420);
+  setTimeout(() => $$('.hv, .rvt', root).forEach(e => ob.observe(e)), 650);
   if (v === 'about') { const ph = $('.photo', root); sc.addEventListener('scroll', () => { if (sc.scrollTop < ph.offsetHeight * 1.2) ph.style.setProperty('--py', (sc.scrollTop * .28).toFixed(1) + 'px'); }, { passive: true }); }
 }
 /* ---- home: the wallpaper moves like a liquid, and swells and drags under the finger (like the lens on desktop) ---- */
@@ -1010,7 +1019,7 @@ function unfold(v) {
     u = {}; ['m', 'vel', 'crop', 't', 'asp', 'press', 'amp'].forEach(q => { u[q] = gl.getUniformLocation(pr, q); }); return true;
   };
   const size = () => { const k = Math.min(1, (devicePixelRatio || 1) * .5); cv.width = Math.max(2, Math.round(home.clientWidth * k)); cv.height = Math.max(2, Math.round(home.clientHeight * k)); gl.viewport(0, 0, cv.width, cv.height); };
-  const idle = () => document.hidden || document.querySelector('.sheet.open') && performance.now() - opened > 1100 || document.documentElement.classList.contains('lang-out');
+  const idle = () => document.hidden || document.querySelector('.sheet.open') && performance.now() - opened > 1400 || document.documentElement.classList.contains('lang-out');
   let opened = 0; new MutationObserver(() => { opened = performance.now(); kick(); }).observe($('#sh-work').parentNode, { subtree: true, attributes: true, attributeFilter: ['class'] });
   const tick = now => {
     raf = 0; if (idle()) return; const dt = Math.min(.05, (now - last) / 1000); last = now; t0 += dt; amp += (1 - amp) * (1 - Math.exp(-dt * .9)); press += (want - press) * (1 - Math.exp(-dt * (want ? 5 : 1.6)));
@@ -1036,7 +1045,13 @@ function wireWork() {
 }
 /* the deck: a card that is being covered steps back and gets darker, and its picture drifts inside the frame */
 let deck = [];
-function workSize() { const sc = $('#sh-work .scroll'); if (!sc.clientHeight) return; const cs = $$('#cards .card'); let y = 12; deck = cs.map(c => { const h = c.offsetWidth, d = { c, y, h, m: $('img,video', c) }; y += h + 14; return d; }); workDeck(); }
+let nameW = 0;
+function fitNames() {   // the longest name fits in one line; all of them share its size
+  const W = $('#cards .card').clientWidth; if (!W || W === nameW) return; nameW = W; const c = $('#cards'); c.style.setProperty('--nf', '100px');
+  const w = Math.max(...$$('.n b', c).map(b => b.offsetWidth)), e = Math.max(...$$('.n em', c).map(b => b.offsetWidth)); c.style.setProperty('--nf', Math.min(48, Math.floor((W - 32 - 14) / w * 1000 - e / w * 1000) / 10) + 'px');
+}
+document.fonts.ready.then(() => { nameW = 0; workSize(); });
+function workSize() { const sc = $('#sh-work .scroll'); if (!sc.clientHeight) return; fitNames(); const cs = $$('#cards .card'); let y = 12; deck = cs.map(c => { const h = c.offsetWidth, d = { c, y, h, m: $('img,video', c) }; y += h + 14; return d; }); workDeck(); }
 function workDeck() {
   const y = $('#sh-work .scroll').scrollLeft;
   deck.forEach((d, i) => { const n = deck[i + 1], p = n ? cl01((y + 12 - (d.y)) / (n.y - d.y)) : 0, q = Math.max(0, p), s = (1 - q * .07).toFixed(4);
@@ -1062,9 +1077,8 @@ $('#prev').addEventListener('click', () => switchProject(-1)); $('#next').addEve
 /* ---------- mail ---------- */
 (function () {
   const form = $('#mailForm'), from = $('#mFrom'), msg = $('#mMsg'), st = $('#mStatus'), rowF = $('#mFromRow'), send = $('#mSend'), sh = $('#sh-mail');
-  $('#mMax').addEventListener('click', () => sh.classList.toggle('compact'));
   if (window.visualViewport) {   // keep the Send / Cancel bar above the on-screen keyboard
-    const vv = window.visualViewport, fit = () => document.documentElement.style.setProperty('--vvh', sh.classList.contains('open') && !sh.classList.contains('compact') && matchMedia('(max-width:699px)').matches ? vv.height + 'px' : 'auto');
+    const vv = window.visualViewport, fit = () => document.documentElement.style.setProperty('--vvh', sh.classList.contains('open') && matchMedia('(max-width:699px)').matches ? vv.height + 'px' : 'auto');
     vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); new MutationObserver(fit).observe(sh, { attributes: true, attributeFilter: ['class'] });
   }
   form.addEventListener('submit', e => {
@@ -1087,7 +1101,9 @@ $('#prev').addEventListener('click', () => switchProject(-1)); $('#next').addEve
   let done = false;
   const finish = () => {
     if (done) return; done = true;
-    wallReady.then(() => { root.classList.add('intro-out'); setTimeout(boot, 1200); setTimeout(() => { root.classList.remove('is-intro', 'intro-out'); el.remove(); }, 3700); });
+    const deep = parse().v === 'proj' && D[parse().id];
+    if (deep) { root.classList.add('deep'); const s = deep.heroSrc || deep.cardSrc; if (s && !deep.heroVideo) new Image().src = mi(s); setTimeout(() => root.classList.remove('deep'), 4300); }
+    wallReady.then(() => { root.classList.add('intro-out'); setTimeout(boot, deep ? 2350 : 1200); setTimeout(() => { root.classList.remove('is-intro', 'intro-out'); el.remove(); }, 3700); });
   };
   /* portrait phones: /assets/logo-animado-m.mp4 if it exists, else the horizontal /assets/logo-animado.mp4 */
   const A = '/assets/logo-animado', srcs = innerHeight > innerWidth ? [A + '-m.mp4', A + '.mp4'] : [A + '.mp4']; let st = 0;

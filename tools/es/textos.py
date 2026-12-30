@@ -236,7 +236,6 @@ HTML = {
     "Close": "Cerrar",
     "Minimise": "Minimizar",
     "Full screen": "Pantalla completa",
-    "Resize": "Cambiar tamaño",
     "To:": "Para:",
     "From:": "De:",
     "Enter Your Email Address": "Escribe tu email",
