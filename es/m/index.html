@@ -280,19 +280,19 @@ h1 .cl { padding:.06em .04em .2em; margin:-.06em -.04em -.2em; }
 /* list of projects: a deck of cards that moves sideways, each one covers the one before. It has no end: the track is very long and the same cards are put again ahead of the finger */
 .work .scroll { --cw:min(calc(100vw - 46px), 560px); --st:calc(var(--cw) + 14px); display:flex; align-items:center; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scroll-padding-left:12px; scrollbar-width:none; } .work .scroll::-webkit-scrollbar { display:none; }
 .work .wrap { flex:none; width:max-content; max-width:none; margin:0; padding:0 calc(100vw - 12px - var(--cw)) 0 12px; }
-.cards { position:relative; width:calc(var(--st) * var(--laps) + var(--cw)); height:var(--ch); --ch:min(calc(var(--wh, 78vh) - 32px), calc(var(--cw) * 1.36 + 110px)); }
+.cards { position:relative; width:calc(var(--st) * var(--laps) + var(--cw)); height:var(--ch); --ch:min(calc(var(--wh, 78vh) - 46px), calc(var(--cw) * 1.36 + 92px)); }
 .cards .slot { position:absolute; top:0; height:100%; width:calc(var(--st) * 4); pointer-events:none; }
 .cards .sn { position:absolute; top:0; width:1px; height:1px; left:calc(var(--st) * var(--i)); scroll-snap-align:start; scroll-snap-stop:always; pointer-events:none; }
 .card { flex:none; text-align:left; width:var(--cw); position:sticky; left:12px; pointer-events:auto; transform-origin:50% 50%; background:#1f1e1e; border-radius:16px; overflow:hidden; box-shadow:-12px 0 34px rgba(0,0,0,.35); height:100%; display:flex; flex-direction:column; }
 .card .ph { position:relative; width:100%; flex:1 1 0; min-height:0; background:#1d1c1c; overflow:hidden; }
 .card .ph img, .card .ph video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-.card .n { flex:none; display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; column-gap:18px; min-height:calc(var(--nf, 30px) * 1.96 + 24px); padding:10px 16px 14px; }
-.card .n b { white-space:nowrap; font-family:"PP Right Didone", "PP Mori", serif; font-weight:500; font-size:var(--nf, 30px); line-height:.98; letter-spacing:-.022em; }
-.card .rl { min-width:0; text-align:right; }
-.card .s { display:block; color:var(--muted); font-size:13px; line-height:1.3; white-space:nowrap; } .card .s:not(.jb) { font-family:"PP Mori Note", "PP Mori", sans-serif; font-weight:200; } .card .s.jb { font-size:14px; font-weight:600; overflow:hidden; }
-/* a role that does not fit runs sideways, over and over, with a rest at its start */
-.card .jb i { display:inline-block; font-style:normal; } .card .jb i > span + span { display:none; } .card .jb.run { text-align:left; } .card .jb.run i { animation:run var(--t) linear infinite; will-change:transform; } .card .jb.run i > span + span { display:inline; } .card .jb.run i > span { padding-right:34px; }
-@keyframes run { 0%, 16% { transform:none; } 100% { transform:translate3d(-50%,0,0); } }
+.card .n { flex:none; display:grid; grid-template-columns:auto minmax(0,1fr); align-items:baseline; column-gap:16px; padding:8px 16px 10px; }
+.card .n b { grid-column:1 / -1; justify-self:start; white-space:nowrap; font-family:"PP Right Didone", "PP Mori", serif; font-weight:500; font-size:var(--nf, 30px); line-height:1; letter-spacing:-.022em; margin-bottom:2px; }
+.card .s { display:block; color:var(--muted); font-size:13px; line-height:1.3; white-space:nowrap; font-family:"PP Mori Note", "PP Mori", sans-serif; font-weight:200; }
+.card .s.jb { min-width:0; overflow:hidden; text-align:right; font-family:"PP Mori", sans-serif; font-size:14px; font-weight:600; }
+/* a role that does not fit runs sideways for ever: two copies, one right after the other, moved exactly one copy each turn */
+.card .jb i { display:inline-block; font-style:normal; vertical-align:baseline; } .card .jb i > span + span { display:none; } .card .jb.run { text-align:left; } .card .jb.run i { animation:run var(--t) linear infinite; will-change:transform; } .card .jb.run i > span + span { display:inline; } .card .jb.run i > span { padding-right:16px; }
+@keyframes run { to { transform:translate3d(-50%,0,0); } }
 .card::after { content:""; position:absolute; inset:0; background:#141313; opacity:var(--dim,0); pointer-events:none; }
 
 /* home: the background is alive under the finger */
@@ -494,7 +494,7 @@ const LAPS = VIS.length * 40, HOME = LAPS / 2;   // steps of the track, and the 
 $('#cards').style.setProperty('--laps', LAPS);
 $('#cards').innerHTML = VIS.map(id => {
   const p = D[id], ct = [].concat(p.cardText || []);
-  return '<div class="slot"><a class="card" draggable="false" href="#project/' + id + '" data-p="' + id + '"><div class="ph">' + coverT(p) + '</div><div class="n"><b>' + esc(p.displayTitle || p.title).replace(' ', '<br>') + '</b><div class="rl"><span class="s jb"><i><span>' + esc(ct[0]) + '</span><span aria-hidden="true">' + esc(ct[0]) + '</span></i></span><span class="s">' + esc(ct[1]) + '</span></div></div></a></div>';
+  return '<div class="slot"><a class="card" draggable="false" href="#project/' + id + '" data-p="' + id + '"><div class="ph">' + coverT(p) + '</div><div class="n"><b>' + esc(p.displayTitle || p.title)+ '</b><span class="s">' + esc(ct[1]) + '</span><span class="s jb"><i><span>' + esc(ct[0]) + '</span><span aria-hidden="true">' + esc(ct[0]) + '</span></i></span></div></a></div>';
 }).join('') + Array.from({ length: LAPS + 1 }, (_, i) => '<i class="sn" style="--i:' + i + '"></i>').join('');
 
 /* ---------- pieces a project is made of ---------- */
@@ -1129,10 +1129,10 @@ function wireWork() {
 /* the deck: a card that is being covered steps back and gets darker, and its picture drifts inside the frame */
 let deck = [], step = 0, deckW = 0, deckLast = 0;
 let nameW = 0;
-function fitNames() {   // names in one or two lines, all of one size: the widest takes a little less than half of the card
+function fitNames() {   // every name on one line and of one size
   const W = $('#cards .card').clientWidth; if (!W || W === nameW) return; nameW = W; const c = $('#cards'); c.style.setProperty('--nf', '100px');
-  const k = (W - 50) * .46 / Math.max(...$$('.n b', c).map(b => b.offsetWidth)); c.style.setProperty('--nf', Math.min(44, Math.floor(k * 1000) / 10) + 'px');
-  $$('.jb', c).forEach(e => { e.classList.remove('run'); const w = e.firstElementChild.offsetWidth; if (w > e.clientWidth) { e.style.setProperty('--t', ((w + 34) / 34 / .84).toFixed(2) + 's'); e.classList.add('run'); } });
+  const k = (W - 33) / Math.max(...$$('.n b', c).map(b => b.offsetWidth)); c.style.setProperty('--nf', Math.min(W > 420 ? 44 : 32, Math.floor(k * 1000) / 10) + 'px');
+  $$('.jb', c).forEach(e => { e.classList.remove('run'); const w = e.firstElementChild.offsetWidth; if (w > e.clientWidth) { e.style.setProperty('--t', ((w + 16) / 32).toFixed(2) + 's'); e.classList.add('run'); } });
 }
 document.fonts.ready.then(() => { nameW = 0; workSize(); });
 const deckAt = () => Math.round($('#sh-work .scroll').scrollLeft / step);
