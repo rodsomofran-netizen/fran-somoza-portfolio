@@ -260,7 +260,7 @@ h1 .cl { padding:.06em .04em .2em; margin:-.06em -.04em -.2em; }
 .sto { --h:min(calc(var(--vh) * .82), 150vw); height:var(--h); width:calc(var(--h) * .5625); position:relative; perspective:1200px; touch-action:pan-y; cursor:pointer; }
 .sto.cu { width:min(calc(100vw - var(--pad) * 2), calc(var(--vh) * .86 * var(--r))); height:auto; aspect-ratio:var(--r); } .sto.cu .fc { background:#000; border-radius:0; }
 .sto .fc { position:absolute; inset:0; overflow:hidden; border-radius:14px; background:#222; visibility:hidden; backface-visibility:hidden; -webkit-backface-visibility:hidden; } .sto .fc.on { visibility:visible; } .sto .fc img, .sto .fc video { width:100%; height:100%; object-fit:cover; }
-.sto .skp { position:absolute; right:6px; bottom:6px; width:56px; height:56px; overflow:hidden; border-radius:50%; z-index:6; pointer-events:none; } .sto .skp button { position:absolute; inset:6px; display:grid; place-items:center; border-radius:50%; background:#141414; color:#fff; transform:translateY(125%); transition:transform .5s cubic-bezier(.2,.72,.2,1); } .sto .skp svg { width:16px; height:16px; } .sto .skp.on { pointer-events:auto; } .sto .skp.on button { transform:none; }   /* from the third picture on: leaves the story */
+.arw > .stage { align-content:start; justify-content:center; } .skp { display:block; width:60px; height:46px; margin:0 auto; overflow:hidden; pointer-events:none; } .skp button { width:100%; height:100%; display:grid; place-items:center; color:#fff; transform:translateY(105%); transition:transform .9s cubic-bezier(.3,.7,.2,1); } .skp svg { width:15px; height:15px; } .skp.on { pointer-events:auto; } .skp.on button { transform:none; }   /* under the story, from its third picture on */
 .sto .bs { position:absolute; left:10px; right:10px; top:10px; display:flex; gap:4px; z-index:5; pointer-events:none; } .sto .bs i { flex:1; height:2.5px; border-radius:2px; background:rgba(120,120,120,.45); overflow:hidden; } .sto .bs b { display:block; height:100%; background:#fff; box-shadow:0 0 2px rgba(0,0,0,.4); transform:scaleX(0); transform-origin:0 50%; }
 
 /* end of a project */
@@ -278,10 +278,13 @@ h1 .cl { padding:.06em .04em .2em; margin:-.06em -.04em -.2em; }
 .card { flex:none; text-align:left; width:var(--cw); position:sticky; left:12px; pointer-events:auto; transform-origin:50% 50%; background:#1f1e1e; border-radius:16px; overflow:hidden; box-shadow:-12px 0 34px rgba(0,0,0,.35); height:100%; display:flex; flex-direction:column; }
 .card .ph { position:relative; width:100%; flex:1 1 0; min-height:0; background:#1d1c1c; overflow:hidden; }
 .card .ph img, .card .ph video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-.card .n { flex:none; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; column-gap:12px; padding:9px 16px 11px; }
-.card .n b { justify-self:start; white-space:nowrap; font-family:"PP Right Didone", "PP Mori", serif; font-weight:500; font-size:var(--nf, 30px); line-height:1; letter-spacing:-.022em; margin-bottom:3px; }
-.card .n em { font-style:normal; color:var(--muted); font-size:13px; line-height:1.4; white-space:nowrap; text-align:right; }
-.card .s { color:var(--muted); font-size:13px; line-height:1.25; white-space:nowrap; } .card .s:not(.jb) { font-family:"PP Mori Note", "PP Mori", sans-serif; font-weight:200; } .card .s.jb { grid-column:1 / -1; font-size:14px; font-weight:600; line-height:1.25; }
+.card .n { flex:none; display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; column-gap:18px; min-height:calc(var(--nf, 30px) * 1.96 + 24px); padding:10px 16px 14px; }
+.card .n b { white-space:nowrap; font-family:"PP Right Didone", "PP Mori", serif; font-weight:500; font-size:var(--nf, 30px); line-height:.98; letter-spacing:-.022em; }
+.card .rl { min-width:0; text-align:right; }
+.card .s { display:block; color:var(--muted); font-size:13px; line-height:1.3; white-space:nowrap; } .card .s:not(.jb) { font-family:"PP Mori Note", "PP Mori", sans-serif; font-weight:200; } .card .s.jb { font-size:14px; font-weight:600; overflow:hidden; }
+/* a role that does not fit runs sideways, over and over, with a rest at its start */
+.card .jb i { display:inline-block; font-style:normal; } .card .jb i > span + span { display:none; } .card .jb.run { text-align:left; } .card .jb.run i { animation:run var(--t) linear infinite; will-change:transform; } .card .jb.run i > span + span { display:inline; } .card .jb.run i > span { padding-right:34px; }
+@keyframes run { 0%, 16% { transform:none; } 100% { transform:translate3d(-50%,0,0); } }
 .card::after { content:""; position:absolute; inset:0; background:#141313; opacity:var(--dim,0); pointer-events:none; }
 
 /* home: the background is alive under the finger */
@@ -475,7 +478,7 @@ const LAPS = VIS.length * 40, HOME = LAPS / 2;   // steps of the track, and the 
 $('#cards').style.setProperty('--laps', LAPS);
 $('#cards').innerHTML = VIS.map(id => {
   const p = D[id], ct = [].concat(p.cardText || []);
-  return '<div class="slot"><a class="card" draggable="false" href="#project/' + id + '" data-p="' + id + '"><div class="ph">' + coverT(p) + '</div><div class="n"><b>' + esc(p.displayTitle || p.title) + '</b><em>' + esc(p.year) + '</em><span class="s jb">' + esc(ct[0]) + '</span><span class="s">' + esc(ct[1]) + '</span></div></a></div>';
+  return '<div class="slot"><a class="card" draggable="false" href="#project/' + id + '" data-p="' + id + '"><div class="ph">' + coverT(p) + '</div><div class="n"><b>' + esc(p.displayTitle || p.title).replace(' ', '<br>') + '</b><div class="rl"><span class="s jb"><i><span>' + esc(ct[0]) + '</span><span aria-hidden="true">' + esc(ct[0]) + '</span></i></span><span class="s">' + esc(ct[1]) + '</span></div></div></a></div>';
 }).join('') + Array.from({ length: LAPS + 1 }, (_, i) => '<i class="sn" style="--i:' + i + '"></i>').join('');
 
 /* ---------- pieces a project is made of ---------- */
@@ -527,7 +530,7 @@ const turn = (k, ab) => { const x = M(k); return pin('turn', 1.5, '<div class="t
 /* two pictures of a pair: same size, one under the other */
 const duo = (a, b) => '<div class="duo">' + fig(a) + fig(b, { c: 'ft' }) + '</div>';
 const cols = (l, r, o = {}) => '<div class="cols"><div>' + l.map(k => fig(k, o)).join('') + '</div><div class="c2 w" data-fx="sp" data-sp="36">' + r.map(k => fig(k, o)).join('') + '</div></div>';
-const story = (ks, r) => pin('story', (ks.length - 1) * .8 + .3, '<div class="sto' + (r ? ' cu" style="--r:' + r : '') + '" role="group">' + ks.map((k, i) => '<div class="fc' + (i ? '' : ' on') + '">' + (M(k).v ? vidT(M(k).src, M(k).alt, 0, 'data-vsrc') : med(M(k))) + '</div>').join('') + (r ? '' : '<div class="bs">') + (r ? [] : ks).map(() => '<i><b></b></i>').join('') + (r ? '' : '</div>') + (!r && ks.length > 3 ? '<span class="skp"><button type="button" aria-label="Saltar a lo siguiente" tabindex="-1"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.5v11M2 7.6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></span>' : '') + '</div>', 'hz');
+const story = (ks, r) => pin('story', (ks.length - 1) * .8 + .3, '<div class="sto' + (r ? ' cu" style="--r:' + r : '') + '" role="group">' + ks.map((k, i) => '<div class="fc' + (i ? '' : ' on') + '">' + (M(k).v ? vidT(M(k).src, M(k).alt, 0, 'data-vsrc') : med(M(k))) + '</div>').join('') + (r ? '' : '<div class="bs">') + (r ? [] : ks).map(() => '<i><b></b></i>').join('') + (r ? '' : '</div>') + '</div>' + (!r && ks.length > 3 ? '<span class="skp"><button type="button" aria-label="Saltar a lo siguiente" tabindex="-1"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.5v11M2 7.6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.15"/></svg></button></span>' : ''), 'hz' + (!r && ks.length > 3 ? ' arw' : ''));
 const scrollers = (phone, web) => pin('scrollers', 3.2764, '<div class="dev ph1 w"><div class="str w">' + imgT(M(phone).src, M(phone).alt) + '</div></div><div class="dev br w"><div class="str w">' + imgT(M(web).src, M(web).alt) + '</div></div>');
 const wall = ks => pin('wall', 2.2, '<div class="wl w">' + [ks[ks.length - 1], ...ks, ks[0]].map(k => '<div class="col w">' + med(M(k)).repeat(wallN(k)) + '</div>').join('') + '</div>');
 const wallN = k => { const n = NS[k]; return n && n[1] / n[0] < 1.8 ? 4 : 2; };
@@ -548,7 +551,7 @@ const PLAN = {
     blk('XC15_ULTA_DRAFT-1', { c: 'rd', r: 16 / 9 }),
     pile(['moodboard-1', 'moodboard-2', 'moodboard-3']),
     T(0), blk('Wildfleur_madera_v2_1080x1350_1', { c: 'rd' }),
-    T(1), pile(['frame-2086', 'frame-2087'], { rot: [-5, 4], len: 2.1, side: { at: [.18, .64], x: 4.5, y: 5 } }),
+    T(1), pile(['frame-2086', 'frame-2087'], { rot: [-1.6, 1.3], k: [1.12, 1.12], tilt: 8, len: 2.1, side: { at: [.18, .64], x: 3.2, y: 5 } }),
     T(2), flow(['wf_slide_v1-1080p-1', 'wf_slide_v1-1080p', 'wf_slide'], { c: 'rd' }),
     pin('drop', 1, '<div class="bg" style="aspect-ratio:1080/1185">' + med(M('fran-somoza-wildfleur-2024-1-7-copia')) + '</div><div class="tp w">' + med(M('group-358')) + '</div>').replace('class="stage"', 'class="stage drp"'),
     rail(['frame-73', 'frame-62', 'frame-71'], { c: 'rd' }),
@@ -756,7 +759,7 @@ function fxSize() {
   if (!FX.on) return; const sc = FX.sc; FX.W = sc.clientWidth; FX.H = sc.clientHeight;
   FX.it.forEach(x => {   // a pinned scene is only as tall as what it shows: no empty screen around it
     const f = FIT[x.el.dataset.fx]; if (!f) return; let h = 0; $$(f[0], x.el).forEach(e => { h = Math.max(h, e.offsetHeight); });
-    x.sh = Math.min(FX.H, h + f[1]); x.el.classList.add('fit'); x.el.style.setProperty('--sh', x.sh + 'px');
+    x.sh = Math.min(FX.H, h + f[1] + ($('.skp', x.el) ? 46 : /"side"/.test(x.el.dataset.o || '') ? 34 : 0)); x.el.classList.add('fit'); x.el.style.setProperty('--sh', x.sh + 'px');
   });
   FX.it.forEach(x => x.f.size && x.f.size());
   const sr = sc.getBoundingClientRect().top - sc.scrollTop;
@@ -818,10 +821,13 @@ function storyFx(el) {
   const vid = k => fc[k] && $('video', fc[k]), load = v => { if (v && !v.src) { v.src = v.dataset.vsrc; v.preload = 'auto'; } };
   const play = () => fc.forEach((f, k) => { const v = vid(k); if (!v) return; if (seen && k === cur) { load(v); v.play().catch(() => {}); } else v.pause(); });
   const G0 = .04, G1 = .95;   // a little rest on the first and on the last one
-  /* the arrow: the story stays on the picture it shows, and the page goes on to the next block */
+  /* the arrow: the story stays on the picture it shows and the page hops a little way down, so that what follows shows up */
   const skip = () => { const x = FX.it.find(q => q.el === el), nx = el.nextElementSibling; if (!x || !nx) return; hold = true; FX.sc.scrollTop = x.b;
     const z = FX.it.find(q => q.el === nx), y = z && z.f.mode === 'pin' ? z.a + FX.H * (z.f.early || 0) : x.y + x.h + parseFloat(getComputedStyle(nx).marginTop) - 44;
-    requestAnimationFrame(() => FX.sc.scrollTo({ top: y, behavior: 'smooth' })); };
+    /* slow at both ends; a finger on the screen takes over */
+    const sc = FX.sc, y0 = sc.scrollTop, y1 = Math.min(y, y0 + FX.H * .36), D = 900; let t0 = 0, off = false; const stop = () => { off = true; }, evs = ['touchstart', 'wheel']; evs.forEach(v => sc.addEventListener(v, stop, { passive: true, once: true }));
+    const go = t => { if (off || !FX.on) return; if (!t0) t0 = t; const q = Math.min(1, (t - t0) / D); sc.scrollTop = y0 + (y1 - y0) * (.5 - Math.cos(Math.PI * q) / 2); if (q < 1) requestAnimationFrame(go); else evs.forEach(v => sc.removeEventListener(v, stop)); };
+    requestAnimationFrame(go); };
   if (sk) sk.addEventListener('click', e => { e.stopPropagation(); skip(); });
   box.addEventListener('click', e => { const r = box.getBoundingClientRect(), j = Math.max(0, Math.min(n, cur + (e.clientX - r.left < r.width * .32 ? -1 : 1))), x = FX.it.find(q => q.el === el); if (!x) return;
     FX.sc.scrollTo({ top: j === n ? x.b + FX.H * .5 : x.a + (x.b - x.a) * mix(G0, G1, j / (n - 1)), behavior: 'smooth' }); });
@@ -1107,9 +1113,10 @@ function wireWork() {
 /* the deck: a card that is being covered steps back and gets darker, and its picture drifts inside the frame */
 let deck = [], step = 0, deckW = 0, deckLast = 0;
 let nameW = 0;
-function fitNames() {   // the longest name goes as far as its date; all of them share its size
+function fitNames() {   // names in one or two lines, all of one size: the widest takes a little less than half of the card
   const W = $('#cards .card').clientWidth; if (!W || W === nameW) return; nameW = W; const c = $('#cards'); c.style.setProperty('--nf', '100px');
-  const k = Math.min(...$$('.n', c).map(n => (W - 32 - 12 - $('em', n).offsetWidth - 1) / $('b', n).offsetWidth)); c.style.setProperty('--nf', Math.min(56, Math.floor(k * 1000) / 10) + 'px');
+  const k = (W - 50) * .46 / Math.max(...$$('.n b', c).map(b => b.offsetWidth)); c.style.setProperty('--nf', Math.min(44, Math.floor(k * 1000) / 10) + 'px');
+  $$('.jb', c).forEach(e => { e.classList.remove('run'); const w = e.firstElementChild.offsetWidth; if (w > e.clientWidth) { e.style.setProperty('--t', ((w + 34) / 34 / .84).toFixed(2) + 's'); e.classList.add('run'); } });
 }
 document.fonts.ready.then(() => { nameW = 0; workSize(); });
 const deckAt = () => Math.round($('#sh-work .scroll').scrollLeft / step);
