@@ -115,7 +115,7 @@ html.lang-in .top, html.lang-in .lang, html.lang-in .icons { translate:100vw 0; 
 .cvtabs button { height:34px; border-radius:99px; background:#262626; color:#fff; font-size:11.5px; font-weight:600; letter-spacing:0; text-transform:uppercase; transition:background-color .3s ease, color .3s ease; }
 .cvtabs button.on { background:#ffbae9; color:#141313; }
 .tx.cvintro { margin:24px var(--pad) 0; }   /* same text as in the projects */
-.cvrow { display:flex; align-items:center; justify-content:space-between; padding:30px 48px 6px 40px; }
+.cvrow { display:flex; align-items:center; justify-content:space-between; padding:26px 48px max(18px, env(safe-area-inset-bottom)) 40px; }
 .cvbtns { display:flex; flex-direction:column; gap:12px; }
 .pill { display:flex; align-items:center; justify-content:center; gap:6px; width:121px; height:35px; border-radius:99px; background:#b28baa; color:#fff; font-size:14px; font-weight:600; letter-spacing:-.005em; transition:background-color .25s ease, color .25s ease; white-space:nowrap; position:relative; }
 .pill:active, .pill.is-on { background:#ffbae9; color:#141313; }
@@ -280,7 +280,7 @@ h1 .cl { padding:.06em .04em .2em; margin:-.06em -.04em -.2em; }
 .card .n { flex:none; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; column-gap:12px; padding:9px 16px 11px; }
 .card .n b { justify-self:start; white-space:nowrap; font-family:"PP Right Didone", "PP Mori", serif; font-weight:500; font-size:var(--nf, 30px); line-height:1; letter-spacing:-.022em; margin-bottom:3px; }
 .card .n em { font-style:normal; color:var(--muted); font-size:13px; line-height:1.4; white-space:nowrap; text-align:right; }
-.card .s { color:var(--muted); font-size:13px; line-height:1.25; white-space:nowrap; } .card .s.jb { grid-column:1 / -1; font-size:14px; font-weight:600; line-height:1.25; }
+.card .s { color:var(--muted); font-size:13px; line-height:1.25; white-space:nowrap; } .card .s:not(.jb) { font-family:"PP Mori Note", "PP Mori", sans-serif; font-weight:200; } .card .s.jb { grid-column:1 / -1; font-size:14px; font-weight:600; line-height:1.25; }
 .card::after { content:""; position:absolute; inset:0; background:#141313; opacity:var(--dim,0); pointer-events:none; }
 
 /* home: the background is alive under the finger */
@@ -414,8 +414,8 @@ $('#aboutBody').innerHTML = '<img class="photo" src="' + esc(S.about.face) + '" 
   let cur = null; const ex = [];
   sec[1].items.forEach(x => { if (has(x, 'd')) { cur = { d: x.t, b: [] }; ex.push(cur); } else if (cur && has(x, 't')) cur.t = x.t; else if (cur && has(x, 'sub')) cur.s = x.t; else if (cur && has(x, 'b')) cur.b.push(x.t.replace(/^·\s*/, '')); });
   const MS = { JANUARY: 1, FEBRUARY: 2, MARCH: 3, APRIL: 4, MAY: 5, JUNE: 6, JULY: 7, AUGUST: 8, SEPTEMBER: 9, OCTOBER: 10, NOVEMBER: 11, DECEMBER: 12 };
-  const key = e => { const m = e.d.toUpperCase().match(/([A-ZÁÉÍÓÚ]+)\s+(\d{4})/); return m ? +m[2] * 12 + (MS[m[1]] || 0) : 0; };
-  ex.sort((a, b) => key(a) - key(b));   // oldest first, the current job (Baijia) last
+  const dates = e => { const m = [...e.d.toUpperCase().matchAll(/(?:([A-ZÁÉÍÓÚ]+)\s+)?(\d{4})/g)].map(q => +q[2] * 12 + (MS[q[1]] || 0)); return [m.length > 1 ? m[1] : 1e6, m[0] || 0]; };   // [end, start]; one date alone = still there
+  ex.sort((a, b) => { const p = dates(a), q = dates(b); return q[0] - p[0] || q[1] - p[1]; });   // newest first
   h += '<section class="cvsec" id="cvExp"><h3>' + esc(get(1, 'h')[0].t) + '</h3>' + ex.map(e => '<article class="xp"><button class="eh" type="button" aria-expanded="false"><span><div class="d">' + esc(e.d) + '</div><div class="t">' + esc(e.t) + '</div><div class="sub">' + esc(e.s) + '</div></span><i class="pl" aria-hidden="true"></i></button><div class="bul"><div>' + e.b.map(b => '<p>· ' + esc(b) + '</p>').join('') + '</div></div></article>').join('') + '</section>';
   // skills + software
   let g = null; const groups = [];
@@ -506,7 +506,7 @@ const hud = n => '<div class="hud"><span class="hn">01</span><i><b></b></i><span
 const rail = (ks, o = {}) => pin('rail', 1, '<div class="trk w">' + ks.map(k => { const x = M(k); return '<figure class="fg ' + (o.c || '') + '" style="--r:' + (o.r || x.r).toFixed(4) + '"><div class="inn w">' + med(x) + '</div></figure>'; }).join('') + '</div>' + hud(ks.length), 'hz');
 const flow = (ks, o = {}) => pin('flow', ks.length * .62, ks.map(k => { const x = M(k); return '<div class="it w ' + (o.c || '') + '" style="--r:' + (o.r || x.r).toFixed(4) + '">' + med(x) + '</div>'; }).join('') + hud(ks.length), 'hz', null).replace('class="stage"', 'class="stage flow"');
 const pile = (ks, o = {}) => pin('pile', ks.length * .6, ks.map((k, i) => { const x = M(k); return '<div class="it w ' + (o.c || '') + '" style="--r:' + (o.r || x.r).toFixed(4) + (o.k ? ';--k:' + o.k[i] : '') + '">' + med(x) + '</div>'; }).join(''), '', { tilt: o.tilt === undefined ? 16 : o.tilt, rot: o.rot || [-5, 4, -3, 5, -4, 3] }).replace('class="stage"', 'class="stage pile"');
-const pull = (ks, x) => pin('pull', ks.length * .75, ks.map(k => '<div class="it w">' + med(M(k)).replace('<img', '<img class="w"') + '</div>').join(''), '', { x: x || 0 }).replace('class="stage"', 'class="stage pull"');
+const pull = (ks, x, o = {}) => pin('pull', o.len || ks.length * .75, ks.map(k => '<div class="it w">' + med(M(k)).replace('<img', '<img class="w"') + '</div>').join(''), '', { x: x || 0, at: o.at || [.58, 1.1] }).replace('class="stage"', 'class="stage pull"');
 const grow = (k, o = {}) => { const x = M(k); return pin('grow', o.len || .7, '<div class="gr w ' + (o.c == null ? 'rd' : o.c) + '" style="--r:' + (o.r || x.r) + '">' + med(x) + '</div>', '', { s: o.s || .5 }); };
 const flip = (a, b, o = {}) => pin('flip', o.len || 1.1, '<div class="f3 w" style="--r:' + M(a).r.toFixed(4) + '"><div>' + med(M(a)) + '</div><div>' + med(M(b)) + '</div></div>').replace('class="stage"', 'class="stage p3"');
 const flips = prs => pin('flips', prs.length * 1.05, prs.map(q => '<div class="f3 w" style="--r:' + M(q[0]).r.toFixed(4) + '"><div>' + med(M(q[0])) + '</div><div>' + med(M(q[1])) + '</div></div>').join('') + hud(prs.length), 'hz').replace('class="stage"', 'class="stage p3"');
@@ -545,7 +545,7 @@ const PLAN = {
     blk('XC15_ULTA_DRAFT-1', { c: 'rd', r: 16 / 9 }),
     pile(['moodboard-1', 'moodboard-2', 'moodboard-3']),
     T(0), blk('Wildfleur_madera_v2_1080x1350_1', { c: 'rd' }),
-    T(1), pull(['frame-2086', 'frame-2087'], 1),
+    T(1), pull(['frame-2086', 'frame-2087'], 1, { len: 2.4, at: [.6, 1.3] }),
     pin('drop', 1, '<div class="bg" style="aspect-ratio:1080/1185">' + med(M('fran-somoza-wildfleur-2024-1-7-copia')) + '</div><div class="tp w">' + med(M('group-358')) + '</div>').replace('class="stage"', 'class="stage drp"'),
     T(2), flow(['wf_slide_v1-1080p-1', 'wf_slide_v1-1080p', 'wf_slide'], { c: 'rd' }),
     rail(['frame-73', 'frame-62', 'frame-71'], { c: 'rd' }),
@@ -705,8 +705,8 @@ const FXF = {
       it.forEach((e, i) => { const d = i - f, a = Math.abs(d); tf(e, 'translate3d(' + (d * 82).toFixed(2) + '%,0,' + px(-a * 130) + ') rotateY(' + (Math.max(-1.4, Math.min(1.4, d)) * -34).toFixed(2) + 'deg)'); op(e, a > 1.9 ? 0 : 1); e.style.zIndex = 10 - Math.round(a * 2); }); hudUp(el, n > 1 ? f / (n - 1) : 1, n); } }; },
   pile(el) { const it = $$('.it', el), n = it.length, { rot, tilt } = JSON.parse(el.dataset.o); return { mode: 'pin', up(p) { const g = p * (n - .75);
       it.forEach((e, i) => { const t = i ? eo(seg(g, i - 1 + .1, i)) : 1, a = Math.max(0, g - i), s = 1 - Math.min(.12, a * .05); tf(e, 'translate3d(0,' + px((1 - t) * FX.H * 1.05) + ',0) rotate(' + (rot[i % rot.length] + (1 - t) * tilt).toFixed(2) + 'deg) scale(' + s.toFixed(4) + ')'); const dm = (i < n - 1 ? eio(cl01(g - i)) * .45 : 0).toFixed(3); if (e.__d !== dm) { e.__d = dm; e.style.setProperty('--dim', dm); } }); } }; },
-  pull(el) { const it = $$('.it', el), n = it.length, X = JSON.parse(el.dataset.o).x; return { mode: 'pin', up(p) { const g = p * n; it.forEach((e, i) => {
-      const l = g - i, q = i ? 1 - eio(seg(l, -.42, .1)) : 0, o = i < n - 1 ? eio(seg(l, .58, 1.1)) : 0, t = v => X ? 'translate3d(' + v.toFixed(3) + '%,0,0)' : 'translate3d(0,' + v.toFixed(3) + '%,0)';
+  pull(el) { const it = $$('.it', el), n = it.length, { x: X, at: A } = JSON.parse(el.dataset.o); return { mode: 'pin', up(p) { const g = p * n; it.forEach((e, i) => {
+      const l = g - i, q = i ? 1 - eio(seg(l, A[0] - 1, A[1] - 1)) : 0, o = i < n - 1 ? eio(seg(l, A[0], A[1])) : 0, t = v => X ? 'translate3d(' + v.toFixed(3) + '%,0,0)' : 'translate3d(0,' + v.toFixed(3) + '%,0)';
       tf(e, t(q * 100)); tf(e.firstElementChild, t(-q * 72 - o * 14) + ' scale(' + (X ? mix(1.12, 1, 1 - q) : mix(1.5, 1, eo(cl01((l + .3) / 1.15)))).toFixed(4) + ')'); }); } }; },
   grow(el) { const g = $('.gr', el), s = JSON.parse(el.dataset.o).s; return { mode: 'pre', up(p) { tf(g, 'scale(' + mix(s, 1, eio(p)).toFixed(4) + ')'); } }; },
   flip(el) { const c = $('.f3', el); return { mode: 'pin', up(p) { const q = eio(seg(p, .18, .82)); tf(c, 'translate3d(0,0,' + px(-Math.sin(q * Math.PI) * 160) + ') rotateY(' + (q * 180).toFixed(2) + 'deg)'); } }; },
@@ -1008,7 +1008,19 @@ const unf = {};
 /* the CV: its text and buttons are pushed up from below once the window is up, like the texts of the projects, every time it is opened */
 let cvW = 0, cvOb = null, cvT = 0;
 const cvBits = () => $$('.cvintro .cl, .cvrow', sheets.cv);
-function cvSplit() { const W = $('.scroll', sheets.cv).clientWidth; if (!W || W === cvW) return; const was = cvBits().some(e => e.classList.contains('in')); cvW = W; splitEl($('.cvintro', sheets.cv)); if (was) cvBits().forEach(e => e.classList.add('in')); }
+/* the text takes the largest size (never over the projects' one) that leaves the whole first screen in view; where it can't (phone on its side) it keeps its size */
+function cvFit() {
+  const sc = $('.scroll', sheets.cv), t = $('.cvintro', sheets.cv), row = $('.cvrow', sheets.cv), tb = $('#cvTabs');
+  t.style.fontSize = ''; t.textContent = t.dataset.t;
+  const max = parseFloat(getComputedStyle(t).fontSize), rest = tb.offsetHeight + parseFloat(getComputedStyle(tb).marginTop) + parseFloat(getComputedStyle(t).marginTop) + row.offsetHeight, room = sc.clientHeight - rest;
+  const ok = z => { t.style.fontSize = z + 'px'; return t.offsetHeight <= room; };
+  if (ok(max)) return; let a = 16, b = max;
+  if (!ok(a)) { t.style.fontSize = ''; return; }
+  while (b - a > .15) { const m = (a + b) / 2; ok(m) ? a = m : b = m; }
+  t.style.fontSize = a.toFixed(2) + 'px';
+}
+let cvH = 0;
+function cvSplit() { const c = $('.scroll', sheets.cv), W = c.clientWidth, H = c.clientHeight; if (!W || (W === cvW && H === cvH)) return; const was = cvBits().some(e => e.classList.contains('in')); cvW = W; cvH = H; cvFit(); splitEl($('.cvintro', sheets.cv)); if (was) cvBits().forEach(e => e.classList.add('in')); }
 function cvReset() { clearTimeout(cvT); if (cvOb) cvOb.disconnect(); cvBits().forEach(e => e.classList.remove('in')); }
 function cvPlay() {
   if (cvBits().some(e => e.classList.contains('in'))) return; clearTimeout(cvT);
