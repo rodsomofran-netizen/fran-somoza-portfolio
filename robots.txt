@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fransomoza.com/sitemap.xml

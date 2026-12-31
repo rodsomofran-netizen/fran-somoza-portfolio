@@ -11,3 +11,7 @@
   (then run the build); `?mobile` opens the mobile site meanwhile.
 - Work goes to `dev`. `main` is production: only when Fran asks.
 - Any address that does not exist goes to https://fransomoza.com/ (`rewrites` in `vercel.json` -> `api/home.js`). Existing files always win, so new pages need no extra rule.
+- What Google reads (titles, descriptions, alt text and names of the pictures, address of each project such as `/suarez` and `/es/suarez`) is in
+  `tools/es/imagenes.py`; the build writes it into the pages, `sitemap.xml`, `robots.txt` and the `Link` headers and project rewrites of `vercel.json`: don't edit those by hand.
+  A new picture is named `project-what-is-seen-fran-somoza`, goes in `assets/img` (and its light copy in `assets/img/m`) and needs a line there.
+- The address Google must keep is https://fransomoza.com; the other domains show the same site.

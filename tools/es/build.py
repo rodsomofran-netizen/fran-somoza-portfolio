@@ -6,6 +6,7 @@
     immersive/index.html -> es/immersive/index.html   (/es/immersive/, trial desktop version)
 
 Run it after EVERY change to index.html, m/index.html or immersive/index.html:   python3 tools/es/build.py
+It also writes what Google reads (titles, picture texts, sitemap.xml, vercel.json) from imagenes.py: see seo.py.
 It stops, and writes nothing, if an English text has no Spanish in textos.py.
 """
 import ast
@@ -16,7 +17,10 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).parent))
+import seo
 from textos import HTML, JS, PARRAFOS
+
+HTML.setdefault(*seo.IMAGENES[seo.RETRATO])
 
 ROOT = Path(__file__).resolve().parents[2]
 CV_EN, CV_ES = "FRAN_SOMOZA_CV_27_EN.pdf", "FRAN_SOMOZA_CV_27_ES.pdf"
@@ -147,6 +151,7 @@ def do_script(s, where):
 
 def build(src, dst, mobile, trial=False):
     s = (ROOT / src).read_text(encoding="utf-8")
+    s = seo.fill(s, "") if not trial else s   # filled in Spanish at the end
     en = "/immersive/?nointro" if trial else "/m/index.html?nointro" if mobile else "/?nointro"
     s, n = re.subn(r'<a href="[^"]*" hreflang="es" lang="es">ES</a> / <b aria-current="true">EN</b>',
                    f'<b aria-current="true">ES</b> / <a href="{en}" hreflang="en" lang="en">EN</a>', s)
@@ -163,11 +168,11 @@ def build(src, dst, mobile, trial=False):
     else:
         s = re.sub(r"""(["'(=`])(?:\./)?(assets|fonts|Fonts|favicon1)(?=[/.])""", r"\1/\2", s)
         s, n = re.subn(r"location\.replace\('m/index\.html'[^;]*\);", "location.replace('/es/m/index.html' + (MOBILE_BLOCKED ? '?mobile' : '') + location.hash);", s)
-        s = s.replace('property="og:url" content="https://portfolio.fransomoza.com/"', 'property="og:url" content="https://portfolio.fransomoza.com/es"')
     assert n == 1, f"{src}: desktop/mobile jump not found"
-    return ROOT / dst, s
+    return ROOT / dst, s if trial else seo.fill(s, "es", mobile)
 
 
+seo.check()
 out = [build("index.html", "es/index.html", False), build("m/index.html", "es/m/index.html", True)]
 if (ROOT / "immersive/index.html").exists():   # the trial is not in main
     out.append(build("immersive/index.html", "es/immersive/index.html", False, True))
@@ -176,6 +181,7 @@ if missing:
     for where, t in dict.fromkeys(missing):
         print(f"  [{where}] {t}")
     sys.exit(1)
+seo.write()
 for path, s in out:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(s, encoding="utf-8")

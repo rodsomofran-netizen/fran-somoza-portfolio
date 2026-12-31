@@ -31,9 +31,320 @@
           "value": "public, max-age=2592000, stale-while-revalidate=86400"
         }
       ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://fransomoza.com/>; rel=\"canonical\", <https://fransomoza.com/>; rel=\"alternate\"; hreflang=\"en\", <https://fransomoza.com/es>; rel=\"alternate\"; hreflang=\"es\", <https://fransomoza.com/>; rel=\"alternate\"; hreflang=\"x-default\", <https://fransomoza.com/m/index.html>; rel=\"alternate\"; media=\"only screen and (max-width: 760px)\""
+        }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://fransomoza.com/>; rel=\"canonical\", <https://fransomoza.com/>; rel=\"alternate\"; hreflang=\"en\", <https://fransomoza.com/es>; rel=\"alternate\"; hreflang=\"es\", <https://fransomoza.com/>; rel=\"alternate\"; hreflang=\"x-default\", <https://fransomoza.com/m/index.html>; rel=\"alternate\"; media=\"only screen and (max-width: 760px)\""
+        }
+      ]
+    },
+    {
+      "source": "/m",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://fransomoza.com/>; rel=\"canonical\", <https://fransomoza.com/>; rel=\"alternate\"; hreflang=\"en\", <https://fransomoza.com/es>; rel=\"alternate\"; hreflang=\"es\", <https://fransomoza.com/>; rel=\"alternate\"; hreflang=\"x-default\", <https://fransomoza.com/m/index.html>; rel=\"alternate\"; media=\"only screen and (max-width: 760px)\""
+        }
+      ]
+    },
+    {
+      "source": "/m/",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://fransomoza.com/>; rel=\"canonical\", <https://fransomoza.com/>; rel=\"alternate\"; hreflang=\"en\", <https://fransomoza.com/es>; rel=\"alternate\"; hreflang=\"es\", <https://fransomoza.com/>; rel=\"alternate\"; hreflang=\"x-default\", <https://fransomoza.com/m/index.html>; rel=\"alternate\"; media=\"only screen and (max-width: 760px)\""
+        }
+      ]
+    },
+    {
+      "source": "/m/index.html",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://fransomoza.com/>; rel=\"canonical\", <https://fransomoza.com/>; rel=\"alternate\"; hreflang=\"en\", <https://fransomoza.com/es>; rel=\"alternate\"; hreflang=\"es\", <https://fransomoza.com/>; rel=\"alternate\"; hreflang=\"x-default\", <https://fransomoza.com/m/index.html>; rel=\"alternate\"; media=\"only screen and (max-width: 760px)\""
+        }
+      ]
+    },
+    {
+      "source": "/es",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://fransomoza.com/es>; rel=\"canonical\", <https://fransomoza.com/>; rel=\"alternate\"; hreflang=\"en\", <https://fransomoza.com/es>; rel=\"alternate\"; hreflang=\"es\", <https://fransomoza.com/>; rel=\"alternate\"; hreflang=\"x-default\", <https://fransomoza.com/es/m/index.html>; rel=\"alternate\"; media=\"only screen and (max-width: 760px)\""
+        }
+      ]
+    },
+    {
+      "source": "/es/",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://fransomoza.com/es>; rel=\"canonical\", <https://fransomoza.com/>; rel=\"alternate\"; hreflang=\"en\", <https://fransomoza.com/es>; rel=\"alternate\"; hreflang=\"es\", <https://fransomoza.com/>; rel=\"alternate\"; hreflang=\"x-default\", <https://fransomoza.com/es/m/index.html>; rel=\"alternate\"; media=\"only screen and (max-width: 760px)\""
+        }
+      ]
+    },
+    {
+      "source": "/es/index.html",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://fransomoza.com/es>; rel=\"canonical\", <https://fransomoza.com/>; rel=\"alternate\"; hreflang=\"en\", <https://fransomoza.com/es>; rel=\"alternate\"; hreflang=\"es\", <https://fransomoza.com/>; rel=\"alternate\"; hreflang=\"x-default\", <https://fransomoza.com/es/m/index.html>; rel=\"alternate\"; media=\"only screen and (max-width: 760px)\""
+        }
+      ]
+    },
+    {
+      "source": "/es/m",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://fransomoza.com/es>; rel=\"canonical\", <https://fransomoza.com/>; rel=\"alternate\"; hreflang=\"en\", <https://fransomoza.com/es>; rel=\"alternate\"; hreflang=\"es\", <https://fransomoza.com/>; rel=\"alternate\"; hreflang=\"x-default\", <https://fransomoza.com/es/m/index.html>; rel=\"alternate\"; media=\"only screen and (max-width: 760px)\""
+        }
+      ]
+    },
+    {
+      "source": "/es/m/",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://fransomoza.com/es>; rel=\"canonical\", <https://fransomoza.com/>; rel=\"alternate\"; hreflang=\"en\", <https://fransomoza.com/es>; rel=\"alternate\"; hreflang=\"es\", <https://fransomoza.com/>; rel=\"alternate\"; hreflang=\"x-default\", <https://fransomoza.com/es/m/index.html>; rel=\"alternate\"; media=\"only screen and (max-width: 760px)\""
+        }
+      ]
+    },
+    {
+      "source": "/es/m/index.html",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://fransomoza.com/es>; rel=\"canonical\", <https://fransomoza.com/>; rel=\"alternate\"; hreflang=\"en\", <https://fransomoza.com/es>; rel=\"alternate\"; hreflang=\"es\", <https://fransomoza.com/>; rel=\"alternate\"; hreflang=\"x-default\", <https://fransomoza.com/es/m/index.html>; rel=\"alternate\"; media=\"only screen and (max-width: 760px)\""
+        }
+      ]
+    },
+    {
+      "source": "/suarez",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://fransomoza.com/suarez>; rel=\"canonical\", <https://fransomoza.com/suarez>; rel=\"alternate\"; hreflang=\"en\", <https://fransomoza.com/es/suarez>; rel=\"alternate\"; hreflang=\"es\", <https://fransomoza.com/suarez>; rel=\"alternate\"; hreflang=\"x-default\""
+        },
+        {
+          "key": "Vary",
+          "value": "User-Agent"
+        }
+      ]
+    },
+    {
+      "source": "/es/suarez",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://fransomoza.com/es/suarez>; rel=\"canonical\", <https://fransomoza.com/suarez>; rel=\"alternate\"; hreflang=\"en\", <https://fransomoza.com/es/suarez>; rel=\"alternate\"; hreflang=\"es\", <https://fransomoza.com/suarez>; rel=\"alternate\"; hreflang=\"x-default\""
+        },
+        {
+          "key": "Vary",
+          "value": "User-Agent"
+        }
+      ]
+    },
+    {
+      "source": "/wildfleur",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://fransomoza.com/wildfleur>; rel=\"canonical\", <https://fransomoza.com/wildfleur>; rel=\"alternate\"; hreflang=\"en\", <https://fransomoza.com/es/wildfleur>; rel=\"alternate\"; hreflang=\"es\", <https://fransomoza.com/wildfleur>; rel=\"alternate\"; hreflang=\"x-default\""
+        },
+        {
+          "key": "Vary",
+          "value": "User-Agent"
+        }
+      ]
+    },
+    {
+      "source": "/es/wildfleur",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://fransomoza.com/es/wildfleur>; rel=\"canonical\", <https://fransomoza.com/wildfleur>; rel=\"alternate\"; hreflang=\"en\", <https://fransomoza.com/es/wildfleur>; rel=\"alternate\"; hreflang=\"es\", <https://fransomoza.com/wildfleur>; rel=\"alternate\"; hreflang=\"x-default\""
+        },
+        {
+          "key": "Vary",
+          "value": "User-Agent"
+        }
+      ]
+    },
+    {
+      "source": "/native",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://fransomoza.com/native>; rel=\"canonical\", <https://fransomoza.com/native>; rel=\"alternate\"; hreflang=\"en\", <https://fransomoza.com/es/native>; rel=\"alternate\"; hreflang=\"es\", <https://fransomoza.com/native>; rel=\"alternate\"; hreflang=\"x-default\""
+        },
+        {
+          "key": "Vary",
+          "value": "User-Agent"
+        }
+      ]
+    },
+    {
+      "source": "/es/native",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://fransomoza.com/es/native>; rel=\"canonical\", <https://fransomoza.com/native>; rel=\"alternate\"; hreflang=\"en\", <https://fransomoza.com/es/native>; rel=\"alternate\"; hreflang=\"es\", <https://fransomoza.com/native>; rel=\"alternate\"; hreflang=\"x-default\""
+        },
+        {
+          "key": "Vary",
+          "value": "User-Agent"
+        }
+      ]
+    },
+    {
+      "source": "/zara-sunflower",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://fransomoza.com/zara-sunflower>; rel=\"canonical\", <https://fransomoza.com/zara-sunflower>; rel=\"alternate\"; hreflang=\"en\", <https://fransomoza.com/es/zara-sunflower>; rel=\"alternate\"; hreflang=\"es\", <https://fransomoza.com/zara-sunflower>; rel=\"alternate\"; hreflang=\"x-default\""
+        },
+        {
+          "key": "Vary",
+          "value": "User-Agent"
+        }
+      ]
+    },
+    {
+      "source": "/es/zara-sunflower",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://fransomoza.com/es/zara-sunflower>; rel=\"canonical\", <https://fransomoza.com/zara-sunflower>; rel=\"alternate\"; hreflang=\"en\", <https://fransomoza.com/es/zara-sunflower>; rel=\"alternate\"; hreflang=\"es\", <https://fransomoza.com/zara-sunflower>; rel=\"alternate\"; hreflang=\"x-default\""
+        },
+        {
+          "key": "Vary",
+          "value": "User-Agent"
+        }
+      ]
+    },
+    {
+      "source": "/boundless-horizons",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://fransomoza.com/boundless-horizons>; rel=\"canonical\", <https://fransomoza.com/boundless-horizons>; rel=\"alternate\"; hreflang=\"en\", <https://fransomoza.com/es/boundless-horizons>; rel=\"alternate\"; hreflang=\"es\", <https://fransomoza.com/boundless-horizons>; rel=\"alternate\"; hreflang=\"x-default\""
+        },
+        {
+          "key": "Vary",
+          "value": "User-Agent"
+        }
+      ]
+    },
+    {
+      "source": "/es/boundless-horizons",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://fransomoza.com/es/boundless-horizons>; rel=\"canonical\", <https://fransomoza.com/boundless-horizons>; rel=\"alternate\"; hreflang=\"en\", <https://fransomoza.com/es/boundless-horizons>; rel=\"alternate\"; hreflang=\"es\", <https://fransomoza.com/boundless-horizons>; rel=\"alternate\"; hreflang=\"x-default\""
+        },
+        {
+          "key": "Vary",
+          "value": "User-Agent"
+        }
+      ]
+    },
+    {
+      "source": "/album-1819-1823",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://fransomoza.com/album-1819-1823>; rel=\"canonical\", <https://fransomoza.com/album-1819-1823>; rel=\"alternate\"; hreflang=\"en\", <https://fransomoza.com/es/album-1819-1823>; rel=\"alternate\"; hreflang=\"es\", <https://fransomoza.com/album-1819-1823>; rel=\"alternate\"; hreflang=\"x-default\""
+        },
+        {
+          "key": "Vary",
+          "value": "User-Agent"
+        }
+      ]
+    },
+    {
+      "source": "/es/album-1819-1823",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://fransomoza.com/es/album-1819-1823>; rel=\"canonical\", <https://fransomoza.com/album-1819-1823>; rel=\"alternate\"; hreflang=\"en\", <https://fransomoza.com/es/album-1819-1823>; rel=\"alternate\"; hreflang=\"es\", <https://fransomoza.com/album-1819-1823>; rel=\"alternate\"; hreflang=\"x-default\""
+        },
+        {
+          "key": "Vary",
+          "value": "User-Agent"
+        }
+      ]
+    },
+    {
+      "source": "/meiso-no-mori",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://fransomoza.com/meiso-no-mori>; rel=\"canonical\", <https://fransomoza.com/meiso-no-mori>; rel=\"alternate\"; hreflang=\"en\", <https://fransomoza.com/es/meiso-no-mori>; rel=\"alternate\"; hreflang=\"es\", <https://fransomoza.com/meiso-no-mori>; rel=\"alternate\"; hreflang=\"x-default\""
+        },
+        {
+          "key": "Vary",
+          "value": "User-Agent"
+        }
+      ]
+    },
+    {
+      "source": "/es/meiso-no-mori",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://fransomoza.com/es/meiso-no-mori>; rel=\"canonical\", <https://fransomoza.com/meiso-no-mori>; rel=\"alternate\"; hreflang=\"en\", <https://fransomoza.com/es/meiso-no-mori>; rel=\"alternate\"; hreflang=\"es\", <https://fransomoza.com/meiso-no-mori>; rel=\"alternate\"; hreflang=\"x-default\""
+        },
+        {
+          "key": "Vary",
+          "value": "User-Agent"
+        }
+      ]
     }
   ],
   "rewrites": [
+    {
+      "source": "/es/:slug(suarez|wildfleur|native|zara-sunflower|boundless-horizons|album-1819-1823|meiso-no-mori)",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(Android|iPhone|iPad|iPod|Mobile).*"
+        }
+      ],
+      "destination": "/es/m/index.html"
+    },
+    {
+      "source": "/es/:slug(suarez|wildfleur|native|zara-sunflower|boundless-horizons|album-1819-1823|meiso-no-mori)",
+      "destination": "/es/index.html"
+    },
+    {
+      "source": "/:slug(suarez|wildfleur|native|zara-sunflower|boundless-horizons|album-1819-1823|meiso-no-mori)",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(Android|iPhone|iPad|iPod|Mobile).*"
+        }
+      ],
+      "destination": "/m/index.html"
+    },
+    {
+      "source": "/:slug(suarez|wildfleur|native|zara-sunflower|boundless-horizons|album-1819-1823|meiso-no-mori)",
+      "destination": "/index.html"
+    },
     {
       "source": "/((?!robots\\.txt$|\\.well-known/|_vercel/).*)",
       "destination": "/api/home"
