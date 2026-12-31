@@ -60,7 +60,7 @@ html.intro-out #intro { opacity:0; pointer-events:none; background:#2e2e2e; }
 html.intro-out #intro video { opacity:0; transition:opacity .6s ease; background:#2e2e2e; }
 #intro video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#131313; }
 html.is-intro:not(.intro-out) .icon { transform:translate3d(0,-115vh,0); transition:none; }
-html.deep .icons, html.deep .top, html.deep .lang { visibility:hidden; }   /* opened by its own address: only the wallpaper is seen before the project rises */
+html.deep .icons, html.deep .top, html.deep .lang { visibility:hidden; }   /* opened by its own address: only the wallpaper is seen before its window rises */
 html.is-intro:not(.intro-out) .top, html.is-intro:not(.intro-out) .lang { opacity:0; transition:none; }
 .icon { transition:transform 1.2s cubic-bezier(.2,.8,.25,1) calc(1.4s + var(--sd,0s)); }
 .icon:nth-child(1) { --sd:0s; } .icon:nth-child(2) { --sd:.17s; } .icon:nth-child(3) { --sd:.34s; }
@@ -302,7 +302,7 @@ h1 .cl { padding:.06em .04em .2em; margin:-.06em -.04em -.2em; }
 /* About and CV unfold as they are read */
 .about .photo { transform:translate3d(0,var(--py,0px),0) scale(1.001); }
 .about .atx [data-split] .cl > span { transition-duration:1s; }
-.cvrow { overflow:hidden; } .cvrow > * { transform:translateY(130%); transition:transform .85s cubic-bezier(.2,.72,.2,1) calc(var(--i,0) * .075s); } .cvrow.in > * { transform:none; }
+.cvrow { overflow:hidden; } .cvrow > * { transform:translateY(185%); transition:transform .85s cubic-bezier(.2,.72,.2,1) calc(var(--i,0) * .075s); } .cvrow.in > * { transform:none; }
 
 .about .atx { position:relative; z-index:1; background:#e0e0e0; }
 .shut .cvsec, .shut .cvend { display:none; }   /* the CV opens with its first screen alone; a tab brings the rest */
@@ -1198,7 +1198,7 @@ $('#prev').addEventListener('click', () => switchProject(-1)); $('#next').addEve
   let done = false;
   const finish = () => {
     if (done) return; done = true;
-    const deep = parse().v === 'proj' && D[parse().id];
+    const pj = parse().v === 'proj' && D[parse().id], deep = pj || !!sheets[parse().v] && parse().v !== 'proj' && {};   // any window opened by its own address
     if (deep) { root.classList.add('deep'); const s = deep.heroSrc || deep.cardSrc; if (s && !deep.heroVideo) new Image().src = mi(s); setTimeout(() => root.classList.remove('deep'), 4300); }
     wallReady.then(() => { root.classList.add('intro-out'); setTimeout(boot, deep ? 2350 : 1200); setTimeout(() => { root.classList.remove('is-intro', 'intro-out'); el.remove(); }, 3700); });
   };
