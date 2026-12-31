@@ -550,7 +550,7 @@ const turn = (k, ab) => { const x = M(k); return pin('turn', 1.5, '<div class="t
 const duo = (a, b) => '<div class="duo">' + fig(a) + fig(b, { c: 'ft' }) + '</div>';
 const cols = (l, r, o = {}) => '<div class="cols"><div>' + l.map(k => fig(k, o)).join('') + '</div><div class="c2 w" data-fx="sp" data-sp="36">' + r.map(k => fig(k, o)).join('') + '</div></div>';
 const story = (ks, r) => pin('story', (ks.length - 1) * .8 + .3, '<div class="sto' + (r ? ' cu" style="--r:' + r : '') + '" role="group">' + ks.map((k, i) => '<div class="fc' + (i ? '' : ' on') + '">' + (M(k).v ? vidT(M(k).src, M(k).alt, 0, 'data-vsrc') : med(M(k))) + '</div>').join('') + (r ? '' : '<div class="bs">') + (r ? [] : ks).map(() => '<i><b></b></i>').join('') + (r ? '' : '</div>') + '</div>' + (!r && ks.length > 3 ? '<span class="skp"><button type="button" aria-label="Skip to what follows" tabindex="-1"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.5v11M2 7.6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.15"/></svg></button></span>' : ''), 'hz' + (!r && ks.length > 3 ? ' arw' : ''));
-const scrollers = (phone, web) => pin('scrollers', 3.2764, '<div class="dev ph1 w"><div class="str w">' + imgT(M(phone).src, M(phone).alt) + '</div></div><div class="dev br w"><div class="str w">' + imgT(M(web).src, M(web).alt) + '</div></div>');
+const scrollers = (phone, web, o = {}) => pin('scrollers', o.len || 3.2764, '<div class="dev ph1 w"><div class="str w">' + imgT(M(phone).src, M(phone).alt) + '</div></div><div class="dev br w"><div class="str w">' + imgT(M(web).src, M(web).alt) + '</div></div>', '', { t: o.t || [.0320, .4828, .4589, .6064, .5899, .9826] });   // t: when the phone page, the change and the web page start and end
 const wall = ks => pin('wall', 2.2, '<div class="wl w">' + [ks[ks.length - 1], ...ks, ks[0]].map(k => '<div class="col w">' + med(M(k)).repeat(wallN(k)) + '</div>').join('') + '</div>');
 const wallN = k => { const n = NS[k]; return n && n[1] / n[0] < 1.8 ? 4 : 2; };
 
@@ -565,12 +565,12 @@ const PLAN = {
     T(3), scrollers('suavelandingmob', 'suavelandingdeks'),
     story(['36', '37', '10', '716571604', '7', '6']), T(4),
     pile(['group-184', 'group-185', 'group-186'], { rot: [-4, 3, -2] }),
-    wall(['nl-1', 'nl-5', 'nl-6']), scrollers('group-1808', 'group-1813')],
+    wall(['nl-1', 'nl-5', 'nl-6']), scrollers('group-1808', 'group-1813', { len: 1.482, t: [.0711, .4492, .3963, .7226, .6860, .9614] })],
   wildfleur: p => [
     blk('XC15_ULTA_DRAFT-1', { c: 'rd', r: 16 / 9 }),
     pile(['moodboard-1', 'moodboard-2', 'moodboard-3']),
     T(0), blk('Wildfleur_madera_v2_1080x1350_1', { c: 'rd' }),
-    T(1), pile(['frame-2086', 'frame-2087'], { rot: [-1.6, 1.3], k: [1.12, 1.12], tilt: 8, len: 2.1, side: { at: [.18, .64], x: 3.2, y: 5 } }),
+    T(1), pile(['frame-2086', 'frame-2087'], { rot: [-.6, .5], k: [1.12, 1.12], tilt: 8, len: 2.1, side: { at: [.18, .64], x: .9, y: 1.4 } }),
     T(2), flow(['wf_slide_v1-1080p-1', 'wf_slide_v1-1080p', 'wf_slide'], { c: 'rd' }),
     pin('drop', 1, '<div class="bg" style="aspect-ratio:1080/1185">' + med(M('fran-somoza-wildfleur-2024-1-7-copia')) + '</div><div class="tp w">' + med(M('group-358')) + '</div>').replace('class="stage"', 'class="stage drp"'),
     rail(['frame-73', 'frame-62', 'frame-71'], { c: 'rd' }),
@@ -758,7 +758,7 @@ const FXF = {
   letters(el) { const l = $$('.lt', el), t = $('.ts', el); const at = [[-31, -34, -8, 1.5], [2, -41, 7, 1.05], [33, -30, -12, 1.8], [-29, 22, 14, 1.25], [-1.5, 27, -6, 1.65], [30, 20, 10, 1.1]];
     let H = 0; return { mode: 'pin', early: .3, size() { H = $('.stage', el).offsetHeight; }, up(p) { tf(t, 'scale(' + mix(.86, 1, eo(seg(p, 0, .5))).toFixed(4) + ')'); l.forEach((e, i) => { const a = at[i], q = eo(seg(p, i * .07, i * .07 + .5)), dr = (p - .5) * 26 * a[3]; tf(e, 'translate3d(' + (a[0]).toFixed(2) + 'vw,' + px(a[1] / 100 * H + (1 - q) * a[3] * FX.H + dr) + ',0) rotate(' + (a[2] + (1 - q) * 150 * (i % 2 ? 1 : -1)).toFixed(2) + 'deg)'); }); } }; },
   boards(el) { const b = $$('.bo', el), x = [-31, 0, 31]; return { mode: 'pin', early: .55, up(p) { b.forEach((e, i) => { const q = eo(seg(p, i * .16, i * .16 + .55)); tf(e, 'translate3d(' + (x[i] * Math.min(1, FX.H * .7 / FX.W)).toFixed(2) + 'vw,' + px((1 - q) * FX.H * 1.1 + (i - 1) * FX.H * .045 - p * 14 * i) + ',0) rotate(' + ((1 - q) * (i % 2 ? -48 : 48)).toFixed(2) + 'deg)'); }); } }; },
-  scrollers(el) { const d = $$('.dev', el), s = $$('.str', el); let o = [0, 0]; return { mode: 'pin', size() { o = d.map((x, i) => Math.max(0, s[i].offsetHeight - x.offsetHeight)); }, up(p) { const m = eio(seg(p, .4589, .6064)); tf(s[0], 'translate3d(0,' + px(-o[0] * seg(p, .0320, .4828)) + ',0)'); tf(s[1], 'translate3d(0,' + px(-o[1] * seg(p, .5899, .9826)) + ',0)'); tf(d[0], 'translate3d(' + px(-m * FX.W) + ',0,0)'); tf(d[1], 'translate3d(' + px((1 - m) * FX.W) + ',0,0)'); } }; },
+  scrollers(el) { const d = $$('.dev', el), s = $$('.str', el), t = JSON.parse(el.dataset.o).t; let o = [0, 0]; return { mode: 'pin', size() { o = d.map((x, i) => Math.max(0, s[i].offsetHeight - x.offsetHeight)); }, up(p) { const m = eio(seg(p, t[2], t[3])); tf(s[0], 'translate3d(0,' + px(-o[0] * seg(p, t[0], t[1])) + ',0)'); tf(s[1], 'translate3d(0,' + px(-o[1] * seg(p, t[4], t[5])) + ',0)'); tf(d[0], 'translate3d(' + px(-m * FX.W) + ',0,0)'); tf(d[1], 'translate3d(' + px((1 - m) * FX.W) + ',0,0)'); } }; },
   wall(el) { const w = $('.wl', el), c = $$('.col', el); let cw = 0, h = []; return { mode: 'pin', size() { cw = c[0].offsetWidth + 14; h = c.map(x => x.offsetHeight / x.children.length); }, up(p) { const n = c.length, q = eio(p); tf(w, 'translate3d(' + px(FX.W / 2 - cw / 2 - cw - q * cw * (n - 3)) + ',' + px(-FX.H * .05) + ',0) rotate(-5deg)'); c.forEach((e, i) => { const k = Math.max(0, Math.min(e.offsetHeight - FX.H * 1.2, FX.H * 1.1)), y = i % 2 ? -k + k * p : -k * p; tf(e, 'translate3d(0,' + px(y) + ',0)'); }); } }; },
   book(el) { const b = $('.bi', el), l1 = $('.l1', el), l2 = $('.l2', el); let w = 0; return { mode: 'pin', size() { w = b.offsetWidth; }, up(p) { const o = eio(seg(p, .08, .4)), c = eio(seg(p, .6, .94)), fit = Math.min(1, FX.W * .96 / (w * 2));   // opens, rests, closes: no zoom in between
       const s = mix(1, fit, o - c), x = (c - 1 + o) * w / 2 * s;
