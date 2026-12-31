@@ -325,6 +325,9 @@ h1 .cl { padding:.06em .04em .2em; margin:-.06em -.04em -.2em; }
 /* mail */
 .sheet.mail { background:#1c1c1c; --bg:#1c1c1c; border-radius:21px; height:var(--vvh, auto); bottom:auto; }
 .sheet.mail:not(.open) { height:100%; }
+/* black behind the window once it is up: the phone's keyboard and its floating buttons never show the wallpaper or the icons */
+.mbk { position:fixed; left:0; right:0; top:-50vh; bottom:-50vh; background:#000; z-index:9; visibility:hidden; pointer-events:none; }
+@media (max-width:699px) { .sheet.mail.open + .mbk { visibility:visible; transition:visibility 0s linear 1.1s; } .sheet.mail.open:focus-within + .mbk { transition-delay:.45s; } }
 .mctl { flex:none; display:flex; gap:6.5px; padding:20px 19px 0; }
 .mctl button { width:19px; height:19px; border-radius:50%; background:#dcdcdc; color:#1b1b1b; display:grid; place-items:center; transition:background-color .25s ease; }
 .mctl button:active { background:#ffbae9; }
@@ -393,7 +396,7 @@ h1 .cl { padding:.06em .04em .2em; margin:-.06em -.04em -.2em; }
   <textarea id="mMsg" placeholder="Mensaje:"></textarea>
   <div class="msg" id="mStatus" aria-live="polite"></div>
   <div class="mbar"><button type="submit" class="send" id="mSend">Enviar email</button><button type="button" class="cancel" data-back>Cancelar</button></div>
-</form></section>
+</form></section><i class="mbk" aria-hidden="true"></i>
 <section class="sheet proj" id="sh-proj" aria-label="Proyecto"><i class="pg" aria-hidden="true"></i><header class="bar"><button class="back" data-back><span aria-hidden="true">←</span> <span id="backTxt">Volver a proyectos</span></button><span class="cnt" id="cnt"><button id="prev" aria-label="Proyecto anterior"><svg width="16" height="12" viewBox="0 0 16 12"><path d="M15 6H1M5.5 1.5 1 6l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button><span id="cntTxt"></span><button id="next" aria-label="Proyecto siguiente"><svg width="16" height="12" viewBox="0 0 16 12"><path d="M1 6h14M10.5 1.5 15 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button></span><span class="cat" id="catTxt"></span></header><div class="scroll" id="projScroll"><div class="wrap" id="projBody"></div></div></section>
 
 <script>
