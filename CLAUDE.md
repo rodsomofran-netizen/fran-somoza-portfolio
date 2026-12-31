@@ -8,3 +8,7 @@
 - Phones get the mobile site (`m/`). To show them the "best viewed on a desktop" notice instead: `MOBILE_BLOCKED = true` in both English pages
   (then run the build); `?mobile` opens the mobile site meanwhile.
 - Work goes to `dev`. `main` is production: only when Fran asks.
+- What Google reads (titles, descriptions, alt text and names of the pictures, address of each project such as `/suarez` and `/es/suarez`) is in
+  `tools/es/imagenes.py`; the build writes it into the pages, `sitemap.xml`, `robots.txt` and the `Link` headers and project rewrites of `vercel.json`: don't edit those by hand.
+  A new picture is named `project-what-is-seen-fran-somoza`, goes in `assets/img` (and its light copy in `assets/img/m`) and needs a line there.
+- The address Google must keep is https://fransomoza.com; the other domains show the same site.
