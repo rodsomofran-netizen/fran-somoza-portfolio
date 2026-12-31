@@ -10,3 +10,4 @@
 - Phones get the mobile site (`m/`). To show them the "best viewed on a desktop" notice instead: `MOBILE_BLOCKED = true` in both English pages
   (then run the build); `?mobile` opens the mobile site meanwhile.
 - Work goes to `dev`. `main` is production: only when Fran asks.
+- Any address that does not exist goes to https://fransomoza.com/ (`rewrites` in `vercel.json` -> `api/home.js`). Existing files always win, so new pages need no extra rule.
