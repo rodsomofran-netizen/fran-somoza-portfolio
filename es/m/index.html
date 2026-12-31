@@ -165,14 +165,14 @@ html.lang-in .top, html.lang-in .lang, html.lang-in .icons { translate:100vw 0; 
 
 /* ---------- project: full screen, everything is driven by the scroll ---------- */
 .sheet.proj { --bg:#141414; background:var(--bg); --vh:100vh; --s:clamp(34px, 9.4vw, 76px); }
-.proj .bar { position:absolute; left:0; right:0; top:0; transition:opacity .9s ease; will-change:transform; } .proj .bar.snap { transition:opacity .9s ease, transform .38s cubic-bezier(.3,.7,.2,1); }   /* it lies over the page and goes up with it: see barTo() */
+.proj .bar { z-index:30; position:absolute; left:0; right:0; top:0; transition:opacity .9s ease; will-change:transform; } .proj .bar.snap { transition:opacity .9s ease, transform .38s cubic-bezier(.3,.7,.2,1); }   /* it lies over the page and goes up with it: see barTo() */
 .pg { position:absolute; left:0; right:0; top:0; height:2px; z-index:31; background:#ffbae9; transform:scaleX(0); transform-origin:0 50%; pointer-events:none; }
 .proj .scroll { position:relative; scrollbar-width:none; } .proj .scroll::-webkit-scrollbar { display:none; }
 #projBody { overflow-x:clip; max-width:none; padding:calc(54px + env(safe-area-inset-top)) 0 0; position:relative; }
 #projBody img, #projBody video { -webkit-user-drag:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
 .near .w { will-change:transform; }
 .htop { position:relative; }
-.hx { position:sticky; top:0; height:var(--hh, calc(var(--vh) * .74)); overflow:hidden; background:var(--bg); }
+.hx { position:sticky; top:calc(54px + env(safe-area-inset-top)); height:var(--hh, calc(var(--vh) * .74)); overflow:hidden; background:var(--bg); }
 .hx .hero { position:absolute; inset:0; overflow:hidden; }
 .hx .hero img, .hx .hero video { width:100%; height:100%; object-fit:cover; }
 .hcon { position:relative; z-index:1; padding:22px var(--pad) 1px; margin-bottom:-1px; background:var(--bg); }
@@ -321,10 +321,9 @@ html.lang-in #projScroll, html.lang-in #sh-proj .bar > * { translate:100vw 0; }
 .sheet.noanim, .sheet.noanim.open { transition:none; }
 .work.leaving .card:not(.sel), .work.leaving .card .n, .work.leaving .card .s, .work.leaving .bar, .proj.leaving .bar, .proj.leaving #projBody > *:not(.nx), .proj.leaving .nx .lb, .proj.leaving .nx .nt { opacity:0; transition:opacity .4s ease; }
 .work.leaving .card.sel { background:transparent; box-shadow:none; transition:background-color .4s ease; }
-.work.returning .cards { animation:fadein .8s ease both; }
-.work.returning .bar > * { animation:barup .9s cubic-bezier(.22,.7,.2,1) .75s both; }
-@keyframes fadein { from { opacity:0; } to { opacity:1; } }
-@keyframes barup { from { opacity:0; transform:translateY(70%); } to { opacity:1; transform:none; } }
+.proj.fall { transform:none; visibility:visible; transition:none; z-index:21; background:transparent; box-shadow:none; pointer-events:none; } .proj.fall .bar { background:transparent; border-color:transparent; } .proj.fall .pg { visibility:hidden; }   /* back to the list: what is in the window falls, the window stays */
+.work.returning .bar > * { animation:barup .9s cubic-bezier(.22,.7,.2,1) .5s both; }
+@keyframes barup { from { transform:translateY(-58px); } to { transform:none; } }
 .fly { position:fixed; z-index:60; overflow:hidden; background:#1d1c1c; will-change:left,top,width,height,transform; }
 .fly img, .fly video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 
@@ -793,6 +792,7 @@ function fxSize() {
     else { x.a = y - H; x.b = y + x.h; }
   });
   FX.max = Math.max(1, sc.scrollHeight - sc.clientHeight);
+  { let y = 0, n = $('.hcon', sc); while (n && n !== sc) { y += n.offsetTop; n = n.offsetParent; } b0 = Math.max(0, y - barH()); }
 }
 function fxKick() { if (!FX.raf && FX.on) { FX.last = performance.now(); FX.raf = requestAnimationFrame(fxTick); } }
 function fxTick(now) {
@@ -812,12 +812,12 @@ function fxTick(now) {
   if (busy) FX.raf = requestAnimationFrame(fxTick);
 }
 /* the bar of a project goes up with the page and comes back as soon as the page is pulled down; left halfway, it finishes on its own */
-const pBar = $('#sh-proj .bar'), barH = () => pBar.offsetHeight; let bO = 0, bY = 0, bT = 0, bHold = false;
+const pBar = $('#sh-proj .bar'), barH = () => pBar.offsetHeight; let bO = 0, bY = 0, bT = 0, bHold = false, b0 = 0;   // b0: where the dark background under the title reaches the bar, which only then starts to go up
 function barTo(o, snap) { if (pBar.classList.contains('snap') !== !!snap) pBar.classList.toggle('snap', !!snap); if (o !== bO) { bO = o; pBar.style.transform = o ? 'translate3d(0,' + -o + 'px,0)' : ''; } }
-function barRest() { const B = barH(); if (bO > 0 && bO < B) barTo(bO > B / 2 && bY >= B ? B : 0, true); }
+function barRest() { const B = barH(); if (bO > 0 && bO < B) barTo(bO > B / 2 && bY >= b0 + B ? B : 0, true); }
 function barScroll() {
   const sc = $('#projScroll'), y = Math.max(0, FX.on ? Math.min(sc.scrollTop, FX.max) : sc.scrollTop), d = y - bY, B = barH(); bY = y;
-  if (d) { const o = Math.max(0, Math.min(B, y, bO + d)); if (o !== bO) barTo(o, Math.abs(d) > B * 2); }
+  if (d) { const o = Math.max(0, Math.min(B, y - b0, bO + d)); if (o !== bO) barTo(o, Math.abs(d) > B * 2); }
   clearTimeout(bT); if (!bHold) bT = setTimeout(barRest, 140);
 }
 $('#projScroll').addEventListener('touchstart', () => { bHold = true; clearTimeout(bT); }, { passive: true });
@@ -916,10 +916,22 @@ function parse() {
   return { v: h || 'home' };
 }
 let pendingMode = null, flyCtx = null, lastCard = null;
+let falls = [];
+function fallEnd() { falls.forEach(a => a.cancel()); falls = []; sheets.proj.classList.remove('fall'); $('#projScroll').style.clipPath = ''; }
+function fallBack() {   // project -> list: the project falls out of the window and the cards come up from below, one after another
+  if (reduce) return; const H = innerHeight, sc = $('#projScroll'), E = 'cubic-bezier(.5,0,.75,0)', R = 'cubic-bezier(.22,.72,.28,1)';
+  sc.style.clipPath = 'inset(' + Math.max(0, barH() - bO) + 'px 0 0 0)'; sheets.proj.classList.add('fall');   // nothing shows behind the words of the bar
+  const an = (el, k, o) => { const a = el.animate(k, Object.assign({ fill: 'both' }, o)); falls.push(a); return a; };
+  const out = an(sc, [{ translate: '0 0' }, { translate: '0 ' + H + 'px' }], { duration: 650, easing: E });
+  [...pBar.children].forEach(c => an(c, [{ translate: '0 0' }, { translate: '0 -58px' }], { duration: 420, easing: E }));
+  const on = $$('#cards .card').map(c => ({ c, x: c.getBoundingClientRect() })).filter(q => q.x.right > -20 && q.x.left < innerWidth + 20).sort((a, b) => a.x.left - b.x.left); let i = -1, last = -1e4, end = out;
+  on.forEach(q => { if (q.x.left > last + 24) i++; last = q.x.left; end = an(q.c, [{ translate: '0 ' + H + 'px' }, { translate: '0 0' }], { duration: 1050, delay: 600 + i * 110, easing: R }); });
+  end.finished.then(fallEnd, () => {});
+}
 function show(state, mode) {
   mode = mode || pendingMode; pendingMode = null;
   if (flyCtx && mode !== 'fly' && mode !== 'album') return;   // never re-render while the cover is flying
-  const open = [], wasOpen = sheets.proj.classList.contains('open');
+  fallEnd(); const open = [], wasOpen = sheets.proj.classList.contains('open');
   let projOk = false;
   if (state.v === 'proj') { projOk = renderProject(state.id); if (projOk) { if (VIS.includes(state.id)) open.push('work'); open.push('proj'); } }
   else if (sheets[state.v]) open.push(state.v);
@@ -931,7 +943,7 @@ function show(state, mode) {
   if (open.includes('work')) wireWork();
   if (state.v === 'about' || state.v === 'cv') unfold(state.v);
   if (wasOpen && !projOk && state.v === 'work') { if (VIS.includes(curProj) && curProj !== lastCard) deckTo(deckNear(VIS.indexOf(curProj)));   // back from another project than the one that was opened: the list waits at that one
-    const w = sheets.work; w.classList.remove('returning'); void w.offsetWidth; w.classList.add('returning'); setTimeout(() => w.classList.remove('returning'), 2100); }
+    const w = sheets.work; w.classList.remove('returning'); void w.offsetWidth; w.classList.add('returning'); setTimeout(() => w.classList.remove('returning'), 2100); fallBack(); }
   if (projOk) {
     if (mode === 'album') { sheets.proj.getBoundingClientRect(); }
     else if (mode === 'fly' && flyCtx) { sheets.proj.getBoundingClientRect(); flyLand(); }
