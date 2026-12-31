@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 LOGO = f"{SITIO}/assets/img/1fsfs.jpg"
 RETRATO = "fran-somoza-visual-designer-portrait"
 PERSONA = SITIO + "/#fran-somoza"
+VERIFICACION = "vurr3KUtHDTXgcUA5pQ6rjcPuteE7lcuaf9X9Jf1TU8"   # Google Search Console, fran's account: don't remove (nor the file googleb4b267a83da54bbf.html)
 MOVILES = ".*(Android|iPhone|iPad|iPod|Mobile).*"
 COVER = {"meiso": "assets/vid/m/meiso-hero.webp", "native": "assets/img/native-storefront-fran-somoza.webp"}   # their covers are videos
 
@@ -50,7 +51,7 @@ def head(lang, mobile):
               "url": SITIO + "/", "inLanguage": ["en", "es"], "publisher": {"@id": PERSONA}},
              {"@type": "ProfilePage", "@id": url + "#page", "url": url, "name": TITULO[lang], "inLanguage": lang,
               "isPartOf": {"@id": SITIO + "/#website"}, "mainEntity": person}]
-    out = [f"<title>{t}</title>", f'<meta name="description" content="{d}">', '<meta property="og:type" content="website">',
+    out = [f"<title>{t}</title>", f'<meta name="google-site-verification" content="{VERIFICACION}" />', f'<meta name="description" content="{d}">', '<meta property="og:type" content="website">',
            '<meta property="og:site_name" content="Fran Somoza">', f'<meta property="og:title" content="{t}">',
            f'<meta property="og:description" content="{d}">', f'<meta property="og:url" content="{url}">',
            f'<meta property="og:image" content="{LOGO}">', '<meta property="og:image:alt" content="FS — Fran Somoza">',
