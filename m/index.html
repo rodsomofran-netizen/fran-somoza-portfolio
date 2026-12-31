@@ -222,7 +222,7 @@ h1 .cl { padding:.06em .04em .2em; margin:-.06em -.04em -.2em; }
 .flow .it { position:absolute; --h:min(calc(var(--vh) * .72), calc(74vw / var(--r))); height:var(--h); width:calc(var(--h) * var(--r)); overflow:hidden; }
 .flow .it.tl { --h:min(calc(var(--vh) * .86), calc(82vw / var(--r))); }
 .flow .it img, .flow .it video, .pile .it img, .pile .it video { width:100%; height:100%; object-fit:cover; }
-.pile .it { position:absolute; --h:min(calc(var(--vh) * .74), calc(80vw / var(--r))); height:var(--h); width:calc(var(--h) * var(--r)); overflow:hidden; }
+.pile .it { position:absolute; --h:min(calc(var(--vh) * .74 * var(--k, 1)), calc(80vw * var(--k, 1) / var(--r))); height:var(--h); width:calc(var(--h) * var(--r)); overflow:hidden; }
 .pile .it::after { content:""; position:absolute; inset:0; background:#000; opacity:var(--dim,0); }
 .fit > .pull, .fit > .drp { overflow:hidden; } .pull .it { position:absolute; width:min(100%, calc(var(--vh) * .7)); aspect-ratio:4/5; overflow:hidden; } .pull .it img { width:100%; height:100%; object-fit:cover; }
 .gr { transform-origin:50% 0; position:relative; overflow:hidden; --h:min(calc(var(--vh) * .84), calc((100vw - 20px) / var(--r))); height:var(--h); width:calc(var(--h) * var(--r)); } .gr img, .gr video { width:100%; height:100%; object-fit:cover; }
@@ -268,12 +268,13 @@ h1 .cl { padding:.06em .04em .2em; margin:-.06em -.04em -.2em; }
 .btop { padding:22px 0 24px; font-size:14px; color:var(--muted); }
 .vimeo { position:relative; width:100%; aspect-ratio:16/9; background:#000; } .vimeo iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
 
-/* list of projects: a deck of cards that moves sideways, each one covers the one before */
+/* list of projects: a deck of cards that moves sideways, each one covers the one before. It has no end: the track is very long and the same cards are put again ahead of the finger */
 .work .scroll { --cw:min(calc(100vw - 46px), 560px); --st:calc(var(--cw) + 14px); display:flex; align-items:center; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scroll-padding-left:12px; scrollbar-width:none; } .work .scroll::-webkit-scrollbar { display:none; }
 .work .wrap { flex:none; width:max-content; max-width:none; margin:0; padding:0 calc(100vw - 12px - var(--cw)) 0 12px; }
-.cards { position:relative; display:flex; gap:14px; }
+.cards { position:relative; width:calc(var(--st) * var(--laps) + var(--cw)); height:var(--ch); --ch:min(calc(var(--wh, 78vh) - 32px), calc(var(--cw) * 1.36 + 110px)); }
+.cards .slot { position:absolute; top:0; height:100%; width:calc(var(--st) * 4); pointer-events:none; }
 .cards .sn { position:absolute; top:0; width:1px; height:1px; left:calc(var(--st) * var(--i)); scroll-snap-align:start; scroll-snap-stop:always; pointer-events:none; }
-.card { flex:none; text-align:left; width:var(--cw); position:sticky; left:12px; transform-origin:50% 50%; background:#1f1e1e; border-radius:16px; overflow:hidden; box-shadow:-12px 0 34px rgba(0,0,0,.35); height:min(calc(var(--wh, 78vh) - 32px), calc(var(--cw) * 1.36 + 110px)); display:flex; flex-direction:column; }
+.card { flex:none; text-align:left; width:var(--cw); position:sticky; left:12px; pointer-events:auto; transform-origin:50% 50%; background:#1f1e1e; border-radius:16px; overflow:hidden; box-shadow:-12px 0 34px rgba(0,0,0,.35); height:100%; display:flex; flex-direction:column; }
 .card .ph { position:relative; width:100%; flex:1 1 0; min-height:0; background:#1d1c1c; overflow:hidden; }
 .card .ph img, .card .ph video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 .card .n { flex:none; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; column-gap:12px; padding:9px 16px 11px; }
@@ -297,8 +298,7 @@ h1 .cl { padding:.06em .04em .2em; margin:-.06em -.04em -.2em; }
 .hv.in { opacity:1; transform:none; }
 .sheet.pre .bar { opacity:0; transition:none; }
 .sheet.pre .hero, .sheet.pre .alogo { visibility:hidden; }
-.alh .alogo { display:block; width:calc(100% - 6px); margin:0 3px 18px; } .pin.alp { margin-top:0; height:auto; } .alp::after { content:""; display:block; height:calc(var(--vh) * .8); } .alp > .stage { display:block; top:0; height:auto; padding-top:16px; }
-.alp .car { position:absolute; left:0; right:0; bottom:0; height:var(--hh, calc(var(--vh) * .74)); display:grid; place-items:center; pointer-events:none; } .alp .car img { width:min(calc(100% - var(--pad) * 2), calc(var(--hh, 60vh) * 1.35)); height:auto; display:block; aspect-ratio:1700 / 1132; transform:translate3d(0,-200vh,0); } .alh .hero { position:relative; width:100%; height:var(--hh, calc(var(--vh) * .74)); overflow:hidden; } .alh .hero .inn { position:absolute; inset:0; } .alh .hero img { width:100%; height:100%; object-fit:cover; } .alh .hcon { margin-top:0; }
+.alh .alogo { display:block; width:calc(100% - 6px); margin:0 3px 18px; } .alh { padding-top:16px; } .alh .hero { position:relative; width:100%; aspect-ratio:var(--r); overflow:hidden; } .alh .hero .inn { position:absolute; inset:0; } .alh .hero .inn img { width:100%; height:100%; transform:none; transition:none; } .alh .hcon { margin-top:0; }
 .gal { position:relative; }
 .near.w { will-change:transform; }
 .album-cover { position:fixed; inset:0; z-index:150; opacity:0; background:#141414; pointer-events:all; }
@@ -470,10 +470,12 @@ const vidT = (src, alt, once, attr) => { const n = VM[base(src)]; return '<video
 const coverT = (p, now) => p.heroVideo && !(p.cardSrc || p.heroSrc) ? vidT(p.heroVideo, p.title) : imgT(p.cardSrc || p.heroSrc, p.title, now);
 
 /* ---------- work list ---------- */
-$('#cards').innerHTML = VIS.map((id, i) => {
+const LAPS = VIS.length * 40, HOME = LAPS / 2;   // steps of the track, and the one where the first project waits
+$('#cards').style.setProperty('--laps', LAPS);
+$('#cards').innerHTML = VIS.map(id => {
   const p = D[id], ct = [].concat(p.cardText || []);
-  return '<i class="sn" style="--i:' + i + '"></i><a class="card" draggable="false" href="#project/' + id + '" data-p="' + id + '"><div class="ph">' + coverT(p) + '</div><div class="n"><b>' + esc(p.displayTitle || p.title) + '</b><em>' + esc(p.year) + '</em><span class="s jb">' + esc(ct[0]) + '</span><span class="s">' + esc(ct[1]) + '</span></div></a>';
-}).join('');
+  return '<div class="slot"><a class="card" draggable="false" href="#project/' + id + '" data-p="' + id + '"><div class="ph">' + coverT(p) + '</div><div class="n"><b>' + esc(p.displayTitle || p.title) + '</b><em>' + esc(p.year) + '</em><span class="s jb">' + esc(ct[0]) + '</span><span class="s">' + esc(ct[1]) + '</span></div></a></div>';
+}).join('') + Array.from({ length: LAPS + 1 }, (_, i) => '<i class="sn" style="--i:' + i + '"></i>').join('');
 
 /* ---------- pieces a project is made of ---------- */
 const NR = { 'native-22': .8, 'native-1': .8, 'album-card': .831, 'album-snow-shooting-4-2': .662 };   // real shape of the pictures that the desktop layout trims a little: here they are shown whole
@@ -503,7 +505,7 @@ const pin = (fx, len, html, c, o) => '<section class="pin ' + (c || '') + '" dat
 const hud = n => '<div class="hud"><span class="hn">01</span><i><b></b></i><span>' + pad2(n) + '</span></div>';
 const rail = (ks, o = {}) => pin('rail', 1, '<div class="trk w">' + ks.map(k => { const x = M(k); return '<figure class="fg ' + (o.c || '') + '" style="--r:' + (o.r || x.r).toFixed(4) + '"><div class="inn w">' + med(x) + '</div></figure>'; }).join('') + '</div>' + hud(ks.length), 'hz');
 const flow = (ks, o = {}) => pin('flow', ks.length * .62, ks.map(k => { const x = M(k); return '<div class="it w ' + (o.c || '') + '" style="--r:' + (o.r || x.r).toFixed(4) + '">' + med(x) + '</div>'; }).join('') + hud(ks.length), 'hz', null).replace('class="stage"', 'class="stage flow"');
-const pile = (ks, o = {}) => pin('pile', ks.length * .6, ks.map(k => { const x = M(k); return '<div class="it w ' + (o.c || '') + '" style="--r:' + (o.r || x.r).toFixed(4) + '">' + med(x) + '</div>'; }).join(''), '', { rot: o.rot || [-5, 4, -3, 5, -4, 3] }).replace('class="stage"', 'class="stage pile"');
+const pile = (ks, o = {}) => pin('pile', ks.length * .6, ks.map((k, i) => { const x = M(k); return '<div class="it w ' + (o.c || '') + '" style="--r:' + (o.r || x.r).toFixed(4) + (o.k ? ';--k:' + o.k[i] : '') + '">' + med(x) + '</div>'; }).join(''), '', { tilt: o.tilt === undefined ? 16 : o.tilt, rot: o.rot || [-5, 4, -3, 5, -4, 3] }).replace('class="stage"', 'class="stage pile"');
 const pull = (ks, x) => pin('pull', ks.length * .75, ks.map(k => '<div class="it w">' + med(M(k)).replace('<img', '<img class="w"') + '</div>').join(''), '', { x: x || 0 }).replace('class="stage"', 'class="stage pull"');
 const grow = (k, o = {}) => { const x = M(k); return pin('grow', o.len || .7, '<div class="gr w ' + (o.c == null ? 'rd' : o.c) + '" style="--r:' + (o.r || x.r) + '">' + med(x) + '</div>', '', { s: o.s || .5 }); };
 const flip = (a, b, o = {}) => pin('flip', o.len || 1.1, '<div class="f3 w" style="--r:' + M(a).r.toFixed(4) + '"><div>' + med(M(a)) + '</div><div>' + med(M(b)) + '</div></div>').replace('class="stage"', 'class="stage p3"');
@@ -570,10 +572,11 @@ const PLAN = {
     flip('fs-cartel-boundless-web-2', 'cartel-bouundless-horizons-2-copia-2-copia'),
     pin('book', 2.2, '<div class="bi w"><div class="lf w l2"><div class="hr">' + med(M('azcapa-1-2')) + '</div><div>' + med(M('sxcapa-1-4')) + '</div></div><div class="lf w l1"><div>' + med(M('sxcapa-1-5')) + '</div><div class="hl">' + med(M('azcapa-1-2')) + '</div></div></div>').replace('class="stage"', 'class="stage bk"')],
   album: p => [
+    wide('album-fs-6-1'),
     '<div class="blk pd w" data-fx="sp" data-sp="16">' + med(M('xdwed')).replace('<img', '<img style="width:100%"') + '</div>',
     pile(['pintor1-1', 'pintor2-3'], { rot: [-3, 3] }),
     blk('grupo-bienrecortado-2', { w: 'full' }), blk('album-card'),
-    pile(['album-fs-1', 'album-fs-1-1'], { rot: [2, -3] }),
+    pile(['album-fs-1', 'album-fs-1-1'], { rot: [0, 0], k: [.84, 1.05], tilt: 0 }),
     '<div class="blk full"><div class="frm" data-fx="frames" style="position:relative;aspect-ratio:' + M('planta2-1').r + '">' + med(M('planta2-1')).replace('<img', '<img style="width:100%;height:100%;object-fit:cover"') + med(M('planta1-1')) + '</div></div>',
     wide('image-61', 'zxzsd'),
     rail(['album-snow-shooting-4-1', 'album-fs-2-1', 'album-snow-shooting-4-2']),
@@ -610,7 +613,6 @@ function renderProject(id) {
   const rows = [al ? 0 : ['Year', p.year], ['Role', ct[0]], ['Type', ct[1]], ['Tags', p.tags]].filter(r => r && r[1]);
   const meta = '<dl class="meta">' + rows.map((r, i) => '<div style="--i:' + i + '"><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>').join('') + '</dl>';
   P0 = media(p); used = new Set();
-  const car = al && M('album-fs-6-1');   // Album: falls on the first picture as soon as one scrolls
   const plan = PLAN[id] ? PLAN[id](p) : Object.keys(P0.m).map(k => blk(k));
   P0.t.forEach((t, i) => { if (!used.has('t' + i)) plan.push(T(i)); });
   Object.keys(P0.m).forEach(k => { if (!used.has(k) && !OFF.has(k)) { console.warn('not placed', id, k); plan.push(blk(k)); } });   // nothing of the project is ever left out
@@ -618,7 +620,7 @@ function renderProject(id) {
   const next = np ? '<button class="nx" type="button" data-next="' + n + '"><span>Next project</span><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h14M10.5 1.5 15 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>' : '';
   const note = p.note ? '<p class="note rvt" data-split data-t="' + esc(p.note.join(' ')) + '">' + esc(p.note.join(' ')) + '</p>' : '';
   $('#projBody').innerHTML = (al
-    ? '<div class="alh"><section class="pin alp" data-fx="fall"><div class="stage"><img class="alogo" src="' + esc(mi(p.albumHead.logo)) + '" alt="' + esc(p.title) + '" decoding="async"><div class="hero rv" data-hold><div class="inn">' + imgT(p.heroSrc || p.cardSrc, p.title, 1) + '</div><i class="ct"></i></div><div class="car">' + imgT(car.src, car.alt, 1).replace('<img', '<img class="w"') + '</div></div></section><div class="hcon">' + meta + '</div></div>' + say(desc)
+    ? '<div class="alh"><img class="alogo" src="' + esc(mi(p.albumHead.logo)) + '" alt="' + esc(p.title) + '" decoding="async"><div class="hero rv" data-hold style="--r:1080 / 719"><div class="inn">' + imgT(p.heroSrc || p.cardSrc, p.title, 1) + '</div><i class="ct"></i></div><div class="hcon">' + meta + '</div></div>' + say(desc)
     : '<div class="htop"><section class="hx" data-fx="hero"><div class="hero w">' + coverT(p, 1) + '</div></section><div class="hcon"><h1 data-split data-d="0">' + esc(p.displayTitle || p.title) + '</h1><div class="cover">' + meta + '</div></div></div>' + say(desc)) +
     '<div class="gal">' + plan.join('') + note + '</div><div class="pend"><button class="btop" type="button" id="toTop">Back to top ↑</button>' + next + '</div>';
   const sc = $('#projScroll'); sc.scrollTop = 0;
@@ -701,8 +703,8 @@ const FXF = {
       up(p) { const x = over * p; tf(t, 'translate3d(' + px(-x) + ',0,0)'); hudUp(el, p, f.length); } }; },
   flow(el) { const it = $$('.it', el), n = it.length; return { mode: 'pin', up(p) { const g = p * (n - 1), i0 = Math.floor(g), f = i0 + eio(seg(g - i0, .12, .88));
       it.forEach((e, i) => { const d = i - f, a = Math.abs(d); tf(e, 'translate3d(' + (d * 82).toFixed(2) + '%,0,' + px(-a * 130) + ') rotateY(' + (Math.max(-1.4, Math.min(1.4, d)) * -34).toFixed(2) + 'deg)'); op(e, a > 1.9 ? 0 : 1); e.style.zIndex = 10 - Math.round(a * 2); }); hudUp(el, n > 1 ? f / (n - 1) : 1, n); } }; },
-  pile(el) { const it = $$('.it', el), n = it.length, rot = JSON.parse(el.dataset.o).rot; return { mode: 'pin', up(p) { const g = p * (n - .75);
-      it.forEach((e, i) => { const t = i ? eo(seg(g, i - 1 + .1, i)) : 1, a = Math.max(0, g - i), s = 1 - Math.min(.12, a * .05); tf(e, 'translate3d(0,' + px((1 - t) * FX.H * 1.05) + ',0) rotate(' + (rot[i % rot.length] + (1 - t) * 16).toFixed(2) + 'deg) scale(' + s.toFixed(4) + ')'); const dm = (i < n - 1 ? eio(cl01(g - i)) * .45 : 0).toFixed(3); if (e.__d !== dm) { e.__d = dm; e.style.setProperty('--dim', dm); } }); } }; },
+  pile(el) { const it = $$('.it', el), n = it.length, { rot, tilt } = JSON.parse(el.dataset.o); return { mode: 'pin', up(p) { const g = p * (n - .75);
+      it.forEach((e, i) => { const t = i ? eo(seg(g, i - 1 + .1, i)) : 1, a = Math.max(0, g - i), s = 1 - Math.min(.12, a * .05); tf(e, 'translate3d(0,' + px((1 - t) * FX.H * 1.05) + ',0) rotate(' + (rot[i % rot.length] + (1 - t) * tilt).toFixed(2) + 'deg) scale(' + s.toFixed(4) + ')'); const dm = (i < n - 1 ? eio(cl01(g - i)) * .45 : 0).toFixed(3); if (e.__d !== dm) { e.__d = dm; e.style.setProperty('--dim', dm); } }); } }; },
   pull(el) { const it = $$('.it', el), n = it.length, X = JSON.parse(el.dataset.o).x; return { mode: 'pin', up(p) { const g = p * n; it.forEach((e, i) => {
       const l = g - i, q = i ? 1 - eio(seg(l, -.42, .1)) : 0, o = i < n - 1 ? eio(seg(l, .58, 1.1)) : 0, t = v => X ? 'translate3d(' + v.toFixed(3) + '%,0,0)' : 'translate3d(0,' + v.toFixed(3) + '%,0)';
       tf(e, t(q * 100)); tf(e.firstElementChild, t(-q * 72 - o * 14) + ' scale(' + (X ? mix(1.12, 1, 1 - q) : mix(1.5, 1, eo(cl01((l + .3) / 1.15)))).toFixed(4) + ')'); }); } }; },
@@ -720,7 +722,6 @@ const FXF = {
     up(p) { const q = eio(seg(p, .1, .88)), x = mix(x0, 1, q), y = mix(y0, 1, q), z = mix(Math.max(x0, y0) * 1.12, 1, q); tf(w, 'scale(' + x.toFixed(5) + ',' + y.toFixed(5) + ')'); tf(m, 'scale(' + (z / x).toFixed(5) + ',' + (z / y).toFixed(5) + ')'); } }; },
   rise(el) { const m = $('img', el), f = $('i', el); return { mode: 'view', soft: 1, up(p) { const q = eio(seg(p, .3, .64)); tf(f, 'scaleY(' + (1 - q).toFixed(4) + ')'); tf(m, 'scale(' + mix(1.22, 1, q).toFixed(4) + ')'); } }; },
   zoomout(el) { const z = $('.zi', el); let s1 = 1; return { mode: 'pin', size() { s1 = Math.min(1, FX.W / z.offsetWidth); }, up(p) { const q = eio(seg(p, .04, .86)); tf(z, 'translate3d(-50%,-50%,0) scale(' + Math.pow(s1, q).toFixed(5) + ')'); } }; },
-  fall(el) { const c = $('.car', el), m = $('img', c); let d = 0; return { mode: 'pin', size() { d = c.offsetTop + (c.offsetHeight + m.offsetHeight) / 2 + 60; }, up(p) { const q = seg(p, 0, .74), k = q * q * (2 - q); tf(m, 'translate3d(0,' + px(-(1 - k) * d) + ',0) rotate(' + (-7 * (1 - k)).toFixed(2) + 'deg)'); } }; },
   drop(el) { const t = $('.tp', el); return { mode: 'pin', early: .1, up(p) { tf(t, 'translate3d(0,' + (-(1 - eio(seg(p, .1, .8))) * 118).toFixed(2) + '%,0)'); } }; },
   env(el) { const s = $$('.st', el), c = $$('.cd', el); return { mode: 'pin', up(p) { const q = [eio(seg(p, .06, .38)), eio(seg(p, .62, .94))], m = eio(seg(p, .42, .6)); s.forEach((e, i) => tf(e, 'translate3d(' + px((i - m) * FX.W) + ',0,0)')); c.forEach((e, i) => tf(e, 'translate3d(0,' + (mix(-70, 0, q[i])).toFixed(2) + '%,0)')); } }; },
   letters(el) { const l = $$('.lt', el), t = $('.ts', el); const at = [[-31, -34, -8, 1.5], [2, -41, 7, 1.05], [33, -30, -12, 1.8], [-29, 22, 14, 1.25], [4, 27, -6, 1.65], [30, 20, 10, 1.1]];
@@ -873,11 +874,11 @@ function show(state, mode) {
   if (mode === 'fly' && flyCtx && !projOk) flyAbort();
   if (mode === 'fly' && flyCtx && projOk) sheets.proj.classList.add('pre', 'noanim');
   if (mode === 'album' && projOk) sheets.proj.classList.add('pre', 'noanim');
-  Object.entries(sheets).forEach(([k, el]) => { const on = open.includes(k); if (!on && el.classList.contains('open')) setTimeout(() => { if (!el.classList.contains('open')) { const sc = $('.scroll', el); if (sc) sc.scrollTop = sc.scrollLeft = 0; if (k === 'cv') { cvReset(); $('#cvBody').classList.add('shut'); $$('#cvTabs button').forEach(b => b.classList.remove('on')); } if (k === 'proj') { fxStop(); $('#projBody').innerHTML = ''; curProj = null; } } }, 1250);   // leaving a window resets it to the top (the mail text is kept)
+  Object.entries(sheets).forEach(([k, el]) => { const on = open.includes(k); if (!on && el.classList.contains('open')) setTimeout(() => { if (!el.classList.contains('open')) { const sc = $('.scroll', el); if (sc) sc.scrollTop = 0; if (k === 'work') deckTo(HOME); if (k === 'cv') { cvReset(); $('#cvBody').classList.add('shut'); $$('#cvTabs button').forEach(b => b.classList.remove('on')); } if (k === 'proj') { fxStop(); $('#projBody').innerHTML = ''; curProj = null; } } }, 1250);   // leaving a window resets it to the top (the mail text is kept)
      el.classList.toggle('open', on); el.classList.toggle('front', on && k === open[open.length - 1]); el.setAttribute('aria-hidden', on ? 'false' : 'true'); if ('inert' in el) el.inert = !on; });
   if (open.includes('work')) wireWork();
   if (state.v === 'about' || state.v === 'cv') unfold(state.v);
-  if (wasOpen && !projOk && state.v === 'work') { const dk = deck.find(d => d.c.dataset.p === curProj); if (dk && curProj !== lastCard) $('#sh-work .scroll').scrollLeft = dk.y - 12;   // back from another project than the one that was opened: the list waits at that one
+  if (wasOpen && !projOk && state.v === 'work') { if (VIS.includes(curProj) && curProj !== lastCard) deckTo(deckNear(VIS.indexOf(curProj)));   // back from another project than the one that was opened: the list waits at that one
     const w = sheets.work; w.classList.remove('returning'); void w.offsetWidth; w.classList.add('returning'); setTimeout(() => w.classList.remove('returning'), 2100); }
   if (projOk) {
     if (mode === 'album') { sheets.proj.getBoundingClientRect(); }
@@ -1078,19 +1079,30 @@ function wireWork() {
   let q = 0; sc.addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(() => { q = 0; workDeck(); }); }, { passive: true });
 }
 /* the deck: a card that is being covered steps back and gets darker, and its picture drifts inside the frame */
-let deck = [];
+let deck = [], step = 0, deckW = 0, deckLast = 0;
 let nameW = 0;
 function fitNames() {   // the longest name goes as far as its date; all of them share its size
   const W = $('#cards .card').clientWidth; if (!W || W === nameW) return; nameW = W; const c = $('#cards'); c.style.setProperty('--nf', '100px');
   const k = Math.min(...$$('.n', c).map(n => (W - 32 - 12 - $('em', n).offsetWidth - 1) / $('b', n).offsetWidth)); c.style.setProperty('--nf', Math.min(56, Math.floor(k * 1000) / 10) + 'px');
 }
 document.fonts.ready.then(() => { nameW = 0; workSize(); });
-function workSize() { const sc = $('#sh-work .scroll'); if (!sc.clientHeight) return; fitNames(); const cs = $$('#cards .card'); let y = 12; deck = cs.map(c => { const h = c.offsetWidth, d = { c, y, h, m: $('img,video', c) }; y += h + 14; return d; }); workDeck(); }
+const deckAt = () => Math.round($('#sh-work .scroll').scrollLeft / step);
+const deckNear = i => { const n = VIS.length, a = deckAt(); let d = (((i - HOME - a) % n) + n) % n; if (d > n / 2) d -= n; return a + d; };   // the closest step where the project i is
+function deckTo(at) { if (!step) return; $('#sh-work .scroll').scrollLeft = at * step; workDeck(); }
+function workSize() {
+  const sc = $('#sh-work .scroll'); if (!sc.clientHeight) return; fitNames(); const was = step ? deckLast : HOME, w = $('#cards .card').offsetWidth + 14;
+  if (!deck.length) deck = $$('#cards .slot').map((s, i) => ({ s, c: $('.card', s), m: $('img,video', s), i, at: -1 }));
+  deckW = innerWidth;
+  if (w !== step) { step = w; deck.forEach(d => { d.at = -1; }); deckTo(was); } else workDeck();
+}
 function workDeck() {
-  const y = $('#sh-work .scroll').scrollLeft;
-  deck.forEach((d, i) => { const n = deck[i + 1], p = n ? cl01((y + 12 - (d.y)) / (n.y - d.y)) : 0, q = Math.max(0, p), s = (1 - q * .07).toFixed(4);
+  if (!step) return; const y = $('#sh-work .scroll').scrollLeft / step, a = Math.floor(y + .001) - 2, n = VIS.length; if (innerWidth === deckW) deckLast = Math.round(y);
+  deck.forEach(d => {
+    const at = a + ((((d.i + HOME - a) % n) + n) % n);   // every card takes the place it has around the one in front: two behind, the rest ahead
+    if (at !== d.at) { d.at = at; d.s.style.left = at * step + 'px'; d.s.style.zIndex = at + 1; }
+    const q = cl01(y - at), s = (1 - q * .07).toFixed(4);
     tf(d.c, s === '1.0000' ? 'none' : 'scale(' + s + ')'); const dm = (q * .62).toFixed(3); if (d.__d !== dm) { d.__d = dm; d.c.style.setProperty('--dim', dm); }
-    const v = cl01((d.y - y + d.h) / (d.h * 2)); if (d.m.tagName === 'IMG') tf(d.m, 'scale(1.1) translate3d(' + ((.5 - v) * -7).toFixed(2) + '%,0,0)'); });
+    const v = cl01(((at - y) * step + 12 + step - 14) / ((step - 14) * 2)); if (d.m.tagName === 'IMG') tf(d.m, 'scale(1.1) translate3d(' + ((.5 - v) * -7).toFixed(2) + '%,0,0)'); });
 }
 function go(v) { appHistory++; location.hash = v; }
 function back() {
