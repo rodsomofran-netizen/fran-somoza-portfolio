@@ -245,8 +245,8 @@ h1 .cl { padding:.06em .04em .2em; margin:-.06em -.04em -.2em; }
 .bk .lf { position:absolute; inset:0; transform-origin:0 50%; transform-style:preserve-3d; } .bk .lf > div { position:absolute; inset:0; overflow:hidden; backface-visibility:hidden; -webkit-backface-visibility:hidden; background:#f2f1ef; } .bk .lf > div + div { transform:rotateY(180deg); }
 .bk .lf img { width:100%; height:100%; object-fit:cover; } .bk .lf .hl img { width:200%; max-width:none; object-fit:cover; } .bk .lf .hr img { width:200%; max-width:none; margin-left:-100%; }
 .bk .lf .hl::after, .bk .lf .hr::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, transparent 82%, rgba(0,0,0,.16)); } .bk .lf .hr::after { background:linear-gradient(270deg, transparent 82%, rgba(0,0,0,.16)); }
-.fl { position:relative; overflow:hidden; } .fl img { width:100%; height:100%; object-fit:cover; } .fl i { position:absolute; top:-1px; bottom:-1px; left:-1px; width:calc(50% + 2px); background:var(--bg); } .fl i + i { left:auto; right:-1px; } .fl i.up { width:auto; right:-1px; transform-origin:50% 0; }
-.tnp { --L:min(calc(100vw * var(--r)), calc(var(--vh) * .94)); --sh:var(--L); } .tnp > .stage { overflow:visible; contain:none; } .tn { position:absolute; left:50%; top:50%; margin:calc(var(--L) / var(--r) / -2) 0 0 calc(var(--L) / -2); width:var(--L); aspect-ratio:var(--r); } .tn img { width:100%; height:100%; }
+.fl { position:relative; overflow:hidden; } .fl img { width:100%; height:100%; object-fit:cover; } .fl i { position:absolute; top:-1px; bottom:-1px; left:-1px; width:calc(50% + 2px); background:var(--bg); } .fl i + i { left:auto; right:-1px; } .fl i.up { width:auto; right:-1px; transform-origin:50% 100%; }
+.tnp { margin-top:calc((100vw - 2 * var(--pad)) / var(--ra) + 10px + var(--s)); } .tab { position:absolute; left:var(--pad); right:var(--pad); bottom:calc(100% + var(--s)); } .tnp { --L:min(calc(100vw * var(--r)), calc(var(--vh) * .94)); --sh:var(--L); } .tnp > .stage { overflow:visible; contain:none; } .tn { position:absolute; left:50%; top:50%; margin:calc(var(--L) / var(--r) / -2) 0 0 calc(var(--L) / -2); width:var(--L); aspect-ratio:var(--r); } .tn img { width:100%; height:100%; }
 .zf { width:100%; height:min(calc(100vw * var(--k)), calc(var(--vh) * .86)); position:relative; } .zi { position:absolute; left:50%; top:50%; height:100%; } .zi img { width:100%; height:100%; } .fit > .zo { overflow:hidden; }
 .wnp { --w:min(100vw, calc(var(--vh) * .92 * var(--r))); --q:max(min(84vw, calc(var(--vh) * .82)), calc(var(--w) / var(--r))); margin-bottom:calc((var(--w) / var(--r) - var(--q)) / 2); } .wz { height:var(--q); display:grid; place-items:center; } .wn { width:var(--w); aspect-ratio:var(--r); overflow:hidden; } .wn div, .wn img { width:100%; height:100%; display:block; }
 .zp { margin-bottom:calc((min(calc(100vw / var(--r)), calc(var(--vh) * .86)) - min(calc(100vw * var(--k)), calc(var(--vh) * .86))) / 2); }   /* the room it leaves when it gets small is not left empty */
@@ -260,6 +260,7 @@ h1 .cl { padding:.06em .04em .2em; margin:-.06em -.04em -.2em; }
 .sto { --h:min(calc(var(--vh) * .82), 150vw); height:var(--h); width:calc(var(--h) * .5625); position:relative; perspective:1200px; touch-action:pan-y; cursor:pointer; }
 .sto.cu { width:min(calc(100vw - var(--pad) * 2), calc(var(--vh) * .86 * var(--r))); height:auto; aspect-ratio:var(--r); } .sto.cu .fc { background:#000; border-radius:0; }
 .sto .fc { position:absolute; inset:0; overflow:hidden; border-radius:14px; background:#222; visibility:hidden; backface-visibility:hidden; -webkit-backface-visibility:hidden; } .sto .fc.on { visibility:visible; } .sto .fc img, .sto .fc video { width:100%; height:100%; object-fit:cover; }
+.sto .skp { position:absolute; right:6px; bottom:6px; width:56px; height:56px; overflow:hidden; border-radius:50%; z-index:6; pointer-events:none; } .sto .skp button { position:absolute; inset:6px; display:grid; place-items:center; border-radius:50%; background:#141414; color:#fff; transform:translateY(125%); transition:transform .5s cubic-bezier(.2,.72,.2,1); } .sto .skp svg { width:16px; height:16px; } .sto .skp.on { pointer-events:auto; } .sto .skp.on button { transform:none; }   /* from the third picture on: leaves the story */
 .sto .bs { position:absolute; left:10px; right:10px; top:10px; display:flex; gap:4px; z-index:5; pointer-events:none; } .sto .bs i { flex:1; height:2.5px; border-radius:2px; background:rgba(120,120,120,.45); overflow:hidden; } .sto .bs b { display:block; height:100%; background:#fff; box-shadow:0 0 2px rgba(0,0,0,.4); transform:scaleX(0); transform-origin:0 50%; }
 
 /* end of a project */
@@ -505,6 +506,7 @@ const pin = (fx, len, html, c, o) => '<section class="pin ' + (c || '') + '" dat
 const hud = n => '<div class="hud"><span class="hn">01</span><i><b></b></i><span>' + pad2(n) + '</span></div>';
 const rail = (ks, o = {}) => pin('rail', 1, '<div class="trk w">' + ks.map(k => { const x = M(k); return '<figure class="fg ' + (o.c || '') + '" style="--r:' + (o.r || x.r).toFixed(4) + '"><div class="inn w">' + med(x) + '</div></figure>'; }).join('') + '</div>' + hud(ks.length), 'hz');
 const flow = (ks, o = {}) => pin('flow', ks.length * .62, ks.map(k => { const x = M(k); return '<div class="it w ' + (o.c || '') + '" style="--r:' + (o.r || x.r).toFixed(4) + '">' + med(x) + '</div>'; }).join('') + hud(ks.length), 'hz', null).replace('class="stage"', 'class="stage flow"');
+const noRim = (k, r) => { Object.assign(M(k), { src: IM + k + '-b.webp', r }); return k; };   // mobile copy without its white border
 const pile = (ks, o = {}) => pin('pile', o.len || ks.length * .6, ks.map((k, i) => { const x = M(k); return '<div class="it w ' + (o.c || '') + '" style="--r:' + (o.r || x.r).toFixed(4) + (o.k ? ';--k:' + o.k[i] : '') + '">' + med(x) + '</div>'; }).join(''), '', { side: o.side, tilt: o.tilt === undefined ? 16 : o.tilt, rot: o.rot || [-5, 4, -3, 5, -4, 3] }).replace('class="stage"', 'class="stage pile"');
 const pull = (ks, x, o = {}) => pin('pull', o.len || ks.length * .75, ks.map(k => '<div class="it w">' + med(M(k)).replace('<img', '<img class="w"') + '</div>').join(''), '', { x: x || 0, at: o.at || [.58, 1.1] }).replace('class="stage"', 'class="stage pull"');
 const grow = (k, o = {}) => { const x = M(k); return pin('grow', o.len || .7, '<div class="gr w ' + (o.c == null ? 'rd' : o.c) + '" style="--r:' + (o.r || x.r) + '">' + med(x) + '</div>', '', { s: o.s || .5 }); };
@@ -514,17 +516,18 @@ const flips = prs => pin('flips', prs.length * 1.05, prs.map(q => '<div class="f
 const wide = (k, over) => { const x = M(k); return '<div class="blk full"><div class="wd1' + (over ? ' stp" data-fx="over' : '') + '" style="--r:' + x.r.toFixed(4) + '">' + fig(k) + (over ? imgT(M(over).src).replace('<img', '<img class="ov w"') : '') + '</div></div>'; };
 /* starts close, on the centre of the picture, and moves away until all of it is seen. o: height of the first view, in widths */
 const zoomOut = (k, o) => { const x = M(k); return pin('zoomout', 1.15, '<div class="zf" style="--k:' + o + '"><div class="zi w" style="aspect-ratio:' + x.r.toFixed(4) + '">' + imgT(x.src, x.alt) + '</div></div>', 'zp').replace('style="--len', 'style="--k:' + o + ';--r:' + x.r.toFixed(4) + ';--len').replace('class="stage"', 'class="stage zo"'); };
-/* the scroll uncovers the picture: from the centre to the sides, like a box that opens (flaps), or from its bottom edge up (rise) */
+/* the scroll uncovers the picture: from the centre to the sides, like a box that opens (flaps), or from its top edge down (rise) */
 const flaps = k => { const x = M(k); return '<div class="fl" data-fx="flaps" style="aspect-ratio:' + x.r.toFixed(4) + '">' + med(x).replace('<img', '<img class="w"') + '<i class="w" style="transform-origin:0 50%"></i><i class="w" style="transform-origin:100% 50%"></i></div>'; };
 const rise = k => { const x = M(k); return '<div class="fl" data-fx="rise" style="aspect-ratio:' + x.r.toFixed(4) + '">' + med(x).replace('<img', '<img class="w"') + '<i class="w up"></i></div>'; };
 /* a wide picture seen from very near through a square window, which opens sideways until the whole picture is there */
 const widen = k => { const x = M(k); return pin('widen', 1.1, '<div class="wz"><div class="wn w"><div class="w">' + imgT(x.src, x.alt) + '</div></div></div>', 'wnp').replace('style="--len', 'style="--r:' + x.r.toFixed(4) + ';--len').replace('class="stage"', 'class="stage zo"'); };
-/* a wide picture that arrives standing up, as tall as the screen, and turns to the left until it lies across it */
-const turn = k => { const x = M(k); return pin('turn', 1.1, '<div class="tn w">' + imgT(x.src, x.alt) + '</div>', 'tnp').replace('style="--len', 'style="--r:' + x.r.toFixed(4) + ';--len'); };
+/* a wide picture that arrives standing up, as tall as the screen, turns to the left until it lies across it and then grows almost to the edges.
+   The picture above (ab) travels with the scene and comes down as the turn leaves room */
+const turn = (k, ab) => { const x = M(k); return pin('turn', 1.5, '<div class="tab w">' + rise(ab) + '</div><div class="tn w">' + imgT(x.src, x.alt) + '</div>', 'tnp').replace('style="--len', 'style="--r:' + x.r.toFixed(4) + ';--ra:' + M(ab).r.toFixed(4) + ';--len'); };
 /* two pictures of a pair: same size, one under the other */
 const duo = (a, b) => '<div class="duo">' + fig(a) + fig(b, { c: 'ft' }) + '</div>';
 const cols = (l, r, o = {}) => '<div class="cols"><div>' + l.map(k => fig(k, o)).join('') + '</div><div class="c2 w" data-fx="sp" data-sp="36">' + r.map(k => fig(k, o)).join('') + '</div></div>';
-const story = (ks, r) => pin('story', (ks.length - 1) * .8 + .3, '<div class="sto' + (r ? ' cu" style="--r:' + r : '') + '" role="group">' + ks.map((k, i) => '<div class="fc' + (i ? '' : ' on') + '">' + (M(k).v ? vidT(M(k).src, M(k).alt, 0, 'data-vsrc') : med(M(k))) + '</div>').join('') + (r ? '' : '<div class="bs">') + (r ? [] : ks).map(() => '<i><b></b></i>').join('') + (r ? '' : '</div>') + '</div>', 'hz');
+const story = (ks, r) => pin('story', (ks.length - 1) * .8 + .3, '<div class="sto' + (r ? ' cu" style="--r:' + r : '') + '" role="group">' + ks.map((k, i) => '<div class="fc' + (i ? '' : ' on') + '">' + (M(k).v ? vidT(M(k).src, M(k).alt, 0, 'data-vsrc') : med(M(k))) + '</div>').join('') + (r ? '' : '<div class="bs">') + (r ? [] : ks).map(() => '<i><b></b></i>').join('') + (r ? '' : '</div>') + (!r && ks.length > 3 ? '<span class="skp"><button type="button" aria-label="Skip to what follows" tabindex="-1"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.5v11M2 7.6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></span>' : '') + '</div>', 'hz');
 const scrollers = (phone, web) => pin('scrollers', 3.2764, '<div class="dev ph1 w"><div class="str w">' + imgT(M(phone).src, M(phone).alt) + '</div></div><div class="dev br w"><div class="str w">' + imgT(M(web).src, M(web).alt) + '</div></div>');
 const wall = ks => pin('wall', 2.2, '<div class="wl w">' + [ks[ks.length - 1], ...ks, ks[0]].map(k => '<div class="col w">' + med(M(k)).repeat(wallN(k)) + '</div>').join('') + '</div>');
 const wallN = k => { const n = NS[k]; return n && n[1] / n[0] < 1.8 ? 4 : 2; };
@@ -565,8 +568,8 @@ const PLAN = {
     blk('3-2', { w: 'sm' }), story(['native-1', 'native_animation_v1-1080p_2'], .8)],
   sunflower: p => [
     zoomOut('m-viz-2324-fran-somoza-bodegon-2-1-2-1', 1.25), T(0),
-    '<div class="duo">' + flaps('zara-box-2-fs-low-2-1') + rise('m-viz-2324-fran-somoza-bodegon-1-1-1-2') + '</div>',
-    turn('zara-fs-2-1'), T(1), grow('zara-box-1-fs-low-copia-1-1', { s: .5 }), petals()],
+    '<div class="duo">' + flaps('zara-box-2-fs-low-2-1') + '</div>',
+    turn('zara-fs-2-1', 'm-viz-2324-fran-somoza-bodegon-1-1-1-2'), T(1), grow('zara-box-1-fs-low-copia-1-1', { s: .5 }), petals()],
   boundless: p => [
     grow('fs-cartel-boundless-web-1-1', { s: .55 }),
     flip('fs-cartel-boundless-web-2', 'cartel-bouundless-horizons-2-copia-2-copia'),
@@ -576,7 +579,7 @@ const PLAN = {
     '<div class="blk pd w" data-fx="sp" data-sp="16">' + med(M('xdwed')).replace('<img', '<img style="width:100%"') + '</div>',
     pile(['pintor1-1', 'pintor2-3'], { rot: [-3, 3] }),
     blk('grupo-bienrecortado-2', { w: 'full' }), blk('album-card'),
-    pile(['album-fs-1', 'album-fs-1-1'], { rot: [0, 0], k: [.84, 1.05], tilt: 0 }),
+    pile([noRim('album-fs-1', 1505 / 2061), 'album-fs-1-1'], { rot: [0, 0], k: [.951, 1.05], tilt: 0 }),
     '<div class="blk full"><div class="frm" data-fx="frames" style="position:relative;aspect-ratio:' + M('planta2-1').r + '">' + med(M('planta2-1')).replace('<img', '<img style="width:100%;height:100%;object-fit:cover"') + med(M('planta1-1')) + '</div></div>',
     wide('image-61', 'zxzsd'),
     rail(['album-snow-shooting-4-1', 'album-fs-2-1', 'album-snow-shooting-4-2']),
@@ -717,18 +720,19 @@ const FXF = {
   flips(el) { const it = $$('.f3', el), n = it.length; return { mode: 'pin', up(p) { const g = p * n, i0 = Math.min(n - 1, Math.floor(g)), m = i0 < n - 1 ? eio(seg(g - i0, .74, 1)) : 0, f = i0 + m;
       it.forEach((e, i) => { const q = eio(seg(g - i, .16, .58)), d = i - f; tf(e, 'translate3d(' + px(d * FX.W) + ',0,' + px(-Math.sin(q * Math.PI) * 140) + ') rotateY(' + (q * 180).toFixed(2) + 'deg)'); op(e, Math.abs(d) > .99 ? 0 : 1); }); hudUp(el, p, n); } }; },
   flaps(el) { const m = $('img', el), f = $$('i', el); return { mode: 'view', soft: 1, up(p) { const q = eio(seg(p, .14, .5)), t = 'scaleX(' + (1 - q).toFixed(4) + ')'; tf(f[0], t); tf(f[1], t); tf(m, 'scale(' + mix(1.22, 1, q).toFixed(4) + ')'); } }; },
-  turn(el) {   // it shrinks as it turns, exactly what its four corners need to stay on the screen, and never grows back
-    const t = $('.tn', el), r = parseFloat(el.style.getPropertyValue('--r')), a1 = Math.atan(1 / r), a2 = Math.atan(r); let L = 1;
+  turn(el) {   // it shrinks as it turns, exactly what its four corners need to stay on the screen; once flat, it grows almost to the edges
+    const t = $('.tn', el), ab = $('.tab', el), wide = () => Math.min(1, (FX.W - 10) / L, (FX.H - 16) * r / L), r = parseFloat(el.style.getPropertyValue('--r')), a1 = Math.atan(1 / r), a2 = Math.atan(r); let L = 1;
     const fit = a => { const x = Math.max(a, a1), y = Math.max(a, a2); return Math.min((FX.W - 8) / (Math.cos(x) + Math.sin(x) / r), (FX.H - 16) / (Math.sin(y) + Math.cos(y) / r)) / L; };
-    return { mode: 'pin', size() { L = t.offsetWidth; el.style.marginBottom = px((L * Math.min(1, fit(0)) / r - $('.stage', el).offsetHeight) / 2); },
-      up(p) { const a = Math.PI / 2 * (1 - eio(seg(p, .12, .88))); tf(t, 'rotate(' + a.toFixed(5) + 'rad) scale(' + Math.min(1, fit(a)).toFixed(5) + ')'); } }; },
+    return { mode: 'pin', size() { L = t.offsetWidth; el.style.marginBottom = px((L * wide() / r - $('.stage', el).offsetHeight) / 2); },
+      up(p) { const a = Math.PI / 2 * (1 - eio(seg(p, .088, .645))), k = mix(Math.min(1, fit(a)), wide(), eio(seg(p, .67, .92)));
+        tf(t, 'rotate(' + a.toFixed(5) + 'rad) scale(' + k.toFixed(5) + ')'); tf(ab, 'translate3d(0,' + px(L / 2 * (1 - k * (Math.sin(a) + Math.cos(a) / r))) + ',0)'); } }; },
   widen(el) { const w = $('.wn', el), m = w.firstElementChild; let x0 = 1, y0 = 1; return { mode: 'pin', size() { const S = Math.min(FX.W * .84, FX.H * .82); x0 = S / w.offsetWidth; y0 = S / w.offsetHeight; },
     up(p) { const q = eio(seg(p, .1, .88)), x = mix(x0, 1, q), y = mix(y0, 1, q), z = mix(Math.max(x0, y0) * 1.12, 1, q); tf(w, 'scale(' + x.toFixed(5) + ',' + y.toFixed(5) + ')'); tf(m, 'scale(' + (z / x).toFixed(5) + ',' + (z / y).toFixed(5) + ')'); } }; },
   rise(el) { const m = $('img', el), f = $('i', el); return { mode: 'view', soft: 1, up(p) { const q = eio(seg(p, .3, .64)); tf(f, 'scaleY(' + (1 - q).toFixed(4) + ')'); tf(m, 'scale(' + mix(1.22, 1, q).toFixed(4) + ')'); } }; },
   zoomout(el) { const z = $('.zi', el); let s1 = 1; return { mode: 'pin', size() { s1 = Math.min(1, FX.W / z.offsetWidth); }, up(p) { const q = eio(seg(p, .04, .86)); tf(z, 'translate3d(-50%,-50%,0) scale(' + Math.pow(s1, q).toFixed(5) + ')'); } }; },
   drop(el) { const t = $('.tp', el); return { mode: 'pin', early: .1, up(p) { tf(t, 'translate3d(0,' + (-(1 - eio(seg(p, .1, .8))) * 118).toFixed(2) + '%,0)'); } }; },
   env(el) { const s = $$('.st', el), c = $$('.cd', el); return { mode: 'pin', up(p) { const q = [eio(seg(p, .06, .38)), eio(seg(p, .62, .94))], m = eio(seg(p, .42, .6)); s.forEach((e, i) => tf(e, 'translate3d(' + px((i - m) * FX.W) + ',0,0)')); c.forEach((e, i) => tf(e, 'translate3d(0,' + (mix(-70, 0, q[i])).toFixed(2) + '%,0)')); } }; },
-  letters(el) { const l = $$('.lt', el), t = $('.ts', el); const at = [[-31, -34, -8, 1.5], [2, -41, 7, 1.05], [33, -30, -12, 1.8], [-29, 22, 14, 1.25], [4, 27, -6, 1.65], [30, 20, 10, 1.1]];
+  letters(el) { const l = $$('.lt', el), t = $('.ts', el); const at = [[-31, -34, -8, 1.5], [2, -41, 7, 1.05], [33, -30, -12, 1.8], [-29, 22, 14, 1.25], [-1.5, 27, -6, 1.65], [30, 20, 10, 1.1]];
     let H = 0; return { mode: 'pin', early: .3, size() { H = $('.stage', el).offsetHeight; }, up(p) { tf(t, 'scale(' + mix(.86, 1, eo(seg(p, 0, .5))).toFixed(4) + ')'); l.forEach((e, i) => { const a = at[i], q = eo(seg(p, i * .07, i * .07 + .5)), dr = (p - .5) * 26 * a[3]; tf(e, 'translate3d(' + (a[0]).toFixed(2) + 'vw,' + px(a[1] / 100 * H + (1 - q) * a[3] * FX.H + dr) + ',0) rotate(' + (a[2] + (1 - q) * 150 * (i % 2 ? 1 : -1)).toFixed(2) + 'deg)'); }); } }; },
   boards(el) { const b = $$('.bo', el), x = [-31, 0, 31]; return { mode: 'pin', early: .55, up(p) { b.forEach((e, i) => { const q = eo(seg(p, i * .16, i * .16 + .55)); tf(e, 'translate3d(' + (x[i] * Math.min(1, FX.H * .7 / FX.W)).toFixed(2) + 'vw,' + px((1 - q) * FX.H * 1.1 + (i - 1) * FX.H * .045 - p * 14 * i) + ',0) rotate(' + ((1 - q) * (i % 2 ? -48 : 48)).toFixed(2) + 'deg)'); }); } }; },
   scrollers(el) { const d = $$('.dev', el), s = $$('.str', el); let o = [0, 0]; return { mode: 'pin', size() { o = d.map((x, i) => Math.max(0, s[i].offsetHeight - x.offsetHeight)); }, up(p) { const m = eio(seg(p, .4589, .6064)); tf(s[0], 'translate3d(0,' + px(-o[0] * seg(p, .0320, .4828)) + ',0)'); tf(s[1], 'translate3d(0,' + px(-o[1] * seg(p, .5899, .9826)) + ',0)'); tf(d[0], 'translate3d(' + px(-m * FX.W) + ',0,0)'); tf(d[1], 'translate3d(' + px((1 - m) * FX.W) + ',0,0)'); } }; },
@@ -757,7 +761,7 @@ function fxSize() {
   FX.it.forEach(x => x.f.size && x.f.size());
   const sr = sc.getBoundingClientRect().top - sc.scrollTop;
   FX.it.forEach(x => {   // where each scene starts, without its own movement
-    let y = 0, n = x.el; while (n && n !== sc) { y += n.offsetTop; n = n.offsetParent; }
+    let y = 0, n = x.el; while (n && n !== sc) { if (!n.classList.contains('stage')) y += n.offsetTop; n = n.offsetParent; }
     x.h = x.el.offsetHeight; x.y = y; const m = x.f.mode, H = FX.H;
     const sh = x.sh || (x.f.mode === 'pin' ? $('.stage', x.el).offsetHeight : H), t = (H - sh) / 2;
     if (m === 'pin') { x.a = y - t - H * (x.f.early || 0); x.b = y - t + Math.max(1, x.h - sh); }
@@ -810,17 +814,23 @@ $('#projScroll').addEventListener('click', e => {
 });
 
 function storyFx(el) {
-  const box = $('.sto', el), fc = $$('.fc', el), bs = $$('.bs b', el), n = fc.length; let cur = -1, seen = false, W = 0;
+  const box = $('.sto', el), fc = $$('.fc', el), bs = $$('.bs b', el), n = fc.length; let cur = -1, seen = false, W = 0, hold = false, last = 0; const sk = $('.skp', el);
   const vid = k => fc[k] && $('video', fc[k]), load = v => { if (v && !v.src) { v.src = v.dataset.vsrc; v.preload = 'auto'; } };
   const play = () => fc.forEach((f, k) => { const v = vid(k); if (!v) return; if (seen && k === cur) { load(v); v.play().catch(() => {}); } else v.pause(); });
   const G0 = .04, G1 = .95;   // a little rest on the first and on the last one
+  /* the arrow: the story stays on the picture it shows, and the page goes on to the next block */
+  const skip = () => { const x = FX.it.find(q => q.el === el), nx = el.nextElementSibling; if (!x || !nx) return; hold = true; FX.sc.scrollTop = x.b;
+    const z = FX.it.find(q => q.el === nx), y = z && z.f.mode === 'pin' ? z.a + FX.H * (z.f.early || 0) : x.y + x.h + parseFloat(getComputedStyle(nx).marginTop) - 44;
+    requestAnimationFrame(() => FX.sc.scrollTo({ top: y, behavior: 'smooth' })); };
+  if (sk) sk.addEventListener('click', e => { e.stopPropagation(); skip(); });
   box.addEventListener('click', e => { const r = box.getBoundingClientRect(), j = Math.max(0, Math.min(n, cur + (e.clientX - r.left < r.width * .32 ? -1 : 1))), x = FX.it.find(q => q.el === el); if (!x) return;
     FX.sc.scrollTo({ top: j === n ? x.b + FX.H * .5 : x.a + (x.b - x.a) * mix(G0, G1, j / (n - 1)), behavior: 'smooth' }); });
-  const ob = new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; play(); }), { root: $('#projScroll'), threshold: .3 }); ob.observe(box);
-  return { mode: 'pin', size() { W = box.offsetWidth / 2; }, up(p) { const g = seg(p, G0, G1) * (n - 1), i0 = Math.min(n - 2, Math.floor(g)), f = i0 + eio(seg(g - i0, .2, .8)), k = Math.round(f);
+  const ob = new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; play(); if (!seen && hold) { hold = false; up(last); } }), { root: $('#projScroll'), threshold: .3 }); ob.observe(box);
+  const up = p => { last = p; if (hold) return; const g = seg(p, G0, G1) * (n - 1), i0 = Math.min(n - 2, Math.floor(g)), f = i0 + eio(seg(g - i0, .2, .8)), k = Math.round(f);
       fc.forEach((e, i) => { const d = i - f, on = Math.abs(d) < .999; if (e.__on !== on) { e.__on = on; e.classList.toggle('on', on); } if (on) tf(e, 'translateZ(' + px(-W) + ') rotateY(' + (d * 90).toFixed(2) + 'deg) translateZ(' + px(W) + ')'); });
       bs.forEach((b, i) => tf(b, 'scaleX(' + cl01(f - i + 1).toFixed(3) + ')'));
-      if (k !== cur) { cur = k; load(vid(k + 1)); play(); } }, stop() { ob.disconnect(); } };
+      if (k !== cur) { cur = k; load(vid(k + 1)); play(); if (sk) { sk.classList.toggle('on', k > 1); sk.firstElementChild.tabIndex = k > 1 ? 0 : -1; } } };
+  return { mode: 'pin', size() { W = box.offsetWidth / 2; }, up, stop() { ob.disconnect(); } };
 }
 
 /* ---------- reveals, videos ---------- */

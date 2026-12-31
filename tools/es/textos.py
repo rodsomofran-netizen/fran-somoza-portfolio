@@ -218,6 +218,7 @@ HTML = {
     "Back home": "Volver al inicio",
     "Hello!": "¡Hola!",
     "Download CV": "Descargar CV",
+    "Skip to what follows": "Saltar a lo siguiente",
     "Email: copy address": "Email: copiar dirección",
     "Email copied": "Email copiado",
     "Copied": "Copiado",
