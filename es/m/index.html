@@ -120,13 +120,16 @@ html.lang-in .top, html.lang-in .lang, html.lang-in .icons { translate:100vw 0; 
 .cvtabs button { height:34px; border-radius:99px; background:#262626; color:#fff; font-size:11.5px; font-weight:600; letter-spacing:0; text-transform:uppercase; transition:background-color .3s ease, color .3s ease; }
 .cvtabs button.on { background:#ffbae9; color:#141313; }
 .tx.cvintro { margin:24px var(--pad) 0; }   /* same text as in the projects */
-.cvrow { display:flex; align-items:center; justify-content:space-between; padding:26px 48px max(18px, env(safe-area-inset-bottom)) 40px; }
+.cvrow { display:flex; align-items:center; justify-content:space-between; padding:26px 48px max(25px, env(safe-area-inset-bottom)) 40px; }
 .cvbtns { display:flex; flex-direction:column; gap:12px; }
 .pill { display:flex; align-items:center; justify-content:center; gap:6px; width:121px; height:35px; border-radius:99px; background:#b28baa; color:#fff; font-size:14px; font-weight:600; letter-spacing:-.005em; transition:background-color .25s ease, color .25s ease; white-space:nowrap; position:relative; }
 .pill:active, .pill.is-on { background:#ffbae9; color:#141313; }
 .pill svg { height:.74em; width:auto; flex:none; }
-.pill .em { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:14px; opacity:0; transition:opacity .3s ease; }
-.pill.is-copied .lb { opacity:0; } .pill.is-copied .em { opacity:1; }
+/* Email: at a tap the button opens and shows the address, and "Copied" comes out from under it */
+.pill .sw { position:absolute; inset:0; overflow:hidden; border-radius:inherit; } .pill .sw > span { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:6px; transition:transform .5s cubic-bezier(.3,.7,.2,1); } .pill .sw .em { transform:translateY(105%); }
+.pill.is-copied .lb { transform:translateY(-105%); } .pill.is-copied .sw .em { transform:none; }
+.pill .cp { position:absolute; left:0; right:0; top:100%; height:22px; overflow:hidden; pointer-events:none; } .pill .cp span { position:absolute; left:0; right:0; bottom:0; line-height:16px; font-size:13px; color:#ffbae9; transform:translateY(-24px); transition:transform .5s cubic-bezier(.3,.7,.2,1); } .pill.is-copied .cp span { transform:none; transition-delay:.12s; }
+#cvCopy { transition:background-color .25s ease, color .25s ease, width .5s cubic-bezier(.3,.7,.2,1); } .cvbtns { width:121px; flex:none; }
 .cvlogo { height:104px; width:auto; opacity:.96; }
 .cvsec { padding:58px 29px 0; }
 .cvsec h3 { margin:0; font-size:22px; line-height:1.1; font-weight:300; text-transform:uppercase; color:#8a8a8a; letter-spacing:-.005em; padding-bottom:12px; border-bottom:1px solid rgba(255,255,255,.9); }
@@ -365,7 +368,7 @@ h1 .cl { padding:.06em .04em .2em; margin:-.06em -.04em -.2em; }
   .cvtabs { max-width:760px; margin-left:auto; margin-right:auto; grid-template-columns:repeat(3,1fr); }
   .cvtabs button { height:42px; font-size:13px; }
   .cvsec, .cvrow, .tx.cvintro { max-width:760px; margin-left:auto; margin-right:auto; }
-  .cvrow { padding-left:40px; } .pill { width:160px; height:46px; font-size:17px; } .pill .em { font-size:17px; } .cvlogo { height:138px; }
+  .cvrow { padding-left:40px; } .pill { width:160px; height:46px; font-size:17px; } .cvbtns { width:160px; } .cvlogo { height:138px; }
   .cvsec h3 { font-size:28px; } .xp .t { font-size:20px; } .xp .sub { font-size:16px; } .xp .bul p { font-size:15px; } .xp .d { font-size:12px; }
   .cvg b, .fm .ft { font-size:18px; } .cvg p { font-size:15px; } .swl p { font-size:17px; } .fm .fsc { font-size:16px; } .lg { font-size:18px; }
 }
@@ -421,7 +424,7 @@ $('#aboutBody').innerHTML = '<img class="photo" src="' + esc(S.about.face) + '" 
   const ar = { dl: '<svg viewBox="0 0 14 18" aria-hidden="true"><path d="M7 1v15M1.6 10.6 7 16l5.4-5.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>', ln: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>', em: '<svg viewBox="0 0 18 14" aria-hidden="true"><path d="M17 7H2M7.4 1.6 2 7l5.4 5.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>' };
   const intro = get(0, 'para').map(x => x.t).join(' ').replace(/\s+/g, ' ').trim();
   let h = '<nav class="cvtabs" id="cvTabs"><button data-s="cvExp">Experiencia</button><button data-s="cvApt">Competencias</button><button data-s="cvFor">Formación</button></nav>';
-  h += '<p class="tx cvintro" data-split data-t="' + esc(intro) + '">' + esc(intro) + '</p><div class="cvrow"><div class="cvbtns"><a class="pill" href="/assets/FRAN_SOMOZA_CV_27_ES.pdf" download="FRAN_SOMOZA_CV_27_ES.pdf"><span class="lb">Descargar CV ' + ar.dl + '</span></a><a class="pill" href="https://www.linkedin.com/in/fransomoza/" target="_blank" rel="noopener"><span class="lb">LinkedIn ' + ar.ln + '</span></a><button class="pill" type="button" id="cvCopy" aria-label="Email: copiar dirección"><span class="lb">Email ' + ar.em + '</span><span class="em">Copiado</span></button></div><img class="cvlogo" src="/assets/img/m/logo-fs.webp" width="420" height="601" alt=""></div>';
+  h += '<p class="tx cvintro" data-split data-t="' + esc(intro) + '">' + esc(intro) + '</p><div class="cvrow"><div class="cvbtns"><a class="pill" href="/assets/FRAN_SOMOZA_CV_27_ES.pdf" download="FRAN_SOMOZA_CV_27_ES.pdf"><span class="lb">Descargar CV ' + ar.dl + '</span></a><a class="pill" href="https://www.linkedin.com/in/fransomoza/" target="_blank" rel="noopener"><span class="lb">LinkedIn ' + ar.ln + '</span></a><button class="pill" type="button" id="cvCopy" aria-label="Email: copiar dirección"><span class="sw"><span class="lb">Email ' + ar.em + '</span><span class="em">' + esc(S.email) + '</span></span><span class="cp" aria-live="polite"><span>Copiado</span></span></button></div><img class="cvlogo" src="/assets/img/m/logo-fs.webp" width="420" height="601" alt=""></div>';
   // experience
   let cur = null; const ex = [];
   sec[1].items.forEach(x => { if (has(x, 'd')) { cur = { d: x.t, b: [] }; ex.push(cur); } else if (cur && has(x, 't')) cur.t = x.t; else if (cur && has(x, 'sub')) cur.s = x.t; else if (cur && has(x, 'b')) cur.b.push(x.t.replace(/^·\s*/, '')); });
@@ -462,9 +465,14 @@ $('#aboutBody').innerHTML = '<img class="photo" src="' + esc(S.about.face) + '" 
     sc.scrollTo({ top: y, behavior: 'smooth' });
   }));
   $$('.xp .eh', $('#cvBody')).forEach(b => b.addEventListener('click', () => { const a = b.parentNode, o = !a.classList.contains('open'); a.classList.toggle('open', o); b.setAttribute('aria-expanded', o); }));
-  $$('.pill', $('#cvBody')).forEach(p => p.addEventListener('click', () => { p.classList.add('is-on'); setTimeout(() => p.classList.remove('is-on'), 1400); }));
+  $$('.pill', $('#cvBody')).forEach(p => p.id !== 'cvCopy' && p.addEventListener('click', () => { p.classList.add('is-on'); setTimeout(() => p.classList.remove('is-on'), 1400); }));
   $('#cvCopy').addEventListener('click', function () {
-    const b = this, done = () => { b.classList.add('is-copied'); setTimeout(() => b.classList.remove('is-copied'), 2200); };
+    const b = this, done = () => {
+      const em = $('.em', b), m = document.createRange(); em.style.fontSize = ''; m.selectNodeContents(em);
+      const w = m.getBoundingClientRect().width, room = $('.cvlogo').getBoundingClientRect().left - b.getBoundingClientRect().left - 12;   // never over the logo
+      if (w + 22 > room) em.style.fontSize = (parseFloat(getComputedStyle(em).fontSize) * (room - 22) / w).toFixed(2) + 'px';
+      b.style.width = Math.max($('.cvbtns').offsetWidth, Math.min(room, Math.ceil(w) + 32)) + 'px';
+      b.classList.add('is-copied', 'is-on'); clearTimeout(b.__t); b.__t = setTimeout(() => { b.classList.remove('is-copied', 'is-on'); b.style.width = ''; }, 3200); };
     const legacy = () => { const ta = document.createElement('textarea'); ta.value = S.email; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { location.href = 'mailto:' + S.email; } ta.remove(); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(S.email).then(done, legacy); else legacy();
   });
