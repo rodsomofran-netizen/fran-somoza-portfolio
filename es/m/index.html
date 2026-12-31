@@ -208,7 +208,7 @@ h1 .cl { padding:.06em .04em .2em; margin:-.06em -.04em -.2em; }
 .rv.ft .ct { transform-origin:50% 0; }
 .rv .inn > img { transform:scale(1.14); transition:transform 1.9s cubic-bezier(.25,.05,.12,1); } .rv.in .inn > img { transform:none; } .rv.now .ct, .rv.now .inn > img { transition:none; }
 .rd { border-radius:4vw; }
-.blk { margin-top:var(--s); } .blk.sm { width:min(66%, calc(var(--vh) * .5)); margin-left:auto; margin-right:auto; } .blk.sm + .pin { margin-top:calc(var(--s) + 32px); }
+.blk { margin-top:var(--s); } .blk.sm { width:min(76%, calc(var(--vh) * .575)); margin-left:auto; margin-right:auto; } .blk.sm + .pin { margin-top:calc(var(--s) + 32px); }
 .full { width:100%; }
 .pd { margin-left:var(--pad); margin-right:var(--pad); }
 .duo { display:grid; gap:10px; margin:var(--s) var(--pad) 0; }
@@ -523,7 +523,7 @@ const med = x => x.v ? vidT(x.src, x.alt, x.once) : imgT(x.src, x.alt);
 const fig = (k, o = {}) => { const x = M(k); return '<figure class="fg rv ' + (o.c || '') + '" style="aspect-ratio:' + (o.r || x.r).toFixed(4) + ';' + (o.st || '') + '"><div class="inn w">' + med(x) + '</div><i class="ct"></i></figure>'; };
 const blk = (k, o = {}) => '<div class="blk ' + (o.w || 'pd') + '">' + fig(k, o) + '</div>';
 const T = i => { const g = P0.t[i]; if (!g) return ''; used.add('t' + i); const txt = g.br ? g.lines.join('\n') : g.lines.join(' '); return '<p class="tx" data-split' + (g.br ? ' data-br' : '') + ' data-t="' + esc(txt) + '">' + esc(txt) + '</p>'; };
-const say = txt => txt.split(/\n\n+/).map(q => q.replace(/\s+/g, ' ').trim()).filter(Boolean).map(q => '<p class="tx" data-split data-t="' + esc(q) + '">' + esc(q) + '</p>').join('');
+const say = (txt, small) => txt.split(/\n\n+/).map(q => q.replace(/\s+/g, ' ').trim()).filter(Boolean).map((q, i) => '<p class="' + (small && i ? 'note rvt' : 'tx') + '" data-split data-t="' + esc(q) + '">' + esc(q) + '</p>').join('');   // small: what comes after the first paragraph is a note, like Meiso's
 const pin = (fx, len, html, c, o) => '<section class="pin ' + (c || '') + '" data-fx="' + fx + '" style="--len:' + len + '"' + (o ? " data-o='" + esc(JSON.stringify(o)) + "'" : '') + '><div class="stage">' + html + '</div></section>';
 const hud = n => '<div class="hud"><span class="hn">01</span><i><b></b></i><span>' + pad2(n) + '</span></div>';
 const rail = (ks, o = {}) => pin('rail', 1, '<div class="trk w">' + ks.map(k => { const x = M(k); return '<figure class="fg ' + (o.c || '') + '" style="--r:' + (o.r || x.r).toFixed(4) + '"><div class="inn w">' + med(x) + '</div></figure>'; }).join('') + '</div>' + hud(ks.length), 'hz');
@@ -644,12 +644,12 @@ function renderProject(id) {
   const n = vis >= 0 && VIS.length > 1 ? VIS[(vis + 1) % VIS.length] : null, np = n && D[n];
   const next = np ? '<button class="nx" type="button" data-next="' + n + '"><span>Proyecto siguiente</span><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h14M10.5 1.5 15 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>' : '';
   const note = p.note ? '<p class="note rvt" data-split data-t="' + esc(p.note.join(' ')) + '">' + esc(p.note.join(' ')) + '</p>' : '';
+  $('#projBody').classList.remove('go');   // before the new texts are there: they start hidden instead of being seen on their way out
   $('#projBody').innerHTML = (al
-    ? '<div class="alh"><img class="alogo" src="' + esc(mi(p.albumHead.logo)) + '" alt="' + esc(p.title) + '" decoding="async"><div class="hero rv" data-hold style="--r:1080 / 719"><div class="inn">' + imgT(p.heroSrc || p.cardSrc, p.title, 1) + '</div><i class="ct"></i></div><div class="hcon">' + meta + '</div></div>' + say(desc)
-    : '<div class="htop"><section class="hx" data-fx="hero"><div class="hero w">' + coverT(p, 1) + '</div></section><div class="hcon"><h1 data-split data-d="0">' + esc(p.displayTitle || p.title) + '</h1><div class="cover">' + meta + '</div></div></div>' + say(desc)) +
+    ? '<div class="alh"><img class="alogo" src="' + esc(mi(p.albumHead.logo)) + '" alt="' + esc(p.title) + '" decoding="async"><div class="hero rv" data-hold style="--r:1080 / 719"><div class="inn">' + imgT(p.heroSrc || p.cardSrc, p.title, 1) + '</div><i class="ct"></i></div><div class="hcon">' + meta + '</div></div>' + say(desc, id === 'boundless')
+    : '<div class="htop"><section class="hx" data-fx="hero"><div class="hero w">' + coverT(p, 1) + '</div></section><div class="hcon"><h1 data-split data-d="0">' + esc(p.displayTitle || p.title) + '</h1><div class="cover">' + meta + '</div></div></div>' + say(desc, id === 'boundless')) +
     '<div class="gal">' + plan.join('') + note + '</div><div class="pend"><button class="btop" type="button" id="toTop">Volver arriba ↑</button><span class="flang">' + $('.lang').innerHTML + '</span>' + next + '</div>';
   const sc = $('#projScroll'); sc.scrollTop = 0;
-  $('#projBody').classList.remove('go');
   setVh();
   wire($('#projBody'), sc);
   splitDone = prepText().then(() => fxStart());
