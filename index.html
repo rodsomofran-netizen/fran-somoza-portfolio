@@ -1525,7 +1525,7 @@ html.lang-out .scene { pointer-events: none; }
     var coarse = window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches;
     // Phones, tablets and very narrow windows see the "best viewed on a desktop" notice.
     // To give them the mobile site again: MOBILE_BLOCKED = false here and in m/index.html. ?mobile opens it meanwhile.
-    var MOBILE_BLOCKED = true;
+    var MOBILE_BLOCKED = false;
     if (mobileUA || coarse || Math.min(screen.width, innerWidth) < 760) {
       if (/[?&]desktop\b/.test(location.search) || (MOBILE_BLOCKED && !/[?&]mobile\b/.test(location.search))) document.documentElement.classList.add('device-blocked');
       else { document.documentElement.style.visibility = 'hidden'; location.replace('m/index.html' + (MOBILE_BLOCKED ? '?mobile' : '') + location.hash); }

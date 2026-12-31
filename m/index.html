@@ -25,7 +25,7 @@
 (function () {
   try {
     if (/[?&]mobile\b/.test(location.search)) return;
-    var MOBILE_BLOCKED = true;
+    var MOBILE_BLOCKED = false;
     var ua = navigator.userAgent || '', touch = navigator.maxTouchPoints > 1;
     var mobileUA = /Android|iPhone|iPad|iPod|Mobile|Silk|Kindle|Tablet|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua) || (/Macintosh/.test(ua) && touch);
     var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;

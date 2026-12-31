@@ -168,8 +168,9 @@ def build(src, dst, mobile, trial=False):
     return ROOT / dst, s
 
 
-out = [build("index.html", "es/index.html", False), build("m/index.html", "es/m/index.html", True),
-       build("immersive/index.html", "es/immersive/index.html", False, True)]
+out = [build("index.html", "es/index.html", False), build("m/index.html", "es/m/index.html", True)]
+if (ROOT / "immersive/index.html").exists():   # the trial is not in main
+    out.append(build("immersive/index.html", "es/immersive/index.html", False, True))
 if missing:
     print("Falta la traducción en tools/es/textos.py de:")
     for where, t in dict.fromkeys(missing):
