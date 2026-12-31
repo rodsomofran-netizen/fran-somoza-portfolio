@@ -3,8 +3,9 @@
 
     index.html   -> es/index.html      (/es)
     m/index.html -> es/m/index.html    (/es/m/)
+    immersive/index.html -> es/immersive/index.html   (/es/immersive/, trial desktop version)
 
-Run it after EVERY change to index.html or m/index.html:   python3 tools/es/build.py
+Run it after EVERY change to index.html, m/index.html or immersive/index.html:   python3 tools/es/build.py
 It stops, and writes nothing, if an English text has no Spanish in textos.py.
 """
 import ast
@@ -144,9 +145,9 @@ def do_script(s, where):
     return s
 
 
-def build(src, dst, mobile):
+def build(src, dst, mobile, trial=False):
     s = (ROOT / src).read_text(encoding="utf-8")
-    en = "/m/index.html?nointro" if mobile else "/?nointro"
+    en = "/immersive/?nointro" if trial else "/m/index.html?nointro" if mobile else "/?nointro"
     s, n = re.subn(r'<a href="[^"]*" hreflang="es" lang="es">ES</a> / <b aria-current="true">EN</b>',
                    f'<b aria-current="true">ES</b> / <a href="{en}" hreflang="en" lang="en">EN</a>', s)
     assert n == 1, f"{src}: ES / EN switch not found"
@@ -154,7 +155,9 @@ def build(src, dst, mobile):
     s = "".join(do_script(p, src) if p.startswith("<script") else p if p.startswith("<style") else do_markup(p, src) for p in parts)
     s = s.replace('<html lang="en">', '<html lang="es">', 1).replace(CV_EN, CV_ES)
     # Addresses from the root: /es works with and without the final slash
-    if mobile:
+    if trial:
+        n = 1   # its addresses already start at the root, and it sends nobody to the mobile site
+    elif mobile:
         s = re.sub(r"\.\./(assets|fonts|Fonts|favicon)", r"/\1", s)
         s, n = re.subn(r"location\.replace\([^;]*?'\.\./'[^;]*\);", "location.replace('/es' + location.hash);", s)
     else:
@@ -166,6 +169,8 @@ def build(src, dst, mobile):
 
 
 out = [build("index.html", "es/index.html", False), build("m/index.html", "es/m/index.html", True)]
+if (ROOT / "immersive/index.html").exists():   # the trial is not in main
+    out.append(build("immersive/index.html", "es/immersive/index.html", False, True))
 if missing:
     print("Falta la traducción en tools/es/textos.py de:")
     for where, t in dict.fromkeys(missing):
