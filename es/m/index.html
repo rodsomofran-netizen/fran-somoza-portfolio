@@ -165,10 +165,10 @@ html.lang-in .top, html.lang-in .lang, html.lang-in .icons { translate:100vw 0; 
 
 /* ---------- project: full screen, everything is driven by the scroll ---------- */
 .sheet.proj { --bg:#141414; background:var(--bg); --vh:100vh; --s:clamp(34px, 9.4vw, 76px); }
-.proj .bar { transition:opacity .9s ease; }
+.proj .bar { position:absolute; left:0; right:0; top:0; transition:opacity .9s ease; will-change:transform; } .proj .bar.snap { transition:opacity .9s ease, transform .38s cubic-bezier(.3,.7,.2,1); }   /* it lies over the page and goes up with it: see barTo() */
 .pg { position:absolute; left:0; right:0; top:0; height:2px; z-index:31; background:#ffbae9; transform:scaleX(0); transform-origin:0 50%; pointer-events:none; }
 .proj .scroll { position:relative; scrollbar-width:none; } .proj .scroll::-webkit-scrollbar { display:none; }
-#projBody { overflow-x:clip; max-width:none; padding:0; position:relative; }
+#projBody { overflow-x:clip; max-width:none; padding:calc(54px + env(safe-area-inset-top)) 0 0; position:relative; }
 #projBody img, #projBody video { -webkit-user-drag:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
 .near .w { will-change:transform; }
 .htop { position:relative; }
@@ -666,7 +666,7 @@ async function prepText() {
 }
 function fitTitle() {   // the longest word of the title fills the width of the phone
   const h = $('#projBody h1'); if (!h) return;
-  const txt = h.dataset.t || (h.dataset.t = h.textContent), W = h.parentNode.clientWidth - parseFloat(getComputedStyle(h.parentNode).paddingLeft) * 2, H = $('#projScroll').clientHeight;
+  const txt = h.dataset.t || (h.dataset.t = h.textContent), W = h.parentNode.clientWidth - parseFloat(getComputedStyle(h.parentNode).paddingLeft) * 2, H = $('#projScroll').clientHeight - barH();
   h.style.fontSize = '100px'; h.style.width = '';
   h.innerHTML = txt.split(/\s+/).map(w => '<span style="display:inline-block">' + esc(w) + '</span>').join(' ');
   let fs = 97 * W / Math.max(...[...h.children].map(c => c.offsetWidth)); fs = Math.min(fs, 168); h.style.fontSize = fs + 'px';
@@ -674,7 +674,7 @@ function fitTitle() {   // the longest word of the title fills the width of the 
   h.style.fontSize = fs * .75 + 'px'; h.style.width = '76%';   // the words break where they did at full size
 }
 function fitHero() {   // the first screen of a project is its picture and its name, nothing else
-  const H = $('#projScroll').clientHeight, h = $('#projBody h1'), l = $('#projBody .alogo'); if (!H) return;
+  const H = $('#projScroll').clientHeight - barH(), h = $('#projBody h1'), l = $('#projBody .alogo'); if (!H) return;
   const o = h ? h.offsetHeight + 22 : l ? l.offsetWidth * (l.naturalWidth ? l.naturalHeight / l.naturalWidth : .2) + 34 : 0;
   $('#projBody').style.setProperty('--hh', Math.max(H * .5, H - o).toFixed(1) + 'px');
 }
@@ -811,8 +811,20 @@ function fxTick(now) {
   tf(FX.bar || (FX.bar = $('.pg')), 'scaleX(' + cl01(y / FX.max).toFixed(4) + ')');
   if (busy) FX.raf = requestAnimationFrame(fxTick);
 }
+/* the bar of a project goes up with the page and comes back as soon as the page is pulled down; left halfway, it finishes on its own */
+const pBar = $('#sh-proj .bar'), barH = () => pBar.offsetHeight; let bO = 0, bY = 0, bT = 0, bHold = false;
+function barTo(o, snap) { if (pBar.classList.contains('snap') !== !!snap) pBar.classList.toggle('snap', !!snap); if (o !== bO) { bO = o; pBar.style.transform = o ? 'translate3d(0,' + -o + 'px,0)' : ''; } }
+function barRest() { const B = barH(); if (bO > 0 && bO < B) barTo(bO > B / 2 && bY >= B ? B : 0, true); }
+function barScroll() {
+  const sc = $('#projScroll'), y = Math.max(0, FX.on ? Math.min(sc.scrollTop, FX.max) : sc.scrollTop), d = y - bY, B = barH(); bY = y;
+  if (d) { const o = Math.max(0, Math.min(B, y, bO + d)); if (o !== bO) barTo(o, Math.abs(d) > B * 2); }
+  clearTimeout(bT); if (!bHold) bT = setTimeout(barRest, 140);
+}
+$('#projScroll').addEventListener('touchstart', () => { bHold = true; clearTimeout(bT); }, { passive: true });
+['touchend', 'touchcancel'].forEach(k => $('#projScroll').addEventListener(k, e => { if (e.touches.length) return; bHold = false; clearTimeout(bT); bT = setTimeout(barRest, 140); }, { passive: true }));
+pBar.addEventListener('focusin', () => { if (bO) barTo(0, true); });
 $('#projScroll').addEventListener('scroll', () => {
-  fxKick();
+  fxKick(); barScroll();
 }, { passive: true });
 let rW = innerWidth, rT = 0;
 new ResizeObserver(() => { clearTimeout(rT); rT = setTimeout(() => { setVh(); workSize(); if (!FX.on) return; const sc = FX.sc, k = sc.scrollTop / Math.max(1, FX.max); if (sc.clientWidth !== FX.W) { fitTitle(); $$('#projBody [data-split]').forEach(splitEl); if ($('#projBody').classList.contains('go')) watchLines(); rW = innerWidth; } const old = FX.H; fitHero(); FX.it.forEach(x => { x.pr = null; }); fxSize(); if (old !== FX.H) sc.scrollTop = k * FX.max; fxKick(); }, 120); }).observe($('#projScroll'));
@@ -923,7 +935,7 @@ function show(state, mode) {
   if (projOk) {
     if (mode === 'album') { sheets.proj.getBoundingClientRect(); }
     else if (mode === 'fly' && flyCtx) { sheets.proj.getBoundingClientRect(); flyLand(); }
-    else if (!wasOpen) setTimeout(playCurtains, 900);
+    else if (!wasOpen) { if (!(window.__langIn && window.__langIn.foot && !document.documentElement.classList.contains('lang-seen'))) setTimeout(playCurtains, 900); }
     else playCurtains();
   }
 }
@@ -1256,10 +1268,10 @@ $('#prev').addEventListener('click', () => switchProject(-1)); $('#next').addEve
     if (window.__langRestore) window.__langRestore(window.__langIn);
     await Promise.race([Promise.all([wall && wall.decode ? wall.decode().catch(() => {}) : 0, document.fonts.ready]), wait(1500)]);
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-    if (foot) { const sc = document.querySelector('#projScroll'); await Promise.race([splitDone, wait(1500)]); await wait(120); sc.scrollTop = sc.scrollHeight; await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); sc.scrollTop = sc.scrollHeight; }
+    if (foot) { const h = document.querySelector('#projBody .hero'), m = h && h.querySelector('img'); await Promise.race([splitDone, wait(1500)]); if (h) h.classList.add('now', 'in'); if (m) await Promise.race([m.decode().catch(() => {}), wait(1800)]); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); }   // the project starts again from its first screen, in the new language
     const run = move(SIDE[root.lang] * innerWidth, 0, IN, 'cubic-bezier(.22,.72,.28,1)');
     root.classList.remove('lang-in');
-    await run.catch(() => {}); stop(); busy = false;
+    await run.catch(() => {}); stop(); busy = false; if (foot) { root.classList.add('lang-seen'); playCurtains(); }
   })();
 })();
 </script>
